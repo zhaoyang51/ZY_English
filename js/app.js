@@ -4062,27 +4062,53 @@
     if (!clean) return [];
     const forms = new Set([clean]);
     if (PHRASE_IRREGULAR_BASE[clean]) forms.add(PHRASE_IRREGULAR_BASE[clean]);
-    if (clean.endsWith('s') && clean.length > 2) forms.add(clean.slice(0, -1));
-    if (clean.endsWith('es') && clean.length > 3) forms.add(clean.slice(0, -2));
     if (clean.endsWith('ies') && clean.length > 4) forms.add(clean.slice(0, -3) + 'y');
-    if (clean.endsWith('ed') && clean.length > 3) {
-      forms.add(clean.slice(0, -2));
+    if (clean.endsWith('es') && clean.length > 3) forms.add(clean.slice(0, -2));
+    if (clean.endsWith('s') && clean.length > 2) forms.add(clean.slice(0, -1));
+    if (clean.endsWith('ed') && clean.length > 4) {
+      const stem = clean.slice(0, -2);
+      forms.add(stem);
       forms.add(clean.slice(0, -1));
+      if (stem.endsWith('i')) forms.add(stem.slice(0, -1) + 'y');
+      if (stem.length >= 3 && stem[stem.length - 1] === stem[stem.length - 2]) {
+        forms.add(stem.slice(0, -1));
+      }
     }
-    if (clean.endsWith('ing') && clean.length > 4) {
-      forms.add(clean.slice(0, -3));
-      forms.add(clean.slice(0, -3) + 'e');
+    if (clean.endsWith('ing') && clean.length > 5) {
+      const stem = clean.slice(0, -3);
+      forms.add(stem);
+      forms.add(stem + 'e');
+      if (stem.length >= 3 && stem[stem.length - 1] === stem[stem.length - 2]) {
+        forms.add(stem.slice(0, -1));
+      }
     }
     return Array.from(forms);
   }
 
+  const NON_INFLECT_PHRASE_TOKENS = new Set([
+    'from', 'into', 'onto', 'upon', 'with', 'within', 'without', 'about', 'above',
+    'after', 'against', 'along', 'among', 'around', 'before', 'behind', 'below',
+    'beneath', 'beside', 'between', 'beyond', 'during', 'except', 'inside', 'outside',
+    'since', 'through', 'toward', 'towards', 'under', 'until', 'than', 'that',
+    'this', 'these', 'those', 'their', 'they', 'them', 'what', 'when', 'where',
+    'which', 'while', 'whose', 'also', 'even', 'ever', 'just', 'more', 'most',
+    'much', 'very', 'only', 'such'
+  ]);
+  const PHRASE_GAP_REGEX = "(?:\\s+(?!(?:that|which|who|whom|whose|what|when|where|why|if|because|while|although|though|unless|since)\\b)[a-zA-Z0-9'-]+){0,5}";
+
   function compilePhraseRegex(phrase) {
-    const tokens = phrase.toLowerCase().split(/\s+/).filter(Boolean);
-    if (tokens.length < 2) return null;
+    const normalized = String(phrase).toLowerCase()
+      .replace(/[’‘]/g, "'")
+      .replace(/\s*(?:\.{2,}|…|\bsb\.?\/sth\.?|\bsb\.?|\bsth\.?)\s*/g, ' ... ')
+      .replace(/\s+/g, ' ')
+      .replace(/^(?:\.\.\.\s+)+|(?:\s+\.\.\.)+$/g, '')
+      .trim();
+    const tokens = normalized.split(' ').filter(Boolean);
+    const contentCount = tokens.filter(t => t !== '...').length;
+    if (contentCount < 2) return null;
+
     const parts = tokens.map(tok => {
-      if (tok === 'sb' || tok === 'sth' || tok === 'sb./sth.') {
-        return '(?:[a-zA-Z\'-]+\\s+){0,2}[a-zA-Z\'-]+';
-      }
+      if (tok === '...') return '__GAP__';
       if (tok === "one's" || tok === 'oneself') {
         return '(?:its|his|her|their|our|my|your|one\'s|itself|himself|herself|themselves)';
       }
@@ -4091,17 +4117,33 @@
         return `(?:${PHRASE_VERB_FORMS[base]})`;
       }
       const esc = tok.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-      if (tok.length >= 3 && /^[a-z]+$/.test(tok)) {
-        return `${esc}(?:s|es|ed|ing|d)?`;
+      if (NON_INFLECT_PHRASE_TOKENS.has(tok) || tok.length < 3 || !/^[a-z]+$/.test(tok)) {
+        return esc;
       }
-      return esc;
+      if (/[^aeiou]y$/.test(tok)) {
+        const yStem = tok.slice(0, -1);
+        return `(?:${esc}|${yStem}(?:ies|ied|ying))`;
+      }
+      if (/^[a-z]*[aeiou][bcdfgklmnprstvz]$/.test(tok)) {
+        const last = tok[tok.length - 1];
+        return `(?:${esc}(?:s|es|ed|ing|d)?|${esc}${last}(?:ed|ing))`;
+      }
+      return `${esc}(?:s|es|ed|ing|d)?`;
     });
-    // Allow up to 1-word object gap between phrasal verb + particle when phrase has 2 words and 2nd is short adverb/prep
-    let pattern;
-    if (parts.length === 2 && /^(?:in|on|out|up|down|off|away|back|over|aside|together|apart|about)$/.test(tokens[1])) {
+
+    let pattern = '';
+    if (!tokens.includes('...') && parts.length === 2 && /^(?:in|on|out|up|down|off|away|back|over|aside|together|apart|about)$/.test(tokens[1])) {
       pattern = `\\b${parts[0]}(?:\\s+(?:it|them|this|that|[a-zA-Z'-]+)){0,2}\\s+${parts[1]}\\b`;
     } else {
-      pattern = `\\b${parts.join('\\s+')}\\b`;
+      for (let i = 0; i < parts.length; i++) {
+        if (parts[i] === '__GAP__') {
+          if (i > 0 && parts[i - 1] !== '__GAP__') pattern += PHRASE_GAP_REGEX;
+        } else {
+          if (pattern) pattern += '\\s+';
+          pattern += parts[i];
+        }
+      }
+      pattern = `\\b${pattern}\\b`;
     }
     try {
       return new RegExp(pattern, 'gi');
@@ -4121,13 +4163,20 @@
 
     function addEntry(rawPhrase, def) {
       if (!rawPhrase || !def) return;
-      const phrase = String(rawPhrase).toLowerCase().trim().replace(/\s+/g, ' ');
-      if (!phrase.includes(' ') || seenPhrases.has(phrase)) return;
+      const phrase = String(rawPhrase).toLowerCase().trim()
+        .replace(/[’‘]/g, "'")
+        .replace(/\s*(?:\.{2,}|…|\bsb\.?\/sth\.?|\bsb\.?|\bsth\.?)\s*/g, ' ... ')
+        .replace(/\s+/g, ' ')
+        .replace(/^(?:\.\.\.\s+)+|(?:\s+\.\.\.)+$/g, '')
+        .trim();
+      const tokens = phrase.split(' ').filter(Boolean);
+      const realWords = tokens.filter(t => t !== '...');
+      if (realWords.length < 2 || seenPhrases.has(phrase)) return;
       seenPhrases.add(phrase);
       const regex = compilePhraseRegex(phrase);
       if (!regex) return;
-      const entry = { phrase, def: String(def).trim(), regex, len: phrase.split(' ').length };
-      phrase.split(/\s+/).forEach(tok => {
+      const entry = { phrase, def: String(def).trim(), regex, len: realWords.length };
+      realWords.forEach(tok => {
         const clean = tok.replace(/[^a-z']/g, '');
         if (!clean || clean === 'sb' || clean === 'sth') return;
         const keys = new Set([clean]);

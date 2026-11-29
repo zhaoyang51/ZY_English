@@ -205,9 +205,12 @@ test('Every non-simple word across all English I & II passages resolves in KAOYA
   const fnEnd = appCode.indexOf('function showVocabPopup(');
   vm.runInContext(appCode.slice(fnStart, fnEnd), context);
 
-  assert.ok(context.window.KAOYAN_PHRASE_DICT && Object.keys(context.window.KAOYAN_PHRASE_DICT).length >= 1500);
+  assert.ok(context.window.KAOYAN_PHRASE_DICT && Object.keys(context.window.KAOYAN_PHRASE_DICT).length >= 1600);
   assert.ok(context.window.KAOYAN_PHRASE_DICT['bring in']);
   assert.ok(context.window.KAOYAN_PHRASE_DICT['on the verge of']);
+  assert.ok(context.window.KAOYAN_PHRASE_DICT['prevent ... from']);
+  assert.ok(context.window.KAOYAN_PHRASE_DICT['transform ... into']);
+  assert.ok(context.window.KAOYAN_PHRASE_DICT['provide ... with']);
 
   const missing = [];
   function checkText(raw, tag) {
@@ -246,4 +249,34 @@ test('Every non-simple word across all English I & II passages resolves in KAOYA
   }
 
   assert.deepEqual(missing, [], `Found missing non-simple words: ${missing.slice(0, 20).join(', ')}`);
+});
+
+test('Discontinuous verb ... prep collocations match accurately without crossing clause boundaries', () => {
+  const { context } = setupLoader();
+  vm.runInContext(read('data/vocab_dict.js'), context);
+  context.AppState = { textData: null };
+
+  const appCode = read('js/app.js');
+  const pStart = appCode.indexOf('let cachedPhraseIndex = null;');
+  const pEnd = appCode.indexOf('// Global Handlers for Mock Exam Interactions');
+  assert.ok(pStart > 0 && pEnd > pStart, 'Phrase matcher block must be locatable in js/app.js');
+  vm.runInContext(appCode.slice(pStart, pEnd), context);
+
+  const mZeroGap = context.findMatchedPhrasesInSentence('prevented', 'They are not prevented from applying for the grant.');
+  assert.ok(mZeroGap.some(m => m.phrase === 'prevent ... from'), `Expected prevent ... from, got ${JSON.stringify(mZeroGap)}`);
+
+  const mObjGap = context.findMatchedPhrasesInSentence('prevented', 'Rules prevented market participants from hoarding shares.');
+  assert.ok(mObjGap.some(m => m.phrase === 'prevent ... from'), `Expected prevent ... from with object gap, got ${JSON.stringify(mObjGap)}`);
+
+  const mTransform = context.findMatchedPhrasesInSentence('transform', 'Authors transform a discovery claim into a practical tool.');
+  assert.ok(mTransform.some(m => m.phrase === 'transform ... into'), `Expected transform ... into, got ${JSON.stringify(mTransform)}`);
+
+  const mProvide = context.findMatchedPhrasesInSentence('provided', 'Platforms provided marketers with granular audience data.');
+  assert.ok(mProvide.some(m => m.phrase === 'provide ... with'), `Expected provide ... with, got ${JSON.stringify(mProvide)}`);
+
+  const mApply = context.findMatchedPhrasesInSentence('applied', 'These principles are applied to new models.');
+  assert.ok(mApply.some(m => m.phrase === 'apply ... to'), `Expected apply ... to for -ied inflection, got ${JSON.stringify(mApply)}`);
+
+  const mClauseGuard = context.findMatchedPhrasesInSentence('keep', 'Readers keep in mind what comes from these debates.');
+  assert.ok(!mClauseGuard.some(m => m.phrase === 'keep ... from'), `Should not cross "what" clause into keep ... from: ${JSON.stringify(mClauseGuard)}`);
 });
