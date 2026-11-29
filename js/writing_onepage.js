@@ -127,7 +127,7 @@
     currentSubTab: 'opPaper',
     showBilingual: false,
     isFullscreen: false,
-    corpusFilterId: 'all',
+    corpusFilterId: 'civilization',
     corpusSearch: '',
     practiceYear: 2026,
     practiceTier: 'full',
@@ -142,7 +142,7 @@
       tier: 'full', // full | simplified | fast
       materialType: 'picture',
       fastCarrier: 'bar chart',
-      selectedValue: 'harmony',
+      selectedValue: 'civilization',
       fastMode: 'theme', // theme (图画/通用倾向) | trend (图表趋势倾向)
       slots: {
         theme: '',
@@ -745,14 +745,16 @@
       ];
 
       const q = (this.corpusSearch || '').trim().toLowerCase();
-      const filteredVals = corpus.filter(v => this.corpusFilterId === 'all' || v.id === this.corpusFilterId);
+      const activeId = corpus.some(v => v.id === this.corpusFilterId)
+        ? this.corpusFilterId
+        : ((corpus[0] && corpus[0].id) || '');
+      const filteredVals = q ? corpus : corpus.filter(v => v.id === activeId);
 
       panel.innerHTML = `
         <div class="writing-inline-bar">
           <div class="filter-group">
-            <button class="filter-btn op-val-btn ${this.corpusFilterId === 'all' ? 'active' : ''}" data-vid="all">全部</button>
             ${corpus.map(v => `
-              <button class="filter-btn op-val-btn ${this.corpusFilterId === v.id ? 'active' : ''}" data-vid="${v.id}">
+              <button class="filter-btn op-val-btn ${activeId === v.id ? 'active' : ''}" data-vid="${v.id}">
                 ${v.index <= 7 ? v.index + '. ' : ''}${v.name}
               </button>
             `).join('')}

@@ -214,8 +214,243 @@ window.WRITING_ONEPAGE_DATA = {
   },
   "corpus": [
     {
-      "id": "harmony",
+      "id": "civilization",
       "index": 1,
+      "name": "文明",
+      "enName": "Civilization",
+      "isKey": true,
+      "topics": "文化传承、教育、读书、城市文明、精神文明、现代生活方式",
+      "exams": "英一：2016/2017/2018/2022/2023年；英二： 2016/2017年",
+      "slots": {
+        "behavior": [
+          {
+            "raw": "appreciate cultural heritage and cultivate refined tastes 欣赏文化遗产并培养高雅品味",
+            "en": "appreciate cultural heritage and cultivate refined tastes",
+            "zh": "欣赏文化遗产并培养高雅品味"
+          },
+          {
+            "raw": "read consistently and study classic works 持续阅读并研读经典著作",
+            "en": "read consistently and study classic works",
+            "zh": "持续阅读并研读经典著作"
+          },
+          {
+            "raw": "pursue knowledge actively and think critically 积极追求知识并进行批判性思考",
+            "en": "pursue knowledge actively and think critically",
+            "zh": "积极追求知识并进行批判性思考"
+          },
+          {
+            "raw": "learn through observation and hands-on practice 通过观察与动手实践学习",
+            "en": "learn through observation and hands-on practice",
+            "zh": "通过观察与动手实践学习"
+          }
+        ],
+        "outcome": [
+          {
+            "raw": "deeper cultural identity and broader worldviews 更深厚的文化认同感和更广阔的世界观",
+            "en": "deeper cultural identity and broader worldviews",
+            "zh": "更深厚的文化认同感和更广阔的世界观"
+          },
+          {
+            "raw": "enhanced intellectual capacity and cultural confidence 增强的智力水平和文化自信",
+            "en": "enhanced intellectual capacity and cultural confidence",
+            "zh": "增强的智力水平和文化自信"
+          },
+          {
+            "raw": "refined judgment and meaningful self-expression 成熟的判断力和富有意义的自我表达",
+            "en": "refined judgment and meaningful self-expression",
+            "zh": "成熟的判断力和富有意义的自我表达"
+          }
+        ],
+        "domain": [
+          {
+            "raw": "cultural heritage preservation 文化遗产保护",
+            "en": "cultural heritage preservation",
+            "zh": "文化遗产保护"
+          },
+          {
+            "raw": "quality education 素质教育",
+            "en": "quality education",
+            "zh": "素质教育"
+          },
+          {
+            "raw": "cultural-ethical development 精神文明建设",
+            "en": "cultural-ethical development",
+            "zh": "精神文明建设"
+          }
+        ],
+        "ability": [
+          {
+            "raw": "appreciate traditional wisdom and integrate it with modern life 尊重传统智慧，并将其与现代生活相结合",
+            "en": "appreciate traditional wisdom and integrate it with modern life",
+            "zh": "尊重传统智慧，并将其与现代生活相结合"
+          },
+          {
+            "raw": "pursue lifelong learning and develop cultural literacy 追求终身学习，培养文化素养",
+            "en": "pursue lifelong learning and develop cultural literacy",
+            "zh": "追求终身学习，培养文化素养"
+          },
+          {
+            "raw": "cultivate aesthetic appreciation and critical thinking 培养审美鉴赏力和批判性思维",
+            "en": "cultivate aesthetic appreciation and critical thinking",
+            "zh": "培养审美鉴赏力和批判性思维"
+          }
+        ],
+        "socialEffect": [
+          {
+            "raw": "reviving traditions and elevating public discourse 复兴传统并提升公众舆论水平",
+            "en": "reviving traditions and elevating public discourse",
+            "zh": "复兴传统并提升公众舆论水平"
+          },
+          {
+            "raw": "enriching cultural life and strengthening shared identity 丰富文化生活并增强共同认同感",
+            "en": "enriching cultural life and strengthening shared identity",
+            "zh": "丰富文化生活并增强共同认同感"
+          },
+          {
+            "raw": "fostering creative expression and cultural vitality 促进创新表达和文化活力",
+            "en": "fostering creative expression and cultural vitality",
+            "zh": "促进创新表达和文化活力"
+          },
+          {
+            "raw": "developing practical skills and a cooperative spirit 培养实践能力与合作精神",
+            "en": "developing practical skills and a cooperative spirit",
+            "zh": "培养实践能力与合作精神"
+          }
+        ],
+        "strategy": [
+          {
+            "raw": "building national strength in education, science, talent, culture, sports and public health 教育、科技、人才、文化、体育强国及健康中国",
+            "en": "building national strength in education, science, talent, culture, sports and public health",
+            "zh": "教育、科技、人才、文化、体育强国及健康中国"
+          },
+          {
+            "raw": "a strong education system 教育强国",
+            "en": "a strong education system",
+            "zh": "教育强国"
+          },
+          {
+            "raw": "scientific and technological strength 科技强国",
+            "en": "scientific and technological strength",
+            "zh": "科技强国"
+          },
+          {
+            "raw": "building national strength through talent development 人才强国",
+            "en": "building national strength through talent development",
+            "zh": "人才强国"
+          },
+          {
+            "raw": "cultural strength 文化强国",
+            "en": "cultural strength",
+            "zh": "文化强国"
+          },
+          {
+            "raw": "sporting excellence 体育强国",
+            "en": "sporting excellence",
+            "zh": "体育强国"
+          },
+          {
+            "raw": "building a healthy China 健康中国",
+            "en": "building a healthy China",
+            "zh": "健康中国"
+          },
+          {
+            "raw": "fostering virtue through education and cultivating well-rounded talent 立德树人，培养德智体美劳全面发展的人才",
+            "en": "fostering virtue through education and cultivating well-rounded talent",
+            "zh": "立德树人，培养德智体美劳全面发展的人才"
+          },
+          {
+            "raw": "fostering virtue through education 立德树人",
+            "en": "fostering virtue through education",
+            "zh": "立德树人"
+          },
+          {
+            "raw": "fostering well-rounded development 全面发展",
+            "en": "fostering well-rounded development",
+            "zh": "全面发展"
+          },
+          {
+            "raw": "building a learning society 全民终身学习的学习型社会",
+            "en": "building a learning society",
+            "zh": "全民终身学习的学习型社会"
+          },
+          {
+            "raw": "cultural confidence and strength 文化自信自强",
+            "en": "cultural confidence and strength",
+            "zh": "文化自信自强"
+          },
+          {
+            "raw": "cultural digitalization 国家文化数字化",
+            "en": "cultural digitalization",
+            "zh": "国家文化数字化"
+          },
+          {
+            "raw": "developing cultural services and industries 繁荣文化事业与文化产业",
+            "en": "developing cultural services and industries",
+            "zh": "繁荣文化事业与文化产业"
+          },
+          {
+            "raw": "preserving China's cultural heritage 传承中华优秀传统文化",
+            "en": "preserving China's cultural heritage",
+            "zh": "传承中华优秀传统文化"
+          },
+          {
+            "raw": "enhancing Chinese civilization's reach and influence 中华文明传播力影响力",
+            "en": "enhancing Chinese civilization's reach and influence",
+            "zh": "中华文明传播力影响力"
+          },
+          {
+            "raw": "sharing China's stories and perspectives 讲好中国故事、传播好中国声音",
+            "en": "sharing China's stories and perspectives",
+            "zh": "讲好中国故事、传播好中国声音"
+          },
+          {
+            "raw": "integrating culture and tourism 文化和旅游深度融合",
+            "en": "integrating culture and tourism",
+            "zh": "文化和旅游深度融合"
+          },
+          {
+            "raw": "balanced material and cultural-ethical progress 物质文明和精神文明相协调",
+            "en": "balanced material and cultural-ethical progress",
+            "zh": "物质文明和精神文明相协调"
+          },
+          {
+            "raw": "a sound online environment 良好网络生态",
+            "en": "a sound online environment",
+            "zh": "良好网络生态"
+          },
+          {
+            "raw": "mutual learning through exchanges among civilizations 文明交流互鉴",
+            "en": "mutual learning through exchanges among civilizations",
+            "zh": "文明交流互鉴"
+          }
+        ],
+        "socialChange": [
+          {
+            "raw": "traditional arts gain modern audiences and creative industries flourish 传统艺术吸引了现代观众，创意产业也蓬勃发展起来",
+            "en": "traditional arts gain modern audiences and creative industries flourish",
+            "zh": "传统艺术吸引了现代观众，创意产业也蓬勃发展起来"
+          },
+          {
+            "raw": "cultural activities proliferate and public libraries thrive 文化活动日益增多，公共图书馆也蓬勃发展起来",
+            "en": "cultural activities proliferate and public libraries thrive",
+            "zh": "文化活动日益增多，公共图书馆也蓬勃发展起来"
+          },
+          {
+            "raw": "cultural heritage receives better protection and wider appreciation 文化遗产得到了更好的保护，并获得了更广泛的重视",
+            "en": "cultural heritage receives better protection and wider appreciation",
+            "zh": "文化遗产得到了更好的保护，并获得了更广泛的重视"
+          },
+          {
+            "raw": "more people participate in lifelong learning 更多人参与终身学习",
+            "en": "more people participate in lifelong learning",
+            "zh": "更多人参与终身学习"
+          }
+        ]
+      }
+    },
+    {
+      "id": "harmony",
+      "index": 2,
       "name": "和谐",
       "enName": "Harmony",
       "isKey": true,
@@ -504,8 +739,163 @@ window.WRITING_ONEPAGE_DATA = {
       }
     },
     {
+      "id": "dedication",
+      "index": 3,
+      "name": "敬业",
+      "enName": "Dedication",
+      "isKey": false,
+      "topics": "工作态度、学习态度、行动力、执行力、务实精神、坚持",
+      "exams": "英一：2017/2019/2020年；英二： 2019/2024年",
+      "slots": {
+        "behavior": [
+          {
+            "raw": "fulfill their duties and pursue excellence 履行职责并追求卓越",
+            "en": "fulfill their duties and pursue excellence",
+            "zh": "履行职责并追求卓越"
+          },
+          {
+            "raw": "turn plans into action and replace excuses with effort 将计划化为行动，以努力代替借口",
+            "en": "turn plans into action and replace excuses with effort",
+            "zh": "将计划化为行动，以努力代替借口"
+          },
+          {
+            "raw": "persist through obstacles and refine their skills consistently 坚持不懈地克服困难，并持续提升自己的技能",
+            "en": "persist through obstacles and refine their skills consistently",
+            "zh": "坚持不懈地克服困难，并持续提升自己的技能"
+          }
+        ],
+        "outcome": [
+          {
+            "raw": "professional competence and career fulfillment 专业能力和职业成就",
+            "en": "professional competence and career fulfillment",
+            "zh": "专业能力和职业成就"
+          },
+          {
+            "raw": "tangible achievements and growing capabilities 切实的成果和不断增强的能力",
+            "en": "tangible achievements and growing capabilities",
+            "zh": "切实的成果和不断增强的能力"
+          },
+          {
+            "raw": "expertise and sustained progress 专业造诣与持续进步",
+            "en": "expertise and sustained progress",
+            "zh": "专业造诣与持续进步"
+          }
+        ],
+        "domain": [
+          {
+            "raw": "talent development 人才培养",
+            "en": "talent development",
+            "zh": "人才培养"
+          },
+          {
+            "raw": "vocational training and skill enhancement 职业培训与技能提升",
+            "en": "vocational training and skill enhancement",
+            "zh": "职业培训与技能提升"
+          },
+          {
+            "raw": "innovation-driven development 创新驱动发展",
+            "en": "innovation-driven development",
+            "zh": "创新驱动发展"
+          }
+        ],
+        "ability": [
+          {
+            "raw": "fulfill duties and consistently pursue excellence 履行职责并始终追求卓越",
+            "en": "fulfill duties and consistently pursue excellence",
+            "zh": "履行职责并始终追求卓越"
+          },
+          {
+            "raw": "bridge the gap between knowing and doing 缩小认知与行动之间的差距",
+            "en": "bridge the gap between knowing and doing",
+            "zh": "缩小认知与行动之间的差距"
+          },
+          {
+            "raw": "develop expertise through deliberate practice and learning 通过刻意练习和学习来培养专业技能",
+            "en": "develop expertise through deliberate practice and learning",
+            "zh": "通过刻意练习和学习来培养专业技能"
+          }
+        ],
+        "socialEffect": [
+          {
+            "raw": "raising professional standards and driving innovation 提高专业标准并推动创新",
+            "en": "raising professional standards and driving innovation",
+            "zh": "提高专业标准并推动创新"
+          },
+          {
+            "raw": "increasing productivity and accelerating breakthroughs 提高生产力和加快突破进程",
+            "en": "increasing productivity and accelerating breakthroughs",
+            "zh": "提高生产力和加快突破进程"
+          },
+          {
+            "raw": "building a culture of excellence and accountability 建立一种追求卓越和注重责任的文化",
+            "en": "building a culture of excellence and accountability",
+            "zh": "建立一种追求卓越和注重责任的文化"
+          }
+        ],
+        "strategy": [
+          {
+            "raw": "an employment-first approach 就业优先",
+            "en": "an employment-first approach",
+            "zh": "就业优先"
+          },
+          {
+            "raw": "protecting workers' rights 劳动者权益保障",
+            "en": "protecting workers' rights",
+            "zh": "劳动者权益保障"
+          },
+          {
+            "raw": "upholding the spirit of hard work, dedication, innovation and thrift 劳动、奋斗、奉献、创造、勤俭节约精神",
+            "en": "upholding the spirit of hard work, dedication, innovation and thrift",
+            "zh": "劳动、奋斗、奉献、创造、勤俭节约精神"
+          },
+          {
+            "raw": "a spirit of hard work and dedication 劳动、奋斗与奉献",
+            "en": "a spirit of hard work and dedication",
+            "zh": "劳动、奋斗与奉献"
+          },
+          {
+            "raw": "a spirit of innovation 创造精神",
+            "en": "a spirit of innovation",
+            "zh": "创造精神"
+          },
+          {
+            "raw": "diligence and thrift 勤俭节约",
+            "en": "diligence and thrift",
+            "zh": "勤俭节约"
+          },
+          {
+            "raw": "scientific ethos and academic integrity 科学家精神与优良学风",
+            "en": "scientific ethos and academic integrity",
+            "zh": "科学家精神与优良学风"
+          },
+          {
+            "raw": "humility, prudence and hard work 谦虚谨慎、艰苦奋斗",
+            "en": "humility, prudence and hard work",
+            "zh": "谦虚谨慎、艰苦奋斗"
+          }
+        ],
+        "socialChange": [
+          {
+            "raw": "productivity increases and technological breakthroughs accelerate 生产效率提高，技术突破不断加速",
+            "en": "productivity increases and technological breakthroughs accelerate",
+            "zh": "生产效率提高，技术突破不断加速"
+          },
+          {
+            "raw": "craftsmanship improves and innovation becomes widespread 工艺水平得以提升，创新也得以广泛推广",
+            "en": "craftsmanship improves and innovation becomes widespread",
+            "zh": "工艺水平得以提升，创新也得以广泛推广"
+          },
+          {
+            "raw": "professional standards rise across industries 各行业的职业标准普遍提高",
+            "en": "professional standards rise across industries",
+            "zh": "各行业的职业标准普遍提高"
+          }
+        ]
+      }
+    },
+    {
       "id": "prosperity",
-      "index": 2,
+      "index": 4,
       "name": "富强",
       "enName": "Prosperity",
       "isKey": true,
@@ -799,396 +1189,6 @@ window.WRITING_ONEPAGE_DATA = {
             "raw": "technology makes daily life more convenient 科技让日常生活更加便利",
             "en": "technology makes daily life more convenient",
             "zh": "科技让日常生活更加便利"
-          }
-        ]
-      }
-    },
-    {
-      "id": "civilization",
-      "index": 3,
-      "name": "文明",
-      "enName": "Civilization",
-      "isKey": true,
-      "topics": "文化传承、教育、读书、城市文明、精神文明、现代生活方式",
-      "exams": "英一：2016/2017/2018/2022/2023年；英二： 2016/2017年",
-      "slots": {
-        "behavior": [
-          {
-            "raw": "appreciate cultural heritage and cultivate refined tastes 欣赏文化遗产并培养高雅品味",
-            "en": "appreciate cultural heritage and cultivate refined tastes",
-            "zh": "欣赏文化遗产并培养高雅品味"
-          },
-          {
-            "raw": "read consistently and study classic works 持续阅读并研读经典著作",
-            "en": "read consistently and study classic works",
-            "zh": "持续阅读并研读经典著作"
-          },
-          {
-            "raw": "pursue knowledge actively and think critically 积极追求知识并进行批判性思考",
-            "en": "pursue knowledge actively and think critically",
-            "zh": "积极追求知识并进行批判性思考"
-          },
-          {
-            "raw": "learn through observation and hands-on practice 通过观察与动手实践学习",
-            "en": "learn through observation and hands-on practice",
-            "zh": "通过观察与动手实践学习"
-          }
-        ],
-        "outcome": [
-          {
-            "raw": "deeper cultural identity and broader worldviews 更深厚的文化认同感和更广阔的世界观",
-            "en": "deeper cultural identity and broader worldviews",
-            "zh": "更深厚的文化认同感和更广阔的世界观"
-          },
-          {
-            "raw": "enhanced intellectual capacity and cultural confidence 增强的智力水平和文化自信",
-            "en": "enhanced intellectual capacity and cultural confidence",
-            "zh": "增强的智力水平和文化自信"
-          },
-          {
-            "raw": "refined judgment and meaningful self-expression 成熟的判断力和富有意义的自我表达",
-            "en": "refined judgment and meaningful self-expression",
-            "zh": "成熟的判断力和富有意义的自我表达"
-          }
-        ],
-        "domain": [
-          {
-            "raw": "cultural heritage preservation 文化遗产保护",
-            "en": "cultural heritage preservation",
-            "zh": "文化遗产保护"
-          },
-          {
-            "raw": "quality education 素质教育",
-            "en": "quality education",
-            "zh": "素质教育"
-          },
-          {
-            "raw": "cultural-ethical development 精神文明建设",
-            "en": "cultural-ethical development",
-            "zh": "精神文明建设"
-          }
-        ],
-        "ability": [
-          {
-            "raw": "appreciate traditional wisdom and integrate it with modern life 尊重传统智慧，并将其与现代生活相结合",
-            "en": "appreciate traditional wisdom and integrate it with modern life",
-            "zh": "尊重传统智慧，并将其与现代生活相结合"
-          },
-          {
-            "raw": "pursue lifelong learning and develop cultural literacy 追求终身学习，培养文化素养",
-            "en": "pursue lifelong learning and develop cultural literacy",
-            "zh": "追求终身学习，培养文化素养"
-          },
-          {
-            "raw": "cultivate aesthetic appreciation and critical thinking 培养审美鉴赏力和批判性思维",
-            "en": "cultivate aesthetic appreciation and critical thinking",
-            "zh": "培养审美鉴赏力和批判性思维"
-          }
-        ],
-        "socialEffect": [
-          {
-            "raw": "reviving traditions and elevating public discourse 复兴传统并提升公众舆论水平",
-            "en": "reviving traditions and elevating public discourse",
-            "zh": "复兴传统并提升公众舆论水平"
-          },
-          {
-            "raw": "enriching cultural life and strengthening shared identity 丰富文化生活并增强共同认同感",
-            "en": "enriching cultural life and strengthening shared identity",
-            "zh": "丰富文化生活并增强共同认同感"
-          },
-          {
-            "raw": "fostering creative expression and cultural vitality 促进创新表达和文化活力",
-            "en": "fostering creative expression and cultural vitality",
-            "zh": "促进创新表达和文化活力"
-          },
-          {
-            "raw": "developing practical skills and a cooperative spirit 培养实践能力与合作精神",
-            "en": "developing practical skills and a cooperative spirit",
-            "zh": "培养实践能力与合作精神"
-          }
-        ],
-        "strategy": [
-          {
-            "raw": "building national strength in education, science, talent, culture, sports and public health 教育、科技、人才、文化、体育强国及健康中国",
-            "en": "building national strength in education, science, talent, culture, sports and public health",
-            "zh": "教育、科技、人才、文化、体育强国及健康中国"
-          },
-          {
-            "raw": "a strong education system 教育强国",
-            "en": "a strong education system",
-            "zh": "教育强国"
-          },
-          {
-            "raw": "scientific and technological strength 科技强国",
-            "en": "scientific and technological strength",
-            "zh": "科技强国"
-          },
-          {
-            "raw": "building national strength through talent development 人才强国",
-            "en": "building national strength through talent development",
-            "zh": "人才强国"
-          },
-          {
-            "raw": "cultural strength 文化强国",
-            "en": "cultural strength",
-            "zh": "文化强国"
-          },
-          {
-            "raw": "sporting excellence 体育强国",
-            "en": "sporting excellence",
-            "zh": "体育强国"
-          },
-          {
-            "raw": "building a healthy China 健康中国",
-            "en": "building a healthy China",
-            "zh": "健康中国"
-          },
-          {
-            "raw": "fostering virtue through education and cultivating well-rounded talent 立德树人，培养德智体美劳全面发展的人才",
-            "en": "fostering virtue through education and cultivating well-rounded talent",
-            "zh": "立德树人，培养德智体美劳全面发展的人才"
-          },
-          {
-            "raw": "fostering virtue through education 立德树人",
-            "en": "fostering virtue through education",
-            "zh": "立德树人"
-          },
-          {
-            "raw": "fostering well-rounded development 全面发展",
-            "en": "fostering well-rounded development",
-            "zh": "全面发展"
-          },
-          {
-            "raw": "building a learning society 全民终身学习的学习型社会",
-            "en": "building a learning society",
-            "zh": "全民终身学习的学习型社会"
-          },
-          {
-            "raw": "cultural confidence and strength 文化自信自强",
-            "en": "cultural confidence and strength",
-            "zh": "文化自信自强"
-          },
-          {
-            "raw": "cultural digitalization 国家文化数字化",
-            "en": "cultural digitalization",
-            "zh": "国家文化数字化"
-          },
-          {
-            "raw": "developing cultural services and industries 繁荣文化事业与文化产业",
-            "en": "developing cultural services and industries",
-            "zh": "繁荣文化事业与文化产业"
-          },
-          {
-            "raw": "preserving China's cultural heritage 传承中华优秀传统文化",
-            "en": "preserving China's cultural heritage",
-            "zh": "传承中华优秀传统文化"
-          },
-          {
-            "raw": "enhancing Chinese civilization's reach and influence 中华文明传播力影响力",
-            "en": "enhancing Chinese civilization's reach and influence",
-            "zh": "中华文明传播力影响力"
-          },
-          {
-            "raw": "sharing China's stories and perspectives 讲好中国故事、传播好中国声音",
-            "en": "sharing China's stories and perspectives",
-            "zh": "讲好中国故事、传播好中国声音"
-          },
-          {
-            "raw": "integrating culture and tourism 文化和旅游深度融合",
-            "en": "integrating culture and tourism",
-            "zh": "文化和旅游深度融合"
-          },
-          {
-            "raw": "balanced material and cultural-ethical progress 物质文明和精神文明相协调",
-            "en": "balanced material and cultural-ethical progress",
-            "zh": "物质文明和精神文明相协调"
-          },
-          {
-            "raw": "a sound online environment 良好网络生态",
-            "en": "a sound online environment",
-            "zh": "良好网络生态"
-          },
-          {
-            "raw": "mutual learning through exchanges among civilizations 文明交流互鉴",
-            "en": "mutual learning through exchanges among civilizations",
-            "zh": "文明交流互鉴"
-          }
-        ],
-        "socialChange": [
-          {
-            "raw": "traditional arts gain modern audiences and creative industries flourish 传统艺术吸引了现代观众，创意产业也蓬勃发展起来",
-            "en": "traditional arts gain modern audiences and creative industries flourish",
-            "zh": "传统艺术吸引了现代观众，创意产业也蓬勃发展起来"
-          },
-          {
-            "raw": "cultural activities proliferate and public libraries thrive 文化活动日益增多，公共图书馆也蓬勃发展起来",
-            "en": "cultural activities proliferate and public libraries thrive",
-            "zh": "文化活动日益增多，公共图书馆也蓬勃发展起来"
-          },
-          {
-            "raw": "cultural heritage receives better protection and wider appreciation 文化遗产得到了更好的保护，并获得了更广泛的重视",
-            "en": "cultural heritage receives better protection and wider appreciation",
-            "zh": "文化遗产得到了更好的保护，并获得了更广泛的重视"
-          },
-          {
-            "raw": "more people participate in lifelong learning 更多人参与终身学习",
-            "en": "more people participate in lifelong learning",
-            "zh": "更多人参与终身学习"
-          }
-        ]
-      }
-    },
-    {
-      "id": "dedication",
-      "index": 4,
-      "name": "敬业",
-      "enName": "Dedication",
-      "isKey": false,
-      "topics": "工作态度、学习态度、行动力、执行力、务实精神、坚持",
-      "exams": "英一：2017/2019/2020年；英二： 2019/2024年",
-      "slots": {
-        "behavior": [
-          {
-            "raw": "fulfill their duties and pursue excellence 履行职责并追求卓越",
-            "en": "fulfill their duties and pursue excellence",
-            "zh": "履行职责并追求卓越"
-          },
-          {
-            "raw": "turn plans into action and replace excuses with effort 将计划化为行动，以努力代替借口",
-            "en": "turn plans into action and replace excuses with effort",
-            "zh": "将计划化为行动，以努力代替借口"
-          },
-          {
-            "raw": "persist through obstacles and refine their skills consistently 坚持不懈地克服困难，并持续提升自己的技能",
-            "en": "persist through obstacles and refine their skills consistently",
-            "zh": "坚持不懈地克服困难，并持续提升自己的技能"
-          }
-        ],
-        "outcome": [
-          {
-            "raw": "professional competence and career fulfillment 专业能力和职业成就",
-            "en": "professional competence and career fulfillment",
-            "zh": "专业能力和职业成就"
-          },
-          {
-            "raw": "tangible achievements and growing capabilities 切实的成果和不断增强的能力",
-            "en": "tangible achievements and growing capabilities",
-            "zh": "切实的成果和不断增强的能力"
-          },
-          {
-            "raw": "expertise and sustained progress 专业造诣与持续进步",
-            "en": "expertise and sustained progress",
-            "zh": "专业造诣与持续进步"
-          }
-        ],
-        "domain": [
-          {
-            "raw": "talent development 人才培养",
-            "en": "talent development",
-            "zh": "人才培养"
-          },
-          {
-            "raw": "vocational training and skill enhancement 职业培训与技能提升",
-            "en": "vocational training and skill enhancement",
-            "zh": "职业培训与技能提升"
-          },
-          {
-            "raw": "innovation-driven development 创新驱动发展",
-            "en": "innovation-driven development",
-            "zh": "创新驱动发展"
-          }
-        ],
-        "ability": [
-          {
-            "raw": "fulfill duties and consistently pursue excellence 履行职责并始终追求卓越",
-            "en": "fulfill duties and consistently pursue excellence",
-            "zh": "履行职责并始终追求卓越"
-          },
-          {
-            "raw": "bridge the gap between knowing and doing 缩小认知与行动之间的差距",
-            "en": "bridge the gap between knowing and doing",
-            "zh": "缩小认知与行动之间的差距"
-          },
-          {
-            "raw": "develop expertise through deliberate practice and learning 通过刻意练习和学习来培养专业技能",
-            "en": "develop expertise through deliberate practice and learning",
-            "zh": "通过刻意练习和学习来培养专业技能"
-          }
-        ],
-        "socialEffect": [
-          {
-            "raw": "raising professional standards and driving innovation 提高专业标准并推动创新",
-            "en": "raising professional standards and driving innovation",
-            "zh": "提高专业标准并推动创新"
-          },
-          {
-            "raw": "increasing productivity and accelerating breakthroughs 提高生产力和加快突破进程",
-            "en": "increasing productivity and accelerating breakthroughs",
-            "zh": "提高生产力和加快突破进程"
-          },
-          {
-            "raw": "building a culture of excellence and accountability 建立一种追求卓越和注重责任的文化",
-            "en": "building a culture of excellence and accountability",
-            "zh": "建立一种追求卓越和注重责任的文化"
-          }
-        ],
-        "strategy": [
-          {
-            "raw": "an employment-first approach 就业优先",
-            "en": "an employment-first approach",
-            "zh": "就业优先"
-          },
-          {
-            "raw": "protecting workers' rights 劳动者权益保障",
-            "en": "protecting workers' rights",
-            "zh": "劳动者权益保障"
-          },
-          {
-            "raw": "upholding the spirit of hard work, dedication, innovation and thrift 劳动、奋斗、奉献、创造、勤俭节约精神",
-            "en": "upholding the spirit of hard work, dedication, innovation and thrift",
-            "zh": "劳动、奋斗、奉献、创造、勤俭节约精神"
-          },
-          {
-            "raw": "a spirit of hard work and dedication 劳动、奋斗与奉献",
-            "en": "a spirit of hard work and dedication",
-            "zh": "劳动、奋斗与奉献"
-          },
-          {
-            "raw": "a spirit of innovation 创造精神",
-            "en": "a spirit of innovation",
-            "zh": "创造精神"
-          },
-          {
-            "raw": "diligence and thrift 勤俭节约",
-            "en": "diligence and thrift",
-            "zh": "勤俭节约"
-          },
-          {
-            "raw": "scientific ethos and academic integrity 科学家精神与优良学风",
-            "en": "scientific ethos and academic integrity",
-            "zh": "科学家精神与优良学风"
-          },
-          {
-            "raw": "humility, prudence and hard work 谦虚谨慎、艰苦奋斗",
-            "en": "humility, prudence and hard work",
-            "zh": "谦虚谨慎、艰苦奋斗"
-          }
-        ],
-        "socialChange": [
-          {
-            "raw": "productivity increases and technological breakthroughs accelerate 生产效率提高，技术突破不断加速",
-            "en": "productivity increases and technological breakthroughs accelerate",
-            "zh": "生产效率提高，技术突破不断加速"
-          },
-          {
-            "raw": "craftsmanship improves and innovation becomes widespread 工艺水平得以提升，创新也得以广泛推广",
-            "en": "craftsmanship improves and innovation becomes widespread",
-            "zh": "工艺水平得以提升，创新也得以广泛推广"
-          },
-          {
-            "raw": "professional standards rise across industries 各行业的职业标准普遍提高",
-            "en": "professional standards rise across industries",
-            "zh": "各行业的职业标准普遍提高"
           }
         ]
       }
