@@ -1,0 +1,654 @@
+/**
+ * ZY_English Small Essay Minimalist System Workspace
+ * 写作宝典体系：南萧极简考研 · 小作文套路与语料（by Camellia）
+ */
+(function(window) {
+  'use strict';
+
+  const WritingSmallSystemModule = {
+    container: null,
+    activeTab: 'sm_bookends', // 'sm_bookends' | 'sm_body' | 'sm_corpus' | 'sm_formal'
+    examType: (function() {
+      try {
+        const s = window.localStorage && window.localStorage.getItem('ZY_SM_EXAM');
+        return (s === 'en1' || s === 'en2') ? s : 'en2';
+      } catch (e) { return 'en2'; }
+    })(),
+    editionFilter: (function() {
+      try {
+        const s = window.localStorage && window.localStorage.getItem('ZY_SM_EDITION');
+        return (s === 'fast' || s === 'advanced' || s === 'both') ? s : 'both';
+      } catch (e) { return 'both'; }
+    })(),
+    showFormalCn: (function() {
+      try {
+        const s = window.localStorage && window.localStorage.getItem('ZY_SM_FORMAL_CN');
+        return s !== '0';
+      } catch (e) { return true; }
+    })(),
+
+    getData() {
+      return window.WRITING_SMALL_SYSTEM_DATA || {};
+    },
+
+    mount(containerEl) {
+      this.container = containerEl;
+      if (!this.container) return;
+      if (window.AppState && (window.AppState.examType === 'en1' || window.AppState.examType === 'en2')) {
+        try {
+          if (!window.localStorage.getItem('ZY_SM_EXAM')) {
+            this.examType = window.AppState.examType;
+          }
+        } catch (e) {}
+      }
+      this.render();
+    },
+
+    escapeHtml(str) {
+      return String(str == null ? '' : str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    },
+
+    stripMarkup(str) {
+      return String(str == null ? '' : str).replace(/\{[kbr]:([^}]*)\}/g, '$1');
+    },
+
+    formatMarkup(str, clickableRed) {
+      if (str == null) return '';
+      const escaped = this.escapeHtml(str);
+      const rendered = escaped.replace(/\{([kbr]):([^}]*)\}/g, (_, tag, content) => {
+        if (tag === 'k') return `<strong class="sm-k">${content}</strong>`;
+        if (tag === 'b') return `<strong class="sm-b">${content}</strong>`;
+        if (tag === 'r') {
+          if (clickableRed) {
+            return `<strong class="sm-r sm-copy-chip" data-copy="${content}" title="点击复制该语料">${content}</strong>`;
+          }
+          return `<strong class="sm-r">${content}</strong>`;
+        }
+        return content;
+      });
+      return rendered.replace(/\n/g, '<br>');
+    },
+
+    copyText(text, btnEl) {
+      const clean = this.stripMarkup(text);
+      if (window.WritingModule && window.WritingModule.copyToClipboard) {
+        window.WritingModule.copyToClipboard(clean, btnEl);
+      }
+    },
+
+    setExamType(nextExam) {
+      this.examType = nextExam === 'en1' ? 'en1' : 'en2';
+      try { localStorage.setItem('ZY_SM_EXAM', this.examType); } catch (e) {}
+      this.renderActiveTab();
+    },
+
+    setEditionFilter(nextEd) {
+      this.editionFilter = (nextEd === 'fast' || nextEd === 'advanced') ? nextEd : 'both';
+      try { localStorage.setItem('ZY_SM_EDITION', this.editionFilter); } catch (e) {}
+      this.renderActiveTab();
+    },
+
+    render() {
+      if (!this.container) return;
+      this.container.innerHTML = `
+        <nav class="writing-nav-tabs sm-nav-tabs" role="tablist" aria-label="小作文套路与语料导航">
+          <button class="writing-tab-btn sm-tab-btn ${this.activeTab === 'sm_bookends' ? 'active' : ''}" data-smtab="sm_bookends" role="tab">2.1 首尾段与格式</button>
+          <button class="writing-tab-btn sm-tab-btn ${this.activeTab === 'sm_body' ? 'active' : ''}" data-smtab="sm_body" role="tab">2.2 第二段四大套路</button>
+          <button class="writing-tab-btn sm-tab-btn ${this.activeTab === 'sm_corpus' ? 'active' : ''}" data-smtab="sm_corpus" role="tab">6条故事线万能语料</button>
+          <button class="writing-tab-btn sm-tab-btn ${this.activeTab === 'sm_formal' ? 'active' : ''}" data-smtab="sm_formal" role="tab">告示·公文·纪要（选背）</button>
+        </nav>
+        <div class="writing-tab-panel active" id="smPanelHost" role="tabpanel"></div>
+      `;
+
+      this.container.querySelectorAll('.sm-tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          this.activeTab = btn.dataset.smtab;
+          this.container.querySelectorAll('.sm-tab-btn').forEach(b => {
+            b.classList.toggle('active', b.dataset.smtab === this.activeTab);
+          });
+          this.renderActiveTab();
+          const host = this.container.querySelector('#smPanelHost');
+          if (host) host.scrollTop = 0;
+        });
+      });
+
+      this.renderActiveTab();
+    },
+
+    renderLegendBox(legend) {
+      const l = legend || {
+        k: '固定句架（含称呼与落款）',
+        b: '功能词块或句内 / 可选项',
+        r: '结合题干或语料填入的具体事项'
+      };
+      return `
+        <div class="sm-legend-bar">
+          <span class="sm-legend-title">颜色说明：</span>
+          <span><strong class="sm-k">黑色加粗</strong> 为${this.escapeHtml(l.k)}</span>
+          <span class="sm-legend-sep">·</span>
+          <span><strong class="sm-b">蓝色加粗</strong> 为${this.escapeHtml(l.b)}</span>
+          <span class="sm-legend-sep">·</span>
+          <span><strong class="sm-r">红色加粗</strong> 为${this.escapeHtml(l.r)}</span>
+        </div>
+      `;
+    },
+
+    renderExampleBlocks(examples) {
+      if (!examples) return '';
+      const blocks = [];
+      if (this.editionFilter !== 'advanced' && examples.fast) {
+        blocks.push({ key: 'fast', ...examples.fast });
+      }
+      if (this.editionFilter !== 'fast' && examples.advanced) {
+        blocks.push({ key: 'advanced', ...examples.advanced });
+      }
+      return blocks.map(b => `
+        <div class="sm-example-box">
+          <div class="sm-example-head">
+            <span class="sm-example-label">${this.escapeHtml(b.label)}</span>
+            <button type="button" class="paper-text-btn sm-copy-btn" data-copy="${this.escapeHtml(this.stripMarkup(b.text))}">复制示例</button>
+          </div>
+          <div class="sm-example-body">${this.formatMarkup(b.text)}</div>
+        </div>
+      `).join('');
+    },
+
+    renderToolbar({ showExamToggle = false, showEditionToggle = false, showCnToggle = false } = {}) {
+      const year = (window.WritingModule && window.WritingModule.selectedExamYear) || 2025;
+      return `
+        <div class="writing-inline-bar">
+          <div class="filter-group" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+            ${showExamToggle ? `
+              <div class="filter-group">
+                <button type="button" class="filter-btn sm-exam-btn ${this.examType === 'en2' ? 'active' : ''}" data-exam="en2">英语二</button>
+                <button type="button" class="filter-btn sm-exam-btn ${this.examType === 'en1' ? 'active' : ''}" data-exam="en1">英语一</button>
+              </div>
+            ` : ''}
+            ${showEditionToggle ? `
+              <div class="filter-group">
+                <button type="button" class="filter-btn sm-edition-btn ${this.editionFilter === 'both' ? 'active' : ''}" data-edition="both">速通 + 进阶对比</button>
+                <button type="button" class="filter-btn sm-edition-btn ${this.editionFilter === 'fast' ? 'active' : ''}" data-edition="fast">仅看速通版</button>
+                <button type="button" class="filter-btn sm-edition-btn ${this.editionFilter === 'advanced' ? 'active' : ''}" data-edition="advanced">仅看进阶版</button>
+              </div>
+            ` : ''}
+            ${showCnToggle ? `
+              <label class="w-switch-label">
+                <input type="checkbox" class="w-switch-input" id="smFormalCnToggle" ${this.showFormalCn ? 'checked' : ''}>
+                <span class="w-switch-track"><span class="w-switch-thumb"></span></span>
+                <span>参考译文</span>
+              </label>
+            ` : ''}
+          </div>
+          <div class="filter-group" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+            <span class="sm-attr-badge">${this.escapeHtml(this.getData().attribution || 'by Camellia, 南萧极简考研团队')}</span>
+            <button type="button" class="paper-text-btn sm-jump-taoxie" data-year="${year}" title="前往英二小作文交互式逐句套写（进阶版 / 速通版）">✨ 进入小作文套写</button>
+          </div>
+        </div>
+      `;
+    },
+
+    renderActiveTab() {
+      const host = this.container && this.container.querySelector('#smPanelHost');
+      if (!host) return;
+
+      if (this.activeTab === 'sm_bookends') {
+        this.renderBookends(host);
+      } else if (this.activeTab === 'sm_body') {
+        this.renderBody(host);
+      } else if (this.activeTab === 'sm_corpus') {
+        this.renderCorpus(host);
+      } else if (this.activeTab === 'sm_formal') {
+        this.renderFormal(host);
+      }
+
+      this.bindPanelEvents(host);
+    },
+
+    renderBookends(host) {
+      const data = this.getData().bookends;
+      if (!data) return;
+      const showFast = this.editionFilter !== 'advanced';
+      const showAdv = this.editionFilter !== 'fast';
+
+      host.innerHTML = `
+        ${this.renderToolbar({ showEditionToggle: true })}
+
+        <div class="paper-sheet">
+          <div class="paper-toolbar">
+            <div class="paper-toolbar-left">
+              <strong>${this.escapeHtml(data.title)}</strong>
+            </div>
+          </div>
+          <div class="paper-section">
+            <div class="paper-note-text" style="margin-top:0">${this.escapeHtml(data.intro)}</div>
+            ${this.renderLegendBox(data.legend)}
+          </div>
+        </div>
+
+        <div class="paper-sheet">
+          <div class="paper-toolbar">
+            <div class="paper-toolbar-left">
+              <strong>一、称呼与落款格式（英一／英二通用）</strong>
+            </div>
+          </div>
+          <div class="clean-table-wrap">
+            <table class="clean-table sm-table">
+              <thead>
+                <tr>
+                  <th style="width:170px">收信人对象</th>
+                  <th style="width:270px">顶格称呼写法</th>
+                  <th style="width:155px">结尾落款</th>
+                  <th>注意事项</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${data.salutations.map(row => `
+                  <tr>
+                    <td><strong>${this.escapeHtml(row.target)}</strong></td>
+                    <td class="sm-en-cell">${this.formatMarkup(row.salutation)}</td>
+                    <td class="sm-en-cell">${this.formatMarkup(row.closing)}</td>
+                    <td>${this.formatMarkup(row.notes)}</td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="paper-sheet">
+          <div class="paper-toolbar">
+            <div class="paper-toolbar-left">
+              <strong>二、第一段（首段）模板与常用目的词块</strong>
+            </div>
+          </div>
+          <div class="paper-section">
+            <div class="paper-section-head">
+              <span class="paper-section-title">1. 首段句式模板</span>
+            </div>
+            ${this.renderExampleBlocks(data.p1.examples)}
+          </div>
+          <div class="clean-table-wrap">
+            <table class="clean-table sm-table">
+              <thead>
+                <tr>
+                  <th style="width:165px">开篇情境</th>
+                  ${showFast ? '<th>速通版（固定1句）</th>' : ''}
+                  ${showAdv ? '<th>进阶版（1—2句）</th>' : ''}
+                  <th style="width:240px">注意事项</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${data.p1.patterns.map(row => `
+                  <tr>
+                    <td>
+                      <strong>${this.escapeHtml(row.scene)}</strong>
+                      ${row.sceneSub ? `<div class="sm-sub-note">${this.escapeHtml(row.sceneSub)}</div>` : ''}
+                    </td>
+                    ${showFast ? `<td class="sm-en-cell">${this.formatMarkup(row.fast)}</td>` : ''}
+                    ${showAdv ? `<td class="sm-en-cell">${this.formatMarkup(row.advanced)}</td>` : ''}
+                    <td>${this.formatMarkup(row.notes)}</td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+
+          <div class="paper-section" style="border-top:1px solid var(--w-line)">
+            <div class="paper-section-head">
+              <span class="paper-section-title">2. 首段常用 [目的词块] 表（双任务用 and 连接）</span>
+            </div>
+          </div>
+          <div class="clean-table-wrap">
+            <table class="clean-table sm-table">
+              <thead>
+                <tr>
+                  <th style="width:170px">写信目的</th>
+                  <th>填入首段的「蓝色目的词块 ＋ 红色题干事项」</th>
+                  <th style="width:260px">注意事项</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${data.p1.purposeChunks.map(row => `
+                  <tr>
+                    <td><strong>${this.escapeHtml(row.purpose)}</strong></td>
+                    <td class="sm-en-cell">${this.formatMarkup(row.expr)}</td>
+                    <td>${this.formatMarkup(row.notes)}</td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="paper-sheet">
+          <div class="paper-toolbar">
+            <div class="paper-toolbar-left">
+              <strong>三、第三段（尾段）模板</strong>
+            </div>
+          </div>
+          <div class="paper-section">
+            <div class="paper-note-text" style="margin-top:0;margin-bottom:10px">${this.escapeHtml(data.p3.intro)}</div>
+            ${this.renderExampleBlocks(data.p3.examples)}
+          </div>
+          <div class="clean-table-wrap">
+            <table class="clean-table sm-table">
+              <thead>
+                <tr>
+                  <th style="width:170px">收尾情境</th>
+                  ${showFast ? '<th>速通版（固定2句）</th>' : ''}
+                  ${showAdv ? '<th>进阶版（按情境选1行，固定2句）</th>' : ''}
+                  <th style="width:250px">注意事项</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${data.p3.rows.map(row => `
+                  <tr>
+                    <td>
+                      <strong>${this.escapeHtml(row.scene)}</strong>
+                      ${row.sceneSub ? `<div class="sm-sub-note">${this.escapeHtml(row.sceneSub)}</div>` : ''}
+                    </td>
+                    ${showFast ? `<td class="${row.isFastSame ? 'sm-muted-cell' : 'sm-en-cell'}">${this.formatMarkup(row.fast)}</td>` : ''}
+                    ${showAdv ? `<td class="sm-en-cell">${this.formatMarkup(row.advanced)}</td>` : ''}
+                    <td>${this.formatMarkup(row.notes)}</td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    },
+
+    renderBody(host) {
+      const bodyData = (this.getData().bodyByExam || {})[this.examType];
+      if (!bodyData) return;
+      const showFast = this.editionFilter !== 'advanced';
+      const showAdv = this.editionFilter !== 'fast';
+
+      host.innerHTML = `
+        ${this.renderToolbar({ showExamToggle: true, showEditionToggle: true })}
+
+        <div class="paper-sheet">
+          <div class="paper-toolbar">
+            <div class="paper-toolbar-left">
+              <strong>${this.escapeHtml(bodyData.title)}</strong>
+            </div>
+          </div>
+          <div class="paper-section">
+            <div class="paper-note-text" style="margin-top:0">${this.escapeHtml(bodyData.intro)}</div>
+            ${this.renderLegendBox({
+              k: '固定句架',
+              b: '句内 / 可选项、速通版固定收尾句或进阶版分支句',
+              r: '填入的语料内容'
+            })}
+          </div>
+        </div>
+
+        <div class="paper-sheet">
+          <div class="paper-toolbar">
+            <div class="paper-toolbar-left">
+              <strong>一、四个套路选用一览表（${this.examType === 'en2' ? '英语二考频顺位' : '英语一考频顺位'}）</strong>
+            </div>
+          </div>
+          <div class="clean-table-wrap">
+            <table class="clean-table sm-table">
+              <thead>
+                <tr>
+                  <th style="width:100px">考频顺位</th>
+                  <th>中文审题：这封信主要办什么事？</th>
+                  <th style="width:230px">选用套路</th>
+                  <th style="width:155px">备考说明</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${bodyData.ranks.map((r, idx) => `
+                  <tr>
+                    <td><strong>${this.escapeHtml(r.rank)}</strong></td>
+                    <td>${this.escapeHtml(r.desc)}</td>
+                    <td>
+                      <button type="button" class="clean-link-btn sm-routine-jump" data-routine="${bodyData.routines[idx].id}">${this.escapeHtml(r.routine)}</button>
+                    </td>
+                    <td><span class="sm-rank-tag">${this.escapeHtml(r.note)}</span></td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        ${bodyData.routines.map(routine => {
+          const rows = routine.rows.filter(row => {
+            if (this.editionFilter === 'fast') return Boolean(row.fast);
+            if (this.editionFilter === 'advanced') return Boolean(row.advanced);
+            return true;
+          });
+          return `
+            <div class="paper-sheet" id="sm-routine-${routine.id}">
+              <div class="paper-toolbar">
+                <div class="paper-toolbar-left">
+                  <strong>${this.escapeHtml(routine.title)}</strong>
+                </div>
+              </div>
+              <div class="paper-section">
+                ${this.renderExampleBlocks(routine.examples)}
+              </div>
+              <div class="clean-table-wrap">
+                <table class="clean-table sm-table">
+                  <thead>
+                    <tr>
+                      <th style="width:155px">句序与分支</th>
+                      ${showFast ? '<th>速通版（固定3句）</th>' : ''}
+                      ${showAdv ? '<th>进阶版（前2句＋第3句选分支）</th>' : ''}
+                      <th style="width:235px">注意事项</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    ${rows.map(row => `
+                      <tr>
+                        <td>
+                          <strong>${this.escapeHtml(row.seq)}</strong>
+                          ${row.seqSub ? `<div class="sm-sub-note">${this.escapeHtml(row.seqSub)}</div>` : ''}
+                        </td>
+                        ${showFast ? `<td class="${row.fast ? 'sm-en-cell' : 'sm-muted-cell'}">${row.fast ? this.formatMarkup(row.fast) : '无'}</td>` : ''}
+                        ${showAdv ? `<td class="${row.advanced ? 'sm-en-cell' : 'sm-muted-cell'}">${row.advanced ? this.formatMarkup(row.advanced) : '无'}</td>` : ''}
+                        <td>${this.formatMarkup(row.notes)}</td>
+                      </tr>
+                    `).join('')}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          `;
+        }).join('')}
+      `;
+    },
+
+    renderCorpus(host) {
+      const data = this.getData();
+      const corpusCfg = (data.corpusByExam || {})[this.examType];
+      const storylines = data.storylines || {};
+      if (!corpusCfg) return;
+
+      host.innerHTML = `
+        ${this.renderToolbar({ showExamToggle: true })}
+
+        <div class="paper-sheet">
+          <div class="paper-toolbar">
+            <div class="paper-toolbar-left">
+              <strong>${this.escapeHtml(corpusCfg.title)}</strong>
+              <span style="font-size:0.88em;color:var(--w-muted)">点击任意红色词块即可复制</span>
+            </div>
+          </div>
+          <div class="paper-section">
+            <div class="paper-note-text" style="margin-top:0">${this.formatMarkup(corpusCfg.tip, true)}</div>
+          </div>
+          <div class="clean-table-wrap">
+            <table class="clean-table sm-table sm-corpus-table">
+              <thead>
+                <tr>
+                  <th style="width:150px">主题故事线（按行取用）</th>
+                  <th style="width:185px">[对象名称]</th>
+                  <th style="width:185px">[核心特色或具体亮点]</th>
+                  <th style="width:260px">[两步具体做法：动作1 ／ 动作2]</th>
+                  <th style="width:185px">[通用好处]</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${corpusCfg.order.map((key, idx) => {
+                  const s = storylines[key];
+                  if (!s) return '';
+                  return `
+                    <tr>
+                      <td>
+                        <strong>${idx + 1}. ${this.escapeHtml(s.topicBase)}</strong>
+                        <div class="sm-sub-note">${this.escapeHtml(s.topicSub)}</div>
+                      </td>
+                      <td class="sm-en-cell">${this.formatMarkup(s.object, true)}</td>
+                      <td class="sm-en-cell">${this.formatMarkup(s.highlight, true)}</td>
+                      <td class="sm-en-cell">${this.formatMarkup(s.actions, true)}</td>
+                      <td class="sm-en-cell">${this.formatMarkup(s.benefit, true)}</td>
+                    </tr>
+                  `;
+                }).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    },
+
+    renderFormalBlock(item, showChunks) {
+      const enPlain = (item.en || []).map(line => this.stripMarkup(line)).join('\n\n');
+      return `
+        <div class="paper-sheet">
+          <div class="paper-toolbar">
+            <div class="paper-toolbar-left">
+              <strong>${this.escapeHtml(item.title)}</strong>
+            </div>
+            <div class="paper-toolbar-right">
+              <button type="button" class="paper-text-btn sm-copy-btn" data-copy="${this.escapeHtml(enPlain)}">复制英文模板</button>
+            </div>
+          </div>
+          ${item.note ? `
+            <div class="paper-section">
+              <div class="paper-note-text" style="margin-top:0">${this.formatMarkup(item.note)}</div>
+            </div>
+          ` : ''}
+          <div class="paper-section">
+            <div class="sm-formal-en">
+              ${(item.en || []).map(line => `<p class="sm-formal-line">${this.formatMarkup(line)}</p>`).join('')}
+            </div>
+            ${this.showFormalCn && item.cn ? `
+              <div class="sm-formal-cn">
+                <div class="sm-formal-cn-label">参考译文：</div>
+                ${item.cn.map(line => `<p class="sm-formal-cn-line">${this.escapeHtml(line)}</p>`).join('')}
+              </div>
+            ` : ''}
+          </div>
+          ${showChunks && item.chunks && item.chunks.length ? `
+            <div class="paper-section" style="border-top:1px solid var(--w-line)">
+              <div class="sm-chunks-list">
+                ${item.chunks.map(c => `
+                  <div class="sm-chunk-item">
+                    <strong>${this.escapeHtml(c.label)}：</strong>${this.formatMarkup(c.items, true)}
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          ` : ''}
+        </div>
+      `;
+    },
+
+    renderFormal(host) {
+      const fg = this.getData().formalGenres;
+      if (!fg) return;
+
+      host.innerHTML = `
+        ${this.renderToolbar({ showCnToggle: true })}
+
+        <div class="paper-sheet">
+          <div class="paper-toolbar">
+            <div class="paper-toolbar-left">
+              <strong>${this.escapeHtml(fg.title)}</strong>
+            </div>
+          </div>
+          <div class="paper-section">
+            <div class="paper-note-text" style="margin-top:0">${this.escapeHtml(fg.intro)}</div>
+            ${this.renderLegendBox({
+              k: '直接默写的固定正文',
+              b: '按题意二选一的词项或衔接句',
+              r: '根据题干或通用语料替换的具体内容'
+            })}
+          </div>
+        </div>
+
+        ${this.renderFormalBlock(fg.notice, true)}
+
+        <div class="paper-sheet">
+          <div class="paper-toolbar">
+            <div class="paper-toolbar-left">
+              <strong>二、公文三类信（几乎不考并且措辞要正式，学有余力直接背模板）</strong>
+            </div>
+          </div>
+        </div>
+        ${(fg.officialLetters || []).map(l => this.renderFormalBlock(l, true)).join('')}
+
+        ${this.renderFormalBlock(fg.minutes, true)}
+      `;
+    },
+
+    bindPanelEvents(host) {
+      host.querySelectorAll('.sm-exam-btn').forEach(btn => {
+        btn.addEventListener('click', () => this.setExamType(btn.dataset.exam));
+      });
+
+      host.querySelectorAll('.sm-edition-btn').forEach(btn => {
+        btn.addEventListener('click', () => this.setEditionFilter(btn.dataset.edition));
+      });
+
+      const cnToggle = host.querySelector('#smFormalCnToggle');
+      if (cnToggle) {
+        cnToggle.addEventListener('change', e => {
+          this.showFormalCn = Boolean(e.target.checked);
+          try { localStorage.setItem('ZY_SM_FORMAL_CN', this.showFormalCn ? '1' : '0'); } catch (err) {}
+          this.renderActiveTab();
+        });
+      }
+
+      host.querySelectorAll('.sm-copy-btn').forEach(btn => {
+        btn.addEventListener('click', () => this.copyText(btn.dataset.copy || '', btn));
+      });
+
+      host.querySelectorAll('.sm-copy-chip').forEach(chip => {
+        chip.addEventListener('click', () => this.copyText(chip.dataset.copy || chip.textContent || '', null));
+      });
+
+      host.querySelectorAll('.sm-routine-jump').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const target = host.querySelector(`#sm-routine-${btn.dataset.routine}`);
+          if (target) {
+            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            target.style.boxShadow = '0 0 0 2px var(--w-accent)';
+            setTimeout(() => { target.style.boxShadow = ''; }, 1800);
+          }
+        });
+      });
+
+      const taoxieBtn = host.querySelector('.sm-jump-taoxie');
+      if (taoxieBtn) {
+        taoxieBtn.addEventListener('click', () => {
+          if (window.loadSectionFromWriting) {
+            window.loadSectionFromWriting('writing_a', taoxieBtn.dataset.year || 2025);
+          }
+        });
+      }
+    }
+  };
+
+  window.WritingSmallSystemModule = WritingSmallSystemModule;
+})(window);

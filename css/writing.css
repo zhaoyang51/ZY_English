@@ -171,6 +171,8 @@ body.mode-writing .writing-section {
 
 .writing-segmented-control {
   display: inline-flex;
+  flex-wrap: wrap;
+  max-width: 100%;
   background: var(--w-pill-bg);
   padding: 3px;
   border-radius: 8px;
@@ -1278,7 +1280,8 @@ body.mode-writing .writing-inline-bar .w-select {
 
   body.mode-writing #classicSystemContainer,
   body.mode-writing #onePageSystemContainer,
-  body.mode-writing #simplified5SystemContainer {
+  body.mode-writing #simplified5SystemContainer,
+  body.mode-writing #smallSystemContainer {
     flex: 1 1 auto;
     min-height: 0;
     display: flex;
@@ -1336,4 +1339,208 @@ body.mode-writing .writing-inline-bar .w-select {
 .s5-inline-font .font-size-val {
   font-size: 12.5px;
   padding: 0 4px;
+}
+
+/* ==========================================================================
+   Small Essay Minimalist System (小作文套路与语料 · Camellia / 南萧极简考研)
+   ========================================================================== */
+body.mode-writing {
+  --sm-fixed: var(--w-ink);
+  --sm-blue: #2563eb;
+  --sm-red: #dc143c;
+  --sm-ex-bg: #f8fafc;
+}
+
+body.mode-writing.theme-parchment {
+  --sm-blue: #1d4ed8;
+  --sm-red: #be123c;
+  --sm-ex-bg: #f5efe1;
+}
+
+body.mode-writing.theme-dark {
+  --sm-fixed: #f3f4f6;
+  --sm-blue: #60a5fa;
+  --sm-red: #f87171;
+  --sm-ex-bg: #1e293b;
+}
+
+.sm-k {
+  color: var(--sm-fixed);
+  font-weight: 700;
+}
+
+.sm-b {
+  color: var(--sm-blue);
+  font-weight: 700;
+}
+
+.sm-r {
+  color: var(--sm-red);
+  font-weight: 700;
+}
+
+.sm-copy-chip {
+  cursor: pointer;
+  border-bottom: 1px dashed rgba(220, 20, 60, 0.35);
+  border-radius: 3px;
+  padding: 0 2px;
+  transition: background 0.14s ease;
+}
+
+.sm-copy-chip:hover {
+  background: rgba(220, 20, 60, 0.1);
+}
+
+.sm-legend-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  margin-top: 10px;
+  padding: 9px 12px;
+  background: var(--sm-ex-bg);
+  border: 1px solid var(--w-line);
+  border-radius: 8px;
+  font-size: 0.86em;
+  color: var(--w-muted);
+}
+
+.sm-legend-title {
+  font-weight: 700;
+  color: var(--w-ink);
+}
+
+.sm-legend-sep {
+  opacity: 0.45;
+}
+
+.sm-attr-badge {
+  font-size: 12px;
+  color: var(--w-muted);
+  font-weight: 600;
+}
+
+.sm-example-box {
+  background: var(--sm-ex-bg);
+  border: 1px solid var(--w-line);
+  border-left: 3.5px solid var(--w-accent);
+  border-radius: 8px;
+  padding: 10px 14px;
+  margin-bottom: 10px;
+}
+
+.sm-example-box:last-child {
+  margin-bottom: 0;
+}
+
+.sm-example-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 5px;
+}
+
+.sm-example-label {
+  font-size: 0.84em;
+  font-weight: 700;
+  color: var(--w-ink);
+}
+
+.sm-example-body {
+  font-family: "Times New Roman", Times, Georgia, "PingFang SC", "Microsoft YaHei", serif;
+  font-size: 0.96em;
+  line-height: 1.7;
+  color: var(--w-ink);
+}
+
+.sm-table {
+  white-space: normal !important;
+  font-size: 0.88em;
+}
+
+.sm-table td,
+.sm-table th {
+  vertical-align: top;
+  line-height: 1.65;
+}
+
+.sm-en-cell {
+  font-family: "Times New Roman", Times, Georgia, "PingFang SC", "Microsoft YaHei", serif;
+}
+
+.sm-muted-cell {
+  color: var(--w-muted);
+  font-style: italic;
+}
+
+.sm-sub-note {
+  font-size: 0.86em;
+  color: var(--w-muted);
+  margin-top: 3px;
+  font-weight: 400;
+}
+
+.sm-rank-tag {
+  display: inline-block;
+  font-size: 0.88em;
+  font-weight: 600;
+  color: var(--w-accent);
+}
+
+.sm-corpus-table {
+  min-width: 820px;
+}
+
+.sm-formal-en {
+  background: var(--sm-ex-bg);
+  border: 1px solid var(--w-line);
+  border-radius: 8px;
+  padding: 14px 18px;
+  font-family: "Times New Roman", Times, Georgia, "PingFang SC", "Microsoft YaHei", serif;
+  font-size: 0.98em;
+  line-height: 1.75;
+}
+
+.sm-formal-line {
+  margin: 0 0 8px;
+}
+
+.sm-formal-line:last-child {
+  margin-bottom: 0;
+}
+
+.sm-formal-cn {
+  margin-top: 12px;
+  padding: 12px 16px;
+  border-radius: 8px;
+  background: var(--w-pill-bg);
+  font-size: 0.9em;
+  line-height: 1.7;
+  color: var(--w-ink);
+}
+
+.sm-formal-cn-label {
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.sm-formal-cn-line {
+  margin: 0 0 6px;
+}
+
+.sm-formal-cn-line:last-child {
+  margin-bottom: 0;
+}
+
+.sm-chunks-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 0.88em;
+  line-height: 1.65;
+}
+
+.sm-chunk-item {
+  color: var(--w-ink);
 }

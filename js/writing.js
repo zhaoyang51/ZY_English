@@ -14,7 +14,7 @@
     activeSystem: (function() {
       try {
         const s = window.localStorage && window.localStorage.getItem('ZY_WRITING_ACTIVE_SYSTEM');
-        return (s === 'onepage' || s === 'classic' || s === 'simplified5') ? s : 'onepage';
+        return (s === 'onepage' || s === 'classic' || s === 'simplified5' || s === 'small_system') ? s : 'onepage';
       } catch (e) { return 'onepage'; }
     })(),
     fontSize: (function() {
@@ -95,7 +95,7 @@
     },
 
     switchSystem(sysKey, skipSave) {
-      this.activeSystem = (sysKey === 'onepage' || sysKey === 'simplified5') ? sysKey : 'classic';
+      this.activeSystem = (sysKey === 'onepage' || sysKey === 'simplified5' || sysKey === 'small_system') ? sysKey : 'classic';
       if (!skipSave) {
         try { localStorage.setItem('ZY_WRITING_ACTIVE_SYSTEM', this.activeSystem); } catch (e) {}
       }
@@ -103,6 +103,7 @@
       const classicBox = this.container.querySelector('#classicSystemContainer');
       const onepageBox = this.container.querySelector('#onePageSystemContainer');
       const s5Box = this.container.querySelector('#simplified5SystemContainer');
+      const smallSysBox = this.container.querySelector('#smallSystemContainer');
       this.container.querySelectorAll('.system-switch-btn').forEach(btn => {
         btn.classList.toggle('active', btn.dataset.system === this.activeSystem);
       });
@@ -110,6 +111,7 @@
       if (classicBox) classicBox.style.display = 'none';
       if (onepageBox) onepageBox.style.display = 'none';
       if (s5Box) s5Box.style.display = 'none';
+      if (smallSysBox) smallSysBox.style.display = 'none';
 
       if (this.activeSystem === 'onepage') {
         if (onepageBox) {
@@ -125,6 +127,14 @@
           if (window.WritingSimplified5Module && !s5Box.dataset.mounted) {
             window.WritingSimplified5Module.mount(s5Box, this.selectedExamYear);
             s5Box.dataset.mounted = '1';
+          }
+        }
+      } else if (this.activeSystem === 'small_system') {
+        if (smallSysBox) {
+          smallSysBox.style.display = '';
+          if (window.WritingSmallSystemModule && !smallSysBox.dataset.mounted) {
+            window.WritingSmallSystemModule.mount(smallSysBox);
+            smallSysBox.dataset.mounted = '1';
           }
         }
       } else {
@@ -157,6 +167,9 @@
                 <button class="system-switch-btn ${this.activeSystem === 'simplified5' ? 'active' : ''}" data-system="simplified5">
                   新简化版3套模板
                 </button>
+                <button class="system-switch-btn ${this.activeSystem === 'small_system' ? 'active' : ''}" data-system="small_system">
+                  小作文套路与语料
+                </button>
                 <button class="system-switch-btn ${this.activeSystem === 'classic' ? 'active' : ''}" data-system="classic">
                   功能句与真题范文库
                 </button>
@@ -188,6 +201,9 @@
 
           <!-- 体系三容器 (20-26新简化版3套模板) -->
           <div id="simplified5SystemContainer" style="display:none"></div>
+
+          <!-- 体系四容器 (南萧极简考研 · 小作文套路与语料) -->
+          <div id="smallSystemContainer" style="display:none"></div>
         </div>
       `;
 
