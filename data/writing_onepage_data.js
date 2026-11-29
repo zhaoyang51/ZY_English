@@ -324,159 +324,159 @@ window.WRITING_ONEPAGE_DATA = {
         ],
         "strategy": [
           {
-            "raw": "以人民为中心的发展思想（people-centered development） ●",
-            "en": "",
-            "zh": "以人民为中心的发展思想（people-centered development） ●"
+            "raw": "people-centered development 以人民为中心的发展思想",
+            "en": "people-centered development",
+            "zh": "以人民为中心的发展思想"
           },
           {
-            "raw": "保障和改善民生（improving people's well-being） ●",
-            "en": "",
-            "zh": "保障和改善民生（improving people's well-being） ●"
+            "raw": "improving people's well-being 保障和改善民生",
+            "en": "improving people's well-being",
+            "zh": "保障和改善民生"
           },
           {
-            "raw": "幼有所育、学有所教、劳有所得、病有所医、老有所养、住有所居、弱有所扶 ●",
-            "en": "",
-            "zh": "幼有所育、学有所教、劳有所得、病有所医、老有所养、住有所居、弱有所扶 ●"
+            "raw": "childcare, education, employment, healthcare, elderly care, housing and social support 幼有所育、学有所教、劳有所得、病有所医、老有所养、住有所居、弱有所扶",
+            "en": "childcare, education, employment, healthcare, elderly care, housing and social support",
+            "zh": "幼有所育、学有所教、劳有所得、病有所医、老有所养、住有所居、弱有所扶"
           },
           {
-            "raw": "幼有所育（childcare provision） ○",
-            "en": "",
-            "zh": "幼有所育（childcare provision） ○"
+            "raw": "childcare provision 幼有所育",
+            "en": "childcare provision",
+            "zh": "幼有所育"
           },
           {
-            "raw": "学有所教（access to education） ○",
-            "en": "",
-            "zh": "学有所教（access to education） ○"
+            "raw": "access to education 学有所教",
+            "en": "access to education",
+            "zh": "学有所教"
           },
           {
-            "raw": "劳有所得（decent employment） ○",
-            "en": "",
-            "zh": "劳有所得（decent employment） ○"
+            "raw": "decent employment 劳有所得",
+            "en": "decent employment",
+            "zh": "劳有所得"
           },
           {
-            "raw": "病有所医（access to healthcare） ○",
-            "en": "",
-            "zh": "病有所医（access to healthcare） ○"
+            "raw": "access to healthcare 病有所医",
+            "en": "access to healthcare",
+            "zh": "病有所医"
           },
           {
-            "raw": "老有所养（elderly care） ○",
-            "en": "",
-            "zh": "老有所养（elderly care） ○"
+            "raw": "elderly care 老有所养",
+            "en": "elderly care",
+            "zh": "老有所养"
           },
           {
-            "raw": "住有所居（adequate housing） ○",
-            "en": "",
-            "zh": "住有所居（adequate housing） ○"
+            "raw": "adequate housing 住有所居",
+            "en": "adequate housing",
+            "zh": "住有所居"
           },
           {
-            "raw": "弱有所扶（support for vulnerable groups） ○",
-            "en": "",
-            "zh": "弱有所扶（support for vulnerable groups） ○"
+            "raw": "support for vulnerable groups 弱有所扶",
+            "en": "support for vulnerable groups",
+            "zh": "弱有所扶"
           },
           {
-            "raw": "健全社会保障体系（strengthening social security） ●",
-            "en": "",
-            "zh": "健全社会保障体系（strengthening social security） ●"
+            "raw": "strengthening social security 健全社会保障体系",
+            "en": "strengthening social security",
+            "zh": "健全社会保障体系"
           },
           {
-            "raw": "医疗卫生、健康中国建设（building a healthy China） ●",
-            "en": "",
-            "zh": "医疗卫生、健康中国建设（building a healthy China） ●"
+            "raw": "building a healthy China 医疗卫生、健康中国建设",
+            "en": "building a healthy China",
+            "zh": "医疗卫生、健康中国建设"
           },
           {
-            "raw": "采取惠民措施，解决群众急难愁盼问题（addressing people's pressing needs） ●",
-            "en": "",
-            "zh": "采取惠民措施，解决群众急难愁盼问题（addressing people's pressing needs） ●"
+            "raw": "addressing people's pressing needs 采取惠民措施，解决群众急难愁盼问题",
+            "en": "addressing people's pressing needs",
+            "zh": "采取惠民措施，解决群众急难愁盼问题"
           },
           {
-            "raw": "让发展成果更多更公平惠及全体人民（sharing development gains more equitably） ●",
-            "en": "",
-            "zh": "让发展成果更多更公平惠及全体人民（sharing development gains more equitably） ●"
+            "raw": "sharing development gains more equitably 让发展成果更多更公平惠及全体人民",
+            "en": "sharing development gains more equitably",
+            "zh": "让发展成果更多更公平惠及全体人民"
           },
           {
-            "raw": "平安中国建设（building a safer China） ●",
-            "en": "",
-            "zh": "平安中国建设（building a safer China） ●"
+            "raw": "building a safer China 平安中国建设",
+            "en": "building a safer China",
+            "zh": "平安中国建设"
           },
           {
-            "raw": "城乡融合和区域协调发展（integrated urban-rural and coordinated regional development） ●",
-            "en": "",
-            "zh": "城乡融合和区域协调发展（integrated urban-rural and coordinated regional development） ●"
+            "raw": "integrated urban-rural and coordinated regional development 城乡融合和区域协调发展",
+            "en": "integrated urban-rural and coordinated regional development",
+            "zh": "城乡融合和区域协调发展"
           },
           {
-            "raw": "全面推进乡村振兴（rural revitalization） ●",
-            "en": "",
-            "zh": "全面推进乡村振兴（rural revitalization） ●"
+            "raw": "rural revitalization 全面推进乡村振兴",
+            "en": "rural revitalization",
+            "zh": "全面推进乡村振兴"
           },
           {
-            "raw": "乡村产业、人才、文化、生态、组织振兴 ●",
-            "en": "",
-            "zh": "乡村产业、人才、文化、生态、组织振兴 ●"
+            "raw": "revitalizing rural industries, talent, culture, ecology and organizations 乡村产业、人才、文化、生态、组织振兴",
+            "en": "revitalizing rural industries, talent, culture, ecology and organizations",
+            "zh": "乡村产业、人才、文化、生态、组织振兴"
           },
           {
-            "raw": "产业振兴（rural industrial development） ○",
-            "en": "",
-            "zh": "产业振兴（rural industrial development） ○"
+            "raw": "rural industrial development 产业振兴",
+            "en": "rural industrial development",
+            "zh": "产业振兴"
           },
           {
-            "raw": "人才振兴（rural talent development） ○",
-            "en": "",
-            "zh": "人才振兴（rural talent development） ○"
+            "raw": "rural talent development 人才振兴",
+            "en": "rural talent development",
+            "zh": "人才振兴"
           },
           {
-            "raw": "文化振兴（rural cultural revitalization） ○",
-            "en": "",
-            "zh": "文化振兴（rural cultural revitalization） ○"
+            "raw": "rural cultural revitalization 文化振兴",
+            "en": "rural cultural revitalization",
+            "zh": "文化振兴"
           },
           {
-            "raw": "生态振兴（rural ecological revitalization） ○",
-            "en": "",
-            "zh": "生态振兴（rural ecological revitalization） ○"
+            "raw": "rural ecological revitalization 生态振兴",
+            "en": "rural ecological revitalization",
+            "zh": "生态振兴"
           },
           {
-            "raw": "组织振兴（strengthening rural organizations） ○",
-            "en": "",
-            "zh": "组织振兴（strengthening rural organizations） ○"
+            "raw": "strengthening rural organizations 组织振兴",
+            "en": "strengthening rural organizations",
+            "zh": "组织振兴"
           },
           {
-            "raw": "以人为核心的新型城镇化（people-centered urbanization） ●",
-            "en": "",
-            "zh": "以人为核心的新型城镇化（people-centered urbanization） ●"
+            "raw": "people-centered urbanization 以人为核心的新型城镇化",
+            "en": "people-centered urbanization",
+            "zh": "以人为核心的新型城镇化"
           },
           {
-            "raw": "宜居、韧性、智慧城市（building livable, resilient and smart cities） ●",
-            "en": "",
-            "zh": "宜居、韧性、智慧城市（building livable, resilient and smart cities） ●"
+            "raw": "building livable, resilient and smart cities 宜居、韧性、智慧城市",
+            "en": "building livable, resilient and smart cities",
+            "zh": "宜居、韧性、智慧城市"
           },
           {
-            "raw": "人与自然和谐共生（harmony between humanity and nature） ●",
-            "en": "",
-            "zh": "人与自然和谐共生（harmony between humanity and nature） ●"
+            "raw": "harmony between humanity and nature 人与自然和谐共生",
+            "en": "harmony between humanity and nature",
+            "zh": "人与自然和谐共生"
           },
           {
-            "raw": "生态文明建设（ecological civilization） ●",
-            "en": "",
-            "zh": "生态文明建设（ecological civilization） ●"
+            "raw": "ecological civilization 生态文明建设",
+            "en": "ecological civilization",
+            "zh": "生态文明建设"
           },
           {
-            "raw": "绿水青山就是金山银山（valuing nature as an economic asset） ●",
-            "en": "",
-            "zh": "绿水青山就是金山银山（valuing nature as an economic asset） ●"
+            "raw": "valuing nature as an economic asset 绿水青山就是金山银山",
+            "en": "valuing nature as an economic asset",
+            "zh": "绿水青山就是金山银山"
           },
           {
-            "raw": "发展方式绿色转型（a green transition） ●",
-            "en": "",
-            "zh": "发展方式绿色转型（a green transition） ●"
+            "raw": "a green transition 发展方式绿色转型",
+            "en": "a green transition",
+            "zh": "发展方式绿色转型"
           },
           {
-            "raw": "环境污染防治（pollution prevention and control） ●",
-            "en": "",
-            "zh": "环境污染防治（pollution prevention and control） ●"
+            "raw": "pollution prevention and control 环境污染防治",
+            "en": "pollution prevention and control",
+            "zh": "环境污染防治"
           },
           {
-            "raw": "现代环境治理体系（modern environmental governance） ●",
-            "en": "",
-            "zh": "现代环境治理体系（modern environmental governance） ●"
+            "raw": "modern environmental governance 现代环境治理体系",
+            "en": "modern environmental governance",
+            "zh": "现代环境治理体系"
           },
           {
             "raw": "提升生态系统多样性、稳定性、持续性（enhancement of ecosystem diversity, stability and sustainability）",
@@ -619,169 +619,169 @@ window.WRITING_ONEPAGE_DATA = {
         ],
         "strategy": [
           {
-            "raw": "推进高质量发展（high-quality development） ●",
-            "en": "",
-            "zh": "推进高质量发展（high-quality development） ●"
+            "raw": "high-quality development 推进高质量发展",
+            "en": "high-quality development",
+            "zh": "推进高质量发展"
           },
           {
-            "raw": "扩大内需（expanding domestic demand） ●",
-            "en": "",
-            "zh": "扩大内需（expanding domestic demand） ●"
+            "raw": "expanding domestic demand 扩大内需",
+            "en": "expanding domestic demand",
+            "zh": "扩大内需"
           },
           {
-            "raw": "全体人民共同富裕（common prosperity for all） ●",
-            "en": "",
-            "zh": "全体人民共同富裕（common prosperity for all） ●"
+            "raw": "common prosperity for all 全体人民共同富裕",
+            "en": "common prosperity for all",
+            "zh": "全体人民共同富裕"
           },
           {
-            "raw": "完善分配制度（improving income distribution） ●",
-            "en": "",
-            "zh": "完善分配制度（improving income distribution） ●"
+            "raw": "improving income distribution 完善分配制度",
+            "en": "improving income distribution",
+            "zh": "完善分配制度"
           },
           {
-            "raw": "构建新发展格局，推动高质量发展 ●",
-            "en": "",
-            "zh": "构建新发展格局，推动高质量发展 ●"
+            "raw": "fostering a new development pattern and pursuing high-quality development 构建新发展格局，推动高质量发展",
+            "en": "fostering a new development pattern and pursuing high-quality development",
+            "zh": "构建新发展格局，推动高质量发展"
           },
           {
-            "raw": "新发展格局（a new development pattern） ○",
-            "en": "",
-            "zh": "新发展格局（a new development pattern） ○"
+            "raw": "a new development pattern 新发展格局",
+            "en": "a new development pattern",
+            "zh": "新发展格局"
           },
           {
-            "raw": "高质量发展（high-quality development） ○",
-            "en": "",
-            "zh": "高质量发展（high-quality development） ○"
+            "raw": "high-quality development 高质量发展",
+            "en": "high-quality development",
+            "zh": "高质量发展"
           },
           {
-            "raw": "建设现代化经济体系（a modern economy） ●",
-            "en": "",
-            "zh": "建设现代化经济体系（a modern economy） ●"
+            "raw": "a modern economy 建设现代化经济体系",
+            "en": "a modern economy",
+            "zh": "建设现代化经济体系"
           },
           {
-            "raw": "科教兴国（invigorating China through science and education） ●",
-            "en": "",
-            "zh": "科教兴国（invigorating China through science and education） ●"
+            "raw": "invigorating China through science and education 科教兴国",
+            "en": "invigorating China through science and education",
+            "zh": "科教兴国"
           },
           {
-            "raw": "人才强国（building national strength through talent development） ●",
-            "en": "",
-            "zh": "人才强国（building national strength through talent development） ●"
+            "raw": "building national strength through talent development 人才强国",
+            "en": "building national strength through talent development",
+            "zh": "人才强国"
           },
           {
-            "raw": "创新驱动发展（innovation-driven development） ●",
-            "en": "",
-            "zh": "创新驱动发展（innovation-driven development） ●"
+            "raw": "innovation-driven development 创新驱动发展",
+            "en": "innovation-driven development",
+            "zh": "创新驱动发展"
           },
           {
-            "raw": "教育优先、科技自立自强、人才引领驱动 ●",
-            "en": "",
-            "zh": "教育优先、科技自立自强、人才引领驱动 ●"
+            "raw": "prioritizing education, achieving scientific self-reliance and driving talent-led development 教育优先、科技自立自强、人才引领驱动",
+            "en": "prioritizing education, achieving scientific self-reliance and driving talent-led development",
+            "zh": "教育优先、科技自立自强、人才引领驱动"
           },
           {
-            "raw": "教育优先（prioritizing education） ○",
-            "en": "",
-            "zh": "教育优先（prioritizing education） ○"
+            "raw": "prioritizing education 教育优先",
+            "en": "prioritizing education",
+            "zh": "教育优先"
           },
           {
-            "raw": "科技自立自强（self-reliance and strength in science and technology） ○",
-            "en": "",
-            "zh": "科技自立自强（self-reliance and strength in science and technology） ○"
+            "raw": "self-reliance and strength in science and technology 科技自立自强",
+            "en": "self-reliance and strength in science and technology",
+            "zh": "科技自立自强"
           },
           {
-            "raw": "人才引领驱动（talent-led development） ○",
-            "en": "",
-            "zh": "人才引领驱动（talent-led development） ○"
+            "raw": "talent-led development 人才引领驱动",
+            "en": "talent-led development",
+            "zh": "人才引领驱动"
           },
           {
-            "raw": "加快科技自立自强（self-reliance and strength in science and technology） ●",
-            "en": "",
-            "zh": "加快科技自立自强（self-reliance and strength in science and technology） ●"
+            "raw": "self-reliance and strength in science and technology 加快科技自立自强",
+            "en": "self-reliance and strength in science and technology",
+            "zh": "加快科技自立自强"
           },
           {
-            "raw": "关键核心技术创新（innovation in core technologies） ●",
-            "en": "",
-            "zh": "关键核心技术创新（innovation in core technologies） ●"
+            "raw": "innovation in core technologies 关键核心技术创新",
+            "en": "innovation in core technologies",
+            "zh": "关键核心技术创新"
           },
           {
-            "raw": "战略性新兴产业及其发展（developing strategic emerging industries） ●",
-            "en": "",
-            "zh": "战略性新兴产业及其发展（developing strategic emerging industries） ●"
+            "raw": "developing strategic emerging industries 战略性新兴产业及其发展",
+            "en": "developing strategic emerging industries",
+            "zh": "战略性新兴产业及其发展"
           },
           {
-            "raw": "完善科技创新体系（strengthening the innovation system） ●",
-            "en": "",
-            "zh": "完善科技创新体系（strengthening the innovation system） ●"
+            "raw": "strengthening the innovation system 完善科技创新体系",
+            "en": "strengthening the innovation system",
+            "zh": "完善科技创新体系"
           },
           {
-            "raw": "新型工业化；制造、质量、航天、交通、网络强国及数字中国 ●",
-            "en": "",
-            "zh": "新型工业化；制造、质量、航天、交通、网络强国及数字中国 ●"
+            "raw": "new industrialization and building strength in manufacturing, quality, aerospace, transport, cyberspace and digital China 新型工业化；制造、质量、航天、交通、网络强国及数字中国",
+            "en": "new industrialization and building strength in manufacturing, quality, aerospace, transport, cyberspace and digital China",
+            "zh": "新型工业化；制造、质量、航天、交通、网络强国及数字中国"
           },
           {
-            "raw": "新型工业化（new industrialization） ○",
-            "en": "",
-            "zh": "新型工业化（new industrialization） ○"
+            "raw": "new industrialization 新型工业化",
+            "en": "new industrialization",
+            "zh": "新型工业化"
           },
           {
-            "raw": "制造强国（manufacturing strength） ○",
-            "en": "",
-            "zh": "制造强国（manufacturing strength） ○"
+            "raw": "manufacturing strength 制造强国",
+            "en": "manufacturing strength",
+            "zh": "制造强国"
           },
           {
-            "raw": "质量强国（quality improvement） ○",
-            "en": "",
-            "zh": "质量强国（quality improvement） ○"
+            "raw": "quality improvement 质量强国",
+            "en": "quality improvement",
+            "zh": "质量强国"
           },
           {
-            "raw": "航天强国（a strong space sector） ○",
-            "en": "",
-            "zh": "航天强国（a strong space sector） ○"
+            "raw": "a strong space sector 航天强国",
+            "en": "a strong space sector",
+            "zh": "航天强国"
           },
           {
-            "raw": "交通强国（a strong transport sector） ○",
-            "en": "",
-            "zh": "交通强国（a strong transport sector） ○"
+            "raw": "a strong transport sector 交通强国",
+            "en": "a strong transport sector",
+            "zh": "交通强国"
           },
           {
-            "raw": "网络强国（national cyber capability） ○",
-            "en": "",
-            "zh": "网络强国（national cyber capability） ○"
+            "raw": "national cyber capability 网络强国",
+            "en": "national cyber capability",
+            "zh": "网络强国"
           },
           {
-            "raw": "数字中国（building a digital China） ○",
-            "en": "",
-            "zh": "数字中国（building a digital China） ○"
+            "raw": "building a digital China 数字中国",
+            "en": "building a digital China",
+            "zh": "数字中国"
           },
           {
-            "raw": "数字经济发展及数字经济与实体经济融合 ●",
-            "en": "",
-            "zh": "数字经济发展及数字经济与实体经济融合 ●"
+            "raw": "developing the digital economy and integrating it with the real economy 数字经济发展及数字经济与实体经济融合",
+            "en": "developing the digital economy and integrating it with the real economy",
+            "zh": "数字经济发展及数字经济与实体经济融合"
           },
           {
-            "raw": "数字经济发展（developing the digital economy） ○",
-            "en": "",
-            "zh": "数字经济发展（developing the digital economy） ○"
+            "raw": "developing the digital economy 数字经济发展",
+            "en": "developing the digital economy",
+            "zh": "数字经济发展"
           },
           {
-            "raw": "数实融合（integrating digital and real economies） ○",
-            "en": "",
-            "zh": "数实融合（integrating digital and real economies） ○"
+            "raw": "integrating digital and real economies 数实融合",
+            "en": "integrating digital and real economies",
+            "zh": "数实融合"
           },
           {
-            "raw": "现代化基础设施体系（modern infrastructure development） ●",
-            "en": "",
-            "zh": "现代化基础设施体系（modern infrastructure development） ●"
+            "raw": "modern infrastructure development 现代化基础设施体系",
+            "en": "modern infrastructure development",
+            "zh": "现代化基础设施体系"
           },
           {
-            "raw": "教育普及（expanding access to education） ●",
-            "en": "",
-            "zh": "教育普及（expanding access to education） ●"
+            "raw": "expanding access to education 教育普及",
+            "en": "expanding access to education",
+            "zh": "教育普及"
           },
           {
-            "raw": "现代化产业体系（a modern industrial system） ●",
-            "en": "",
-            "zh": "现代化产业体系（a modern industrial system） ●"
+            "raw": "a modern industrial system 现代化产业体系",
+            "en": "a modern industrial system",
+            "zh": "现代化产业体系"
           }
         ],
         "socialChange": [
@@ -909,109 +909,109 @@ window.WRITING_ONEPAGE_DATA = {
         ],
         "strategy": [
           {
-            "raw": "教育、科技、人才、文化、体育强国及健康中国 ●",
-            "en": "",
-            "zh": "教育、科技、人才、文化、体育强国及健康中国 ●"
+            "raw": "building national strength in education, science, talent, culture, sports and public health 教育、科技、人才、文化、体育强国及健康中国",
+            "en": "building national strength in education, science, talent, culture, sports and public health",
+            "zh": "教育、科技、人才、文化、体育强国及健康中国"
           },
           {
-            "raw": "教育强国（a strong education system） ○",
-            "en": "",
-            "zh": "教育强国（a strong education system） ○"
+            "raw": "a strong education system 教育强国",
+            "en": "a strong education system",
+            "zh": "教育强国"
           },
           {
-            "raw": "科技强国（scientific and technological strength） ○",
-            "en": "",
-            "zh": "科技强国（scientific and technological strength） ○"
+            "raw": "scientific and technological strength 科技强国",
+            "en": "scientific and technological strength",
+            "zh": "科技强国"
           },
           {
-            "raw": "人才强国（building national strength through talent development） ○",
-            "en": "",
-            "zh": "人才强国（building national strength through talent development） ○"
+            "raw": "building national strength through talent development 人才强国",
+            "en": "building national strength through talent development",
+            "zh": "人才强国"
           },
           {
-            "raw": "文化强国（cultural strength） ○",
-            "en": "",
-            "zh": "文化强国（cultural strength） ○"
+            "raw": "cultural strength 文化强国",
+            "en": "cultural strength",
+            "zh": "文化强国"
           },
           {
-            "raw": "体育强国（sporting excellence） ○",
-            "en": "",
-            "zh": "体育强国（sporting excellence） ○"
+            "raw": "sporting excellence 体育强国",
+            "en": "sporting excellence",
+            "zh": "体育强国"
           },
           {
-            "raw": "健康中国（building a healthy China） ○",
-            "en": "",
-            "zh": "健康中国（building a healthy China） ○"
+            "raw": "building a healthy China 健康中国",
+            "en": "building a healthy China",
+            "zh": "健康中国"
           },
           {
-            "raw": "立德树人，培养德智体美劳全面发展的人才 ●",
-            "en": "",
-            "zh": "立德树人，培养德智体美劳全面发展的人才 ●"
+            "raw": "fostering virtue through education and cultivating well-rounded talent 立德树人，培养德智体美劳全面发展的人才",
+            "en": "fostering virtue through education and cultivating well-rounded talent",
+            "zh": "立德树人，培养德智体美劳全面发展的人才"
           },
           {
-            "raw": "立德树人（fostering virtue through education） ○",
-            "en": "",
-            "zh": "立德树人（fostering virtue through education） ○"
+            "raw": "fostering virtue through education 立德树人",
+            "en": "fostering virtue through education",
+            "zh": "立德树人"
           },
           {
-            "raw": "全面发展（fostering well-rounded development） ○",
-            "en": "",
-            "zh": "全面发展（fostering well-rounded development） ○"
+            "raw": "fostering well-rounded development 全面发展",
+            "en": "fostering well-rounded development",
+            "zh": "全面发展"
           },
           {
-            "raw": "全民终身学习的学习型社会（building a learning society） ●",
-            "en": "",
-            "zh": "全民终身学习的学习型社会（building a learning society） ●"
+            "raw": "building a learning society 全民终身学习的学习型社会",
+            "en": "building a learning society",
+            "zh": "全民终身学习的学习型社会"
           },
           {
-            "raw": "文化自信自强（cultural confidence and strength） ●",
-            "en": "",
-            "zh": "文化自信自强（cultural confidence and strength） ●"
+            "raw": "cultural confidence and strength 文化自信自强",
+            "en": "cultural confidence and strength",
+            "zh": "文化自信自强"
           },
           {
-            "raw": "国家文化数字化（cultural digitalization） ●",
-            "en": "",
-            "zh": "国家文化数字化（cultural digitalization） ●"
+            "raw": "cultural digitalization 国家文化数字化",
+            "en": "cultural digitalization",
+            "zh": "国家文化数字化"
           },
           {
-            "raw": "繁荣文化事业与文化产业（developing cultural services and industries） ●",
-            "en": "",
-            "zh": "繁荣文化事业与文化产业（developing cultural services and industries） ●"
+            "raw": "developing cultural services and industries 繁荣文化事业与文化产业",
+            "en": "developing cultural services and industries",
+            "zh": "繁荣文化事业与文化产业"
           },
           {
-            "raw": "传承中华优秀传统文化（preserving China's cultural heritage） ●",
-            "en": "",
-            "zh": "传承中华优秀传统文化（preserving China's cultural heritage） ●"
+            "raw": "preserving China's cultural heritage 传承中华优秀传统文化",
+            "en": "preserving China's cultural heritage",
+            "zh": "传承中华优秀传统文化"
           },
           {
-            "raw": "中华文明传播力影响力（enhancing Chinese civilization's reach and influence） ●",
-            "en": "",
-            "zh": "中华文明传播力影响力（enhancing Chinese civilization's reach and influence） ●"
+            "raw": "enhancing Chinese civilization's reach and influence 中华文明传播力影响力",
+            "en": "enhancing Chinese civilization's reach and influence",
+            "zh": "中华文明传播力影响力"
           },
           {
-            "raw": "讲好中国故事、传播好中国声音（sharing China's stories and perspectives） ●",
-            "en": "",
-            "zh": "讲好中国故事、传播好中国声音（sharing China's stories and perspectives） ●"
+            "raw": "sharing China's stories and perspectives 讲好中国故事、传播好中国声音",
+            "en": "sharing China's stories and perspectives",
+            "zh": "讲好中国故事、传播好中国声音"
           },
           {
-            "raw": "文化和旅游深度融合（integrating culture and tourism） ●",
-            "en": "",
-            "zh": "文化和旅游深度融合（integrating culture and tourism） ●"
+            "raw": "integrating culture and tourism 文化和旅游深度融合",
+            "en": "integrating culture and tourism",
+            "zh": "文化和旅游深度融合"
           },
           {
-            "raw": "物质文明和精神文明相协调（balanced material and cultural-ethical progress） ●",
-            "en": "",
-            "zh": "物质文明和精神文明相协调（balanced material and cultural-ethical progress） ●"
+            "raw": "balanced material and cultural-ethical progress 物质文明和精神文明相协调",
+            "en": "balanced material and cultural-ethical progress",
+            "zh": "物质文明和精神文明相协调"
           },
           {
-            "raw": "良好网络生态（a sound online environment） ●",
-            "en": "",
-            "zh": "良好网络生态（a sound online environment） ●"
+            "raw": "a sound online environment 良好网络生态",
+            "en": "a sound online environment",
+            "zh": "良好网络生态"
           },
           {
-            "raw": "文明交流互鉴（mutual learning through exchanges among civilizations） ●",
-            "en": "",
-            "zh": "文明交流互鉴（mutual learning through exchanges among civilizations） ●"
+            "raw": "mutual learning through exchanges among civilizations 文明交流互鉴",
+            "en": "mutual learning through exchanges among civilizations",
+            "zh": "文明交流互鉴"
           }
         ],
         "socialChange": [
@@ -1134,44 +1134,44 @@ window.WRITING_ONEPAGE_DATA = {
         ],
         "strategy": [
           {
-            "raw": "就业优先（an employment-first approach） ●",
-            "en": "",
-            "zh": "就业优先（an employment-first approach） ●"
+            "raw": "an employment-first approach 就业优先",
+            "en": "an employment-first approach",
+            "zh": "就业优先"
           },
           {
-            "raw": "劳动者权益保障（protecting workers' rights） ●",
-            "en": "",
-            "zh": "劳动者权益保障（protecting workers' rights） ●"
+            "raw": "protecting workers' rights 劳动者权益保障",
+            "en": "protecting workers' rights",
+            "zh": "劳动者权益保障"
           },
           {
-            "raw": "劳动、奋斗、奉献、创造、勤俭节约精神 ●",
-            "en": "",
-            "zh": "劳动、奋斗、奉献、创造、勤俭节约精神 ●"
+            "raw": "upholding the spirit of hard work, dedication, innovation and thrift 劳动、奋斗、奉献、创造、勤俭节约精神",
+            "en": "upholding the spirit of hard work, dedication, innovation and thrift",
+            "zh": "劳动、奋斗、奉献、创造、勤俭节约精神"
           },
           {
-            "raw": "劳动、奋斗与奉献（a spirit of hard work and dedication） ○",
-            "en": "",
-            "zh": "劳动、奋斗与奉献（a spirit of hard work and dedication） ○"
+            "raw": "a spirit of hard work and dedication 劳动、奋斗与奉献",
+            "en": "a spirit of hard work and dedication",
+            "zh": "劳动、奋斗与奉献"
           },
           {
-            "raw": "创造精神（a spirit of innovation） ○",
-            "en": "",
-            "zh": "创造精神（a spirit of innovation） ○"
+            "raw": "a spirit of innovation 创造精神",
+            "en": "a spirit of innovation",
+            "zh": "创造精神"
           },
           {
-            "raw": "勤俭节约（diligence and thrift） ○",
-            "en": "",
-            "zh": "勤俭节约（diligence and thrift） ○"
+            "raw": "diligence and thrift 勤俭节约",
+            "en": "diligence and thrift",
+            "zh": "勤俭节约"
           },
           {
-            "raw": "科学家精神与优良学风（scientific ethos and academic integrity） ●",
-            "en": "",
-            "zh": "科学家精神与优良学风（scientific ethos and academic integrity） ●"
+            "raw": "scientific ethos and academic integrity 科学家精神与优良学风",
+            "en": "scientific ethos and academic integrity",
+            "zh": "科学家精神与优良学风"
           },
           {
-            "raw": "谦虚谨慎、艰苦奋斗（humility, prudence and hard work） ●",
-            "en": "",
-            "zh": "谦虚谨慎、艰苦奋斗（humility, prudence and hard work） ●"
+            "raw": "humility, prudence and hard work 谦虚谨慎、艰苦奋斗",
+            "en": "humility, prudence and hard work",
+            "zh": "谦虚谨慎、艰苦奋斗"
           }
         ],
         "socialChange": [
@@ -1289,8 +1289,8 @@ window.WRITING_ONEPAGE_DATA = {
         ],
         "strategy": [
           {
-            "raw": "中华传统美德与家庭家教家风",
-            "en": "",
+            "raw": "promoting traditional virtues and strengthening family education and traditions 中华传统美德与家庭家教家风",
+            "en": "promoting traditional virtues and strengthening family education and traditions",
             "zh": "中华传统美德与家庭家教家风"
           },
           {
@@ -1459,8 +1459,8 @@ window.WRITING_ONEPAGE_DATA = {
             "zh": "坚持一个中国"
           },
           {
-            "raw": "坚持完善一国两制、推进祖国统一",
-            "en": "",
+            "raw": "upholding One Country, Two Systems and advancing national reunification 坚持完善一国两制、推进祖国统一",
+            "en": "upholding One Country, Two Systems and advancing national reunification",
             "zh": "坚持完善一国两制、推进祖国统一"
           },
           {
