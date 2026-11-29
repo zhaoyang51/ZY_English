@@ -341,6 +341,18 @@
         });
       }
 
+      // 3. Tokenize all remaining non-simple English words for one-click lookup
+      if (window.TextTokenizer && typeof window.TextTokenizer.isSimpleWord === 'function') {
+        text = this.safeReplaceTextWithRegex(
+          text,
+          /\b([a-zA-Z]+(?:['’][a-zA-Z]+)?)\b/g,
+          (match) => {
+            if (window.TextTokenizer.isSimpleWord(match)) return match;
+            return `<span class="exam-word-token" data-word="${match}" title="点击查词: ${match}">${match}</span>`;
+          }
+        );
+      }
+
       return text;
     },
 

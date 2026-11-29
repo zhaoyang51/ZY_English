@@ -3188,7 +3188,7 @@
     // Global click listener to close popups and modals when clicking outside
     document.addEventListener('click', e => {
       // 1. Close Vocabulary Popup if clicking outside
-      if (vocabPopup && !vocabPopup.contains(e.target) && !e.target.closest('.exam-vocab') && !e.target.closest('.exam-connector') && !e.target.closest('.exam-word-token') && !e.target.closest('.cloze-opt-lookup-btn') && !e.target.closest('.cloze-word-token')) {
+      if (vocabPopup && !vocabPopup.contains(e.target) && !e.target.closest('.exam-vocab') && !e.target.closest('.exam-connector') && !e.target.closest('.exam-word-token') && !e.target.closest('.en1-word-token') && !e.target.closest('.cloze-opt-lookup-btn') && !e.target.closest('.cloze-word-token')) {
         vocabPopup.classList.remove('show');
       }
 
@@ -3858,6 +3858,35 @@
       if (baseClean.endsWith('iest') && baseClean.length > 5) candidates.push(baseClean.slice(0, -4) + 'y');
     }
 
+    const IRREGULAR_LEMMAS = {
+      bought:'buy', brought:'bring', built:'build', caught:'catch', chose:'choose', chosen:'choose',
+      came:'come', dealt:'deal', dug:'dig', drew:'draw', drawn:'draw', dreamt:'dream',
+      drank:'drink', drunk:'drink', drove:'drive', driven:'drive', ate:'eat', eaten:'eat',
+      fell:'fall', fallen:'fall', fed:'feed', felt:'feel', fought:'fight', found:'find',
+      fled:'flee', flew:'fly', flown:'fly', forgot:'forget', forgotten:'forget', forgave:'forgive',
+      forgiven:'forgive', froze:'freeze', frozen:'freeze', got:'get', gotten:'get', gave:'give',
+      given:'give', went:'go', gone:'go', grew:'grow', grown:'grow', hung:'hang',
+      heard:'hear', held:'hold', hurt:'hurt', kept:'keep', knew:'know', known:'know',
+      laid:'lay', led:'lead', left:'leave', lent:'lend', lost:'lose',
+      made:'make', meant:'mean', met:'meet', paid:'pay', ran:'run',
+      risen:'rise', rose:'rise', said:'say', saw:'see', seen:'see', sold:'sell',
+      sent:'send', shook:'shake', shaken:'shake', shot:'shoot', showed:'show',
+      shown:'show', sang:'sing', sung:'sing', sat:'sit', slept:'sleep',
+      spoke:'speak', spoken:'speak', spent:'spend', stood:'stand', stole:'steal', stolen:'steal',
+      struck:'strike', stuck:'stick', swore:'swear', sworn:'swear', swept:'sweep', swam:'swim',
+      took:'take', taken:'take', taught:'teach', tore:'tear', torn:'tear', told:'tell',
+      thought:'think', threw:'throw', thrown:'throw', understood:'understand', woke:'wake', woken:'wake',
+      wore:'wear', worn:'wear', won:'win', wrote:'write', written:'write',
+      better:'good', best:'good', worse:'bad', worst:'bad', further:'far', farthest:'far',
+      children:'child', men:'man', women:'woman', people:'person', feet:'foot', teeth:'tooth', mice:'mouse'
+    };
+    if (IRREGULAR_LEMMAS[baseClean]) candidates.push(IRREGULAR_LEMMAS[baseClean]);
+    if (baseClean.includes('our')) candidates.push(baseClean.replace(/our/g, 'or'));
+    if (baseClean.includes('ise')) candidates.push(baseClean.replace(/ise/g, 'ize'));
+    if (baseClean.includes('is')) candidates.push(baseClean.replace(/is(e|ed|ing|es|ation)/g, 'iz$1'));
+    if (baseClean.endsWith('re') && baseClean.length > 3) candidates.push(baseClean.slice(0, -2) + 'er');
+    if (baseClean.endsWith('lled')) candidates.push(baseClean.slice(0, -3) + 'ed');
+    if (baseClean.endsWith('lling')) candidates.push(baseClean.slice(0, -4) + 'ing');
     for (const c of candidates) {
       if (dict[c]) return { ...dict[c] };
     }
@@ -3921,6 +3950,19 @@
       </div>
     ` : '';
 
+    const matchedPhrases = findMatchedPhrasesInSentence(word, sentenceContext);
+    const phraseMatchHtml = matchedPhrases.length > 0 ? `
+      <div class="vocab-phrase-card">
+        <div class="vocab-phrase-badge">句中词组搭配</div>
+        ${matchedPhrases.map(mp => `
+          <div class="vocab-phrase-row">
+            <span class="vocab-phrase-en">${mp.phrase}</span>
+            <span class="vocab-phrase-zh">${mp.def}</span>
+          </div>
+        `).join('')}
+      </div>
+    ` : '';
+
     const isBookmarked = window.StorageModule.isBookmarked(wClean);
 
     popup.innerHTML = `
@@ -3932,6 +3974,7 @@
         <span class="vocab-pos">${info.pos}</span>
       </div>
       ${signpostHtml}
+      ${phraseMatchHtml}
       ${grammarNoteHtml}
       <div class="vocab-def">${info.def}</div>
       <div class="vocab-actions" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
@@ -3942,7 +3985,7 @@
     `;
 
     const posX = Math.min(Math.max(16, (clientX || window.innerWidth / 2) - 160), window.innerWidth - 340);
-    const popupHeight = signpost ? 220 : 170;
+    const popupHeight = (signpost ? 220 : 170) + (matchedPhrases.length > 0 ? 64 : 0);
     let posY = (clientY || window.innerHeight / 2) + 15;
     if (posY + popupHeight > window.innerHeight) {
       posY = Math.max(16, (clientY || window.innerHeight / 2) - popupHeight - 10);
@@ -3966,6 +4009,203 @@
     };
   }
   window.showVocabPopup = showVocabPopup;
+
+  // --- Sentence Phrase Collocation Matcher ---
+  let cachedPhraseIndex = null;
+  let cachedPhraseCount = -1;
+
+  const PHRASE_VERB_FORMS = {
+    bring: 'bring|brings|bringing|brought',
+    take: 'take|takes|taking|took|taken',
+    make: 'make|makes|making|made',
+    go: 'go|goes|going|went|gone',
+    put: 'put|puts|putting',
+    set: 'set|sets|setting',
+    give: 'give|gives|giving|gave|given',
+    come: 'come|comes|coming|came',
+    run: 'run|runs|running|ran',
+    keep: 'keep|keeps|keeping|kept',
+    hold: 'hold|holds|holding|held',
+    draw: 'draw|draws|drawing|drew|drawn',
+    fall: 'fall|falls|falling|fell|fallen',
+    lead: 'lead|leads|leading|led',
+    get: 'get|gets|getting|got|gotten',
+    lose: 'lose|loses|losing|lost',
+    pay: 'pay|pays|paying|paid',
+    send: 'send|sends|sending|sent',
+    stand: 'stand|stands|standing|stood',
+    find: 'find|finds|finding|found',
+    break: 'break|breaks|breaking|broke|broken',
+    mean: 'mean|means|meaning|meant',
+    cut: 'cut|cuts|cutting',
+    seek: 'seek|seeks|seeking|sought',
+    speak: 'speak|speaks|speaking|spoke|spoken',
+    grow: 'grow|grows|growing|grew|grown',
+    rise: 'rise|rises|rising|rose|risen',
+    show: 'show|shows|showing|showed|shown',
+    sit: 'sit|sits|sitting|sat',
+    leave: 'leave|leaves|leaving|left',
+    feel: 'feel|feels|feeling|felt',
+    think: 'think|thinks|thinking|thought',
+    have: 'have|has|having|had',
+    be: 'be|am|is|are|was|were|been|being',
+    do: 'do|does|did|done|doing'
+  };
+
+  const PHRASE_IRREGULAR_BASE = {};
+  Object.keys(PHRASE_VERB_FORMS).forEach(base => {
+    PHRASE_VERB_FORMS[base].split('|').forEach(form => { PHRASE_IRREGULAR_BASE[form] = base; });
+  });
+
+  function expandPhraseWordForms(tok) {
+    const clean = tok.toLowerCase().replace(/[^a-z']/g, '');
+    if (!clean) return [];
+    const forms = new Set([clean]);
+    if (PHRASE_IRREGULAR_BASE[clean]) forms.add(PHRASE_IRREGULAR_BASE[clean]);
+    if (clean.endsWith('s') && clean.length > 2) forms.add(clean.slice(0, -1));
+    if (clean.endsWith('es') && clean.length > 3) forms.add(clean.slice(0, -2));
+    if (clean.endsWith('ies') && clean.length > 4) forms.add(clean.slice(0, -3) + 'y');
+    if (clean.endsWith('ed') && clean.length > 3) {
+      forms.add(clean.slice(0, -2));
+      forms.add(clean.slice(0, -1));
+    }
+    if (clean.endsWith('ing') && clean.length > 4) {
+      forms.add(clean.slice(0, -3));
+      forms.add(clean.slice(0, -3) + 'e');
+    }
+    return Array.from(forms);
+  }
+
+  function compilePhraseRegex(phrase) {
+    const tokens = phrase.toLowerCase().split(/\s+/).filter(Boolean);
+    if (tokens.length < 2) return null;
+    const parts = tokens.map(tok => {
+      if (tok === 'sb' || tok === 'sth' || tok === 'sb./sth.') {
+        return '(?:[a-zA-Z\'-]+\\s+){0,2}[a-zA-Z\'-]+';
+      }
+      if (tok === "one's" || tok === 'oneself') {
+        return '(?:its|his|her|their|our|my|your|one\'s|itself|himself|herself|themselves)';
+      }
+      const base = PHRASE_IRREGULAR_BASE[tok] || tok;
+      if (PHRASE_VERB_FORMS[base]) {
+        return `(?:${PHRASE_VERB_FORMS[base]})`;
+      }
+      const esc = tok.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      if (tok.length >= 3 && /^[a-z]+$/.test(tok)) {
+        return `${esc}(?:s|es|ed|ing|d)?`;
+      }
+      return esc;
+    });
+    // Allow up to 1-word object gap between phrasal verb + particle when phrase has 2 words and 2nd is short adverb/prep
+    let pattern;
+    if (parts.length === 2 && /^(?:in|on|out|up|down|off|away|back|over|aside|together|apart|about)$/.test(tokens[1])) {
+      pattern = `\\b${parts[0]}(?:\\s+(?:it|them|this|that|[a-zA-Z'-]+)){0,2}\\s+${parts[1]}\\b`;
+    } else {
+      pattern = `\\b${parts.join('\\s+')}\\b`;
+    }
+    try {
+      return new RegExp(pattern, 'gi');
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function ensurePhraseIndex() {
+    const pDict = window.KAOYAN_PHRASE_DICT || {};
+    const vDict = window.KAOYAN_VOCAB_DICT || {};
+    const count = Object.keys(pDict).length + Object.keys(vDict).length;
+    if (cachedPhraseIndex && cachedPhraseCount === count) return cachedPhraseIndex;
+
+    const index = new Map();
+    const seenPhrases = new Set();
+
+    function addEntry(rawPhrase, def) {
+      if (!rawPhrase || !def) return;
+      const phrase = String(rawPhrase).toLowerCase().trim().replace(/\s+/g, ' ');
+      if (!phrase.includes(' ') || seenPhrases.has(phrase)) return;
+      seenPhrases.add(phrase);
+      const regex = compilePhraseRegex(phrase);
+      if (!regex) return;
+      const entry = { phrase, def: String(def).trim(), regex, len: phrase.split(' ').length };
+      phrase.split(/\s+/).forEach(tok => {
+        const clean = tok.replace(/[^a-z']/g, '');
+        if (!clean || clean === 'sb' || clean === 'sth') return;
+        const keys = new Set([clean]);
+        if (PHRASE_IRREGULAR_BASE[clean]) keys.add(PHRASE_IRREGULAR_BASE[clean]);
+        keys.forEach(k => {
+          if (!index.has(k)) index.set(k, []);
+          index.get(k).push(entry);
+        });
+      });
+    }
+
+    Object.keys(pDict).forEach(k => addEntry(k, pDict[k]));
+    Object.keys(vDict).forEach(k => {
+      if (k.includes(' ')) addEntry(k, vDict[k].def || vDict[k].full);
+    });
+
+    cachedPhraseIndex = index;
+    cachedPhraseCount = count;
+    return index;
+  }
+
+  function findMatchedPhrasesInSentence(clickedWord, sentenceContext) {
+    if (!clickedWord || !sentenceContext || String(sentenceContext).trim().length < 3) return [];
+    const sentClean = String(sentenceContext).replace(/[’‘]/g, "'").replace(/[“”"]/g, ' ');
+    const index = ensurePhraseIndex();
+    const rawTokens = String(clickedWord).toLowerCase().trim().split(/[\s\-]+/).filter(Boolean);
+    const formSet = new Set();
+    rawTokens.forEach(rt => expandPhraseWordForms(rt).forEach(f => formSet.add(f)));
+    const wordForms = Array.from(formSet);
+    if (!wordForms.length) return [];
+
+    const candidateEntries = new Set();
+    wordForms.forEach(wf => {
+      const list = index.get(wf);
+      if (list) list.forEach(item => candidateEntries.add(item));
+    });
+
+    // Also inspect current passage p.vocabulary multi-word items
+    if (AppState.textData && AppState.textData.paragraphs) {
+      AppState.textData.paragraphs.forEach(p => {
+        (p.vocabulary || []).forEach(v => {
+          if (v && v.word && v.definition && v.word.includes(' ')) {
+            const pLower = v.word.toLowerCase().trim();
+            if (wordForms.some(wf => pLower.includes(wf))) {
+              const rx = compilePhraseRegex(pLower);
+              if (rx) candidateEntries.add({ phrase: pLower, def: v.definition, regex: rx, len: pLower.split(/\s+/).length });
+            }
+          }
+        });
+      });
+    }
+
+    const clickedRx = new RegExp(`\\b(?:${wordForms.map(w => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})\\b`, 'i');
+    const matches = [];
+    const seenDef = new Set();
+    const seenPhrase = new Set();
+
+    candidateEntries.forEach(item => {
+      item.regex.lastIndex = 0;
+      let m;
+      while ((m = item.regex.exec(sentClean)) !== null) {
+        if (clickedRx.test(m[0])) {
+          const normDef = item.def.replace(/\s+/g, '');
+          const normPhrase = item.phrase.toLowerCase();
+          if (!seenDef.has(normDef) && !seenPhrase.has(normPhrase)) {
+            seenDef.add(normDef);
+            seenPhrase.add(normPhrase);
+            matches.push({ phrase: item.phrase, def: item.def, len: item.len, matchedText: m[0] });
+          }
+          break;
+        }
+        if (m.index === item.regex.lastIndex) item.regex.lastIndex++;
+      }
+    });
+
+    matches.sort((a, b) => b.len - a.len || b.phrase.length - a.phrase.length);
+    return matches.slice(0, 3);
+  }
 
   // Global Handlers for Mock Exam Interactions
   window.handleMockOptionClick = function(year, textId, qid, optKey) {

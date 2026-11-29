@@ -61,6 +61,7 @@ function setupEnv() {
   vm.runInContext(read('data/vocab_dict.js'), context);
   vm.runInContext(read('js/render_matching.js'), context);
 
+  // Load getWordInfo helper from js/app.js
   const appCode = read('js/app.js');
   const fnStart = appCode.indexOf('function getWordInfo(word');
   const fnEnd = appCode.indexOf('function showVocabPopup(');

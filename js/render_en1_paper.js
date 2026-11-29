@@ -75,6 +75,41 @@
       .replace(/"/g, '&quot;');
   }
 
+  const EN1_SIMPLE_FALLBACK = new Set([
+    'an', 'the', 'this', 'that', 'these', 'those', 'i', 'me', 'my', 'mine', 'myself',
+    'you', 'your', 'yours', 'he', 'him', 'his', 'she', 'her', 'hers', 'it', 'its',
+    'we', 'us', 'our', 'ours', 'they', 'them', 'their', 'theirs', 'who', 'whom',
+    'whose', 'which', 'what', 'and', 'or', 'but', 'nor', 'so', 'yet', 'for', 'if',
+    'as', 'than', 'because', 'while', 'though', 'although', 'since', 'unless', 'in',
+    'on', 'at', 'to', 'of', 'by', 'with', 'from', 'into', 'about', 'over', 'under',
+    'up', 'down', 'out', 'off', 'through', 'between', 'among', 'after', 'before',
+    'be', 'am', 'is', 'are', 'was', 'were', 'been', 'being', 'have', 'has', 'had',
+    'having', 'do', 'does', 'did', 'done', 'doing', 'will', 'would', 'shall', 'should',
+    'can', 'could', 'may', 'might', 'must', 'not', 'no', 'yes', 'all', 'any', 'some'
+  ]);
+
+  function isEn1SimpleWord(w) {
+    if (window.TextTokenizer && typeof window.TextTokenizer.isSimpleWord === 'function') {
+      return window.TextTokenizer.isSimpleWord(w);
+    }
+    if (!w || w.length <= 1) return true;
+    return EN1_SIMPLE_FALLBACK.has(w.toLowerCase().replace(/[\u2018\u2019']/g, "'"));
+  }
+
+  function tokenizeEn1Html(html) {
+    if (!html) return '';
+    const parts = String(html).split(/(<[^>]+>|&[a-zA-Z0-9#]+;)/g);
+    for (let i = 0; i < parts.length; i += 2) {
+      if (parts[i]) {
+        parts[i] = parts[i].replace(/\b([a-zA-Z]+(?:['’][a-zA-Z]+)?)\b/g, (match) => {
+          if (isEn1SimpleWord(match)) return match;
+          return `<span class="en1-word-token" data-word="${match}">${match}</span>`;
+        });
+      }
+    }
+    return parts.join('');
+  }
+
   function formatRichParagraph(rawText) {
     // Allow only explicit <u>...</u> tags from canonical exam data (e.g. 2017 Text 4)
     const placeholderOpen = '@@EN1_U_OPEN@@';
@@ -82,17 +117,18 @@
     const safe = String(rawText || '')
       .replace(/<u>/gi, placeholderOpen)
       .replace(/<\/u>/gi, placeholderClose);
-    return escapeHtml(safe)
+    const html = escapeHtml(safe)
       .replace(new RegExp(placeholderOpen, 'g'), '<u class="en1-exam-underlined">')
       .replace(new RegExp(placeholderClose, 'g'), '</u>');
+    return tokenizeEn1Html(html);
   }
 
   function formatStemWithBlank(stem) {
     const escaped = escapeHtml(stem || '');
-    if (/_{2,}/.test(escaped)) {
-      return escaped.replace(/_{2,}/g, '<span class="en1-q-blank-line" aria-hidden="true"></span>');
-    }
-    return escaped;
+    const html = /_{2,}/.test(escaped)
+      ? escaped.replace(/_{2,}/g, '<span class="en1-q-blank-line" aria-hidden="true"></span>')
+      : escaped;
+    return tokenizeEn1Html(html);
   }
 
   function loadUserAnswers(year, textId) {
@@ -1816,17 +1852,34 @@
       if (sel && !sel.isCollapsed && sel.toString().trim().length > 0) return;
 
       const markEl = e.target.closest('mark.en1-mark');
-      if (!markEl) return;
-      const leftRoot = getMarkableRoot('left');
-      const rightRoot = getMarkableRoot('right');
-      if (!(leftRoot && leftRoot.contains(markEl)) && !(rightRoot && rightRoot.contains(markEl))) return;
+      if (markEl) {
+        const leftRoot = getMarkableRoot('left');
+        const rightRoot = getMarkableRoot('right');
+        if (!(leftRoot && leftRoot.contains(markEl)) && !(rightRoot && rightRoot.contains(markEl))) return;
 
-      e.stopPropagation();
-      if (state.tool === 'eraser') {
-        removeMarkById(markEl.getAttribute('data-mark-id'));
-        hidePopover();
-      } else {
-        showEditMarkPopover(markEl);
+        e.stopPropagation();
+        if (state.tool === 'eraser') {
+          removeMarkById(markEl.getAttribute('data-mark-id'));
+          hidePopover();
+        } else {
+          showEditMarkPopover(markEl);
+        }
+        return;
+      }
+
+      if (state.tool === 'popover' && !state.suppressClickFromDrag && !e.target.closest('.en1-no-mark')) {
+        const wordTok = e.target.closest('.en1-word-token');
+        if (wordTok && typeof window.showVocabPopup === 'function') {
+          const leftRoot = getMarkableRoot('left');
+          const rightRoot = getMarkableRoot('right');
+          if ((leftRoot && leftRoot.contains(wordTok)) || (rightRoot && rightRoot.contains(wordTok))) {
+            e.stopPropagation();
+            hidePopover();
+            const sentEl = wordTok.closest('.en1-sent, .en1-para, .en1-q-stem-text');
+            const sentText = sentEl ? (sentEl.innerText || sentEl.textContent || '') : '';
+            window.showVocabPopup(wordTok.getAttribute('data-word') || wordTok.textContent, e.clientX, e.clientY, sentText);
+          }
+        }
       }
     });
 

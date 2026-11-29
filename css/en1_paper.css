@@ -296,6 +296,25 @@ body.theme-dark .en1-color-dot.active {
 }
 
 /* Inline Sentence-by-Sentence Chinese Translation */
+/* Clickable Word Tokens in EN1 Articles */
+.en1-word-token {
+  cursor: pointer;
+  border-radius: 2px;
+  transition: background-color 0.12s ease, color 0.12s ease;
+}
+
+.en1-word-token:hover {
+  background-color: rgba(37, 99, 235, 0.11);
+  color: var(--accent, #2563eb);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+body.theme-dark .en1-word-token:hover {
+  background-color: rgba(96, 165, 250, 0.2);
+  color: #93c5fd;
+}
+
 .en1-sent-trans {
   display: none;
   text-indent: 0;

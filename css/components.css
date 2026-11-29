@@ -879,7 +879,7 @@ body.theme-dark .score-summary-card {
 /* Floating Vocabulary Popup Card */
 .vocab-popup {
   position: fixed;
-  z-index: 200;
+  z-index: 2600;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
@@ -922,6 +922,50 @@ body.theme-dark .score-summary-card {
   color: var(--ink);
   line-height: 1.5;
   margin-bottom: 10px;
+}
+
+.vocab-phrase-card {
+  margin: 0 0 10px 0;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: rgba(15, 118, 110, 0.07);
+  border-left: 3px solid #0f766e;
+  font-size: 0.9em;
+  line-height: 1.48;
+}
+
+body.theme-dark .vocab-phrase-card {
+  background: rgba(20, 184, 166, 0.13);
+  border-left-color: #2dd4bf;
+}
+
+.vocab-phrase-badge {
+  font-size: 0.78em;
+  font-weight: 700;
+  color: #0f766e;
+  margin-bottom: 4px;
+  letter-spacing: 0.3px;
+}
+
+body.theme-dark .vocab-phrase-badge {
+  color: #5eead4;
+}
+
+.vocab-phrase-row + .vocab-phrase-row {
+  margin-top: 4px;
+  padding-top: 4px;
+  border-top: 1px dashed rgba(15, 118, 110, 0.2);
+}
+
+.vocab-phrase-en {
+  font-weight: 700;
+  color: var(--ink);
+  margin-right: 6px;
+}
+
+.vocab-phrase-zh {
+  color: var(--ink);
+  opacity: 0.9;
 }
 
 .vocab-tip {

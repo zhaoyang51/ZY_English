@@ -368,6 +368,11 @@ body.theme-dark .opt-trans-inline {
   transition: background-color 0.12s ease, color 0.12s ease;
 }
 
+.exam-sent .exam-word-token {
+  padding: 0;
+  border-radius: 2px;
+}
+
 .exam-word-token:hover {
   background-color: rgba(37, 99, 235, 0.12);
   color: var(--accent);

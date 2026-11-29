@@ -175,6 +175,8 @@ test('En1PaperRenderer renders authentic split paper UI for Reading and Part B',
   assert.ok(leftReading.includes('id="en1ClearMarksBtn"'));
   assert.ok(leftReading.includes('id="en1ToggleTransBtn"'));
   assert.ok(leftReading.includes('class="en1-sent-trans en1-no-mark"'));
+  assert.ok(leftReading.includes('class="en1-word-token" data-word="institute"'));
+  assert.ok(!leftReading.includes('class="en1-word-token" data-word="are"'));
   assert.ok(leftReading.includes('class="en1-para"'));
   assert.ok(rightReading.includes('class="en1-q-badge en1-no-mark">21</span>'));
   assert.ok(rightReading.includes('class="en1-opt-row '));
@@ -188,4 +190,60 @@ test('En1PaperRenderer renders authentic split paper UI for Reading and Part B',
   assert.ok(leftPB.includes('data-partb-slot="41"'));
   assert.ok(rightPB.includes('data-pb-pick-qid="41"'));
   assert.ok(rightPB.includes('data-pb-opt="F"'));
+});
+
+
+test('Every non-simple word across all English I & II passages resolves in KAOYAN_VOCAB_DICT and phrase dict covers collocations', () => {
+  const { context, loadAllEn1 } = setupLoader();
+  loadAllEn1();
+
+  vm.runInContext(read('data/vocab_dict.js'), context);
+  vm.runInContext(read('js/render_matching.js'), context);
+
+  const appCode = read('js/app.js');
+  const fnStart = appCode.indexOf('function getWordInfo(word');
+  const fnEnd = appCode.indexOf('function showVocabPopup(');
+  vm.runInContext(appCode.slice(fnStart, fnEnd), context);
+
+  assert.ok(context.window.KAOYAN_PHRASE_DICT && Object.keys(context.window.KAOYAN_PHRASE_DICT).length >= 1500);
+  assert.ok(context.window.KAOYAN_PHRASE_DICT['bring in']);
+  assert.ok(context.window.KAOYAN_PHRASE_DICT['on the verge of']);
+
+  const missing = [];
+  function checkText(raw, tag) {
+    if (!raw) return;
+    const clean = String(raw).replace(/<[^>]+>/g, ' ');
+    const tokens = clean.match(/\b([a-zA-Z]+(?:['’][a-zA-Z]+)?)\b/g) || [];
+    for (const w of tokens) {
+      if (context.window.TextTokenizer.isSimpleWord(w)) continue;
+      const base = w.toLowerCase().replace(/['’]s$/, '');
+      if (context.window.TextTokenizer.isSimpleWord(base)) continue;
+      const info = context.getWordInfo(w, clean);
+      if (!info || !info.def) missing.push(`${tag}:${w}`);
+    }
+  }
+
+  // All EN1 years
+  for (const item of context.window.KAOYAN_EN1_MANIFEST) {
+    const d = context.window.DataLoader.peekEn1(item.year);
+    (d.texts || []).forEach(t => {
+      (t.paragraphs || []).forEach(p => checkText(p.text, `en1_${item.year}_t${t.text_id}`));
+    });
+    if (d.part_b) {
+      (d.part_b.paragraphs || []).forEach(p => !p.is_blank && checkText(p.text, `en1_${item.year}_pb`));
+    }
+  }
+
+  // All EN2 reading & Part B passages
+  for (let yr = 2010; yr <= 2026; yr++) {
+    const d = JSON.parse(read(`data/${yr}.json`));
+    (d.texts || []).forEach(t => {
+      (t.paragraphs || []).forEach(p => checkText(p.text, `en2_${yr}_t${t.text_id}`));
+    });
+    if (d.part_b) {
+      (d.part_b.paragraphs || []).forEach(p => checkText(p.text, `en2_${yr}_pb`));
+    }
+  }
+
+  assert.deepEqual(missing, [], `Found missing non-simple words: ${missing.slice(0, 20).join(', ')}`);
 });
