@@ -545,9 +545,9 @@ test('Multi-select Frequency Tiers & Separate Learn/Review Strategies: exclude 1
 
   window.VocabModule.init('vocabSection');
 
-  // 1) Exclude 1-time tier using the quick button ('no1')
-  const quickBtn = { getAttribute: () => 'no1' };
-  elements.get('vocabYearQuickActions').onclick({ target: { closest: () => quickBtn } });
+  // 1) Toggle off 1-time tier ('偶考词汇 (1次)') by clicking its pill directly
+  const pillBtn = { getAttribute: (k) => (k === 'data-tier-val' ? '偶考词汇 (1次)' : '') };
+  elements.get('vocabYearMultiPills').onclick({ target: { closest: () => pillBtn } });
 
   // Home counts must drop w1 & r1: Learn = 4 (w20,w10,w5,w2), Review = 2 (r20,r10)
   assert.strictEqual(elements.get('vocabHomeCountLearn').textContent, '4', 'Excluding 1-time tier must leave 4 Learn words');

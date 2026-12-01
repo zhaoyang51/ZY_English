@@ -827,7 +827,6 @@
                     <div class="vocab-tier-quick-actions" id="vocabYearQuickActions" style="display:none">
                       <span class="vocab-tier-hint">支持多选</span>
                       <button type="button" class="vocab-tier-quick-btn" data-tier-quick="all">全选</button>
-                      <button type="button" class="vocab-tier-quick-btn" data-tier-quick="no1" title="排除仅考1次的偶考词">排除1次(≥2次)</button>
                     </div>
                   </div>
                   <div class="vocab-year-multi-pills" id="vocabYearMultiPills" style="display:none"></div>
@@ -1469,15 +1468,43 @@
           if (!btn) return;
           const action = btn.getAttribute('data-tier-quick');
           const tierOpts = this.getPrimaryTierOptions(appState.filters.source) || [];
-          const allVals = tierOpts.map(o => o.value);
           if (action === 'all') {
             appState.filters.year = 'all';
             this.showToast('已选：全部考频分组');
-          } else if (action === 'no1') {
-            const filtered = allVals.filter(v => !v.includes('1次'));
-            appState.filters.year = filtered.length > 0 && filtered.length < allVals.length ? filtered : 'all';
-            this.showToast('已排除仅考 1 次词汇（保留考频 ≥ 2 次）');
           }
+          this.saveSettings();
+          this.syncYearSelectControl(tierOpts);
+          this.renderYearMultiPills();
+          this.updateTextDropdown();
+          appState.filters.text = els.textSelect ? els.textSelect.value : 'all';
+          this.applyFiltersAndRender();
+        };
+      }
+
+      if (els.yearMultiPills) {
+        els.yearMultiPills.onclick = (e) => {
+          const btn = e.target && e.target.closest ? e.target.closest('.vocab-tier-pill') : null;
+          if (!btn) return;
+          const val = btn.getAttribute('data-tier-val');
+          if (!val) return;
+          const tierOpts = this.getPrimaryTierOptions(appState.filters.source) || [];
+          const allValues = tierOpts.map(o => o.value);
+          const currentSelected = appState.filters.year === 'all'
+            ? [...allValues]
+            : (Array.isArray(appState.filters.year) ? [...appState.filters.year] : [appState.filters.year]);
+
+          const idx = currentSelected.indexOf(val);
+          if (idx >= 0) {
+            if (currentSelected.length <= 1) {
+              this.showToast('⚠️ 至少保留 1 个考频分组（点「全选」可恢复全部）');
+              return;
+            }
+            currentSelected.splice(idx, 1);
+          } else {
+            currentSelected.push(val);
+          }
+
+          appState.filters.year = normalizePrimaryFilter(currentSelected, allValues);
           this.saveSettings();
           this.syncYearSelectControl(tierOpts);
           this.renderYearMultiPills();
@@ -1878,10 +1905,6 @@
       if (els.yearSelect) els.yearSelect.style.display = 'none';
       if (els.yearQuickActions) {
         els.yearQuickActions.style.display = 'inline-flex';
-        const no1Btn = els.yearQuickActions.querySelector ? els.yearQuickActions.querySelector('[data-tier-quick="no1"]') : null;
-        if (no1Btn) {
-          no1Btn.style.display = (source === 'nanxiao_sushua' || source === 'yuque_daxue') ? '' : 'none';
-        }
       }
 
       const allValues = tierOpts.map(o => o.value);
@@ -1898,37 +1921,6 @@
           </button>
         `;
       }).join('');
-
-      if (typeof els.yearMultiPills.querySelectorAll === 'function') {
-        els.yearMultiPills.querySelectorAll('.vocab-tier-pill').forEach(btn => {
-          btn.onclick = () => {
-            const val = btn.getAttribute('data-tier-val');
-            if (!val) return;
-            const currentSelected = appState.filters.year === 'all'
-              ? [...allValues]
-              : (Array.isArray(appState.filters.year) ? [...appState.filters.year] : [appState.filters.year]);
-
-            const idx = currentSelected.indexOf(val);
-            if (idx >= 0) {
-              if (currentSelected.length <= 1) {
-                this.showToast('⚠️ 至少保留 1 个考频分组（点「全选」可恢复全部）');
-                return;
-              }
-              currentSelected.splice(idx, 1);
-            } else {
-              currentSelected.push(val);
-            }
-
-            appState.filters.year = normalizePrimaryFilter(currentSelected, allValues);
-            this.saveSettings();
-            this.syncYearSelectControl(tierOpts);
-            this.renderYearMultiPills();
-            this.updateTextDropdown();
-            appState.filters.text = els.textSelect ? els.textSelect.value : 'all';
-            this.applyFiltersAndRender();
-          };
-        });
-      }
     },
 
     populateDropdowns() {
