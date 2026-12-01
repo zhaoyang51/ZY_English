@@ -2319,17 +2319,6 @@ body.theme-dark .vocab-action-pill-btn {
   border-color: rgba(239, 68, 68, 0.35);
 }
 
-.vocab-audio-microtip {
-  font-size: 11.5px;
-  color: #b45309;
-  opacity: 0.9;
-  line-height: 1.4;
-}
-
-body.theme-dark .vocab-audio-microtip {
-  color: #fbbf24;
-}
-
 /* Sync & Backup Card */
 .vocab-sync-bar {
   padding: 12px 14px;

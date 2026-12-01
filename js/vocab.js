@@ -912,10 +912,6 @@
                 </div>
                 <button type="button" id="vocabBtnResetFilter" class="vocab-action-pill-btn vocab-action-danger-btn">🔄 重置当前词库</button>
               </div>
-
-              <div class="vocab-audio-microtip">
-                💡 手机无声音请检查侧边静音开关（iPhone 静音键）并调大媒体音量
-              </div>
             </div>
 
             <!-- Section 3: Cloud Sync & Backup -->
