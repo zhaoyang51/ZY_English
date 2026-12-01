@@ -379,6 +379,7 @@
     getDailyLog() {
       const today = this.getTodayKey();
       let log = { date: today, newLearned: [], reviewed: [], history: {} };
+      let hasStoredTodayLog = false;
       try {
         const raw = localStorage.getItem(DAILY_LOG_KEY);
         if (raw) {
@@ -386,6 +387,7 @@
           if (parsed && typeof parsed === 'object') {
             const hist = parsed.history && typeof parsed.history === 'object' ? parsed.history : {};
             if (parsed.date === today) {
+              hasStoredTodayLog = true;
               log = {
                 date: today,
                 newLearned: Array.isArray(parsed.newLearned) ? parsed.newLearned : [],
@@ -417,23 +419,36 @@
       const newSet = new Set(log.newLearned);
       const reviewSet = new Set(log.reviewed);
 
+      // Heal legacy overlap: words newly learned today must not also be counted as reviewed today
+      let cleanedOverlap = false;
+      newSet.forEach(w => {
+        if (reviewSet.has(w)) {
+          reviewSet.delete(w);
+          cleanedOverlap = true;
+        }
+      });
+
       if (appState && appState.progress) {
         Object.keys(appState.progress).forEach(w => {
           const rec = appState.progress[w];
           if (!rec) return;
+          if (newSet.has(w) || reviewSet.has(w)) return;
           if (rec.firstStudied && rec.firstStudied >= todayStartTs) {
             newSet.add(w);
-          }
-          if (rec.lastReviewed && rec.lastReviewed >= todayStartTs) {
-            if (!rec.firstStudied || rec.firstStudied < todayStartTs || (rec.reviewCount && rec.reviewCount > 1)) {
-              reviewSet.add(w);
-            }
+          } else if (rec.lastReviewed && rec.lastReviewed >= todayStartTs && !isWordNewState(rec)) {
+            reviewSet.add(w);
           }
         });
       }
 
       log.newLearned = Array.from(newSet);
       log.reviewed = Array.from(reviewSet);
+
+      if (cleanedOverlap && hasStoredTodayLog) {
+        try {
+          localStorage.setItem(DAILY_LOG_KEY, JSON.stringify(log));
+        } catch (e) {}
+      }
       return log;
     },
 
@@ -445,7 +460,7 @@
     },
 
     recordDailyActivity(word, type) {
-      if (!word) return;
+      if (!word) return false;
       const log = this.getDailyLog();
       let changed = false;
       if (type === 'new') {
@@ -453,8 +468,12 @@
           log.newLearned.push(word);
           changed = true;
         }
+        if (log.reviewed.includes(word)) {
+          log.reviewed = log.reviewed.filter(w => w !== word);
+          changed = true;
+        }
       } else if (type === 'review') {
-        if (!log.reviewed.includes(word)) {
+        if (!log.newLearned.includes(word) && !log.reviewed.includes(word)) {
           log.reviewed.push(word);
           changed = true;
         }
@@ -463,6 +482,7 @@
         this.saveDailyLog(log);
       }
       this.updateTodayStatsUI();
+      return changed;
     },
 
     undoDailyActivity(word, wasNew) {
@@ -1340,7 +1360,9 @@
 
       if (els.stateSelect) {
         els.stateSelect.onchange = () => {
-          appState.filters.state = els.stateSelect.value;
+          const targetState = els.stateSelect.value;
+          appState.filters.state = targetState;
+          appState.studyMode = targetState === 'new' ? 'new' : (targetState === 'due' ? 'review' : 'all');
           this.applyFiltersAndRender();
         };
       }
@@ -1351,9 +1373,13 @@
             const targetState = chip.getAttribute && chip.getAttribute('data-filter');
             if (!targetState) return;
             appState.filters.state = targetState;
+            appState.studyMode = targetState === 'new' ? 'new' : (targetState === 'due' ? 'review' : 'all');
             if (els.stateSelect) els.stateSelect.value = targetState;
             this.applyFiltersAndRender();
             this.toggleSettingsSheet(false);
+            if (appState.currentView !== 'study' && appState.currentList.length > 0) {
+              this.showStudyView();
+            }
           };
         });
       }
@@ -2758,11 +2784,14 @@
       const now = Date.now();
 
       let previousRecord = appState.progress[word] ? JSON.parse(JSON.stringify(appState.progress[word])) : null;
-      appState.historyStack.push({
+      const histEntry = {
         word,
         previousRecord,
-        index: appState.currentIndex
-      });
+        index: appState.currentIndex,
+        activityType: null,
+        addedDailyActivity: false
+      };
+      appState.historyStack.push(histEntry);
 
       let record = previousRecord ? JSON.parse(JSON.stringify(previousRecord)) : {
         status: 'new',
@@ -2778,12 +2807,12 @@
       record.lastReviewed = now;
 
       if (grade === 'forgot') {
-        record.level = Math.min(EBB_INTERVALS.length - 1, Math.max(0, baseLevel - 2));
+        record.level = Math.min(EBB_INTERVALS.length - 1, Math.max(0, baseLevel - 1));
         const intervalMs = (baseLevel === 0) ? LEARNING_NEW_RETRY_MS : EBB_INTERVALS[record.level];
         record.nextReviewTime = now + intervalMs;
         record.status = record.level === 0 ? 'new' : 'learning';
       } else if (grade === 'hard') {
-        record.level = Math.min(EBB_INTERVALS.length - 1, Math.max(0, baseLevel - 1));
+        record.level = Math.min(EBB_INTERVALS.length - 1, Math.max(0, baseLevel));
         record.nextReviewTime = now + EBB_INTERVALS[record.level];
         record.status = record.level === 0 ? 'new' : 'learning';
       } else if (grade === 'good') {
@@ -2811,7 +2840,8 @@
       } else {
         isNewActivity = isWordNewState(previousRecord);
       }
-      this.recordDailyActivity(word, isNewActivity ? 'new' : 'review');
+      histEntry.activityType = isNewActivity ? 'new' : 'review';
+      histEntry.addedDailyActivity = this.recordDailyActivity(word, histEntry.activityType);
 
       // If unrevealed, reveal the detailed answer; if already revealed, advance
       if (!appState.isFlipped) {
@@ -2841,21 +2871,23 @@
       };
 
       let baseLevel = Number(record.level) || 0;
+      let newHistEntry = null;
       if (flippedAfterGrade) {
         baseLevel = lastHist.previousRecord ? (Number(lastHist.previousRecord.level) || 0) : 0;
       } else {
         // User flipped manually (Space/click) without pre-grading: record history & daily activity cleanly
-        appState.historyStack.push({
+        newHistEntry = {
           word,
           previousRecord: rawExisting,
-          index: appState.currentIndex
-        });
+          index: appState.currentIndex,
+          activityType: null,
+          addedDailyActivity: false
+        };
+        appState.historyStack.push(newHistEntry);
         record.reviewCount = (record.reviewCount || 0) + 1;
-        const isNewAct = appState.studyMode === 'new' || (appState.studyMode !== 'review' && isWordNewState(rawExisting));
-        this.recordDailyActivity(word, isNewAct ? 'new' : 'review');
       }
 
-      record.level = Math.min(EBB_INTERVALS.length - 1, Math.max(0, baseLevel - 2));
+      record.level = Math.min(EBB_INTERVALS.length - 1, Math.max(0, baseLevel - 1));
       const intervalMs = (baseLevel === 0) ? LEARNING_NEW_RETRY_MS : EBB_INTERVALS[record.level];
       record.lastReviewed = now;
       record.nextReviewTime = now + intervalMs;
@@ -2871,6 +2903,13 @@
 
       appState.progress[word] = record;
       this.saveProgress();
+
+      if (newHistEntry) {
+        const isNewAct = appState.studyMode === 'new' || (appState.studyMode !== 'review' && isWordNewState(rawExisting));
+        newHistEntry.activityType = isNewAct ? 'new' : 'review';
+        newHistEntry.addedDailyActivity = this.recordDailyActivity(word, newHistEntry.activityType);
+      }
+
       this.goToNextCard();
     },
 
@@ -2879,12 +2918,23 @@
       const cur = appState.currentList[appState.currentIndex];
       const word = cur.word || cur.root;
       const now = Date.now();
-      let previousRecord = appState.progress[word] ? JSON.parse(JSON.stringify(appState.progress[word])) : null;
-      appState.historyStack.push({
-        word,
-        previousRecord,
-        index: appState.currentIndex
-      });
+      const lastHist = appState.historyStack.length > 0 ? appState.historyStack[appState.historyStack.length - 1] : null;
+      const flippedAfterGrade = Boolean(appState.isFlipped && lastHist && lastHist.word === word);
+      let previousRecord = flippedAfterGrade
+        ? lastHist.previousRecord
+        : (appState.progress[word] ? JSON.parse(JSON.stringify(appState.progress[word])) : null);
+
+      let histEntry = lastHist;
+      if (!flippedAfterGrade) {
+        histEntry = {
+          word,
+          previousRecord,
+          index: appState.currentIndex,
+          activityType: null,
+          addedDailyActivity: false
+        };
+        appState.historyStack.push(histEntry);
+      }
       if (appState.sessionRetryMap) {
         appState.sessionRetryMap.delete(word);
       }
@@ -2903,15 +2953,18 @@
       appState.progress[word] = record;
       this.saveProgress();
 
-      let isNewActivity = false;
-      if (appState.studyMode === 'new') {
-        isNewActivity = true;
-      } else if (appState.studyMode === 'review') {
-        isNewActivity = false;
-      } else {
-        isNewActivity = isWordNewState(previousRecord);
+      if (!flippedAfterGrade) {
+        let isNewActivity = false;
+        if (appState.studyMode === 'new') {
+          isNewActivity = true;
+        } else if (appState.studyMode === 'review') {
+          isNewActivity = false;
+        } else {
+          isNewActivity = isWordNewState(previousRecord);
+        }
+        histEntry.activityType = isNewActivity ? 'new' : 'review';
+        histEntry.addedDailyActivity = this.recordDailyActivity(word, histEntry.activityType);
       }
-      this.recordDailyActivity(word, isNewActivity ? 'new' : 'review');
 
       this.goToNextCard();
     },
@@ -2922,7 +2975,7 @@
         return;
       }
       const last = appState.historyStack.pop();
-      const wasNew = isWordNewState(last.previousRecord);
+      const wasNew = last.activityType ? (last.activityType === 'new') : isWordNewState(last.previousRecord);
       if (last.previousRecord) {
         appState.progress[last.word] = last.previousRecord;
       } else {
@@ -2931,7 +2984,11 @@
       if (appState.sessionRetryMap) {
         appState.sessionRetryMap.delete(last.word);
       }
-      this.undoDailyActivity(last.word, wasNew);
+      if (last.addedDailyActivity !== false) {
+        this.undoDailyActivity(last.word, wasNew);
+      } else {
+        this.updateTodayStatsUI();
+      }
       appState.currentIndex = Math.max(0, Math.min(last.index, Math.max(0, appState.currentList.length - 1)));
       appState.isFlipped = false;
       appState.lastGrade = null;
@@ -3960,7 +4017,12 @@
         // 2. Daily Log
         if (parsed.dailyLog && typeof parsed.dailyLog === 'object') {
           if (mode === 'replace') {
-            localStorage.setItem(DAILY_LOG_KEY, JSON.stringify(parsed.dailyLog));
+            const repLog = Object.assign({}, parsed.dailyLog);
+            if (Array.isArray(repLog.newLearned) && Array.isArray(repLog.reviewed)) {
+              const repNewSet = new Set(repLog.newLearned);
+              repLog.reviewed = repLog.reviewed.filter(w => !repNewSet.has(w));
+            }
+            localStorage.setItem(DAILY_LOG_KEY, JSON.stringify(repLog));
           } else {
             const locLog = readJson(DAILY_LOG_KEY, { date: this.getTodayKey(), newLearned: [], reviewed: [], history: {} });
             const impLog = parsed.dailyLog;
@@ -3982,7 +4044,8 @@
             const impNew = impLog.date === today && Array.isArray(impLog.newLearned) ? impLog.newLearned : [];
             const impRev = impLog.date === today && Array.isArray(impLog.reviewed) ? impLog.reviewed : [];
             finalLog.newLearned = Array.from(new Set([...locNew, ...impNew]));
-            finalLog.reviewed = Array.from(new Set([...locRev, ...impRev]));
+            const mergedNewSet = new Set(finalLog.newLearned);
+            finalLog.reviewed = Array.from(new Set([...locRev, ...impRev])).filter(w => !mergedNewSet.has(w));
             if (impLog.date && impLog.date !== today) {
               const prevH = finalLog.history[impLog.date] || {};
               finalLog.history[impLog.date] = {

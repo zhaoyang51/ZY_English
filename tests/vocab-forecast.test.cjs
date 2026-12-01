@@ -225,7 +225,7 @@ test('8-Day Review Forecast: Computes exact daily buckets for next 8 days (exclu
   assert.strictEqual(elements.get('vocabForecastModal').style.display, 'flex');
 });
 
-test('Review downgrade rules: forgot/wrong drop 2 levels (using pre-flip base on markWrong) and hard drops 1 level', () => {
+test('Review downgrade rules: forgot/wrong drop 1 level (using pre-flip base on markWrong) and hard keeps current level', () => {
   const { storageMap } = setupForecastEnv();
   const pastDue = Date.now() - 60000;
   storageMap.set('KAOYAN_VOCAB_PROGRESS_V2', JSON.stringify({
@@ -240,43 +240,43 @@ test('Review downgrade rules: forgot/wrong drop 2 levels (using pre-flip base on
 
   const DAY = 24 * 60 * 60 * 1000;
 
-  // 1) alpha at level 6 -> 'forgot' drops 2 levels to level 4 (4 days)
+  // 1) alpha at level 6 -> 'forgot' drops 1 level to level 5 (5 days)
   const t1 = Date.now();
   window.VocabModule.gradeWord('forgot'); // flips card
   let prog = JSON.parse(storageMap.get('KAOYAN_VOCAB_PROGRESS_V2'));
-  assert.strictEqual(prog.alpha.level, 4, 'forgot from level 6 should drop 2 levels to 4');
+  assert.strictEqual(prog.alpha.level, 5, 'forgot from level 6 should drop 1 level to 5');
   assert.strictEqual(prog.alpha.status, 'learning');
-  assert.ok(prog.alpha.nextReviewTime - t1 >= 3.99 * DAY && prog.alpha.nextReviewTime - t1 <= 4.01 * DAY);
+  assert.ok(prog.alpha.nextReviewTime - t1 >= 4.99 * DAY && prog.alpha.nextReviewTime - t1 <= 5.01 * DAY);
   window.VocabModule.goToNextCard(); // advance to bravo
 
-  // 2) bravo at level 6 -> 'hard' drops 1 level to level 5 (5 days)
+  // 2) bravo at level 6 -> 'hard' stays at level 6 (6 days)
   const t2 = Date.now();
   window.VocabModule.gradeWord('hard');
   prog = JSON.parse(storageMap.get('KAOYAN_VOCAB_PROGRESS_V2'));
-  assert.strictEqual(prog.bravo.level, 5, 'hard from level 6 should drop 1 level to 5');
+  assert.strictEqual(prog.bravo.level, 6, 'hard from level 6 should keep level 6');
   assert.strictEqual(prog.bravo.status, 'learning');
-  assert.ok(prog.bravo.nextReviewTime - t2 >= 4.99 * DAY && prog.bravo.nextReviewTime - t2 <= 5.01 * DAY);
+  assert.ok(prog.bravo.nextReviewTime - t2 >= 5.99 * DAY && prog.bravo.nextReviewTime - t2 <= 6.01 * DAY);
   window.VocabModule.goToNextCard(); // advance to charlie
 
   // 3) charlie at level 1 -> 'forgot' drops to level 0 (12h) and becomes status 'new' (新学中)
   const t3 = Date.now();
   window.VocabModule.gradeWord('forgot');
   prog = JSON.parse(storageMap.get('KAOYAN_VOCAB_PROGRESS_V2'));
-  assert.strictEqual(prog.charlie.level, 0, 'forgot from level 1 should clamp at 0');
+  assert.strictEqual(prog.charlie.level, 0, 'forgot from level 1 should drop to 0');
   assert.strictEqual(prog.charlie.status, 'new', 'Level 0 word under Plan B must have status new');
   assert.ok(prog.charlie.nextReviewTime - t3 >= 11.9 * 3600 * 1000 && prog.charlie.nextReviewTime - t3 <= 12.1 * 3600 * 1000);
   window.VocabModule.goToNextCard(); // advance to delta
 
   // 4) delta at level 6 -> user clicks 'good' (flips card, temporarily bumps to 7) then clicks '记错了' (handleMarkWrong)
-  // Must drop 2 levels from pre-flip level 6 -> level 4 (4 days), NOT 7 - 2 = 5 and NOT reset to 0
+  // Must drop 1 level from pre-flip level 6 -> level 5 (5 days), NOT 7 - 1 = 6 and NOT reset to 0
   const t4 = Date.now();
   window.VocabModule.gradeWord('good');
   prog = JSON.parse(storageMap.get('KAOYAN_VOCAB_PROGRESS_V2'));
   assert.strictEqual(prog.delta.level, 7, 'pre-check: good temporarily bumps level 6 to 7 on flip');
   window.VocabModule.handleMarkWrong();
   prog = JSON.parse(storageMap.get('KAOYAN_VOCAB_PROGRESS_V2'));
-  assert.strictEqual(prog.delta.level, 4, 'handleMarkWrong after flip must drop 2 levels from pre-flip level 6 -> 4');
-  assert.ok(prog.delta.nextReviewTime - t4 >= 3.99 * DAY && prog.delta.nextReviewTime - t4 <= 4.01 * DAY);
+  assert.strictEqual(prog.delta.level, 5, 'handleMarkWrong after flip must drop 1 level from pre-flip level 6 -> 5');
+  assert.ok(prog.delta.nextReviewTime - t4 >= 4.99 * DAY && prog.delta.nextReviewTime - t4 <= 5.01 * DAY);
 });
 
 test('Vocab Audit Fixes: Home vs Drawer stats consistency, Home reset scope, undo across modes & markMastered undo', () => {
@@ -434,4 +434,80 @@ test('Frequency Sort: Strictly orders Learn (even with overdue Level 0 words) an
     lastPosition: { source: 'nanxiao_sushua', sort: 'default' }
   }, { mode: 'merge' });
   assert.strictEqual(elements.get('vocabSortSelect').value, 'frequency', 'Cloud sync merge must not clobber active frequency sort');
+});
+
+test('Daily Stats Accuracy: New words (including 5m retry and yesterday Lv.0) NEVER increment Today Reviewed; auto-heals overlap & syncs stateSelect studyMode', () => {
+  const { storageMap, elements } = setupForecastEnv();
+  const yesterday = Date.now() - 36 * 3600 * 1000;
+  const pastDue = Date.now() - 60000;
+  const todayKey = (() => {
+    const d = new Date();
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  })();
+
+  // Seed:
+  // - bravo: yesterday's Lv.0 word (firstStudied yesterday, still in Learn)
+  // - charlie: yesterday's Lv.2 due word (in Review)
+  // - alpha: brand new word (untouched)
+  // - polluted daily log where 'delta' is erroneously in both newLearned & reviewed
+  storageMap.set('KAOYAN_VOCAB_PROGRESS_V2', JSON.stringify({
+    bravo: { status: 'new', level: 0, firstStudied: yesterday, lastReviewed: yesterday, nextReviewTime: pastDue, reviewCount: 1 },
+    charlie: { status: 'learning', level: 2, firstStudied: yesterday, lastReviewed: yesterday, nextReviewTime: pastDue, reviewCount: 2 }
+  }));
+  storageMap.set('KAOYAN_VOCAB_DAILY_LOG_V1', JSON.stringify({
+    date: todayKey,
+    newLearned: ['delta'],
+    reviewed: ['delta'],
+    history: {}
+  }));
+
+  window.VocabModule.init('vocabSection');
+
+  // 1) Auto-heal polluted overlap immediately on load
+  let log = window.VocabModule.getDailyLog();
+  assert.deepStrictEqual(log.newLearned, ['delta']);
+  assert.deepStrictEqual(log.reviewed, [], 'Overlap word delta must be healed out of reviewed');
+
+  // 2) Learn yesterday's Lv.0 word 'bravo' -> ONLY increments newLearned, NOT reviewed
+  window.VocabModule.showStudyView('new');
+  assert.strictEqual(elements.get('vocabMomoWord').textContent, 'bravo');
+  window.VocabModule.gradeWord('good');
+  log = window.VocabModule.getDailyLog();
+  assert.ok(log.newLearned.includes('bravo'));
+  assert.strictEqual(log.reviewed.length, 0, 'Studying yesterday Lv.0 word in Learn must NOT increment Today Reviewed');
+
+  // 3) Learn brand-new 'alpha': forgot once (reviewCount=1), then pass again (reviewCount=2) -> STILL only newLearned, NOT reviewed
+  window.VocabModule.goToNextCard();
+  assert.strictEqual(elements.get('vocabMomoWord').textContent, 'alpha');
+  window.VocabModule.gradeWord('forgot'); // flips card, reviewCount=1
+  // Simulate 5-min retry passing in Learn
+  const prog = JSON.parse(storageMap.get('KAOYAN_VOCAB_PROGRESS_V2'));
+  prog.alpha.nextReviewTime = Date.now() - 1000;
+  storageMap.set('KAOYAN_VOCAB_PROGRESS_V2', JSON.stringify(prog));
+  window.VocabModule.loadProgress();
+  window.VocabModule.showStudyView('new');
+  assert.strictEqual(elements.get('vocabMomoWord').textContent, 'alpha');
+  window.VocabModule.gradeWord('good'); // reviewCount=2
+  log = window.VocabModule.getDailyLog();
+  assert.ok(log.newLearned.includes('alpha'));
+  assert.strictEqual(log.reviewed.includes('alpha'), false, '5-min retry pass in Learn (reviewCount=2) must NOT increment Today Reviewed');
+
+  // 4) Switching from Learn to 'due' via stateSelect dropdown must sync studyMode to 'review'
+  elements.get('vocabStateSelect').value = 'due';
+  elements.get('vocabStateSelect').onchange();
+  assert.strictEqual(elements.get('vocabMomoWord').textContent, 'charlie');
+  window.VocabModule.gradeWord('good');
+  log = window.VocabModule.getDailyLog();
+  assert.strictEqual(log.newLearned.includes('charlie'), false, 'Review word graded after switching stateSelect to due must NOT enter newLearned');
+  assert.ok(log.reviewed.includes('charlie'), 'Review word graded after switching stateSelect to due must enter reviewed');
+
+  // 5) Cloud sync merge with polluted cloud dailyLog must keep newLearned and reviewed disjoint
+  window.VocabModule.importStudyProgress({
+    type: 'kaoyan_vocab_progress',
+    progress: {},
+    dailyLog: { date: todayKey, newLearned: ['alpha'], reviewed: ['alpha', 'charlie'], history: {} }
+  }, { mode: 'merge' });
+  log = window.VocabModule.getDailyLog();
+  assert.strictEqual(log.reviewed.includes('alpha'), false, 'Cloud merge must not re-pollute reviewed with today newLearned words');
+  assert.ok(log.reviewed.includes('charlie'));
 });
