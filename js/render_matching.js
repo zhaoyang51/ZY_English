@@ -341,7 +341,7 @@
 
           if (pSents.length > 0) {
             paraSentsHtml = pSents.map(s => `
-              <span class="exam-sent partb-sent" id="sent-${s.sid}" data-sid="${s.sid}" data-pid="${s.pid}" title="点击查看长难句拆解、参考译文与考点">${this.tokenizeWords(s.text)}</span>
+              <span class="partb-sent" id="sent-${s.sid}" data-sid="${s.sid}" data-pid="${s.pid}">${this.tokenizeWords(s.text)}</span>
             `).join(' ');
           } else {
             paraSentsHtml = this.tokenizeWords(pText);
@@ -538,21 +538,6 @@
           } else {
             examPaper.style.lineHeight = `${lhVal}`;
             examPaper.querySelectorAll('[data-lh]').forEach(b => b.classList.toggle('active', b === btn));
-          }
-        });
-      });
-
-      // Clicking sentence opens Syntax Modal
-      examPaper.querySelectorAll('.partb-sent').forEach(sentEl => {
-        sentEl.addEventListener('click', (e) => {
-          if (e.target.closest('.exam-word-token')) return;
-          e.stopPropagation();
-          const sid = Number(sentEl.getAttribute('data-sid'));
-          const sentObj = (data.sentences || []).find(s => s.sid === sid);
-          if (sentObj && window.showSyntaxModal) {
-            document.querySelectorAll('.exam-sent, .trans-sent').forEach(el => el.classList.remove('active-sent', 'highlight-focus'));
-            sentEl.classList.add('active-sent');
-            window.showSyntaxModal(sentObj, data.sentences);
           }
         });
       });

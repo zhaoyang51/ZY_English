@@ -84,6 +84,8 @@ test('Part B renders authentic split exam paper layout across all years (2010-20
     assert.ok(wsHtml.includes('partb-clean-panel'), `Year ${yr} right panel must use .partb-clean-panel`);
     assert.ok(wsHtml.includes('partb-clean-opt'), `Year ${yr} right panel must render clean radio options (.partb-clean-opt)`);
     assert.ok(wsHtml.includes('partb-clean-submit-btn'), `Year ${yr} right panel must render primary submit button`);
+    assert.ok(!paperHtml.includes('点击查看长难句'), `Year ${yr} Part B must not attach syntax modal tooltip`);
+    assert.ok(!paperHtml.includes('class="exam-sent partb-sent"'), `Year ${yr} Part B sentences must not trigger syntax breakdown modal`);
 
     if (pb.subtype === 'heading_matching') {
       assert.ok(paperHtml.includes('41. <span class="partb-blank-underline"'), `Year ${yr} heading matching must show authentic "41. _____" blank line`);

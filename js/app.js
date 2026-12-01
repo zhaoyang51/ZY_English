@@ -2919,7 +2919,7 @@
       }
 
       const sentSpan = e.target.closest('.exam-sent');
-      if (sentSpan && AppState.textData && Array.isArray(AppState.textData.sentences)) {
+      if (sentSpan && AppState.textId !== 'part_b' && AppState.textData && Array.isArray(AppState.textData.sentences)) {
         e.stopPropagation();
         const rawSid = sentSpan.getAttribute('data-sid');
         const sid = Number(rawSid);

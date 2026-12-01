@@ -3364,3 +3364,12 @@ body.theme-dark .partb-clean-mini-btn {
   border-color: rgba(255, 255, 255, 0.15);
   color: #cbd5e1;
 }
+
+.partb-sent {
+  cursor: text !important;
+  text-decoration: none !important;
+}
+.partb-sent:hover {
+  background: transparent !important;
+  text-decoration: none !important;
+}
