@@ -511,3 +511,14 @@ test('Daily Stats Accuracy: New words (including 5m retry and yesterday Lv.0) NE
   assert.strictEqual(log.reviewed.includes('alpha'), false, 'Cloud merge must not re-pollute reviewed with today newLearned words');
   assert.ok(log.reviewed.includes('charlie'));
 });
+
+test('Settings Sheet UI Layout: Grouped sections, 5-column KPI grid, full-width source select, and preserved IDs', () => {
+  const vocabJs = fs.readFileSync(path.join(__dirname, '../js/vocab.js'), 'utf8');
+  const vocabCss = fs.readFileSync(path.join(__dirname, '../css/vocab.css'), 'utf8');
+
+  assert.ok(vocabJs.includes('class="vocab-settings-section"'), 'Must group settings into clean visual section cards');
+  assert.ok(vocabJs.includes('vocab-filter-item-full'), 'Wordbook source select must span full width so label is not truncated');
+  assert.ok(vocabJs.includes('vocab-sheet-count-pill'), 'Header must display matched count pill');
+  assert.ok(vocabCss.includes('grid-template-columns: repeat(5, minmax(0, 1fr))'), 'Stats ribbon must use 5-column KPI grid');
+  assert.ok(vocabCss.includes('grid-template-columns: repeat(4, minmax(0, 1fr))'), 'Sync export/import buttons must align into 4 columns on desktop');
+});

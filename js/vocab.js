@@ -717,8 +717,11 @@
         <div class="vocab-momo-sheet-overlay" id="vocabFilterModal">
           <div class="vocab-momo-sheet-card">
             <div class="momo-sheet-header">
-              <div class="momo-sheet-title">⚙️ 词库与背诵设置</div>
-              <button class="momo-sheet-close-btn" id="vocabFilterModalClose">✕</button>
+              <div class="momo-sheet-title">
+                <span>⚙️ 词库与背诵设置</span>
+                <span class="vocab-sheet-count-pill">已匹配 <strong id="vocabCurrentListCount">0</strong> 词</span>
+              </div>
+              <button class="momo-sheet-close-btn" id="vocabFilterModalClose" aria-label="关闭设置">✕</button>
             </div>
 
             <div class="vocab-search-wrap">
@@ -726,103 +729,131 @@
               <input type="text" id="vocabSearchInput" class="vocab-search-input" placeholder="搜索考研重点词汇或释义...">
             </div>
 
-            <div class="vocab-filter-grid">
-              <div class="vocab-filter-item">
-                <label class="vocab-filter-label">词库来源</label>
-                <select id="vocabSourceSelect" class="vocab-select" style="font-weight:700;color:var(--momo-green)">
-                  <option value="nanxiao_sushua">📑 英语二高频速刷词库 (2,872词)</option>
-                  <option value="all">📚 全真题词库 (3,199词)</option>
-                  <option value="bookmarked">⭐ 我的生词本 (已收藏词汇)</option>
-                </select>
-              </div>
-              <div class="vocab-filter-item">
-                <label class="vocab-filter-label" id="vocabFilterLabel1">定位年份</label>
-                <select id="vocabYearSelect" class="vocab-select">
-                  <option value="all">全量年份 (2010-2026)</option>
-                </select>
-              </div>
-              <div class="vocab-filter-item">
-                <label class="vocab-filter-label" id="vocabFilterLabel2">定位篇章</label>
-                <select id="vocabTextSelect" class="vocab-select">
-                  <option value="all">全量篇章</option>
-                </select>
-              </div>
-              <div class="vocab-filter-item">
-                <label class="vocab-filter-label">复习状态</label>
-                <select id="vocabStateSelect" class="vocab-select">
-                  <option value="all">全量词库</option>
-                  <option value="due">🔥 今日急需复习</option>
-                  <option value="new">🌱 尚未学习</option>
-                  <option value="mastered">🏆 永久掌握</option>
-                </select>
-              </div>
-              <div class="vocab-filter-item">
-                <label class="vocab-filter-label">背诵策略</label>
-                <select id="vocabSortSelect" class="vocab-select">
-                  <option value="default">真题顺序</option>
-                  <option value="frequency">🔥 考频降序 (高频优先)</option>
-                  <option value="urgency">🚨 遗忘紧迫优先</option>
-                  <option value="random">🔀 随机打乱</option>
-                </select>
-              </div>
-              <div class="vocab-filter-item">
-                <label class="vocab-filter-label">评级按钮顺序 (未翻牌)</label>
-                <select id="vocabUnrevealedOrderSelect" class="vocab-select">
-                  <option value="good_hard_forgot">认识 · 模糊 · 忘记 (默认)</option>
-                  <option value="forgot_hard_good">忘记 · 模糊 · 认识</option>
-                </select>
-              </div>
-              <div class="vocab-filter-item">
-                <label class="vocab-filter-label">结算按钮顺序 (翻牌后)</label>
-                <select id="vocabRevealedOrderSelect" class="vocab-select">
-                  <option value="wrong_continue">记错了 · 继续 (默认)</option>
-                  <option value="continue_wrong">继续 · 记错了</option>
-                </select>
-              </div>
-              <div class="vocab-filter-item">
-                <label class="vocab-filter-label">发音偏好</label>
-                <select id="vocabAudioAccentSelect" class="vocab-select">
-                  <option value="us">🇺🇸 纯正美音 (默认)</option>
-                  <option value="uk">🇬🇧 纯正英音</option>
-                </select>
-              </div>
-            </div>
-
-            <!-- Stats Ribbon -->
+            <!-- 5-Column KPI Stats Ribbon -->
             <div class="vocab-stats-ribbon" id="vocabStatsRibbon">
               <div class="vocab-stats-chips-group">
-                <div class="vocab-stat-chip" data-filter="all">📚 范围: <span class="vocab-stat-num" id="vocabStatTotal">0</span></div>
-                <div class="vocab-stat-chip" data-filter="due">🔥 待办: <span class="vocab-stat-num" id="vocabStatDue">0</span></div>
-                <div class="vocab-stat-chip" data-filter="new">🌱 未学: <span class="vocab-stat-num" id="vocabStatNew">0</span></div>
-                <div class="vocab-stat-chip" data-filter="all">📖 记忆: <span class="vocab-stat-num" id="vocabStatLearning">0</span></div>
-                <div class="vocab-stat-chip" data-filter="mastered">🏆 掌握: <span class="vocab-stat-num" id="vocabStatMastered">0</span></div>
+                <div class="vocab-stat-chip" data-filter="all" title="点击显示全部单词">
+                  <span class="vocab-stat-num" id="vocabStatTotal">0</span>
+                  <span class="vocab-stat-label">📚 范围</span>
+                </div>
+                <div class="vocab-stat-chip is-due" data-filter="due" title="点击仅看今日到期复习">
+                  <span class="vocab-stat-num" id="vocabStatDue">0</span>
+                  <span class="vocab-stat-label">🔥 待办</span>
+                </div>
+                <div class="vocab-stat-chip" data-filter="new" title="点击仅看尚未学习/新学中">
+                  <span class="vocab-stat-num" id="vocabStatNew">0</span>
+                  <span class="vocab-stat-label">🌱 未学</span>
+                </div>
+                <div class="vocab-stat-chip" data-filter="all" title="记忆巩固中的单词数">
+                  <span class="vocab-stat-num" id="vocabStatLearning">0</span>
+                  <span class="vocab-stat-label">📖 记忆</span>
+                </div>
+                <div class="vocab-stat-chip is-mastered" data-filter="mastered" title="点击仅看已标记熟词">
+                  <span class="vocab-stat-num" id="vocabStatMastered">0</span>
+                  <span class="vocab-stat-label">🏆 掌握</span>
+                </div>
               </div>
             </div>
 
-            <div style="display:flex;align-items:center;justify-content:space-between;margin-top:14px;flex-wrap:wrap;gap:10px">
-              <button class="vocab-action-pill-btn" id="vocabToggleAudioBtn">
-                <span>🔊</span> 自动发音: <span>关</span>
-              </button>
-              <button type="button" class="vocab-action-pill-btn" id="vocabBtnReviewForecast" style="color:#0f766e">📅 未来8天复习计划</button>
-              <button id="vocabBtnResetFilter" class="vocab-action-pill-btn" style="color:#ef4444">🔄 重置当前词库进度</button>
-            </div>
-            <div class="vocab-sync-bar" style="margin-top:12px;padding:10px 12px;background:rgba(16,185,129,0.06);border:1px solid rgba(16,185,129,0.22);border-radius:12px">
-              <div style="font-size:12px;font-weight:700;color:#047857;margin-bottom:8px;display:flex;align-items:center;justify-content:space-between">
-                <span>☁️ 跨设备数据同步（背诵进度 & 生词本）</span>
+            <!-- Section 1: Dictionary & Filters -->
+            <div class="vocab-settings-section">
+              <div class="vocab-settings-section-title">📚 词库与选词范围</div>
+              <div class="vocab-filter-grid vocab-filter-grid-scope">
+                <div class="vocab-filter-item vocab-filter-item-full">
+                  <label class="vocab-filter-label">词库来源</label>
+                  <select id="vocabSourceSelect" class="vocab-select vocab-select-primary">
+                    <option value="nanxiao_sushua">📑 英语二高频速刷词库 (2,872词)</option>
+                    <option value="all">📚 全真题词库 (3,199词)</option>
+                    <option value="bookmarked">⭐ 我的生词本 (已收藏词汇)</option>
+                  </select>
+                </div>
+                <div class="vocab-filter-item">
+                  <label class="vocab-filter-label" id="vocabFilterLabel1">定位年份</label>
+                  <select id="vocabYearSelect" class="vocab-select">
+                    <option value="all">全量年份 (2010-2026)</option>
+                  </select>
+                </div>
+                <div class="vocab-filter-item">
+                  <label class="vocab-filter-label" id="vocabFilterLabel2">定位篇章</label>
+                  <select id="vocabTextSelect" class="vocab-select">
+                    <option value="all">全量篇章</option>
+                  </select>
+                </div>
+                <div class="vocab-filter-item">
+                  <label class="vocab-filter-label">复习状态</label>
+                  <select id="vocabStateSelect" class="vocab-select">
+                    <option value="all">全量词库</option>
+                    <option value="due">🔥 今日急需复习</option>
+                    <option value="new">🌱 尚未学习</option>
+                    <option value="mastered">🏆 永久掌握</option>
+                  </select>
+                </div>
+                <div class="vocab-filter-item">
+                  <label class="vocab-filter-label">背诵策略</label>
+                  <select id="vocabSortSelect" class="vocab-select">
+                    <option value="default">真题顺序</option>
+                    <option value="frequency">🔥 考频降序 (高频优先)</option>
+                    <option value="urgency">🚨 遗忘紧迫优先</option>
+                    <option value="random">🔀 随机打乱</option>
+                  </select>
+                </div>
               </div>
-              <button type="button" class="vocab-action-pill-btn" id="vocabBtnCloudAccount" style="width:100%;justify-content:center;font-weight:700;background:#047857;color:#fff;margin-bottom:8px;padding:8px 12px">☁️ 登录云账号自动同步（未登录）</button>
-              <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
-                <button type="button" class="vocab-action-pill-btn" id="vocabBtnExportProgress" style="justify-content:center;font-size:12.5px;padding:7px 8px">📤 导出背诵进度</button>
-                <button type="button" class="vocab-action-pill-btn" id="vocabBtnImportProgress" style="justify-content:center;font-size:12.5px;padding:7px 8px">📥 导入背诵进度</button>
-                <button type="button" class="vocab-action-pill-btn" id="vocabBtnExportBook" style="justify-content:center;font-size:12.5px;padding:7px 8px">📒 导出生词本</button>
-                <button type="button" class="vocab-action-pill-btn" id="vocabBtnImportBook" style="justify-content:center;font-size:12.5px;padding:7px 8px">📲 导入生词本</button>
+            </div>
+
+            <!-- Section 2: Interaction & Audio Preferences -->
+            <div class="vocab-settings-section">
+              <div class="vocab-settings-section-title">🎛️ 背诵交互与发音偏好</div>
+              <div class="vocab-filter-grid vocab-filter-grid-prefs">
+                <div class="vocab-filter-item">
+                  <label class="vocab-filter-label">评级顺序 (未翻牌)</label>
+                  <select id="vocabUnrevealedOrderSelect" class="vocab-select">
+                    <option value="good_hard_forgot">认识 · 模糊 · 忘记 (默认)</option>
+                    <option value="forgot_hard_good">忘记 · 模糊 · 认识</option>
+                  </select>
+                </div>
+                <div class="vocab-filter-item">
+                  <label class="vocab-filter-label">结算顺序 (翻牌后)</label>
+                  <select id="vocabRevealedOrderSelect" class="vocab-select">
+                    <option value="wrong_continue">记错了 · 继续 (默认)</option>
+                    <option value="continue_wrong">继续 · 记错了</option>
+                  </select>
+                </div>
+                <div class="vocab-filter-item">
+                  <label class="vocab-filter-label">发音偏好</label>
+                  <select id="vocabAudioAccentSelect" class="vocab-select">
+                    <option value="us">🇺🇸 纯正美音 (默认)</option>
+                    <option value="uk">🇬🇧 纯正英音</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="vocab-settings-actions-row">
+                <div class="vocab-settings-actions-left">
+                  <button type="button" class="vocab-action-pill-btn" id="vocabToggleAudioBtn">
+                    <span>🔊</span> 自动发音: <span>关</span>
+                  </button>
+                  <button type="button" class="vocab-action-pill-btn vocab-action-forecast-btn" id="vocabBtnReviewForecast">📅 未来8天复习计划</button>
+                </div>
+                <button type="button" id="vocabBtnResetFilter" class="vocab-action-pill-btn vocab-action-danger-btn">🔄 重置当前词库</button>
+              </div>
+
+              <div class="vocab-audio-microtip">
+                💡 手机无声音请检查侧边静音开关（iPhone 静音键）并调大媒体音量
               </div>
             </div>
-            <div style="margin-top:12px;padding:8px 12px;background:rgba(217,119,6,0.08);border:1px solid rgba(217,119,6,0.2);border-radius:8px;font-size:12px;color:#b45309;line-height:1.5">
-              💡 手机发音提示：若无声音，请检查手机是否开启侧边静音开关（iPhone静音键），并将媒体音量调大。
-            </div>
-            <div style="margin-top:10px;font-size:12px;color:var(--momo-text-muted);text-align:center">
-              当前检索到 <strong id="vocabCurrentListCount">0</strong> 个词汇
+
+            <!-- Section 3: Cloud Sync & Backup -->
+            <div class="vocab-sync-bar">
+              <div class="vocab-sync-bar-header">
+                <span>☁️ 跨设备同步与备份（进度 & 生词本）</span>
+              </div>
+              <button type="button" class="vocab-action-pill-btn vocab-cloud-account-btn" id="vocabBtnCloudAccount">☁️ 登录云账号自动同步（未登录）</button>
+              <div class="vocab-sync-io-grid">
+                <button type="button" class="vocab-action-pill-btn vocab-sync-io-btn" id="vocabBtnExportProgress">📤 导出背诵进度</button>
+                <button type="button" class="vocab-action-pill-btn vocab-sync-io-btn" id="vocabBtnImportProgress">📥 导入背诵进度</button>
+                <button type="button" class="vocab-action-pill-btn vocab-sync-io-btn" id="vocabBtnExportBook">📒 导出生词本</button>
+                <button type="button" class="vocab-action-pill-btn vocab-sync-io-btn" id="vocabBtnImportBook">📲 导入生词本</button>
+              </div>
             </div>
           </div>
         </div>
