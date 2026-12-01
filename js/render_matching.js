@@ -285,12 +285,10 @@
       let articleTitleHtml = '';
       if (data.article_title) {
         articleTitleHtml = `
-          <div class="partb-article-title-block">
-            <h3 class="partb-article-title">${this.tokenizeWords(data.article_title)}</h3>
-            ${showTrans && data.article_title_cn ? `
-              <div class="partb-article-title-cn">💡 ${data.article_title_cn}</div>
-            ` : ''}
-          </div>
+          <div class="partb-clean-article-title">${this.tokenizeWords(data.article_title)}</div>
+          ${showTrans && data.article_title_cn ? `
+            <div class="partb-clean-article-title-cn">${data.article_title_cn}</div>
+          ` : ''}
         `;
       }
 
@@ -363,9 +361,9 @@
         }
       });
 
-      // Questions Section below article for Multiple Matching & True False
+      // Questions Section below article only kept in Review mode for non-heading matching
       let questionsSectionHtml = '';
-      if (data.subtype !== 'heading_matching') {
+      if (data.subtype !== 'heading_matching' && isReviewMode) {
         const isTrueFalse = data.subtype === 'true_false';
         const sectionTitle = isTrueFalse ? '📋 正误判断题目列表 (Questions 41-45)' : '📋 人名/待匹配项目列表 (Questions 41-45 · 待配对项)';
         questionsSectionHtml = `
@@ -425,41 +423,33 @@
       examPaper.innerHTML = `
         <div class="reader-toolbar" id="readerToolbar">
           <div class="toolbar-group">
-            <span style="font-size:0.82em;font-weight:700;color:var(--muted)">题型:</span>
-            <span class="badge" style="background:#7c3aed;color:#fff;padding:2px 8px;border-radius:4px;font-size:0.82em">Section II Part B 新题型 (10分)</span>
+            <span style="font-size:0.84em;font-weight:600;color:var(--muted)">Part B · 新题型</span>
           </div>
           <div class="toolbar-group">
-            <span style="font-size:0.82em;font-weight:700;color:var(--muted)">字号:</span>
+            <span style="font-size:0.82em;font-weight:600;color:var(--muted)">字号:</span>
             <button class="toolbar-btn" id="btnFontDec" title="缩小文章字号 (每次 5%)">A-</button>
             <span class="font-size-badge" id="readerFontBadge">${fs}px</span>
             <button class="toolbar-btn" id="btnFontInc" title="放大文章字号 (每次 5%)">A+</button>
           </div>
           <div class="toolbar-group">
-            <span style="font-size:0.82em;font-weight:700;color:var(--muted)">行距:</span>
+            <span style="font-size:0.82em;font-weight:600;color:var(--muted)">行距:</span>
             <button class="toolbar-btn ${lh === 1.6 ? 'active' : ''}" data-lh="1.6" id="btnLhTight">紧凑</button>
             <button class="toolbar-btn ${lh === 1.85 ? 'active' : ''}" data-lh="1.85" id="btnLhNormal">舒适</button>
             <button class="toolbar-btn ${lh === 2.2 ? 'active' : ''}" data-lh="2.2" id="btnLhLoose">宽松</button>
           </div>
           <div class="toolbar-group" style="margin-left:auto;display:flex;align-items:center;gap:8px">
-            <button class="toolbar-btn ${showTrans ? 'active' : ''}" id="btnTogglePartBTrans" title="切换全文与选项中文对照">🌐 全文对照</button>
+            <button class="toolbar-btn ${showTrans ? 'active' : ''}" id="btnTogglePartBTrans" title="切换全文与选项中文对照">中文对照</button>
           </div>
         </div>
 
-        <div class="authentic-exam-sheet" style="font-size:${fs}px;line-height:${lh}">
-          <div class="authentic-exam-header">
-            <div class="exam-header-section-title">Section II  Reading Comprehension</div>
-            <div class="exam-header-part-title">Part B</div>
+        <div class="authentic-exam-sheet partb-clean-left-sheet" style="font-size:${fs}px;line-height:${lh}">
+          <div class="partb-clean-left-meta">
+            <span class="partb-clean-left-kicker">Section II · Reading Comprehension · Part B</span>
           </div>
 
-          <div class="authentic-directions-box">
-            <div class="authentic-directions-content">
-              <div class="directions-en-text">
-                <strong>Directions:</strong> ${this.tokenizeWords(data.directions || 'Read the following text and answer the questions. (10 points)')}
-              </div>
-              <div class="directions-cn" style="margin-top:7px;padding-top:7px;border-top:1px dashed rgba(124,58,237,0.18);color:var(--muted);font-size:0.92em;line-height:1.6">
-                💡 <strong>【题目要求】</strong>${data.directions_cn || this.getDirectionsCn(data.subtype)}
-              </div>
-            </div>
+          <div class="partb-clean-directions">
+            <div><strong>Directions:</strong> ${this.tokenizeWords(data.directions || 'Read the following text and answer the questions. (10 points)')}</div>
+            ${showTrans ? `<div class="partb-clean-directions-cn">${data.directions_cn || this.getDirectionsCn(data.subtype)}</div>` : ''}
           </div>
 
           <div class="exam-article-section authentic-partb-article">
@@ -607,7 +597,7 @@
     },
 
     /**
-     * Practice Mode Workbench
+     * Practice Mode Workbench (Clean Single-Card Radio Layout)
      */
     renderPracticeRightPanel: function(data, year) {
       const container = document.getElementById('workspaceContent');
@@ -621,172 +611,109 @@
       const showTrans = this.getShowTrans();
       const isHeading = data.subtype === 'heading_matching';
       const optionKeys = Object.keys(data.options || {}).sort();
+      const items = data.items || [];
 
-      // Quick Answer Sheet Strip (41-45)
-      const quickStripHtml = (data.items || []).map(item => {
-        const qid = item.qid;
-        const pick = userSelections[qid] || '';
-        const isCorrect = answers[qid] ? (pick === answers[qid]) : null;
-        const isActive = Number(activeItemQid) === Number(qid);
-        const stateCls = isSubmitted ? (isCorrect ? 'correct' : 'wrong') : (pick ? 'filled' : '');
-        return `
-          <button type="button" class="partb-quick-qid-pill ${isActive ? 'active' : ''} ${stateCls}" data-qid="${qid}" title="定位并作答第 ${qid} 题">
-            <span class="pill-num">${qid}.</span>
-            <span class="pill-val">${pick || '—'}</span>
-          </button>
-        `;
-      }).join('');
+      let score = 0;
+      let correctCount = 0;
+      if (isSubmitted) {
+        Object.keys(answers).forEach(q => {
+          if (userSelections[q] === answers[q]) {
+            score += 2;
+            correctCount++;
+          }
+        });
+      }
 
-      // 1. Items List (41-45)
-      let itemsHtml = '';
-      (data.items || []).forEach(item => {
+      const questionsHtml = items.map(item => {
         const qid = item.qid;
         const rawTitle = item.title || item.stem || '';
         const currentChoice = userSelections[qid] || '';
-        const isCorrect = answers[qid] ? (currentChoice === answers[qid]) : null;
-        const isCurrentActive = activeItemQid === qid;
-        const assignedOptText = currentChoice && data.options ? data.options[currentChoice] : '';
-        const assignedOptCn = currentChoice && data.options_cn ? data.options_cn[currentChoice] : '';
+        const correctKey = answers[qid] || '';
+        const isCorrect = correctKey ? (currentChoice === correctKey) : null;
+        const isCurrentActive = Number(activeItemQid) === Number(qid);
 
-        let badgeHtml = '';
+        let statusHtml = '';
         if (isSubmitted) {
-          if (isCorrect) {
-            badgeHtml = `<span class="matching-badge-assigned correct">✔ 正确</span>`;
-          } else {
-            badgeHtml = `<span class="matching-badge-assigned wrong">✖ 错选[${currentChoice || '空'}] · 正解[${answers[qid]}]</span>`;
-          }
-        } else if (currentChoice) {
-          badgeHtml = `<span class="matching-badge-assigned">[ ${currentChoice} ]</span>`;
-        } else {
-          badgeHtml = `<span class="partb-pending-tag">待选</span>`;
+          statusHtml = isCorrect
+            ? `<span class="partb-clean-q-status correct">正确 [${correctKey}]</span>`
+            : `<span class="partb-clean-q-status wrong">错选 ${currentChoice || '未答'} · 正解 ${correctKey}</span>`;
         }
 
-        itemsHtml += `
-          <div class="matching-item-card partb-paper-item ${isCurrentActive ? 'active' : ''}" id="matching-item-${qid}" data-qid="${qid}" data-raw-title="${this.escapeAttr(rawTitle)}">
-            <div class="matching-item-header">
-              <div class="matching-item-title">
-                <span class="partb-item-num">${qid}.</span>
-                <span class="partb-item-text">${this.tokenizeAllWords(rawTitle)}</span>
-                ${showTrans && item.title_cn ? `
-                  <div class="matching-item-cn">💡 ${item.title_cn}</div>
-                ` : ''}
-              </div>
-              <div class="partb-item-controls-inline">
-                ${badgeHtml}
-                <select class="select-control partb-item-select" data-qid="${qid}" aria-label="第 ${qid} 题选项">
-                  <option value="">— 选择 —</option>
-                  ${optionKeys.map(key => `
-                    <option value="${key}" ${currentChoice === key ? 'selected' : ''}>[${key}] ${data.options[key] || ''}</option>
-                  `).join('')}
-                </select>
+        const promptHtml = isHeading
+          ? `<div class="partb-clean-q-prompt" data-qid="${qid}"><span class="partb-clean-blank">${currentChoice || ''}</span> 结合上下文，为段落选择合适的小标题</div>`
+          : `
+            <div class="partb-clean-q-prompt" data-qid="${qid}">
+              ${this.tokenizeAllWords(rawTitle)}
+              ${showTrans && item.title_cn ? `<div class="partb-clean-q-prompt-cn">${item.title_cn}</div>` : ''}
+            </div>
+          `;
+
+        const optsHtml = optionKeys.map(key => {
+          const optText = data.options[key] || '';
+          const optCn = data.options_cn ? data.options_cn[key] : '';
+          const isSelected = currentChoice === key;
+          let stateCls = isSelected ? 'selected' : '';
+          if (isSubmitted) {
+            if (key === correctKey) stateCls += ' correct';
+            else if (isSelected && key !== correctKey) stateCls += ' wrong';
+          }
+          return `
+            <div class="partb-clean-opt ${stateCls}" data-qid="${qid}" data-opt="${key}" role="radio" aria-checked="${isSelected ? 'true' : 'false'}">
+              <span class="partb-clean-radio" aria-hidden="true"></span>
+              <div class="partb-clean-opt-content">
+                <div><span class="partb-clean-opt-key">${key}.</span> ${this.tokenizeAllWords(optText)}</div>
+                ${showTrans && optCn ? `<div class="partb-clean-opt-cn">${optCn}</div>` : ''}
               </div>
             </div>
+          `;
+        }).join('');
 
-            ${currentChoice && !isHeading ? `
-              <div class="matching-item-selected-preview">
-                <div class="matching-preview-en"><span class="matching-preview-tag">[ ${currentChoice} ]</span> ${this.tokenizeAllWords(assignedOptText)}</div>
-                ${showTrans && assignedOptCn ? `<div class="matching-preview-cn">💡 译：${assignedOptCn}</div>` : ''}
-              </div>
-            ` : ''}
-          </div>
-        `;
-      });
-
-      // 2. Options List (A-G or T/F) - Every single word tokenized for instant click-to-translate
-      let optionsHtml = '';
-      optionKeys.forEach(key => {
-        const optText = data.options[key] || '';
-        const optCn = data.options_cn ? data.options_cn[key] : '';
-        const assignedQid = Object.keys(userSelections).find(q => userSelections[q] === key);
-        const isAssigned = !!assignedQid;
-        const isAssignedToActive = isAssigned && (Number(assignedQid) === Number(activeItemQid));
-
-        optionsHtml += `
-          <div class="matching-opt-choice partb-paper-opt ${isAssigned ? 'used' : ''} ${isAssignedToActive ? 'selected' : ''}" data-opt="${key}" title="点击将 [${key}] 填入第 ${activeItemQid} 题（点击任意单词可查看释义）">
-            <span class="matching-opt-tag partb-paper-opt-label">[${key}]</span>
-            <div class="partb-paper-opt-body">
-              <div class="partb-paper-opt-en">${this.tokenizeAllWords(optText)}</div>
-              ${showTrans && optCn ? `
-                <div class="matching-opt-cn">💡 ${optCn}</div>
-              ` : ''}
+        return `
+          <div class="partb-clean-q-block ${isCurrentActive ? 'active' : ''}" id="matching-item-${qid}" data-qid="${qid}">
+            <div class="partb-clean-q-head" data-qid="${qid}">
+              <span class="partb-clean-q-num">${qid}.</span>
+              ${statusHtml}
             </div>
-            ${isAssigned ? `<span class="partb-opt-assigned-pill">第 ${assignedQid} 题</span>` : ''}
-          </div>
-        `;
-      });
-
-      // 3. Score Report (if submitted)
-      let reviewSectionHtml = '';
-      if (isSubmitted) {
-        let score = 0;
-        Object.keys(answers).forEach(q => {
-          if (userSelections[q] === answers[q]) score += 2;
-        });
-
-        reviewSectionHtml = `
-          <div style="background:var(--surface);border:1.5px solid var(--accent);border-radius:8px;padding:12px 14px;margin-top:14px">
-            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
-              <div>
-                <strong style="font-size:1em">📊 本次答题得分：</strong>
-                <span style="font-size:1.25em;font-weight:800;color:${score >= 6 ? 'var(--success)' : 'var(--danger)'}">${score} / 10 分</span>
-              </div>
-              <span style="font-size:0.85em;color:var(--muted)">切换顶部「复盘」模式可查看完整解析与干扰项分析</span>
+            ${promptHtml}
+            <div class="partb-clean-opts-list">
+              ${optsHtml}
             </div>
           </div>
         `;
-      }
+      }).join('');
 
-      const optionsBlock = `
-        <div class="partb-paper-section">
-          <div class="partb-paper-section-title">
-            <span>${data.subtype === 'true_false' ? '选项说明 (T / F)' : `Options (${optionKeys[0] || 'A'}–${optionKeys[optionKeys.length - 1] || 'G'})`}</span>
-            <span class="partb-paper-hint">当前填入第 <strong>${activeItemQid}</strong> 题 · 选项任意单词皆可点击查词</span>
-          </div>
-          <div class="matching-options-list partb-paper-options-list">
-            ${optionsHtml}
-          </div>
+      const scoreHtml = isSubmitted ? `
+        <div class="partb-clean-score-row">
+          <span>得分：<strong style="color:${score >= 6 ? '#16a34a' : '#dc2626'}">${score} / 10 分</strong>（对 ${correctCount} / ${items.length} 题）</span>
+          <span style="font-size:12px;color:#64748b">切换顶部「复盘」可看解析</span>
         </div>
-      `;
+      ` : '';
 
-      const itemsBlock = `
-        <div class="partb-paper-section">
-          <div class="partb-paper-section-title">
-            <span>${isHeading ? '答题卡 · 题号对应 (41–45)' : 'Questions (41–45)'}</span>
-            <span class="partb-paper-hint">${isHeading ? '可直接在左侧原文点击 41.–45. 横线，或在下拉框配对' : '点击题目定位，或在右侧/下拉框选出答案'}</span>
-          </div>
-          <div class="matching-columns partb-paper-items-list">
-            ${itemsHtml}
-          </div>
-        </div>
-      `;
+      const hasAnySelection = Object.keys(userSelections).length > 0;
 
       container.innerHTML = `
-        <div class="matching-container authentic-exam-sheet partb-right-sheet">
-          <div class="partb-right-paper-header">
-            <div>
-              <span class="partb-right-title">Questions 41–45</span>
-              <span class="partb-right-points">(10 points)</span>
+        <div class="partb-clean-panel partb-right-sheet">
+          <div class="partb-clean-header">
+            <div class="partb-clean-header-left">
+              <span class="partb-clean-title">题目</span>
+              <span class="partb-clean-count">${items.length}题</span>
             </div>
-            <div style="display:flex;align-items:center;gap:6px">
-              <button class="toolbar-btn ${showTrans ? 'active' : ''}" id="btnTogglePartBTransRight" style="font-size:0.8em;padding:3px 9px" title="切换全文与选项中文对照">🌐 全文对照</button>
+            <div class="partb-clean-header-actions">
+              <button type="button" class="partb-clean-mini-btn ${showTrans ? 'active' : ''}" id="btnTogglePartBTransRight">中文对照</button>
+              ${hasAnySelection ? `<button type="button" class="partb-clean-mini-btn" id="btnResetPartB">清空</button>` : ''}
             </div>
           </div>
 
-          <div class="partb-quick-strip" id="partbQuickStrip">
-            <span class="partb-quick-strip-label">题号:</span>
-            ${quickStripHtml}
+          <div class="partb-clean-body">
+            ${questionsHtml}
           </div>
 
-          ${isHeading ? optionsBlock + itemsBlock : itemsBlock + optionsBlock}
-
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:14px;padding-top:12px;border-top:1px solid var(--border);flex-wrap:wrap;gap:8px">
-            <button id="btnResetPartB" class="btn" style="font-size:0.85em">重置选择</button>
-            <button id="btnSubmitPartB" class="btn" style="font-size:0.85em;background:var(--accent);color:#fff;border-color:var(--accent-dark);font-weight:700">
-              ${isSubmitted ? '重新作答' : '提交核对 (10分)'}
+          <div class="partb-clean-footer">
+            ${scoreHtml}
+            <button type="button" id="btnSubmitPartB" class="partb-clean-submit-btn">
+              ${isSubmitted ? '重新作答' : '提交答案'}
             </button>
           </div>
-
-          ${reviewSectionHtml}
         </div>
       `;
 
@@ -1044,22 +971,10 @@
     },
 
     bindPracticeEvents: function(data, year) {
-      // 0. Quick QID strip pill click
-      document.querySelectorAll('.partb-quick-qid-pill').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const qid = Number(btn.getAttribute('data-qid'));
-          activeItemQid = qid;
-          this.renderLeftPanel(data, year);
-          this.renderRightPanel(data, year, this.currentMode);
-          const item = (data.items || []).find(it => it.qid === qid);
-          this.locateParagraph(qid, item ? item.locate_para : undefined);
-        });
-      });
-
-      // 1. Item card click to set active item
-      document.querySelectorAll('.matching-item-card').forEach(el => {
+      // 1. Question head / prompt click locates corresponding blank or paragraph on left
+      document.querySelectorAll('.partb-clean-q-head, .partb-clean-q-prompt').forEach(el => {
         el.addEventListener('click', (e) => {
-          if (e.target.tagName.toLowerCase() === 'select' || e.target.closest('.exam-word-token')) return;
+          if (e.target.closest('.exam-word-token')) return;
           const qid = Number(el.getAttribute('data-qid'));
           activeItemQid = qid;
           this.renderLeftPanel(data, year);
@@ -1069,37 +984,19 @@
         });
       });
 
-      // 2. Select dropdown change
-      document.querySelectorAll('.partb-item-select').forEach(sel => {
-        sel.addEventListener('change', () => {
-          const qid = Number(sel.getAttribute('data-qid'));
-          const opt = sel.value;
-          if (opt) {
-            Object.keys(userSelections).forEach(k => {
-              if (userSelections[k] === opt && Number(k) !== qid) delete userSelections[k];
-            });
-            userSelections[qid] = opt;
-          } else {
-            delete userSelections[qid];
-          }
-          localStorage.setItem(`kaoyan_partb_${year}`, JSON.stringify(userSelections));
-          this.renderLeftPanel(data, year);
-          this.renderRightPanel(data, year, this.currentMode);
-        });
-      });
-
-      // 3. Option choice card click
-      document.querySelectorAll('.matching-opt-choice').forEach(card => {
-        card.addEventListener('click', (e) => {
+      // 2. Clean radio option click
+      document.querySelectorAll('.partb-clean-opt').forEach(optEl => {
+        optEl.addEventListener('click', (e) => {
           if (e.target.closest('.exam-word-token')) return;
-          const opt = card.getAttribute('data-opt');
-          if (userSelections[activeItemQid] === opt) {
-            delete userSelections[activeItemQid];
+          const isSubmitted = localStorage.getItem(`kaoyan_partb_submitted_${year}`) === 'true';
+          if (isSubmitted) return;
+          const qid = Number(optEl.getAttribute('data-qid'));
+          const opt = optEl.getAttribute('data-opt');
+          activeItemQid = qid;
+          if (userSelections[qid] === opt) {
+            delete userSelections[qid];
           } else {
-            Object.keys(userSelections).forEach(k => {
-              if (userSelections[k] === opt) delete userSelections[k];
-            });
-            userSelections[activeItemQid] = opt;
+            userSelections[qid] = opt;
           }
           localStorage.setItem(`kaoyan_partb_${year}`, JSON.stringify(userSelections));
           this.renderLeftPanel(data, year);

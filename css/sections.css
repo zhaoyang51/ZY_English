@@ -2903,3 +2903,464 @@ body.has-trans-review #mobileTabsBar {
   padding: 2px 6px;
   border-radius: 4px;
 }
+
+
+/* ============================================================
+   6. Minimalist Clean Part B UI (新题型简洁阅读与做题卡片)
+   ============================================================ */
+.partb-clean-left-sheet {
+  padding: 26px 32px 36px !important;
+  border: 1px solid #e2e8f0 !important;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.03) !important;
+  border-radius: 8px !important;
+}
+
+.partb-clean-left-sheet .exam-para.partb-exam-para {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  margin-bottom: 1.15em !important;
+}
+
+.partb-clean-left-meta {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 12px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid #f1f5f9;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", sans-serif;
+}
+
+.partb-clean-left-kicker {
+  font-size: 13px;
+  font-weight: 600;
+  color: #64748b;
+  letter-spacing: 0.2px;
+}
+
+.partb-clean-directions {
+  font-size: 0.92em;
+  line-height: 1.65;
+  color: #475569;
+  margin-bottom: 20px;
+  padding: 10px 14px;
+  background: #f8fafc;
+  border-radius: 6px;
+  border-left: 3px solid #cbd5e1;
+}
+
+.partb-clean-directions-cn {
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px dashed #cbd5e1;
+  color: #64748b;
+  font-size: 0.92em;
+}
+
+.partb-clean-article-title {
+  text-align: center;
+  font-size: 1.32em;
+  font-weight: 700;
+  color: var(--ink, #0f172a);
+  line-height: 1.4;
+  margin: 6px 0 18px;
+}
+
+.partb-clean-article-title-cn {
+  text-align: center;
+  font-size: 0.92em;
+  color: #64748b;
+  margin: -10px 0 18px;
+}
+
+/* Clean Right Panel Card matching reference screenshot */
+.partb-clean-panel {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
+  padding: 0 !important;
+  margin-bottom: 0 !important;
+}
+
+.partb-clean-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 13px 16px;
+  border-bottom: 1px solid #eef2f7;
+  border-radius: 8px 8px 0 0;
+  background: #ffffff;
+  position: sticky;
+  top: 0;
+  z-index: 3;
+}
+
+.partb-clean-header-left {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.partb-clean-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.partb-clean-count {
+  font-size: 13px;
+  color: #64748b;
+  font-weight: 500;
+}
+
+.partb-clean-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.partb-clean-mini-btn {
+  padding: 3px 9px;
+  border-radius: 5px;
+  border: 1px solid #e2e8f0;
+  background: #ffffff;
+  color: #475569;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+}
+
+.partb-clean-mini-btn:hover:not(:disabled) {
+  border-color: #93c5fd;
+  color: #2563eb;
+  background: #f8fafc;
+}
+
+.partb-clean-mini-btn.active {
+  border-color: #60a5fa;
+  color: #2563eb;
+  background: #eff6ff;
+}
+
+.partb-clean-mini-btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.partb-clean-body {
+  padding: 12px 16px 8px;
+}
+
+.partb-clean-q-block {
+  padding: 10px 0 14px;
+  border-bottom: 1px solid #f1f5f9;
+  transition: background 0.15s ease;
+}
+
+.partb-clean-q-block:last-child {
+  border-bottom: none;
+  padding-bottom: 6px;
+}
+
+.partb-clean-q-block.active .partb-clean-q-num {
+  color: #2563eb;
+}
+
+.partb-clean-q-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+  cursor: pointer;
+}
+
+.partb-clean-q-num {
+  font-size: 14.5px;
+  font-weight: 600;
+  color: #1e293b;
+}
+
+.partb-clean-q-status {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.partb-clean-q-status.correct { color: #16a34a; }
+.partb-clean-q-status.wrong   { color: #dc2626; }
+.partb-clean-q-status.reveal  { color: #2563eb; }
+
+.partb-clean-q-prompt {
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: #334155;
+  margin-bottom: 10px;
+  cursor: pointer;
+}
+
+.partb-clean-q-prompt-cn {
+  font-size: 12.5px;
+  color: #64748b;
+  margin-top: 4px;
+}
+
+.partb-clean-blank {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 36px;
+  padding: 0 4px;
+  border-bottom: 1.25px solid #475569;
+  color: #2563eb;
+  font-weight: 700;
+  font-size: 13px;
+  margin-right: 4px;
+  vertical-align: baseline;
+  min-height: 16px;
+}
+
+.partb-clean-opts-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.partb-clean-opt {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  padding: 9px 12px;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  background: #ffffff;
+  cursor: pointer;
+  transition: border-color 0.14s ease, background 0.14s ease;
+  user-select: none;
+}
+
+.partb-clean-opt:hover {
+  border-color: #93c5fd;
+  background: #f8fafc;
+}
+
+.partb-clean-opt.selected {
+  border-color: #60a5fa;
+  background: #eff6ff;
+}
+
+.partb-clean-opt.correct {
+  border-color: #22c55e;
+  background: #f0fdf4;
+}
+
+.partb-clean-opt.wrong {
+  border-color: #ef4444;
+  background: #fef2f2;
+}
+
+.partb-clean-radio {
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  border: 1.5px solid #cbd5e1;
+  background: #ffffff;
+  flex-shrink: 0;
+  margin-top: 3px;
+  position: relative;
+  transition: border-color 0.14s ease, background 0.14s ease;
+}
+
+.partb-clean-opt.selected .partb-clean-radio {
+  border-color: #3b82f6;
+}
+
+.partb-clean-opt.selected .partb-clean-radio::after {
+  content: '';
+  position: absolute;
+  inset: 3px;
+  border-radius: 50%;
+  background: #3b82f6;
+}
+
+.partb-clean-opt.correct .partb-clean-radio {
+  border-color: #16a34a;
+}
+
+.partb-clean-opt.correct .partb-clean-radio::after {
+  content: '';
+  position: absolute;
+  inset: 3px;
+  border-radius: 50%;
+  background: #16a34a;
+}
+
+.partb-clean-opt.wrong .partb-clean-radio {
+  border-color: #dc2626;
+}
+
+.partb-clean-opt.wrong .partb-clean-radio::after {
+  content: '';
+  position: absolute;
+  inset: 3px;
+  border-radius: 50%;
+  background: #dc2626;
+}
+
+.partb-clean-opt-content {
+  flex: 1;
+  min-width: 0;
+  font-size: 13.8px;
+  line-height: 1.5;
+  color: #334155;
+}
+
+.partb-clean-opt-key {
+  font-weight: 600;
+  color: #1e293b;
+  margin-right: 4px;
+}
+
+.partb-clean-opt-cn {
+  margin-top: 3px;
+  font-size: 12.5px;
+  color: #64748b;
+  line-height: 1.45;
+}
+
+.partb-clean-footer {
+  padding: 12px 16px 16px;
+  border-top: 1px solid #f1f5f9;
+  border-radius: 0 0 8px 8px;
+  background: #ffffff;
+}
+
+.partb-clean-score-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+  padding: 8px 10px;
+  border-radius: 6px;
+  background: #f8fafc;
+  font-size: 13px;
+  color: #334155;
+}
+
+.partb-clean-submit-btn {
+  width: 100%;
+  height: 36px;
+  border: none;
+  border-radius: 6px;
+  background: #6ea8fe;
+  color: #ffffff;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.partb-clean-submit-btn:hover {
+  background: #3b82f6;
+}
+
+/* Parchment & Dark Theme Support for Clean Part B */
+body.theme-parchment .partb-clean-left-sheet,
+body.theme-parchment .partb-clean-panel,
+body.theme-parchment .partb-clean-header,
+body.theme-parchment .partb-clean-footer {
+  background: #faf6ef;
+  border-color: #e5d8c5 !important;
+}
+
+body.theme-parchment .partb-clean-directions,
+body.theme-parchment .partb-clean-score-row {
+  background: #f3ece0;
+  border-left-color: #c8b69b;
+}
+
+body.theme-parchment .partb-clean-opt {
+  background: #fffdf9;
+  border-color: #e2d5c1;
+}
+
+body.theme-parchment .partb-clean-opt.selected {
+  background: #eef4fb;
+  border-color: #7da7d9;
+}
+
+body.theme-dark .partb-clean-left-sheet,
+body.theme-dark .partb-clean-panel,
+body.theme-dark .partb-clean-header,
+body.theme-dark .partb-clean-footer {
+  background: #0f172a;
+  border-color: rgba(255, 255, 255, 0.12) !important;
+}
+
+body.theme-dark .partb-clean-left-meta,
+body.theme-dark .partb-clean-q-block,
+body.theme-dark .partb-clean-header,
+body.theme-dark .partb-clean-footer {
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+body.theme-dark .partb-clean-directions,
+body.theme-dark .partb-clean-score-row {
+  background: rgba(255, 255, 255, 0.04);
+  color: #cbd5e1;
+  border-left-color: rgba(148, 163, 184, 0.35);
+}
+
+body.theme-dark .partb-clean-title,
+body.theme-dark .partb-clean-q-num,
+body.theme-dark .partb-clean-opt-key {
+  color: #f1f5f9;
+}
+
+body.theme-dark .partb-clean-q-prompt,
+body.theme-dark .partb-clean-opt-content {
+  color: #cbd5e1;
+}
+
+body.theme-dark .partb-clean-opt {
+  background: #1e293b;
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
+body.theme-dark .partb-clean-opt:hover {
+  background: #273549;
+  border-color: #60a5fa;
+}
+
+body.theme-dark .partb-clean-opt.selected {
+  background: rgba(59, 130, 246, 0.18);
+  border-color: #60a5fa;
+}
+
+body.theme-dark .partb-clean-opt.correct {
+  background: rgba(34, 197, 94, 0.16);
+  border-color: #22c55e;
+}
+
+body.theme-dark .partb-clean-opt.wrong {
+  background: rgba(239, 68, 68, 0.16);
+  border-color: #ef4444;
+}
+
+body.theme-dark .partb-clean-radio {
+  background: #0f172a;
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+body.theme-dark .partb-clean-mini-btn {
+  background: #1e293b;
+  border-color: rgba(255, 255, 255, 0.15);
+  color: #cbd5e1;
+}

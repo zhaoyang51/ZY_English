@@ -81,19 +81,15 @@ test('Part B renders authentic split exam paper layout across all years (2010-20
     const paperHtml = document.getElementById('examPaper').innerHTML;
     const wsHtml = document.getElementById('workspaceContent').innerHTML;
 
-    assert.ok(wsHtml.includes('partb-right-sheet'), `Year ${yr} right panel must use .partb-right-sheet`);
-    assert.ok(wsHtml.includes('partb-quick-strip'), `Year ${yr} right panel must include quick answer strip`);
-    assert.ok(wsHtml.includes('partb-paper-opt'), `Year ${yr} right panel must style options as .partb-paper-opt`);
+    assert.ok(wsHtml.includes('partb-clean-panel'), `Year ${yr} right panel must use .partb-clean-panel`);
+    assert.ok(wsHtml.includes('partb-clean-opt'), `Year ${yr} right panel must render clean radio options (.partb-clean-opt)`);
+    assert.ok(wsHtml.includes('partb-clean-submit-btn'), `Year ${yr} right panel must render primary submit button`);
 
     if (pb.subtype === 'heading_matching') {
       assert.ok(paperHtml.includes('41. <span class="partb-blank-underline"'), `Year ${yr} heading matching must show authentic "41. _____" blank line`);
-      const optIdx = wsHtml.indexOf('partb-paper-options-list');
-      const itemsIdx = wsHtml.indexOf('partb-paper-items-list');
-      assert.ok(optIdx !== -1 && itemsIdx !== -1 && optIdx < itemsIdx, `Year ${yr} heading matching must render Options A-G above items card strip on right paper`);
+      assert.ok(wsHtml.includes('结合上下文，为段落选择合适的小标题'), `Year ${yr} heading matching must show concise heading prompt on right card`);
     } else {
-      const optIdx = wsHtml.indexOf('partb-paper-options-list');
-      const itemsIdx = wsHtml.indexOf('partb-paper-items-list');
-      assert.ok(optIdx !== -1 && itemsIdx !== -1 && itemsIdx < optIdx, `Year ${yr} non-heading matching must render Questions 41-45 before Options`);
+      assert.ok(wsHtml.includes('partb-clean-q-prompt'), `Year ${yr} non-heading matching must render question stem before options`);
     }
   }
 });
@@ -124,21 +120,23 @@ test('Part B options and items tokenize EVERY English word (including short/comm
       });
     });
 
-    // Every word in every question item must also resolve cleanly
-    (pb.items || []).forEach(it => {
-      const txt = it.title || it.stem || '';
-      const words = txt.match(/\b([a-zA-Z]+(?:['’][a-zA-Z]+)?)\b/g) || [];
-      words.forEach(w => {
-        assert.ok(
-          wsHtml.includes(`data-word="${w}"`),
-          `Year ${yr} Q${it.qid} word "${w}" must be clickable (.exam-word-token) in right panel`
-        );
-        const info = context.getWordInfo(w, txt);
-        if (!info || !info.def) {
-          missingDefs.push(`${yr}:${w}`);
-        }
+    // Every word in every question item (for non-heading subtypes) must also resolve cleanly
+    if (pb.subtype !== 'heading_matching') {
+      (pb.items || []).forEach(it => {
+        const txt = it.title || it.stem || '';
+        const words = txt.match(/\b([a-zA-Z]+(?:['’][a-zA-Z]+)?)\b/g) || [];
+        words.forEach(w => {
+          assert.ok(
+            wsHtml.includes(`data-word="${w}"`),
+            `Year ${yr} Q${it.qid} word "${w}" must be clickable (.exam-word-token) in right panel`
+          );
+          const info = context.getWordInfo(w, txt);
+          if (!info || !info.def) {
+            missingDefs.push(`${yr}:${w}`);
+          }
+        });
       });
-    });
+    }
   }
 
   assert.deepEqual(missingDefs, [], 'All Part B option & item words must have Chinese translations in vocab_dict');

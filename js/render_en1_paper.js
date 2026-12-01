@@ -110,6 +110,20 @@
     return parts.join('');
   }
 
+  function tokenizeEn1AllWords(text) {
+    if (!text) return '';
+    const safe = escapeHtml(text);
+    const parts = safe.split(/(<[^>]+>|&[a-zA-Z0-9#]+;)/g);
+    for (let i = 0; i < parts.length; i += 2) {
+      if (parts[i]) {
+        parts[i] = parts[i].replace(/\b([a-zA-Z]+(?:['’][a-zA-Z]+)?)\b/g, (match) => {
+          return `<span class="en1-word-token" data-word="${match}">${match}</span>`;
+        });
+      }
+    }
+    return parts.join('');
+  }
+
   function formatRichParagraph(rawText) {
     // Allow only explicit <u>...</u> tags from canonical exam data (e.g. 2017 Text 4)
     const placeholderOpen = '@@EN1_U_OPEN@@';
@@ -696,7 +710,7 @@
 
   function isInteractiveTarget(target) {
     if (!target || typeof target.closest !== 'function') return false;
-    return !!target.closest('button, a, input, select, .en1-opt-row, .en1-partb-opt-row, [data-partb-slot], .en1-no-mark');
+    return !!target.closest('button, a, input, select, .en1-opt-row, .en1-partb-opt-row, .partb-clean-opt, [data-partb-slot], .en1-no-mark');
   }
 
   function resolveInkActionForPointer(pointerType) {
@@ -1288,7 +1302,7 @@
         if (dragStart && Math.hypot(e.clientX - dragStart.x, e.clientY - dragStart.y) > 5) return;
         const sel = window.getSelection();
         if (sel && !sel.isCollapsed && sel.toString().trim().length > 0) return;
-        if (e.target.closest('mark.en1-mark')) return;
+        if (e.target.closest('.en1-word-token, .exam-word-token, mark.en1-mark')) return;
 
         const row = e.target.closest('.en1-opt-row');
         if (!row) return;
@@ -1441,6 +1455,7 @@
     const showAns = submitted || mode === 'review' || state.revealAnswers;
     const answers = pb.answers || {};
     const optKeys = Object.keys(pb.options || {}).sort();
+    const items = pb.items || [];
     const answeredCount = Object.keys(userAns).length;
 
     let correctCount = 0;
@@ -1450,23 +1465,7 @@
       });
     }
 
-    const optsHtml = optKeys.map(k => {
-      const assignedQid = Object.keys(userAns).find(q => userAns[q] === k);
-      const isActiveAssigned = assignedQid && Number(assignedQid) === state.activePartBQid;
-      const cnOpt = pb.options_cn && pb.options_cn[k] ? pb.options_cn[k] : '';
-      return `
-        <div class="en1-partb-opt-row ${assignedQid ? 'used' : ''} ${isActiveAssigned ? 'selected-active' : ''}" data-pb-opt="${k}" title="点击将 [${k}] 填入第 ${state.activePartBQid} 题">
-          <span class="en1-opt-letter en1-no-mark">[${k}]</span>
-          <div class="en1-opt-text">
-            <div>${escapeHtml(pb.options[k])}</div>
-            ${cnOpt ? `<div class="en1-opt-trans en1-no-mark">${escapeHtml(cnOpt)}</div>` : ''}
-          </div>
-          ${assignedQid ? `<span class="en1-no-mark" style="font-size:11px;font-weight:700;color:var(--accent);flex-shrink:0">第${assignedQid}题</span>` : ''}
-        </div>
-      `;
-    }).join('');
-
-    const qRowsHtml = (pb.items || []).map(item => {
+    const qBlocksHtml = items.map(item => {
       const qid = item.qid;
       const pick = userAns[qid] || '';
       const corr = answers[qid] || '';
@@ -1475,80 +1474,78 @@
       let statusHtml = '';
       if (submitted) {
         statusHtml = pick === corr
-          ? `<span class="en1-q-feedback correct" style="margin:0">✔ 正确 [${corr}]</span>`
-          : `<span class="en1-q-feedback wrong" style="margin:0">✖ 错选[${pick || '空'}] · 正解[${corr}]</span>`;
-      } else if (showAns) {
-        statusHtml = `<span class="en1-q-feedback reveal" style="margin:0">★ 正解 [${corr}]</span>`;
+          ? `<span class="partb-clean-q-status correct en1-no-mark">正确 [${corr}]</span>`
+          : `<span class="partb-clean-q-status wrong en1-no-mark">错选 ${pick || '未答'} · 正解 ${corr}</span>`;
+      } else if (showAns && corr) {
+        statusHtml = `<span class="partb-clean-q-status reveal en1-no-mark">答案 ${corr}</span>`;
       }
 
-      return `
-        <div class="en1-partb-q-row ${isActive ? 'active' : ''}" id="en1-pb-q-${qid}" data-pb-qid="${qid}">
-          <div class="en1-partb-q-top">
-            <div style="display:flex;align-items:center;gap:8px">
-              <span class="en1-q-badge en1-no-mark">${qid}</span>
-              ${statusHtml}
-            </div>
-            <div class="en1-partb-pills en1-no-mark">
-              ${optKeys.map(k => {
-                let bCls = '';
-                if (showAns && k === corr) bCls = 'correct';
-                else if (submitted && pick === k && k !== corr) bCls = 'wrong';
-                else if (pick === k) bCls = 'selected';
-                return `<button type="button" class="en1-partb-letter-btn ${bCls}" data-pb-pick-qid="${qid}" data-pb-pick-key="${k}">${k}</button>`;
-              }).join('')}
+      const optsHtml = optKeys.map(k => {
+        const cnOpt = pb.options_cn && pb.options_cn[k] ? pb.options_cn[k] : '';
+        const isSelected = pick === k;
+        let stateCls = isSelected ? 'selected' : '';
+        if (submitted) {
+          if (k === corr) stateCls += ' correct';
+          else if (isSelected && k !== corr) stateCls += ' wrong';
+        } else if (showAns && k === corr) {
+          stateCls += ' correct';
+        }
+        return `
+          <div class="partb-clean-opt ${stateCls}" data-pb-pick-qid="${qid}" data-pb-pick-key="${k}" data-pb-opt="${k}" role="radio" aria-checked="${isSelected ? 'true' : 'false'}">
+            <span class="partb-clean-radio en1-no-mark" aria-hidden="true"></span>
+            <div class="partb-clean-opt-content">
+              <div><span class="partb-clean-opt-key">${k}.</span> ${tokenizeEn1AllWords(pb.options[k])}</div>
+              ${cnOpt ? `<div class="en1-opt-trans partb-clean-opt-cn en1-no-mark">${escapeHtml(cnOpt)}</div>` : ''}
             </div>
           </div>
-          <div style="font-size:0.9em;color:var(--muted);line-height:1.45">${escapeHtml(item.title || '')}</div>
+        `;
+      }).join('');
+
+      return `
+        <div class="partb-clean-q-block ${isActive ? 'active' : ''}" id="en1-pb-q-${qid}" data-pb-qid="${qid}">
+          <div class="partb-clean-q-head en1-no-mark">
+            <span class="partb-clean-q-num">${qid}.</span>
+            ${statusHtml}
+          </div>
+          <div class="partb-clean-q-prompt en1-no-mark">
+            <span class="partb-clean-blank">${pick || ''}</span> 结合上下文，为段落选择合适的小标题
+          </div>
+          <div class="partb-clean-opts-list">
+            ${optsHtml}
+          </div>
         </div>
       `;
     }).join('');
 
     const scoreBannerHtml = submitted ? `
-      <div class="en1-score-banner">
-        <div>
-          <strong>📊 核对结果：</strong>
-          <span style="font-size:1.18em;font-weight:800;color:${correctCount >= 3 ? '#16a34a' : '#dc2626'}">${correctCount * 2} / 10 分</span>
-          <span style="font-size:0.9em;color:var(--muted);margin-left:8px">（对 ${correctCount} 题 · 错 ${5 - correctCount} 题）</span>
-        </div>
-        <button type="button" class="btn" id="en1ResetAnsBtn" style="font-size:0.85em">重新作答</button>
+      <div class="partb-clean-score-row en1-no-mark">
+        <span>得分：<strong style="color:${correctCount >= 3 ? '#16a34a' : '#dc2626'}">${correctCount * 2} / 10 分</strong>（对 ${correctCount} / ${items.length} 题）</span>
+        <button type="button" class="partb-clean-mini-btn" id="en1ResetAnsBtn">重做</button>
       </div>
     ` : '';
 
     container.innerHTML = `
-      <div class="en1-sheet ${state.showTrans ? 'en1-show-trans' : ''}">
-        <div class="en1-right-header">
-          <div>
-            <span class="en1-right-title">Part B · Questions 41–45</span>
-            <span style="font-size:12px;color:var(--muted);margin-left:6px">(10 points)</span>
+      <div class="en1-sheet partb-clean-panel ${state.showTrans ? 'en1-show-trans' : ''}">
+        <div class="partb-clean-header en1-no-mark">
+          <div class="partb-clean-header-left">
+            <span class="partb-clean-title">题目</span>
+            <span class="partb-clean-count">${items.length}题</span>
           </div>
-          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
-            <span class="en1-progress-pill" id="en1ProgressBadge">已作答 ${answeredCount} / 5</span>
-            <button type="button" class="en1-tool-btn en1-clear-btn" id="en1ClearMarksRightBtn" ${getTotalTraceCount() === 0 ? 'disabled' : ''}>
-              🧹 清除痕迹<span class="en1-clear-count">${getTotalTraceCount() > 0 ? ` (${getTotalTraceCount()})` : ''}</span>
+          <div class="partb-clean-header-actions">
+            <button type="button" class="partb-clean-mini-btn ${state.revealAnswers ? 'active' : ''}" id="en1RevealBtn">答案</button>
+            ${answeredCount > 0 ? `<button type="button" class="partb-clean-mini-btn" id="en1ResetAnsBtnFooter">清空</button>` : ''}
+            <button type="button" class="partb-clean-mini-btn en1-clear-btn" id="en1ClearMarksRightBtn" ${getTotalTraceCount() === 0 ? 'disabled' : ''}>
+              擦除<span class="en1-clear-count">${getTotalTraceCount() > 0 ? `(${getTotalTraceCount()})` : ''}</span>
             </button>
           </div>
         </div>
-        <div id="en1QuestionsBody">
-          <div class="en1-partb-options-box">
-            <div class="en1-no-mark" style="font-size:12px;font-weight:700;color:var(--muted);margin-bottom:6px">
-              小标题备选项 (A–G) · 点击可直接填入当前第 ${state.activePartBQid} 题：
-            </div>
-            ${optsHtml}
-          </div>
-          <div>
-            ${qRowsHtml}
-          </div>
+        <div class="partb-clean-body" id="en1QuestionsBody">
+          ${qBlocksHtml}
         </div>
-        ${scoreBannerHtml}
-        <div class="en1-action-footer">
-          <div style="display:flex;gap:8px;flex-wrap:wrap">
-            <button type="button" class="btn" id="en1ResetAnsBtnFooter" style="font-size:0.86em">清空重做</button>
-            <button type="button" class="btn" id="en1RevealBtn" style="font-size:0.86em">
-              ${state.revealAnswers ? '🙈 隐藏答案' : '👁️ 查看答案'}
-            </button>
-          </div>
-          <button type="button" class="btn" id="en1SubmitBtn" style="font-size:0.88em;background:var(--accent);color:#fff;border-color:var(--accent-dark);font-weight:700">
-            ${submitted ? '重新作答' : '提交核对 (10分)'}
+        <div class="partb-clean-footer en1-no-mark">
+          ${scoreBannerHtml}
+          <button type="button" id="en1SubmitBtn" class="partb-clean-submit-btn">
+            ${submitted ? '重新作答' : '提交答案'}
           </button>
         </div>
       </div>
@@ -1571,7 +1568,7 @@
         if (dragStart && Math.hypot(e.clientX - dragStart.x, e.clientY - dragStart.y) > 5) return;
         const sel = window.getSelection();
         if (sel && !sel.isCollapsed && sel.toString().trim().length > 0) return;
-        if (e.target.closest('mark.en1-mark')) return;
+        if (e.target.closest('.en1-word-token, .exam-word-token, mark.en1-mark')) return;
 
         const pickBtn = e.target.closest('[data-pb-pick-qid]');
         if (pickBtn) {
@@ -1875,7 +1872,7 @@
           if ((leftRoot && leftRoot.contains(wordTok)) || (rightRoot && rightRoot.contains(wordTok))) {
             e.stopPropagation();
             hidePopover();
-            const sentEl = wordTok.closest('.en1-sent, .en1-para, .en1-q-stem-text');
+            const sentEl = wordTok.closest('.en1-sent, .en1-para, .en1-q-stem-text, .partb-clean-opt-content, .en1-opt-text');
             const sentText = sentEl ? (sentEl.innerText || sentEl.textContent || '') : '';
             window.showVocabPopup(wordTok.getAttribute('data-word') || wordTok.textContent, e.clientX, e.clientY, sentText);
           }
