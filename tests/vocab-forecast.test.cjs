@@ -522,3 +522,65 @@ test('Settings Sheet UI Layout: Grouped sections, 5-column KPI grid, full-width 
   assert.ok(vocabCss.includes('grid-template-columns: repeat(5, minmax(0, 1fr))'), 'Stats ribbon must use 5-column KPI grid');
   assert.ok(vocabCss.includes('grid-template-columns: repeat(4, minmax(0, 1fr))'), 'Sync export/import buttons must align into 4 columns on desktop');
 });
+
+test('Multi-select Frequency Tiers & Separate Learn/Review Strategies: exclude 1-time tier, preserve filter across Learn/Review, and sort Learn by frequency while shuffling Review randomly', () => {
+  const { storageMap, elements } = setupForecastEnv();
+  const pastDue = Date.now() - 60000;
+  // Seed NANXIAO_SUSHUA_VOCAB with categories matching real data
+  window.NANXIAO_SUSHUA_VOCAB = [
+    { word: 'w20', meaning: '高频20', freq: 25, category: '核心高频 (20次以上)', subbook: '20+' },
+    { word: 'w10', meaning: '高频10', freq: 15, category: '高频考词 (10-19次)', subbook: '10-19' },
+    { word: 'w5', meaning: '中频5', freq: 7, category: '中频考词 (5-9次)', subbook: '5-9' },
+    { word: 'w2', meaning: '低频2', freq: 3, category: '低频速刷 (2-4次)', subbook: '2-4' },
+    { word: 'w1', meaning: '偶考1', freq: 1, category: '偶考词汇 (1次)', subbook: '1' },
+    { word: 'r20', meaning: '复习20', freq: 22, category: '核心高频 (20次以上)', subbook: '20+' },
+    { word: 'r10', meaning: '复习10', freq: 12, category: '高频考词 (10-19次)', subbook: '10-19' },
+    { word: 'r1', meaning: '复习1', freq: 1, category: '偶考词汇 (1次)', subbook: '1' }
+  ];
+  storageMap.set('KAOYAN_VOCAB_PROGRESS_V2', JSON.stringify({
+    r20: { status: 'learning', level: 2, firstStudied: pastDue - 10000, lastReviewed: pastDue - 5000, nextReviewTime: pastDue, reviewCount: 2 },
+    r10: { status: 'learning', level: 2, firstStudied: pastDue - 10000, lastReviewed: pastDue - 5000, nextReviewTime: pastDue, reviewCount: 2 },
+    r1: { status: 'learning', level: 2, firstStudied: pastDue - 10000, lastReviewed: pastDue - 5000, nextReviewTime: pastDue, reviewCount: 2 }
+  }));
+
+  window.VocabModule.init('vocabSection');
+
+  // 1) Exclude 1-time tier using the quick button ('no1')
+  const quickBtn = { getAttribute: () => 'no1' };
+  elements.get('vocabYearQuickActions').onclick({ target: { closest: () => quickBtn } });
+
+  // Home counts must drop w1 & r1: Learn = 4 (w20,w10,w5,w2), Review = 2 (r20,r10)
+  assert.strictEqual(elements.get('vocabHomeCountLearn').textContent, '4', 'Excluding 1-time tier must leave 4 Learn words');
+  assert.strictEqual(elements.get('vocabHomeCountReview').textContent, '2', 'Excluding 1-time tier must leave 2 Review words');
+
+  // 2) Configure independent strategies: Learn = frequency, Review = random
+  elements.get('vocabLearnSortSelect').value = 'frequency';
+  elements.get('vocabLearnSortSelect').onchange();
+  elements.get('vocabReviewSortSelect').value = 'random';
+  elements.get('vocabReviewSortSelect').onchange();
+
+  const savedCfg = JSON.parse(storageMap.get('KAOYAN_VOCAB_USER_SETTINGS_V1'));
+  assert.strictEqual(savedCfg.learnSort, 'frequency');
+  assert.strictEqual(savedCfg.reviewSort, 'random');
+  assert.ok(Array.isArray(savedCfg.yearFilterBySource.nanxiao_sushua));
+  assert.strictEqual(savedCfg.yearFilterBySource.nanxiao_sushua.includes('偶考词汇 (1次)'), false);
+
+  // 3) Enter Learn -> must keep multi-freq filter (4 words, no w1) and sort descending by freq (w20 first)
+  window.VocabModule.showStudyView('new');
+  assert.strictEqual(elements.get('vocabMomoWord').textContent, 'w20');
+  const learnSeen = ['w20'];
+  for (let i = 0; i < 3; i++) {
+    window.VocabModule.goToNextCard();
+    learnSeen.push(elements.get('vocabMomoWord').textContent);
+  }
+  assert.deepStrictEqual(learnSeen, ['w20', 'w10', 'w5', 'w2'], 'Learn queue must exclude w1 and stay strictly frequency-descending');
+
+  // 4) Enter Review -> must keep multi-freq filter (2 words, no r1) and preserve reviewSort = random (learnSort remains frequency)
+  window.VocabModule.showStudyView('review');
+  const revFirst = elements.get('vocabMomoWord').textContent;
+  window.VocabModule.goToNextCard();
+  const revSecond = elements.get('vocabMomoWord').textContent;
+  assert.deepStrictEqual([revFirst, revSecond].sort(), ['r10', 'r20'], 'Review queue must respect multi-freq filter and exclude r1');
+  assert.strictEqual(elements.get('vocabLearnSortSelect').value, 'frequency', 'Learn sort must stay frequency');
+  assert.strictEqual(elements.get('vocabReviewSortSelect').value, 'random', 'Review sort must stay random');
+});

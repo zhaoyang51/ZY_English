@@ -41,6 +41,27 @@
     return (Number(rec.level) || 0) === 0;
   }
 
+  function matchesPrimaryFilter(itemVal, filterVal) {
+    if (!filterVal || filterVal === 'all') return true;
+    if (Array.isArray(filterVal)) {
+      return filterVal.length === 0 || filterVal.includes(itemVal);
+    }
+    return itemVal === filterVal;
+  }
+
+  function normalizePrimaryFilter(filterVal, validOptions) {
+    const opts = Array.isArray(validOptions) ? validOptions : [];
+    if (!filterVal || filterVal === 'all') return 'all';
+    if (Array.isArray(filterVal)) {
+      const cleaned = Array.from(new Set(filterVal.filter(v => opts.includes(v))));
+      if (cleaned.length === 0 || (opts.length > 0 && cleaned.length === opts.length)) {
+        return 'all';
+      }
+      return cleaned;
+    }
+    return opts.includes(filterVal) ? filterVal : 'all';
+  }
+
   const POS_MAP = {
     'n.': 'n.',
     'v.': 'v.',
@@ -113,9 +134,12 @@
     activeRelationTab: 'phrases', // 'phrases' | 'synonyms' | 'mindchain' | 'lookalikes'
     historyStack: [],
     sessionRetryMap: new Map(),
+    learnSort: 'default',  // 'default' | 'frequency' | 'random'
+    reviewSort: 'urgency', // 'urgency' | 'frequency' | 'random' | 'default'
+    yearFilterBySource: {},
     filters: {
       source: 'nanxiao_sushua',
-      year: 'all',
+      year: 'all', // 'all' | string | string[]
       text: 'all',
       state: 'all',
       sort: 'default',
@@ -167,6 +191,8 @@
 
     loadSettings() {
       let hasSavedSort = false;
+      let hasSavedLearnSort = false;
+      let hasSavedReviewSort = false;
       try {
         const saved = localStorage.getItem(SETTINGS_KEY);
         if (saved) {
@@ -185,6 +211,17 @@
             appState.filters.sort = cfg.sort;
             hasSavedSort = true;
           }
+          if (cfg.learnSort === 'default' || cfg.learnSort === 'frequency' || cfg.learnSort === 'random') {
+            appState.learnSort = cfg.learnSort;
+            hasSavedLearnSort = true;
+          }
+          if (cfg.reviewSort === 'urgency' || cfg.reviewSort === 'frequency' || cfg.reviewSort === 'random' || cfg.reviewSort === 'default') {
+            appState.reviewSort = cfg.reviewSort;
+            hasSavedReviewSort = true;
+          }
+          if (cfg.yearFilterBySource && typeof cfg.yearFilterBySource === 'object') {
+            appState.yearFilterBySource = Object.assign({}, cfg.yearFilterBySource);
+          }
         }
       } catch (e) {}
 
@@ -201,6 +238,17 @@
           }
         }
       } catch (e) {}
+
+      const src = appState.filters.source || 'nanxiao_sushua';
+      if (appState.yearFilterBySource && appState.yearFilterBySource[src] !== undefined) {
+        appState.filters.year = appState.yearFilterBySource[src];
+      }
+      if (!hasSavedLearnSort && (appState.filters.sort === 'frequency' || appState.filters.sort === 'random' || appState.filters.sort === 'default')) {
+        appState.learnSort = appState.filters.sort;
+      }
+      if (!hasSavedReviewSort && (appState.filters.sort === 'frequency' || appState.filters.sort === 'random' || appState.filters.sort === 'urgency' || appState.filters.sort === 'default')) {
+        appState.reviewSort = appState.filters.sort;
+      }
     },
 
     emitDataChanged(kind) {
@@ -211,12 +259,18 @@
 
     saveSettings() {
       try {
+        const src = appState.filters.source || 'nanxiao_sushua';
+        appState.yearFilterBySource = appState.yearFilterBySource || {};
+        appState.yearFilterBySource[src] = appState.filters.year || 'all';
         const cfg = {
           autoAudio: appState.autoAudio,
           audioAccent: appState.audioAccent || 'us',
           unrevealedButtonOrder: appState.unrevealedButtonOrder,
           revealedButtonOrder: appState.revealedButtonOrder,
-          sort: appState.filters.sort || 'default'
+          sort: appState.filters.sort || 'default',
+          learnSort: appState.learnSort || 'default',
+          reviewSort: appState.reviewSort || 'urgency',
+          yearFilterBySource: appState.yearFilterBySource
         };
         localStorage.setItem(SETTINGS_KEY, JSON.stringify(cfg));
         this.emitDataChanged('settings');
@@ -767,8 +821,16 @@
                     <option value="bookmarked">⭐ 我的生词本 (已收藏词汇)</option>
                   </select>
                 </div>
-                <div class="vocab-filter-item">
-                  <label class="vocab-filter-label" id="vocabFilterLabel1">定位年份</label>
+                <div class="vocab-filter-item vocab-filter-item-full">
+                  <div class="vocab-filter-label-row">
+                    <label class="vocab-filter-label" id="vocabFilterLabel1">定位年份</label>
+                    <div class="vocab-tier-quick-actions" id="vocabYearQuickActions" style="display:none">
+                      <span class="vocab-tier-hint">支持多选</span>
+                      <button type="button" class="vocab-tier-quick-btn" data-tier-quick="all">全选</button>
+                      <button type="button" class="vocab-tier-quick-btn" data-tier-quick="no1" title="排除仅考1次的偶考词">排除1次(≥2次)</button>
+                    </div>
+                  </div>
+                  <div class="vocab-year-multi-pills" id="vocabYearMultiPills" style="display:none"></div>
                   <select id="vocabYearSelect" class="vocab-select">
                     <option value="all">全量年份 (2010-2026)</option>
                   </select>
@@ -789,14 +851,28 @@
                   </select>
                 </div>
                 <div class="vocab-filter-item">
-                  <label class="vocab-filter-label">背诵策略</label>
-                  <select id="vocabSortSelect" class="vocab-select">
-                    <option value="default">真题顺序</option>
+                  <label class="vocab-filter-label">🌱 新学策略</label>
+                  <select id="vocabLearnSortSelect" class="vocab-select">
+                    <option value="default">真题/词书顺序</option>
                     <option value="frequency">🔥 考频降序 (高频优先)</option>
-                    <option value="urgency">🚨 遗忘紧迫优先</option>
                     <option value="random">🔀 随机打乱</option>
                   </select>
                 </div>
+                <div class="vocab-filter-item">
+                  <label class="vocab-filter-label">🔥 复习策略</label>
+                  <select id="vocabReviewSortSelect" class="vocab-select">
+                    <option value="urgency">🚨 遗忘紧迫优先</option>
+                    <option value="frequency">🔥 考频降序 (高频优先)</option>
+                    <option value="random">🔀 随机打乱</option>
+                    <option value="default">真题/词书顺序</option>
+                  </select>
+                </div>
+                <select id="vocabSortSelect" style="display:none" aria-hidden="true">
+                  <option value="default">真题顺序</option>
+                  <option value="frequency">🔥 考频降序 (高频优先)</option>
+                  <option value="urgency">🚨 遗忘紧迫优先</option>
+                  <option value="random">🔀 随机打乱</option>
+                </select>
               </div>
             </div>
 
@@ -1032,9 +1108,13 @@
         searchInput: document.getElementById('vocabSearchInput'),
         sourceSelect: document.getElementById('vocabSourceSelect'),
         yearSelect: document.getElementById('vocabYearSelect'),
+        yearMultiPills: document.getElementById('vocabYearMultiPills'),
+        yearQuickActions: document.getElementById('vocabYearQuickActions'),
         textSelect: document.getElementById('vocabTextSelect'),
         stateSelect: document.getElementById('vocabStateSelect'),
         sortSelect: document.getElementById('vocabSortSelect'),
+        learnSortSelect: document.getElementById('vocabLearnSortSelect'),
+        reviewSortSelect: document.getElementById('vocabReviewSortSelect'),
         filterLabel1: document.getElementById('vocabFilterLabel1'),
         filterLabel2: document.getElementById('vocabFilterLabel2'),
         unrevealedOrderSelect: document.getElementById('vocabUnrevealedOrderSelect'),
@@ -1350,12 +1430,13 @@
         appState.filters.source = val;
 
         const savedSrcPos = this.lastPosition?.sourcePositions?.[val];
+        const savedYearPref = appState.yearFilterBySource ? appState.yearFilterBySource[val] : undefined;
         if (savedSrcPos) {
-          appState.filters.year = savedSrcPos.year || 'all';
+          appState.filters.year = savedYearPref !== undefined ? savedYearPref : (savedSrcPos.year || 'all');
           appState.filters.text = savedSrcPos.text || 'all';
           this.targetResumeWord = savedSrcPos.word;
         } else {
-          appState.filters.year = 'all';
+          appState.filters.year = savedYearPref !== undefined ? savedYearPref : 'all';
           appState.filters.text = 'all';
           this.targetResumeWord = null;
         }
@@ -1375,9 +1456,37 @@
 
       if (els.yearSelect) {
         els.yearSelect.onchange = () => {
-          appState.filters.year = els.yearSelect.value;
+          const val = els.yearSelect.value;
+          if (val === '__multi__') return;
+          appState.filters.year = val || 'all';
+          this.saveSettings();
+          this.renderYearMultiPills();
           this.updateTextDropdown();
-          appState.filters.text = els.textSelect.value;
+          appState.filters.text = els.textSelect ? els.textSelect.value : 'all';
+          this.applyFiltersAndRender();
+        };
+      }
+
+      if (els.yearQuickActions) {
+        els.yearQuickActions.onclick = (e) => {
+          const btn = e.target && e.target.closest ? e.target.closest('[data-tier-quick]') : null;
+          if (!btn) return;
+          const action = btn.getAttribute('data-tier-quick');
+          const tierOpts = this.getPrimaryTierOptions(appState.filters.source) || [];
+          const allVals = tierOpts.map(o => o.value);
+          if (action === 'all') {
+            appState.filters.year = 'all';
+            this.showToast('已选：全部考频分组');
+          } else if (action === 'no1') {
+            const filtered = allVals.filter(v => !v.includes('1次'));
+            appState.filters.year = filtered.length > 0 && filtered.length < allVals.length ? filtered : 'all';
+            this.showToast('已排除仅考 1 次词汇（保留考频 ≥ 2 次）');
+          }
+          this.saveSettings();
+          this.syncYearSelectControl(tierOpts);
+          this.renderYearMultiPills();
+          this.updateTextDropdown();
+          appState.filters.text = els.textSelect ? els.textSelect.value : 'all';
           this.applyFiltersAndRender();
         };
       }
@@ -1415,9 +1524,57 @@
         });
       }
 
+      const sortLabelMap = {
+        default: '真题/词书顺序',
+        frequency: '🔥 考频降序 (高频优先)',
+        urgency: '🚨 遗忘紧迫优先',
+        random: '🔀 随机打乱'
+      };
+
+      if (els.learnSortSelect) {
+        els.learnSortSelect.onchange = () => {
+          appState.learnSort = els.learnSortSelect.value || 'default';
+          if (appState.studyMode === 'new' || appState.filters.state === 'new') {
+            appState.filters.sort = appState.learnSort;
+            if (els.sortSelect) els.sortSelect.value = appState.learnSort;
+          }
+          this.saveSettings();
+          if (appState.studyMode === 'new' || appState.filters.state === 'new' || appState.currentView === 'study') {
+            this.targetResumeWord = null;
+            appState.currentIndex = 0;
+            this.applyFiltersAndRender();
+          }
+          this.showToast(`新学策略：${sortLabelMap[appState.learnSort] || appState.learnSort}`);
+        };
+      }
+
+      if (els.reviewSortSelect) {
+        els.reviewSortSelect.onchange = () => {
+          appState.reviewSort = els.reviewSortSelect.value || 'urgency';
+          if (appState.studyMode === 'review' || appState.filters.state === 'due') {
+            appState.filters.sort = appState.reviewSort;
+            if (els.sortSelect) els.sortSelect.value = appState.reviewSort;
+          }
+          this.saveSettings();
+          if (appState.studyMode === 'review' || appState.filters.state === 'due' || appState.currentView === 'study') {
+            this.targetResumeWord = null;
+            appState.currentIndex = 0;
+            this.applyFiltersAndRender();
+          }
+          this.showToast(`复习策略：${sortLabelMap[appState.reviewSort] || appState.reviewSort}`);
+        };
+      }
+
       if (els.sortSelect) {
         els.sortSelect.onchange = () => {
-          appState.filters.sort = els.sortSelect.value;
+          const val = els.sortSelect.value;
+          appState.filters.sort = val;
+          if (val === 'default' || val === 'frequency' || val === 'random') {
+            appState.learnSort = val;
+            if (els.learnSortSelect) els.learnSortSelect.value = val;
+          }
+          appState.reviewSort = val;
+          if (els.reviewSortSelect) els.reviewSortSelect.value = val;
           this.saveSettings();
           this.targetResumeWord = null;
           appState.currentIndex = 0;
@@ -1431,11 +1588,7 @@
             }
           }
           this.applyFiltersAndRender();
-          let sName = '真题顺序';
-          if (appState.filters.sort === 'frequency') sName = '🔥 考频降序 (高频优先)';
-          else if (appState.filters.sort === 'urgency') sName = '🚨 遗忘紧迫优先';
-          else if (appState.filters.sort === 'random') sName = '🔀 随机打乱';
-          this.showToast(`已切换背诵策略：${sName}`);
+          this.showToast(`已切换背诵策略：${sortLabelMap[appState.filters.sort] || '真题顺序'}`);
         };
       }
 
@@ -1466,13 +1619,7 @@
         els.btnResetFilter.onclick = () => {
           if (confirm('确认重置当前词库/范围下所有单词的艾宾浩斯复习进度吗？')) {
             const { source, year, text } = appState.filters;
-            let scopeItems = this.getSourceItems(source) || [];
-            if (year !== 'all') {
-              scopeItems = scopeItems.filter(w => (w.year || w.category || w.freqTier) === year);
-            }
-            if (text !== 'all') {
-              scopeItems = scopeItems.filter(w => (w.text || w.subbook) === text);
-            }
+            const scopeItems = this.getScopedSourceItems(source, year, text);
             scopeItems.forEach(w => {
               const key = w.word || w.root;
               if (key) delete appState.progress[key];
@@ -1652,6 +1799,142 @@
       }
     },
 
+    getPrimaryTierOptions(source) {
+      if (source === 'nanxiao_sushua') {
+        return [
+          { value: '核心高频 (20次以上)', label: '核心高频 ≥20次', count: 155 },
+          { value: '高频考词 (10-19次)', label: '高频 10-19次', count: 296 },
+          { value: '中频考词 (5-9次)', label: '中频 5-9次', count: 515 },
+          { value: '低频速刷 (2-4次)', label: '低频 2-4次', count: 1058 },
+          { value: '偶考词汇 (1次)', label: '偶考 1次', count: 848 }
+        ];
+      }
+      if (source === 'yuque_daxue') {
+        return [
+          { value: '考频5次以上', label: '考频 5次以上', count: 60 },
+          { value: '考频3-4次', label: '考频 3-4次', count: 94 },
+          { value: '考频2次', label: '考频 2次', count: 159 },
+          { value: '考频1次', label: '考频 1次', count: 563 }
+        ];
+      }
+      if (source === 'yuque_sucheng') {
+        return [
+          { value: '词根构词型', label: '词根构词型', count: 1675 },
+          { value: '独立词型', label: '独立词型', count: 839 },
+          { value: '直接背型', label: '直接背型', count: 354 }
+        ];
+      }
+      return null;
+    },
+
+    getScopedSourceItems(source, yearFilter, textFilter) {
+      let items = this.getSourceItems(source) || [];
+      if (yearFilter && yearFilter !== 'all') {
+        items = items.filter(w => matchesPrimaryFilter(w.year || w.category || w.freqTier || '', yearFilter));
+      }
+      if (textFilter && textFilter !== 'all') {
+        items = items.filter(w => (w.textId || w.text || w.subbook || '') === textFilter);
+      }
+      return items;
+    },
+
+    syncYearSelectControl(tierOpts) {
+      if (!els.yearSelect) return;
+      const y = appState.filters.year || 'all';
+      if (Array.isArray(y)) {
+        if (y.length === 1 && Array.from(els.yearSelect.options).some(o => o.value === y[0])) {
+          els.yearSelect.value = y[0];
+        } else {
+          const multiOpt = Array.from(els.yearSelect.options).find(o => o.value === '__multi__');
+          if (!multiOpt && typeof document !== 'undefined' && typeof document.createElement === 'function') {
+            const opt = document.createElement('option');
+            opt.value = '__multi__';
+            opt.textContent = `已选 ${y.length} 项`;
+            if (typeof els.yearSelect.appendChild === 'function') {
+              els.yearSelect.appendChild(opt);
+            }
+          } else if (multiOpt) {
+            multiOpt.textContent = `已选 ${y.length} 项`;
+          }
+          els.yearSelect.value = '__multi__';
+        }
+      } else if (Array.from(els.yearSelect.options).some(o => o.value === y)) {
+        els.yearSelect.value = y;
+      } else {
+        els.yearSelect.value = 'all';
+        appState.filters.year = 'all';
+      }
+    },
+
+    renderYearMultiPills() {
+      const source = appState.filters.source;
+      const tierOpts = this.getPrimaryTierOptions(source);
+      if (!els.yearMultiPills) return;
+
+      if (!tierOpts) {
+        els.yearMultiPills.style.display = 'none';
+        if (els.yearQuickActions) els.yearQuickActions.style.display = 'none';
+        if (els.yearSelect) els.yearSelect.style.display = '';
+        return;
+      }
+
+      els.yearMultiPills.style.display = 'flex';
+      if (els.yearSelect) els.yearSelect.style.display = 'none';
+      if (els.yearQuickActions) {
+        els.yearQuickActions.style.display = 'inline-flex';
+        const no1Btn = els.yearQuickActions.querySelector ? els.yearQuickActions.querySelector('[data-tier-quick="no1"]') : null;
+        if (no1Btn) {
+          no1Btn.style.display = (source === 'nanxiao_sushua' || source === 'yuque_daxue') ? '' : 'none';
+        }
+      }
+
+      const allValues = tierOpts.map(o => o.value);
+      const curYear = normalizePrimaryFilter(appState.filters.year, allValues);
+      appState.filters.year = curYear;
+
+      els.yearMultiPills.innerHTML = tierOpts.map(opt => {
+        const isSelected = curYear === 'all' || matchesPrimaryFilter(opt.value, curYear);
+        return `
+          <button type="button" class="vocab-tier-pill ${isSelected ? 'is-selected' : ''}" data-tier-val="${this.escapeHtml(opt.value)}" aria-pressed="${isSelected ? 'true' : 'false'}">
+            <span class="tier-check">${isSelected ? '✓' : '+'}</span>
+            <span class="tier-label">${this.escapeHtml(opt.label)}</span>
+            <span class="tier-count">${opt.count}</span>
+          </button>
+        `;
+      }).join('');
+
+      if (typeof els.yearMultiPills.querySelectorAll === 'function') {
+        els.yearMultiPills.querySelectorAll('.vocab-tier-pill').forEach(btn => {
+          btn.onclick = () => {
+            const val = btn.getAttribute('data-tier-val');
+            if (!val) return;
+            const currentSelected = appState.filters.year === 'all'
+              ? [...allValues]
+              : (Array.isArray(appState.filters.year) ? [...appState.filters.year] : [appState.filters.year]);
+
+            const idx = currentSelected.indexOf(val);
+            if (idx >= 0) {
+              if (currentSelected.length <= 1) {
+                this.showToast('⚠️ 至少保留 1 个考频分组（点「全选」可恢复全部）');
+                return;
+              }
+              currentSelected.splice(idx, 1);
+            } else {
+              currentSelected.push(val);
+            }
+
+            appState.filters.year = normalizePrimaryFilter(currentSelected, allValues);
+            this.saveSettings();
+            this.syncYearSelectControl(tierOpts);
+            this.renderYearMultiPills();
+            this.updateTextDropdown();
+            appState.filters.text = els.textSelect ? els.textSelect.value : 'all';
+            this.applyFiltersAndRender();
+          };
+        });
+      }
+    },
+
     populateDropdowns() {
       let source = appState.filters.source;
 
@@ -1719,16 +2002,13 @@
         }
       }
 
-      // Restore yearSelect value
-      const targetYear = appState.filters.year || 'all';
-      if (els.yearSelect) {
-        if (Array.from(els.yearSelect.options).some(o => o.value === targetYear)) {
-          els.yearSelect.value = targetYear;
-        } else {
-          els.yearSelect.value = 'all';
-          appState.filters.year = 'all';
-        }
+      // Restore year filter (supports single string or multi-select array)
+      const tierOpts = this.getPrimaryTierOptions(source);
+      if (tierOpts) {
+        appState.filters.year = normalizePrimaryFilter(appState.filters.year, tierOpts.map(o => o.value));
       }
+      this.syncYearSelectControl(tierOpts);
+      this.renderYearMultiPills();
 
       this.updateTextDropdown();
 
@@ -1749,16 +2029,22 @@
       if (els.sortSelect && appState.filters.sort) {
         els.sortSelect.value = appState.filters.sort;
       }
+      if (els.learnSortSelect) {
+        els.learnSortSelect.value = appState.learnSort || 'default';
+      }
+      if (els.reviewSortSelect) {
+        els.reviewSortSelect.value = appState.reviewSort || 'urgency';
+      }
     },
 
     updateTextDropdown() {
       const source = appState.filters.source;
+      const yearFilter = appState.filters.year || 'all';
       if (source === 'nanxiao_sushua') {
-        const cat = els.yearSelect ? els.yearSelect.value : 'all';
         const list = window.NANXIAO_SUSHUA_VOCAB || [];
         const subbooks = new Set();
         list.forEach(item => {
-          if ((cat === 'all' || item.category === cat) && item.subbook) subbooks.add(item.subbook);
+          if (matchesPrimaryFilter(item.category, yearFilter) && item.subbook) subbooks.add(item.subbook);
         });
         if (els.textSelect) {
           els.textSelect.innerHTML = '<option value="all">全量频次</option>' +
@@ -1770,11 +2056,10 @@
           els.textSelect.value = 'all';
         }
       } else if (source === 'yuque_sucheng') {
-        const cat = els.yearSelect.value;
         const list = window.YUQUE_SUCHENG_VOCAB || [];
         const subbooks = new Set();
         list.forEach(item => {
-          if ((cat === 'all' || item.category === cat) && item.subbook) subbooks.add(item.subbook);
+          if (matchesPrimaryFilter(item.category, yearFilter) && item.subbook) subbooks.add(item.subbook);
         });
         if (els.textSelect) {
           els.textSelect.innerHTML = '<option value="all">全量分册</option>' +
@@ -1782,11 +2067,10 @@
           els.textSelect.value = 'all';
         }
       } else if (source === 'yuque_daxue') {
-        const tier = els.yearSelect.value;
         const list = window.YUQUE_DAXUE_VOCAB || [];
         const units = new Set();
         list.forEach(item => {
-          if ((tier === 'all' || item.freqTier === tier) && item.subbook) units.add(item.subbook);
+          if (matchesPrimaryFilter(item.freqTier, yearFilter) && item.subbook) units.add(item.subbook);
         });
         if (els.textSelect) {
           els.textSelect.innerHTML = '<option value="all">全量单元</option>' +
@@ -1799,7 +2083,6 @@
           els.textSelect.value = 'all';
         }
       } else if (source === 'all') {
-        const y = els.yearSelect ? els.yearSelect.value : 'all';
         if (els.textSelect) {
           const texts = ['Text 1', 'Text 2', 'Text 3', 'Text 4'];
           els.textSelect.innerHTML = '<option value="all">全量篇章</option>' +
@@ -1883,7 +2166,7 @@
           examUses: item.examUses,
           examples: item.examples
         }));
-        if (year !== 'all') list = list.filter(w => w.year === year);
+        if (year !== 'all') list = list.filter(w => matchesPrimaryFilter(w.year, year));
         if (text !== 'all') list = list.filter(w => w.text === text);
       } else if (source === 'yuque_sucheng') {
         if (!window.YUQUE_SUCHENG_VOCAB && typeof window !== 'undefined' && window.DataLoader && window.DataLoader.loadVocabSucheng) {
@@ -1902,7 +2185,7 @@
           source: item.source,
           svgUrl: item.svgUrl
         }));
-        if (year !== 'all') list = list.filter(w => w.year === year);
+        if (year !== 'all') list = list.filter(w => matchesPrimaryFilter(w.year, year));
         if (text !== 'all') list = list.filter(w => w.text === text);
       } else if (source === 'yuque_daxue') {
         if (!window.YUQUE_DAXUE_VOCAB && typeof window !== 'undefined' && window.DataLoader && window.DataLoader.loadVocabDaxue) {
@@ -1921,7 +2204,7 @@
           svgUrl: item.svgUrl,
           isRoot: true
         }));
-        if (year !== 'all') list = list.filter(w => w.year === year);
+        if (year !== 'all') list = list.filter(w => matchesPrimaryFilter(w.year, year));
         if (text !== 'all') list = list.filter(w => w.text === text);
       } else if (source === 'bookmarked') {
         const bookmarked = window.StorageModule ? window.StorageModule.getVocabBook() : [];
@@ -1934,7 +2217,7 @@
         }));
       } else {
         list = [...appState.rawVocabData];
-        if (year !== 'all') list = list.filter(w => w.year === year);
+        if (year !== 'all') list = list.filter(w => matchesPrimaryFilter(w.year, year));
         if (text !== 'all') list = list.filter(w => w.text === text);
       }
 
@@ -1979,8 +2262,14 @@
         });
       }
 
-      // Sorting Strategy
-      if (sort === 'urgency') {
+      // Sorting Strategy (supports independent Learn & Review strategies)
+      const effectiveSort = (state === 'new' || appState.studyMode === 'new')
+        ? (appState.learnSort || sort)
+        : ((state === 'due' || appState.studyMode === 'review')
+          ? (appState.reviewSort || sort)
+          : sort);
+
+      if (effectiveSort === 'urgency') {
         list.sort((a, b) => {
           const recA = appState.progress[a.word || a.root];
           const recB = appState.progress[b.word || b.root];
@@ -1988,7 +2277,7 @@
           const timeB = recB ? recB.nextReviewTime : 0;
           return timeA - timeB;
         });
-      } else if (sort === 'frequency') {
+      } else if (effectiveSort === 'frequency') {
         list.sort((a, b) => {
           const freqA = this.getWordFrequency(a.word || a.root, a).num || 1;
           const freqB = this.getWordFrequency(b.word || b.root, b).num || 1;
@@ -1999,7 +2288,7 @@
           const wordB = String(b.word || b.root || '').toLowerCase();
           return wordA.localeCompare(wordB);
         });
-      } else if (sort === 'random') {
+      } else if (effectiveSort === 'random') {
         for (let i = list.length - 1; i > 0; i--) {
           const j = Math.floor(Math.random() * (i + 1));
           [list[i], list[j]] = [list[j], list[i]];
@@ -2007,11 +2296,11 @@
       }
 
       // Plan B：在「新学(new)」模式下，处理 0 档回炉词与冷却词顺序：
-      // - 若用户选了「考频降序(frequency)」，可立即学习的词（已到期回炉词 + 纯新词）严格保持考频降序，
+      // - 若新学策略为「考频降序(frequency)」，可立即学习的词（已到期回炉词 + 纯新词）严格保持考频降序，
       //   仅将仍在冷却中的词放到末尾（且同样按考频降序），避免低频旧词顶到高频词前面
       // - 其他策略（默认/紧迫/随机）下，已满 5 分钟/12 小时到期的 0 档词优先回炉，冷却词排最后
       if (state === 'new' && list.length > 1) {
-        if (sort === 'frequency') {
+        if (effectiveSort === 'frequency') {
           const ready = [];
           const cooldown = [];
           list.forEach(item => {
@@ -2138,7 +2427,7 @@
 
     updateStats() {
       const source = appState.filters.source;
-      const fullItems = this.getSourceItems(source);
+      const fullItems = this.getScopedSourceItems(source, appState.filters.year, appState.filters.text);
       const { dueCount, newCount, learningCount, masteredCount } = this.computeScopeStats(fullItems, Date.now());
 
       if (els.statTotal) els.statTotal.textContent = String(appState.currentList.length);
@@ -3331,19 +3620,18 @@
       if (mode === 'new') {
         appState.studyMode = 'new';
         appState.filters.state = 'new';
-        appState.filters.year = 'all';
-        appState.filters.text = 'all';
+        appState.filters.sort = appState.learnSort || appState.filters.sort || 'default';
         appState.filters.search = '';
         appState.historyStack = [];
         if (appState.sessionRetryMap) appState.sessionRetryMap.clear();
         if (els.stateSelect) els.stateSelect.value = 'new';
-        if (els.yearSelect) els.yearSelect.value = 'all';
-        if (els.textSelect) els.textSelect.value = 'all';
+        if (els.sortSelect) els.sortSelect.value = appState.filters.sort;
         if (els.searchInput) els.searchInput.value = '';
         this.targetResumeWord = null;
         this.applyFiltersAndRender({ skipRender: true });
         if (appState.currentList.length === 0) {
-          this.showToast('🎉 当前词书所有单词已全部学完！请点击「复习」进行巩固');
+          const isFiltered = appState.filters.year !== 'all' || appState.filters.text !== 'all';
+          this.showToast(isFiltered ? '🎉 当前筛选考频下新词已全部学完，请在设置中调整考频或去「复习」' : '🎉 当前词书所有单词已全部学完！请点击「复习」进行巩固');
           this.showHomeView();
           return;
         }
@@ -3351,19 +3639,18 @@
       } else if (mode === 'review') {
         appState.studyMode = 'review';
         appState.filters.state = 'due';
-        appState.filters.year = 'all';
-        appState.filters.text = 'all';
+        appState.filters.sort = appState.reviewSort || appState.filters.sort || 'urgency';
         appState.filters.search = '';
         appState.historyStack = [];
         if (appState.sessionRetryMap) appState.sessionRetryMap.clear();
         if (els.stateSelect) els.stateSelect.value = 'due';
-        if (els.yearSelect) els.yearSelect.value = 'all';
-        if (els.textSelect) els.textSelect.value = 'all';
+        if (els.sortSelect) els.sortSelect.value = appState.filters.sort;
         if (els.searchInput) els.searchInput.value = '';
         this.targetResumeWord = null;
         this.applyFiltersAndRender({ skipRender: true });
         if (appState.currentList.length === 0) {
-          this.showToast('🎉 当前词书暂无到期急需复习单词，已按记忆曲线全部巩固！');
+          const isFiltered = appState.filters.year !== 'all' || appState.filters.text !== 'all';
+          this.showToast(isFiltered ? '🎉 当前筛选考频下暂无到期复习单词！' : '🎉 当前词书暂无到期急需复习单词，已按记忆曲线全部巩固！');
           this.showHomeView();
           return;
         }
@@ -3386,6 +3673,12 @@
       if (src === 'nanxiao_sushua') dictTitle = '📑 考频速刷词库';
       else if (src === 'all') dictTitle = '📚 历年真题核心词库';
       else if (src === 'bookmarked') dictTitle = '⭐ 我的生词本';
+      const curYear = appState.filters.year;
+      if (Array.isArray(curYear) && curYear.length > 0) {
+        dictTitle += ` · 已选${curYear.length}档`;
+      } else if (curYear && curYear !== 'all') {
+        dictTitle += ` · 已筛选`;
+      }
       if (els.homeDictName) els.homeDictName.textContent = dictTitle;
 
       this.pickRandomHomeWord();
@@ -3397,7 +3690,7 @@
       } else if (src === 'yuque_daxue' && !window.YUQUE_DAXUE_VOCAB && typeof window !== 'undefined' && window.DataLoader && window.DataLoader.loadVocabDaxue) {
         this.ensureDatasetLoading('yuque_daxue');
       }
-      const fullItems = this.getSourceItems(src);
+      const fullItems = this.getScopedSourceItems(src, appState.filters.year, appState.filters.text);
 
       const now = Date.now();
       const { dueCount, newCount } = this.computeScopeStats(fullItems, now);
@@ -4157,6 +4450,9 @@
           const activeFilterYear = appState.filters.year;
           const activeFilterText = appState.filters.text;
           const activeFilterSort = appState.filters.sort;
+          const activeLearnSort = appState.learnSort;
+          const activeReviewSort = appState.reviewSort;
+          const activeYearBySrc = Object.assign({}, appState.yearFilterBySource || {});
           const activeWord = (wasInStudy && appState.currentList && appState.currentList[appState.currentIndex])
             ? (appState.currentList[appState.currentIndex].word || appState.currentList[appState.currentIndex].root)
             : null;
@@ -4171,6 +4467,9 @@
             appState.filters.year = activeFilterYear;
             appState.filters.text = activeFilterText;
             appState.filters.sort = activeFilterSort;
+            appState.learnSort = activeLearnSort;
+            appState.reviewSort = activeReviewSort;
+            appState.yearFilterBySource = activeYearBySrc;
 
             if (appState.isFlipped && activeWord) {
               // Do not flip back or rip away a revealed flashcard while the user is reading it
