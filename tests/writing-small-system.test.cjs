@@ -253,4 +253,27 @@ test('Click-to-reveal Chinese translations cover all bookends, body routines, an
   mod.renderActiveTab();
   assert.ok(host.innerHTML.includes('sm-pick-btn'), 'Corpus tab must preserve 挑选 button');
   assert.ok(host.innerHTML.includes('sm-inline-cn'), 'Corpus tab must render inline Chinese block');
+
+  // Verify every parsed corpus option has a storylinePhraseCn mapping
+  for (const [sk, s] of Object.entries(d.storylines)) {
+    for (const col of ['object', 'highlight', 'actions', 'benefit']) {
+      const opts = mod.parseCorpusCellOptions(s[col]);
+      for (const o of opts) {
+        assert.ok(d.storylinePhraseCn && d.storylinePhraseCn[o.en], `Missing storylinePhraseCn for ${sk}.${col}: ${o.en}`);
+      }
+    }
+  }
+
+  // Verify picking 1 phrase in a corpus cell filters .sm-inline-cn to ONLY the picked phrase's Chinese
+  const sageOpts = mod.parseCorpusCellOptions(d.storylines.sages.object);
+  mod.toggleCorpusPick('sages', 'object', 'ancient scientist Zhang Heng', sageOpts);
+  const pickedHtml = mod.renderCorpusCellHtml('sages', 'object', d.storylines.sages.object, d.storylines.sages.objectCn);
+  assert.ok(pickedHtml.includes('古代科学家张衡'), 'Picked cell Chinese must contain 张衡');
+  assert.ok(!pickedHtml.includes('祖冲之'), 'Picked cell Chinese must NOT contain unpicked 祖冲之');
+  assert.ok(!pickedHtml.includes('蔡伦'), 'Picked cell Chinese must NOT contain unpicked 蔡伦');
+
+  // Verify corpusPreviewAll restores full Chinese temporarily
+  mod.corpusPreviewAll = true;
+  const previewHtml = mod.renderCorpusCellHtml('sages', 'object', d.storylines.sages.object, d.storylines.sages.objectCn);
+  assert.ok(previewHtml.includes('古代科学家张衡') && previewHtml.includes('祖冲之'), 'Preview all must show full Chinese');
 });

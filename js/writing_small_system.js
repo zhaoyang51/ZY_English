@@ -244,11 +244,25 @@
           </div>`
         : this.formatMarkup(rawStr, true);
 
+      const phraseCnMap = (this.getData().storylinePhraseCn || {});
+      let displayCnStr = cnStr;
+      if (showPickedView && hasCn) {
+        const pickedCn = picked.map(o => {
+          const zh = phraseCnMap[o.en];
+          if (!zh) return '';
+          const prefix = o.step ? `${o.step} ` : '';
+          const cleanNote = o.note ? o.note.replace(/[（）]/g, '') : '';
+          const suffix = (o.note && cleanNote && !zh.includes(cleanNote)) ? ` ${o.note}` : '';
+          return `${prefix}${zh}${suffix}`;
+        }).filter(Boolean).join('\n');
+        if (pickedCn) displayCnStr = pickedCn;
+      }
+
       const btnLabel = isFiltered ? `已挑 ${picked.length}/${allOpts.length} · 调整` : '挑选';
       return `
         <td class="sm-en-cell sm-corpus-cell ${showPickedView ? 'sm-cell-customized' : ''} ${hasCn ? 'sm-translatable-cell' : ''} ${open ? 'is-cn-open' : ''}" ${hasCn ? `data-cn-key="${this.escapeHtml(cnKey)}" tabindex="0" role="button" aria-expanded="${open ? 'true' : 'false'}" title="点击展开/收起中文释义"` : ''}>
           <div class="sm-cell-body">${bodyHtml}</div>
-          ${hasCn ? this.renderInlineCnHtml(cnStr, open) : ''}
+          ${hasCn ? this.renderInlineCnHtml(displayCnStr, open) : ''}
           <div class="sm-cell-actions">
             <button type="button" class="sm-pick-btn ${isFiltered ? 'is-picked' : ''}" data-story="${this.escapeHtml(storyKey)}" data-col="${this.escapeHtml(colKey)}" title="挑选 1–2 个最顺手的表达持久显示">${btnLabel}</button>
           </div>
@@ -764,12 +778,16 @@
             <div class="slot-popover-list sm-pick-list">
               ${allOpts.map((o, idx) => {
                 const checked = pickedSet.has(o.en);
+                const zh = (data.storylinePhraseCn && data.storylinePhraseCn[o.en]) || '';
+                const cleanNote = o.note ? o.note.replace(/[（）]/g, '') : '';
+                const extraNote = (o.note && cleanNote && !zh.includes(cleanNote)) ? ` ${o.note}` : (!zh && o.note ? o.note : '');
+                const subText = `${zh}${extraNote}`.trim();
                 return `
                   <button type="button" class="slot-popover-opt sm-pick-opt ${checked ? 'selected' : ''}" data-en="${encodeURIComponent(o.en)}">
                     <span class="sm-pick-check" aria-hidden="true">${checked ? '✓' : ''}</span>
                     <span class="sm-pick-opt-text">
                       <span class="opt-en">${o.step ? `<span class="sm-picked-step">${this.escapeHtml(o.step)}</span> ` : ''}${this.escapeHtml(o.en)}</span>
-                      ${o.note ? `<span class="opt-zh">${this.escapeHtml(o.note)}</span>` : ''}
+                      ${subText ? `<span class="opt-zh">${this.escapeHtml(subText)}</span>` : ''}
                     </span>
                   </button>
                 `;
