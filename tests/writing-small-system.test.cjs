@@ -170,3 +170,87 @@ test('WritingSmallSystemModule renders all 4 tabs cleanly, strips color markup, 
   wm.switchSystem('small_system');
   assert.strictEqual(wm.activeSystem, 'small_system');
 });
+
+test('Click-to-reveal Chinese translations cover all bookends, body routines, and storylines without button clutter', () => {
+  const { context, makeEl } = setupEnv();
+  const d = context.window.WRITING_SMALL_SYSTEM_DATA;
+  const mod = context.window.WritingSmallSystemModule;
+  const host = makeEl('smPanelHost');
+  const container = makeEl('smallSystemContainer');
+
+  // Every bookend item must have Chinese translation
+  d.bookends.salutations.forEach((s, i) => {
+    assert.ok(s.salutationCn, `salutation[${i}] must have salutationCn`);
+    assert.ok(s.closingCn, `salutation[${i}] must have closingCn`);
+  });
+  assert.ok(d.bookends.p1.examples.fast.cn && d.bookends.p1.examples.advanced.cn);
+  d.bookends.p1.patterns.forEach((p, i) => {
+    assert.ok(p.fastCn && p.advancedCn, `p1.patterns[${i}] must have fastCn & advancedCn`);
+  });
+  d.bookends.p1.purposeChunks.forEach((c, i) => {
+    assert.ok(c.exprCn, `p1.purposeChunks[${i}] must have exprCn`);
+  });
+  assert.ok(d.bookends.p3.examples.fast.cn && d.bookends.p3.examples.advanced.cn);
+  d.bookends.p3.rows.forEach((r, i) => {
+    assert.ok(r.fastCn && r.advancedCn, `p3.rows[${i}] must have fastCn & advancedCn`);
+  });
+
+  // Every body routine item in en1 & en2 must have Chinese translation
+  for (const examKey of ['en1', 'en2']) {
+    for (const routine of d.bodyByExam[examKey].routines) {
+      assert.ok(routine.examples.fast.cn && routine.examples.advanced.cn, `${examKey} ${routine.id} examples must have cn`);
+      routine.rows.forEach((row, i) => {
+        if (row.fast) assert.ok(row.fastCn, `${examKey} ${routine.id} row[${i}] must have fastCn`);
+        if (row.advanced) assert.ok(row.advancedCn, `${examKey} ${routine.id} row[${i}] must have advancedCn`);
+      });
+    }
+  }
+
+  // Every storyline cell (except highlight === '无') must have Chinese translation
+  for (const [k, s] of Object.entries(d.storylines)) {
+    assert.ok(s.objectCn && s.actionsCn && s.benefitCn, `storyline ${k} must have objectCn/actionsCn/benefitCn`);
+    if (s.highlight !== '无') {
+      assert.ok(s.highlightCn, `storyline ${k} must have highlightCn`);
+    }
+  }
+
+  // Verify default hidden state, no '译' button clutter, and toggleCnKey / showAllCn behavior
+  mod.mount(container);
+  mod.showAllCn = false;
+  mod.toggledCnKeys.clear();
+  mod.activeTab = 'sm_bookends';
+  mod.renderActiveTab();
+  assert.ok(host.innerHTML.includes('id="smAllCnToggle"'), 'Must render 全部译文 switch');
+  assert.ok(host.innerHTML.includes('class="sm-inline-cn" hidden'), 'Inline Chinese must default to hidden');
+  assert.ok(!host.innerHTML.includes('>译<'), 'Must NOT render standalone 译 icon button');
+
+  assert.strictEqual(mod.isCnOpen('bk_p1_f_0'), false);
+  const fakeCnBox = { hidden: true };
+  const fakeCell = {
+    attributes: {},
+    setAttribute(k, v) { this.attributes[k] = v; },
+    classList: { _s: new Set(), toggle(c, v) { if (v) this._s.add(c); else this._s.delete(c); } },
+    querySelector(sel) { return sel === '.sm-inline-cn' ? fakeCnBox : null; }
+  };
+  mod.toggleCnKey('bk_p1_f_0', fakeCell);
+  assert.strictEqual(mod.isCnOpen('bk_p1_f_0'), true);
+  assert.strictEqual(fakeCnBox.hidden, false);
+  assert.strictEqual(fakeCell.attributes['aria-expanded'], 'true');
+
+  mod.toggleCnKey('bk_p1_f_0', fakeCell);
+  assert.strictEqual(mod.isCnOpen('bk_p1_f_0'), false);
+  assert.strictEqual(fakeCnBox.hidden, true);
+  assert.strictEqual(fakeCell.attributes['aria-expanded'], 'false');
+
+  // Verify showAllCn = true expands all inline Chinese
+  mod.showAllCn = true;
+  mod.toggledCnKeys.clear();
+  mod.renderActiveTab();
+  assert.ok(!host.innerHTML.includes('class="sm-inline-cn" hidden'), 'When showAllCn=true, inline Chinese blocks must be visible');
+
+  // Verify corpus tab preserves 挑选 button alongside inline Chinese
+  mod.activeTab = 'sm_corpus';
+  mod.renderActiveTab();
+  assert.ok(host.innerHTML.includes('sm-pick-btn'), 'Corpus tab must preserve 挑选 button');
+  assert.ok(host.innerHTML.includes('sm-inline-cn'), 'Corpus tab must render inline Chinese block');
+});

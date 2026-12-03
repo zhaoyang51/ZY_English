@@ -36,6 +36,13 @@
         return (s === 'fast' || s === 'advanced' || s === 'both') ? s : 'both';
       } catch (e) { return 'both'; }
     })(),
+    showAllCn: (function() {
+      try {
+        const s = window.localStorage && window.localStorage.getItem('ZY_SM_ALL_CN');
+        return s === '1';
+      } catch (e) { return false; }
+    })(),
+    toggledCnKeys: new Set(),
     showFormalCn: (function() {
       try {
         const s = window.localStorage && window.localStorage.getItem('ZY_SM_FORMAL_CN');
@@ -87,6 +94,47 @@
         return content;
       });
       return rendered.replace(/\n/g, '<br>');
+    },
+
+    isCnOpen(key) {
+      if (!key) return this.showAllCn;
+      return this.showAllCn ? !this.toggledCnKeys.has(key) : this.toggledCnKeys.has(key);
+    },
+
+    toggleCnKey(key, triggerEl) {
+      if (!key) return;
+      if (this.toggledCnKeys.has(key)) {
+        this.toggledCnKeys.delete(key);
+      } else {
+        this.toggledCnKeys.add(key);
+      }
+      const open = this.isCnOpen(key);
+      if (triggerEl) {
+        triggerEl.setAttribute('aria-expanded', open ? 'true' : 'false');
+        triggerEl.classList.toggle('is-cn-open', open);
+        const cnBox = triggerEl.querySelector('.sm-inline-cn');
+        if (cnBox) {
+          cnBox.hidden = !open;
+        }
+      }
+    },
+
+    renderInlineCnHtml(cnText, open) {
+      if (!cnText) return '';
+      return `<div class="sm-inline-cn" ${open ? '' : 'hidden'}>${this.escapeHtml(cnText).replace(/\n/g, '<br>')}</div>`;
+    },
+
+    renderTranslatableCell(key, enMarkup, cnText, extraClass, clickableRed) {
+      if (!cnText) {
+        return `<td class="${extraClass || ''}">${this.formatMarkup(enMarkup, clickableRed)}</td>`;
+      }
+      const open = this.isCnOpen(key);
+      return `
+        <td class="${extraClass || ''} sm-translatable-cell ${open ? 'is-cn-open' : ''}" data-cn-key="${this.escapeHtml(key)}" tabindex="0" role="button" aria-expanded="${open ? 'true' : 'false'}" title="点击句子展开/收起中文释义">
+          <div class="sm-cell-en">${this.formatMarkup(enMarkup, clickableRed)}</div>
+          ${this.renderInlineCnHtml(cnText, open)}
+        </td>
+      `;
     },
 
     copyText(text, btnEl) {
@@ -172,10 +220,13 @@
       this.saveCorpusPicks();
     },
 
-    renderCorpusCellHtml(storyKey, colKey, rawStr) {
+    renderCorpusCellHtml(storyKey, colKey, rawStr, cnStr) {
+      const cnKey = `cp_${storyKey}_${colKey}`;
+      const hasCn = Boolean(cnStr);
+      const open = hasCn && this.isCnOpen(cnKey);
       const allOpts = this.parseCorpusCellOptions(rawStr);
       if (allOpts.length <= 1) {
-        return `<td class="sm-en-cell">${this.formatMarkup(rawStr, true)}</td>`;
+        return this.renderTranslatableCell(cnKey, rawStr, cnStr, 'sm-en-cell', true);
       }
       const picked = this.getPickedCorpusOptions(storyKey, colKey, allOpts);
       const isFiltered = picked.length > 0 && picked.length < allOpts.length;
@@ -186,7 +237,7 @@
             ${picked.map(o => `
               <div class="sm-picked-item">
                 ${o.step ? `<span class="sm-picked-step">${this.escapeHtml(o.step)}</span>` : ''}
-                <strong class="sm-r sm-copy-chip" data-copy="${this.escapeHtml(o.en)}" title="点击复制该语料">${this.escapeHtml(o.en)}</strong>
+                <strong class="sm-r sm-copy-chip" data-copy="${this.escapeHtml(o.en)}" title="点击复制该语料并展开/收起中文释义">${this.escapeHtml(o.en)}</strong>
                 ${o.note ? `<span class="sm-picked-note">${this.escapeHtml(o.note)}</span>` : ''}
               </div>
             `).join('')}
@@ -195,8 +246,9 @@
 
       const btnLabel = isFiltered ? `已挑 ${picked.length}/${allOpts.length} · 调整` : '挑选';
       return `
-        <td class="sm-en-cell sm-corpus-cell ${showPickedView ? 'sm-cell-customized' : ''}">
+        <td class="sm-en-cell sm-corpus-cell ${showPickedView ? 'sm-cell-customized' : ''} ${hasCn ? 'sm-translatable-cell' : ''} ${open ? 'is-cn-open' : ''}" ${hasCn ? `data-cn-key="${this.escapeHtml(cnKey)}" tabindex="0" role="button" aria-expanded="${open ? 'true' : 'false'}" title="点击展开/收起中文释义"` : ''}>
           <div class="sm-cell-body">${bodyHtml}</div>
+          ${hasCn ? this.renderInlineCnHtml(cnStr, open) : ''}
           <div class="sm-cell-actions">
             <button type="button" class="sm-pick-btn ${isFiltered ? 'is-picked' : ''}" data-story="${this.escapeHtml(storyKey)}" data-col="${this.escapeHtml(colKey)}" title="挑选 1–2 个最顺手的表达持久显示">${btnLabel}</button>
           </div>
@@ -231,7 +283,7 @@
       this.renderActiveTab();
     },
 
-    renderLegendBox(legend) {
+    renderLegendBox(legend, showClickHint) {
       const l = legend || {
         k: '固定句架（含称呼与落款）',
         b: '功能词块或句内 / 可选项',
@@ -245,11 +297,12 @@
           <span><strong class="sm-b">蓝色加粗</strong> 为${this.escapeHtml(l.b)}</span>
           <span class="sm-legend-sep">·</span>
           <span><strong class="sm-r">红色加粗</strong> 为${this.escapeHtml(l.r)}</span>
+          ${showClickHint ? '<span class="sm-click-hint">（点击任意英文句子即可展开／收起中文释义）</span>' : ''}
         </div>
       `;
     },
 
-    renderExampleBlocks(examples) {
+    renderExampleBlocks(examples, keyPrefix) {
       if (!examples) return '';
       const blocks = [];
       if (this.editionFilter !== 'advanced' && examples.fast) {
@@ -258,18 +311,26 @@
       if (this.editionFilter !== 'fast' && examples.advanced) {
         blocks.push({ key: 'advanced', ...examples.advanced });
       }
-      return blocks.map(b => `
-        <div class="sm-example-box">
-          <div class="sm-example-head">
-            <span class="sm-example-label">${this.escapeHtml(b.label)}</span>
-            <button type="button" class="paper-text-btn sm-copy-btn" data-copy="${this.escapeHtml(this.stripMarkup(b.text))}">复制示例</button>
+      return blocks.map(b => {
+        const cnKey = `${keyPrefix}_ex_${b.key}`;
+        const hasCn = Boolean(b.cn);
+        const open = hasCn && this.isCnOpen(cnKey);
+        return `
+          <div class="sm-example-box">
+            <div class="sm-example-head">
+              <span class="sm-example-label">${this.escapeHtml(b.label)}</span>
+              <button type="button" class="paper-text-btn sm-copy-btn" data-copy="${this.escapeHtml(this.stripMarkup(b.text))}">复制示例</button>
+            </div>
+            <div class="sm-example-body ${hasCn ? 'sm-translatable-body' : ''} ${open ? 'is-cn-open' : ''}" ${hasCn ? `data-cn-key="${this.escapeHtml(cnKey)}" tabindex="0" role="button" aria-expanded="${open ? 'true' : 'false'}" title="点击句子展开/收起中文释义"` : ''}>
+              <div class="sm-cell-en">${this.formatMarkup(b.text)}</div>
+              ${hasCn ? this.renderInlineCnHtml(b.cn, open) : ''}
+            </div>
           </div>
-          <div class="sm-example-body">${this.formatMarkup(b.text)}</div>
-        </div>
-      `).join('');
+        `;
+      }).join('');
     },
 
-    renderToolbar({ showExamToggle = false, showEditionToggle = false, showCnToggle = false } = {}) {
+    renderToolbar({ showExamToggle = false, showEditionToggle = false, showAllCnToggle = false, showCnToggle = false } = {}) {
       const year = (window.WritingModule && window.WritingModule.selectedExamYear) || 2025;
       return `
         <div class="writing-inline-bar">
@@ -286,6 +347,13 @@
                 <button type="button" class="filter-btn sm-edition-btn ${this.editionFilter === 'fast' ? 'active' : ''}" data-edition="fast">仅看速通版</button>
                 <button type="button" class="filter-btn sm-edition-btn ${this.editionFilter === 'advanced' ? 'active' : ''}" data-edition="advanced">仅看进阶版</button>
               </div>
+            ` : ''}
+            ${showAllCnToggle ? `
+              <label class="w-switch-label" title="默认点击单句展开中文释义，开启后显示全部中文">
+                <input type="checkbox" class="w-switch-input" id="smAllCnToggle" ${this.showAllCn ? 'checked' : ''}>
+                <span class="w-switch-track"><span class="w-switch-thumb"></span></span>
+                <span>全部译文</span>
+              </label>
             ` : ''}
             ${showCnToggle ? `
               <label class="w-switch-label">
@@ -327,7 +395,7 @@
       const showAdv = this.editionFilter !== 'fast';
 
       host.innerHTML = `
-        ${this.renderToolbar({ showEditionToggle: true })}
+        ${this.renderToolbar({ showEditionToggle: true, showAllCnToggle: true })}
 
         <div class="paper-sheet">
           <div class="paper-toolbar">
@@ -337,7 +405,7 @@
           </div>
           <div class="paper-section">
             <div class="paper-note-text" style="margin-top:0">${this.escapeHtml(data.intro)}</div>
-            ${this.renderLegendBox(data.legend)}
+            ${this.renderLegendBox(data.legend, true)}
           </div>
         </div>
 
@@ -358,11 +426,11 @@
                 </tr>
               </thead>
               <tbody>
-                ${data.salutations.map(row => `
+                ${data.salutations.map((row, idx) => `
                   <tr>
                     <td><strong>${this.escapeHtml(row.target)}</strong></td>
-                    <td class="sm-en-cell">${this.formatMarkup(row.salutation)}</td>
-                    <td class="sm-en-cell">${this.formatMarkup(row.closing)}</td>
+                    ${this.renderTranslatableCell(`bk_sal_${idx}`, row.salutation, row.salutationCn, 'sm-en-cell')}
+                    ${this.renderTranslatableCell(`bk_cls_${idx}`, row.closing, row.closingCn, 'sm-en-cell')}
                     <td>${this.formatMarkup(row.notes)}</td>
                   </tr>
                 `).join('')}
@@ -381,7 +449,7 @@
             <div class="paper-section-head">
               <span class="paper-section-title">1. 首段句式模板</span>
             </div>
-            ${this.renderExampleBlocks(data.p1.examples)}
+            ${this.renderExampleBlocks(data.p1.examples, 'bk_p1')}
           </div>
           <div class="clean-table-wrap">
             <table class="clean-table sm-table">
@@ -394,14 +462,14 @@
                 </tr>
               </thead>
               <tbody>
-                ${data.p1.patterns.map(row => `
+                ${data.p1.patterns.map((row, idx) => `
                   <tr>
                     <td>
                       <strong>${this.escapeHtml(row.scene)}</strong>
                       ${row.sceneSub ? `<div class="sm-sub-note">${this.escapeHtml(row.sceneSub)}</div>` : ''}
                     </td>
-                    ${showFast ? `<td class="sm-en-cell">${this.formatMarkup(row.fast)}</td>` : ''}
-                    ${showAdv ? `<td class="sm-en-cell">${this.formatMarkup(row.advanced)}</td>` : ''}
+                    ${showFast ? this.renderTranslatableCell(`bk_p1_f_${idx}`, row.fast, row.fastCn, 'sm-en-cell') : ''}
+                    ${showAdv ? this.renderTranslatableCell(`bk_p1_a_${idx}`, row.advanced, row.advancedCn, 'sm-en-cell') : ''}
                     <td>${this.formatMarkup(row.notes)}</td>
                   </tr>
                 `).join('')}
@@ -424,10 +492,10 @@
                 </tr>
               </thead>
               <tbody>
-                ${data.p1.purposeChunks.map(row => `
+                ${data.p1.purposeChunks.map((row, idx) => `
                   <tr>
                     <td><strong>${this.escapeHtml(row.purpose)}</strong></td>
-                    <td class="sm-en-cell">${this.formatMarkup(row.expr)}</td>
+                    ${this.renderTranslatableCell(`bk_chunk_${idx}`, row.expr, row.exprCn, 'sm-en-cell')}
                     <td>${this.formatMarkup(row.notes)}</td>
                   </tr>
                 `).join('')}
@@ -444,7 +512,7 @@
           </div>
           <div class="paper-section">
             <div class="paper-note-text" style="margin-top:0;margin-bottom:10px">${this.escapeHtml(data.p3.intro)}</div>
-            ${this.renderExampleBlocks(data.p3.examples)}
+            ${this.renderExampleBlocks(data.p3.examples, 'bk_p3')}
           </div>
           <div class="clean-table-wrap">
             <table class="clean-table sm-table">
@@ -457,14 +525,14 @@
                 </tr>
               </thead>
               <tbody>
-                ${data.p3.rows.map(row => `
+                ${data.p3.rows.map((row, idx) => `
                   <tr>
                     <td>
                       <strong>${this.escapeHtml(row.scene)}</strong>
                       ${row.sceneSub ? `<div class="sm-sub-note">${this.escapeHtml(row.sceneSub)}</div>` : ''}
                     </td>
-                    ${showFast ? `<td class="${row.isFastSame ? 'sm-muted-cell' : 'sm-en-cell'}">${this.formatMarkup(row.fast)}</td>` : ''}
-                    ${showAdv ? `<td class="sm-en-cell">${this.formatMarkup(row.advanced)}</td>` : ''}
+                    ${showFast ? this.renderTranslatableCell(`bk_p3_f_${idx}`, row.fast, row.fastCn, row.isFastSame ? 'sm-muted-cell' : 'sm-en-cell') : ''}
+                    ${showAdv ? this.renderTranslatableCell(`bk_p3_a_${idx}`, row.advanced, row.advancedCn, 'sm-en-cell') : ''}
                     <td>${this.formatMarkup(row.notes)}</td>
                   </tr>
                 `).join('')}
@@ -482,7 +550,7 @@
       const showAdv = this.editionFilter !== 'fast';
 
       host.innerHTML = `
-        ${this.renderToolbar({ showExamToggle: true, showEditionToggle: true })}
+        ${this.renderToolbar({ showExamToggle: true, showEditionToggle: true, showAllCnToggle: true })}
 
         <div class="paper-sheet">
           <div class="paper-toolbar">
@@ -496,7 +564,7 @@
               k: '固定句架',
               b: '句内 / 可选项、速通版固定收尾句或进阶版分支句',
               r: '填入的语料内容'
-            })}
+            }, true)}
           </div>
         </div>
 
@@ -546,7 +614,7 @@
                 </div>
               </div>
               <div class="paper-section">
-                ${this.renderExampleBlocks(routine.examples)}
+                ${this.renderExampleBlocks(routine.examples, `bd_${this.examType}_${routine.id}`)}
               </div>
               <div class="clean-table-wrap">
                 <table class="clean-table sm-table">
@@ -559,14 +627,18 @@
                     </tr>
                   </thead>
                   <tbody>
-                    ${rows.map(row => `
+                    ${rows.map((row, idx) => `
                       <tr>
                         <td>
                           <strong>${this.escapeHtml(row.seq)}</strong>
                           ${row.seqSub ? `<div class="sm-sub-note">${this.escapeHtml(row.seqSub)}</div>` : ''}
                         </td>
-                        ${showFast ? `<td class="${row.fast ? 'sm-en-cell' : 'sm-muted-cell'}">${row.fast ? this.formatMarkup(row.fast) : '无'}</td>` : ''}
-                        ${showAdv ? `<td class="${row.advanced ? 'sm-en-cell' : 'sm-muted-cell'}">${row.advanced ? this.formatMarkup(row.advanced) : '无'}</td>` : ''}
+                        ${showFast ? (row.fast
+                          ? this.renderTranslatableCell(`bd_${this.examType}_${routine.id}_f_${idx}`, row.fast, row.fastCn, 'sm-en-cell')
+                          : '<td class="sm-muted-cell">无</td>') : ''}
+                        ${showAdv ? (row.advanced
+                          ? this.renderTranslatableCell(`bd_${this.examType}_${routine.id}_a_${idx}`, row.advanced, row.advancedCn, 'sm-en-cell')
+                          : '<td class="sm-muted-cell">无</td>') : ''}
                         <td>${this.formatMarkup(row.notes)}</td>
                       </tr>
                     `).join('')}
@@ -597,13 +669,13 @@
       });
 
       host.innerHTML = `
-        ${this.renderToolbar({ showExamToggle: true })}
+        ${this.renderToolbar({ showExamToggle: true, showAllCnToggle: true })}
 
         <div class="paper-sheet">
           <div class="paper-toolbar">
             <div class="paper-toolbar-left">
               <strong>${this.escapeHtml(corpusCfg.title)}</strong>
-              <span style="font-size:0.88em;color:var(--w-muted)">点击任意红色词块即可复制 · 点击各格「挑选」可仅显示 1–2 个最顺手表达</span>
+              <span style="font-size:0.88em;color:var(--w-muted)">点击格子展开中文释义 · 点红色词块同时复制 · 点「挑选」可精简显示</span>
             </div>
             ${pickedCellCount > 0 ? `
               <div class="paper-toolbar-right">
@@ -637,10 +709,10 @@
                         <strong>${idx + 1}. ${this.escapeHtml(s.topicBase)}</strong>
                         <div class="sm-sub-note">${this.escapeHtml(s.topicSub)}</div>
                       </td>
-                      ${this.renderCorpusCellHtml(key, 'object', s.object)}
-                      ${this.renderCorpusCellHtml(key, 'highlight', s.highlight)}
-                      ${this.renderCorpusCellHtml(key, 'actions', s.actions)}
-                      ${this.renderCorpusCellHtml(key, 'benefit', s.benefit)}
+                      ${this.renderCorpusCellHtml(key, 'object', s.object, s.objectCn)}
+                      ${this.renderCorpusCellHtml(key, 'highlight', s.highlight, s.highlightCn)}
+                      ${this.renderCorpusCellHtml(key, 'actions', s.actions, s.actionsCn)}
+                      ${this.renderCorpusCellHtml(key, 'benefit', s.benefit, s.benefitCn)}
                     </tr>
                   `;
                 }).join('')}
@@ -844,6 +916,31 @@
 
       host.querySelectorAll('.sm-edition-btn').forEach(btn => {
         btn.addEventListener('click', () => this.setEditionFilter(btn.dataset.edition));
+      });
+
+      const allCnToggle = host.querySelector('#smAllCnToggle');
+      if (allCnToggle) {
+        allCnToggle.addEventListener('change', e => {
+          this.showAllCn = Boolean(e.target.checked);
+          this.toggledCnKeys.clear();
+          try { localStorage.setItem('ZY_SM_ALL_CN', this.showAllCn ? '1' : '0'); } catch (err) {}
+          this.renderActiveTab();
+        });
+      }
+
+      host.querySelectorAll('[data-cn-key]').forEach(el => {
+        el.addEventListener('click', e => {
+          if (e.target && e.target.closest && e.target.closest('button, a')) return;
+          const sel = window.getSelection && window.getSelection();
+          if (sel && sel.toString().trim().length > 0) return;
+          this.toggleCnKey(el.dataset.cnKey, el);
+        });
+        el.addEventListener('keydown', e => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            this.toggleCnKey(el.dataset.cnKey, el);
+          }
+        });
       });
 
       const cnToggle = host.querySelector('#smFormalCnToggle');
