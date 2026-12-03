@@ -1548,3 +1548,166 @@ body.mode-writing.theme-dark {
 .sm-chunk-item {
   color: var(--w-ink);
 }
+
+
+/* Small Essay Corpus Cell Picking & Compact View */
+.sm-corpus-cell {
+  position: relative;
+}
+
+.sm-cell-customized {
+  background: rgba(37, 99, 235, 0.035);
+}
+
+body.theme-parchment .sm-cell-customized {
+  background: rgba(154, 91, 19, 0.045);
+}
+
+body.theme-dark .sm-cell-customized {
+  background: rgba(96, 165, 250, 0.06);
+}
+
+.sm-picked-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sm-picked-item {
+  line-height: 1.55;
+}
+
+.sm-picked-step {
+  display: inline-block;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-size: 0.88em;
+  font-weight: 700;
+  color: var(--w-ink);
+  margin-right: 3px;
+}
+
+.sm-picked-note {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-size: 0.85em;
+  color: var(--w-muted);
+  margin-left: 2px;
+}
+
+.sm-cell-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 8px;
+}
+
+.sm-pick-btn {
+  border: 1px solid var(--w-border);
+  background: transparent;
+  color: var(--w-muted);
+  border-radius: 999px;
+  padding: 2px 9px;
+  font-size: 11.5px;
+  font-weight: 600;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  cursor: pointer;
+  transition: all 0.14s ease;
+  opacity: 0.78;
+}
+
+.sm-corpus-cell:hover .sm-pick-btn,
+.sm-pick-btn:hover,
+.sm-pick-btn.is-picked {
+  opacity: 1;
+}
+
+.sm-pick-btn:hover {
+  color: var(--w-ink);
+  border-color: var(--w-ink);
+  background: var(--w-hover);
+}
+
+.sm-pick-btn.is-picked {
+  color: var(--w-accent);
+  border-color: var(--w-accent);
+  background: rgba(37, 99, 235, 0.07);
+}
+
+body.theme-parchment .sm-pick-btn.is-picked {
+  background: rgba(154, 91, 19, 0.09);
+}
+
+.sm-pick-summary {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--w-accent);
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--w-pill-bg);
+}
+
+.sm-pick-list {
+  max-height: 360px;
+}
+
+.sm-pick-opt {
+  flex-direction: row !important;
+  align-items: flex-start !important;
+  gap: 10px !important;
+}
+
+.sm-pick-opt.selected {
+  border-color: var(--w-accent);
+  background: rgba(37, 99, 235, 0.06);
+}
+
+body.theme-parchment .sm-pick-opt.selected {
+  background: rgba(154, 91, 19, 0.08);
+}
+
+.sm-pick-check {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 18px;
+  margin-top: 2px;
+  border: 1.5px solid var(--w-border);
+  border-radius: 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 800;
+  color: #ffffff;
+  background: var(--w-paper);
+}
+
+.sm-pick-opt.selected .sm-pick-check {
+  background: var(--w-accent);
+  border-color: var(--w-accent);
+}
+
+.sm-pick-opt-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.sm-pick-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--w-line);
+}
+
+.sm-pick-status {
+  font-size: 0.84em;
+  color: var(--w-muted);
+}
+
+.sm-pick-done-btn {
+  background: var(--w-ink);
+  color: var(--w-paper);
+  border-color: var(--w-ink);
+}

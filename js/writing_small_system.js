@@ -5,9 +5,25 @@
 (function(window) {
   'use strict';
 
+  const CORPUS_PICKS_KEY = 'ZY_SM_CORPUS_PICKS_V1';
+  const CORPUS_COLUMNS = [
+    { key: 'object', label: '[对象名称]' },
+    { key: 'highlight', label: '[核心特色或具体亮点]' },
+    { key: 'actions', label: '[两步具体做法：动作1 / 动作2]' },
+    { key: 'benefit', label: '[通用好处]' }
+  ];
+
   const WritingSmallSystemModule = {
     container: null,
     activeTab: 'sm_bookends', // 'sm_bookends' | 'sm_body' | 'sm_corpus' | 'sm_formal'
+    corpusPreviewAll: false,
+    corpusPicks: (function() {
+      try {
+        const raw = window.localStorage && window.localStorage.getItem(CORPUS_PICKS_KEY);
+        const parsed = raw ? JSON.parse(raw) : {};
+        return (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) ? parsed : {};
+      } catch (e) { return {}; }
+    })(),
     examType: (function() {
       try {
         const s = window.localStorage && window.localStorage.getItem('ZY_SM_EXAM');
@@ -90,6 +106,102 @@
       this.editionFilter = (nextEd === 'fast' || nextEd === 'advanced') ? nextEd : 'both';
       try { localStorage.setItem('ZY_SM_EDITION', this.editionFilter); } catch (e) {}
       this.renderActiveTab();
+    },
+
+    saveCorpusPicks() {
+      try {
+        localStorage.setItem(CORPUS_PICKS_KEY, JSON.stringify(this.corpusPicks || {}));
+      } catch (e) {}
+    },
+
+    parseCorpusCellOptions(rawStr) {
+      const out = [];
+      if (!rawStr || String(rawStr).trim() === '无') return out;
+      const lines = String(rawStr).split(/\n+/);
+      for (const rawLine of lines) {
+        let line = rawLine.trim().replace(/^[／/]\s*/, '');
+        if (!line.includes('{r:')) continue;
+        let step = '';
+        const stepM = line.match(/^([①②])\s*/);
+        if (stepM) {
+          step = stepM[1];
+          line = line.slice(stepM[0].length);
+        }
+        let lineTag = '';
+        const leadTagM = line.match(/^（([^（）:：]+)[:：]/);
+        if (leadTagM) {
+          lineTag = leadTagM[1];
+        }
+        const re = /\{r:([^}]+)\}(（[^（）]+）)?/g;
+        let m;
+        while ((m = re.exec(line)) !== null) {
+          const inner = m[1].trim();
+          const tailNote = m[2] || '';
+          const safe = inner.replace('short play / sharing session', 'short play __SLASH__ sharing session');
+          const parts = safe.split(/\s+\/\s+/).map(s => s.replace('__SLASH__', '/').trim()).filter(Boolean);
+          for (const en of parts) {
+            const note = tailNote || (lineTag ? `（${lineTag}）` : '');
+            out.push({ en, step, note });
+          }
+        }
+      }
+      return out;
+    },
+
+    getPickedCorpusOptions(storyKey, colKey, allOpts) {
+      const cellKey = `${storyKey}:${colKey}`;
+      const saved = this.corpusPicks && this.corpusPicks[cellKey];
+      if (!Array.isArray(saved) || !saved.length) return [];
+      const savedSet = new Set(saved);
+      return allOpts.filter(o => savedSet.has(o.en));
+    },
+
+    toggleCorpusPick(storyKey, colKey, enStr, allOpts) {
+      const cellKey = `${storyKey}:${colKey}`;
+      const current = this.getPickedCorpusOptions(storyKey, colKey, allOpts).map(o => o.en);
+      const nextSet = new Set(current);
+      if (nextSet.has(enStr)) nextSet.delete(enStr);
+      else nextSet.add(enStr);
+
+      if (nextSet.size === 0 || nextSet.size >= allOpts.length) {
+        delete this.corpusPicks[cellKey];
+      } else {
+        this.corpusPicks[cellKey] = allOpts.filter(o => nextSet.has(o.en)).map(o => o.en);
+      }
+      this.corpusPreviewAll = false;
+      this.saveCorpusPicks();
+    },
+
+    renderCorpusCellHtml(storyKey, colKey, rawStr) {
+      const allOpts = this.parseCorpusCellOptions(rawStr);
+      if (allOpts.length <= 1) {
+        return `<td class="sm-en-cell">${this.formatMarkup(rawStr, true)}</td>`;
+      }
+      const picked = this.getPickedCorpusOptions(storyKey, colKey, allOpts);
+      const isFiltered = picked.length > 0 && picked.length < allOpts.length;
+      const showPickedView = isFiltered && !this.corpusPreviewAll;
+
+      const bodyHtml = showPickedView
+        ? `<div class="sm-picked-list">
+            ${picked.map(o => `
+              <div class="sm-picked-item">
+                ${o.step ? `<span class="sm-picked-step">${this.escapeHtml(o.step)}</span>` : ''}
+                <strong class="sm-r sm-copy-chip" data-copy="${this.escapeHtml(o.en)}" title="点击复制该语料">${this.escapeHtml(o.en)}</strong>
+                ${o.note ? `<span class="sm-picked-note">${this.escapeHtml(o.note)}</span>` : ''}
+              </div>
+            `).join('')}
+          </div>`
+        : this.formatMarkup(rawStr, true);
+
+      const btnLabel = isFiltered ? `已挑 ${picked.length}/${allOpts.length} · 调整` : '挑选';
+      return `
+        <td class="sm-en-cell sm-corpus-cell ${showPickedView ? 'sm-cell-customized' : ''}">
+          <div class="sm-cell-body">${bodyHtml}</div>
+          <div class="sm-cell-actions">
+            <button type="button" class="sm-pick-btn ${isFiltered ? 'is-picked' : ''}" data-story="${this.escapeHtml(storyKey)}" data-col="${this.escapeHtml(colKey)}" title="挑选 1–2 个最顺手的表达持久显示">${btnLabel}</button>
+          </div>
+        </td>
+      `;
     },
 
     render() {
@@ -473,6 +585,17 @@
       const storylines = data.storylines || {};
       if (!corpusCfg) return;
 
+      let pickedCellCount = 0;
+      corpusCfg.order.forEach(key => {
+        const s = storylines[key];
+        if (!s) return;
+        CORPUS_COLUMNS.forEach(col => {
+          const allOpts = this.parseCorpusCellOptions(s[col.key]);
+          const picked = this.getPickedCorpusOptions(key, col.key, allOpts);
+          if (picked.length > 0 && picked.length < allOpts.length) pickedCellCount++;
+        });
+      });
+
       host.innerHTML = `
         ${this.renderToolbar({ showExamToggle: true })}
 
@@ -480,8 +603,15 @@
           <div class="paper-toolbar">
             <div class="paper-toolbar-left">
               <strong>${this.escapeHtml(corpusCfg.title)}</strong>
-              <span style="font-size:0.88em;color:var(--w-muted)">点击任意红色词块即可复制</span>
+              <span style="font-size:0.88em;color:var(--w-muted)">点击任意红色词块即可复制 · 点击各格「挑选」可仅显示 1–2 个最顺手表达</span>
             </div>
+            ${pickedCellCount > 0 ? `
+              <div class="paper-toolbar-right">
+                <span class="sm-pick-summary">已精简 ${pickedCellCount} 格</span>
+                <button type="button" class="paper-text-btn" id="smCorpusPreviewToggle">${this.corpusPreviewAll ? '仅看已挑顺手项' : '展开全部对照'}</button>
+                <button type="button" class="paper-text-btn" id="smCorpusResetAll">恢复默认全部</button>
+              </div>
+            ` : ''}
           </div>
           <div class="paper-section">
             <div class="paper-note-text" style="margin-top:0">${this.formatMarkup(corpusCfg.tip, true)}</div>
@@ -507,10 +637,10 @@
                         <strong>${idx + 1}. ${this.escapeHtml(s.topicBase)}</strong>
                         <div class="sm-sub-note">${this.escapeHtml(s.topicSub)}</div>
                       </td>
-                      <td class="sm-en-cell">${this.formatMarkup(s.object, true)}</td>
-                      <td class="sm-en-cell">${this.formatMarkup(s.highlight, true)}</td>
-                      <td class="sm-en-cell">${this.formatMarkup(s.actions, true)}</td>
-                      <td class="sm-en-cell">${this.formatMarkup(s.benefit, true)}</td>
+                      ${this.renderCorpusCellHtml(key, 'object', s.object)}
+                      ${this.renderCorpusCellHtml(key, 'highlight', s.highlight)}
+                      ${this.renderCorpusCellHtml(key, 'actions', s.actions)}
+                      ${this.renderCorpusCellHtml(key, 'benefit', s.benefit)}
                     </tr>
                   `;
                 }).join('')}
@@ -519,6 +649,111 @@
           </div>
         </div>
       `;
+    },
+
+    closeCorpusPickPopover() {
+      const b = document.getElementById('smCorpusBackdrop');
+      const p = document.getElementById('smCorpusPopover');
+      if (b) b.remove();
+      if (p) p.remove();
+    },
+
+    openCorpusPickPopover(storyKey, colKey) {
+      this.closeCorpusPickPopover();
+      const data = this.getData();
+      const s = (data.storylines || {})[storyKey];
+      if (!s) return;
+      const colMeta = CORPUS_COLUMNS.find(c => c.key === colKey) || { key: colKey, label: colKey };
+      const allOpts = this.parseCorpusCellOptions(s[colKey]);
+      if (!allOpts.length) return;
+
+      const backdrop = document.createElement('div');
+      backdrop.id = 'smCorpusBackdrop';
+      backdrop.className = 'slot-popover-backdrop';
+
+      const pop = document.createElement('div');
+      pop.id = 'smCorpusPopover';
+      pop.className = 'slot-popover sm-pick-popover';
+
+      const renderPopContent = () => {
+        const picked = this.getPickedCorpusOptions(storyKey, colKey, allOpts);
+        const pickedSet = new Set(picked.map(o => o.en));
+        const isFiltered = picked.length > 0 && picked.length < allOpts.length;
+
+        pop.innerHTML = `
+          <div class="slot-popover-head">
+            <div>
+              <strong>挑选顺手语料 · ${this.escapeHtml(s.topicBase)} · ${this.escapeHtml(colMeta.label)}</strong>
+              <div style="font-size:0.82em;color:var(--w-muted);margin-top:2px">勾选 1–2 个最顺手的表达，表格该格将只显示所选内容（自动记住，下次进来仍保留）</div>
+            </div>
+            <button type="button" class="paper-icon-btn" id="smPickClose">✕</button>
+          </div>
+          <div class="slot-popover-body">
+            <div class="slot-popover-list sm-pick-list">
+              ${allOpts.map((o, idx) => {
+                const checked = pickedSet.has(o.en);
+                return `
+                  <button type="button" class="slot-popover-opt sm-pick-opt ${checked ? 'selected' : ''}" data-en="${encodeURIComponent(o.en)}">
+                    <span class="sm-pick-check" aria-hidden="true">${checked ? '✓' : ''}</span>
+                    <span class="sm-pick-opt-text">
+                      <span class="opt-en">${o.step ? `<span class="sm-picked-step">${this.escapeHtml(o.step)}</span> ` : ''}${this.escapeHtml(o.en)}</span>
+                      ${o.note ? `<span class="opt-zh">${this.escapeHtml(o.note)}</span>` : ''}
+                    </span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+            <div class="sm-pick-footer">
+              <span class="sm-pick-status">${isFiltered ? `已选 <strong>${picked.length}</strong> / ${allOpts.length} 项（精简显示）` : `当前显示全部 ${allOpts.length} 项（点击任意选项开始精简）`}</span>
+              <div style="display:flex;gap:8px">
+                ${isFiltered ? `<button type="button" class="paper-text-btn" id="smPickShowAll">恢复显示全部</button>` : ''}
+                <button type="button" class="paper-text-btn sm-pick-done-btn" id="smPickDone">完成</button>
+              </div>
+            </div>
+          </div>
+        `;
+
+        pop.querySelector('#smPickClose').addEventListener('click', () => this.closeCorpusPickPopover());
+        pop.querySelector('#smPickDone').addEventListener('click', () => this.closeCorpusPickPopover());
+        const showAllBtn = pop.querySelector('#smPickShowAll');
+        if (showAllBtn) {
+          showAllBtn.addEventListener('click', () => {
+            delete this.corpusPicks[`${storyKey}:${colKey}`];
+            this.corpusPreviewAll = false;
+            this.saveCorpusPicks();
+            this.refreshCorpusHost();
+            renderPopContent();
+          });
+        }
+        pop.querySelectorAll('.sm-pick-opt').forEach(optBtn => {
+          optBtn.addEventListener('click', () => {
+            const enStr = decodeURIComponent(optBtn.dataset.en || '');
+            this.toggleCorpusPick(storyKey, colKey, enStr, allOpts);
+            this.refreshCorpusHost();
+            renderPopContent();
+          });
+        });
+      };
+
+      document.body.appendChild(backdrop);
+      document.body.appendChild(pop);
+      renderPopContent();
+
+      const rectWidth = Math.min(540, window.innerWidth - 24);
+      pop.style.width = rectWidth + 'px';
+      pop.style.maxWidth = rectWidth + 'px';
+      pop.style.left = Math.max(12, Math.round((window.innerWidth - rectWidth) / 2)) + 'px';
+      pop.style.top = Math.max(24, Math.round(window.innerHeight * 0.14)) + 'px';
+      backdrop.addEventListener('click', () => this.closeCorpusPickPopover());
+    },
+
+    refreshCorpusHost() {
+      const host = this.container && this.container.querySelector('#smPanelHost');
+      if (!host || this.activeTab !== 'sm_corpus') return;
+      const prevScroll = host.scrollTop;
+      this.renderCorpus(host);
+      this.bindPanelEvents(host);
+      host.scrollTop = prevScroll;
     },
 
     renderFormalBlock(item, showChunks) {
@@ -644,6 +879,34 @@
         taoxieBtn.addEventListener('click', () => {
           if (window.loadSectionFromWriting) {
             window.loadSectionFromWriting('writing_a', taoxieBtn.dataset.year || 2025);
+          }
+        });
+      }
+
+      host.querySelectorAll('.sm-pick-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          this.openCorpusPickPopover(btn.dataset.story, btn.dataset.col);
+        });
+      });
+
+      const previewBtn = host.querySelector('#smCorpusPreviewToggle');
+      if (previewBtn) {
+        previewBtn.addEventListener('click', () => {
+          this.corpusPreviewAll = !this.corpusPreviewAll;
+          this.refreshCorpusHost();
+        });
+      }
+
+      const resetAllBtn = host.querySelector('#smCorpusResetAll');
+      if (resetAllBtn) {
+        resetAllBtn.addEventListener('click', () => {
+          this.corpusPicks = {};
+          this.corpusPreviewAll = false;
+          this.saveCorpusPicks();
+          this.refreshCorpusHost();
+          if (typeof window.showToast === 'function') {
+            window.showToast('已恢复全部默认语料显示');
           }
         });
       }
