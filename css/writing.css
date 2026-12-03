@@ -757,16 +757,16 @@ body.mode-writing .writing-section {
 
 .clean-phrase-list {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
-  gap: 8px;
+  grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+  gap: 10px 12px;
 }
 
 .clean-phrase-row {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 10px;
-  padding: 10px 14px;
+  gap: 12px;
+  padding: 11px 16px;
   border: 1px solid var(--w-line);
   border-radius: 6px;
   cursor: pointer;
@@ -945,6 +945,11 @@ body.mode-writing.theme-dark .pr-var.is-prompt-data .pr-var-tag {
 }
 
 @media (min-width: 961px) {
+  .writing-inner-container:has(#opPanel_opCorpus.active),
+  .writing-inner-container:has(#smallSystemContainer:not([style*="none"])) {
+    max-width: min(1540px, calc(100vw - 40px));
+  }
+
   .writing-section:has(#opPanel_opPractice.active .pr-split-layout),
   .writing-section:has(#s5PanelHost.active .pr-split-layout) {
     display: flex !important;
@@ -1278,7 +1283,6 @@ body.mode-writing .writing-inline-bar .w-select {
     flex: 0 0 auto;
   }
 
-  body.mode-writing #classicSystemContainer,
   body.mode-writing #onePageSystemContainer,
   body.mode-writing #simplified5SystemContainer,
   body.mode-writing #smallSystemContainer {
