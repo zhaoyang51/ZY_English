@@ -736,10 +736,10 @@
 
       const slotMeta = [
         { key: 'behavior', label: '具体行为 (the way people + 动词原形)' },
-        { key: 'outcome', label: '可见成果 (contributing to + 名词/动名词)' },
         { key: 'domain', label: '相关领域 (National policies on + 名词)' },
-        { key: 'ability', label: '政策能力 (empowering individuals to + 动词原形)' },
         { key: 'socialEffect', label: '社会效果 (strengthen communities by + V-ing)' },
+        { key: 'outcome', label: '可见成果 (contributing to + 名词/动名词)' },
+        { key: 'ability', label: '政策能力 (empowering individuals to + 动词原形)' },
         { key: 'strategy', label: '相关战略 (strategies for + 名词/动名词)' },
         { key: 'socialChange', label: '社会变化 (as this principle takes root, + 完整小句)' }
       ];
