@@ -991,12 +991,12 @@ body.theme-dark .momo-skeleton-bar.bar-2 {
 /* Morphology / Word Formation Pill */
 .momo-morphology-box {
   display: inline-flex;
-  align-items: center;
-  gap: 6px;
+  align-items: flex-start;
+  gap: 8px;
   background: rgba(4, 120, 87, 0.08);
   border: 1px solid rgba(4, 120, 87, 0.18);
   border-radius: 8px;
-  padding: 4px 10px;
+  padding: 6px 10px;
   margin-top: 6px;
   margin-bottom: 2px;
   font-size: 13px;
@@ -1010,11 +1010,15 @@ body.theme-dark .momo-skeleton-bar.bar-2 {
   font-weight: 700;
   color: #047857;
   white-space: nowrap;
+  line-height: 1.6;
 }
 
 .momo-morphology-content {
   font-weight: 500;
   color: var(--momo-text-main);
+  white-space: pre-line;
+  line-height: 1.55;
+  text-align: left;
 }
 
 body.theme-dark .momo-morphology-box {
@@ -1242,6 +1246,7 @@ body.theme-dark .momo-acc-prov {
   color: var(--momo-text-main);
   line-height: 1.5;
   margin-bottom: 4px;
+  white-space: pre-line;
 }
 
 .momo-acc-en strong {
@@ -1258,6 +1263,7 @@ body.theme-dark .momo-acc-en strong {
   font-size: 13px;
   color: var(--momo-text-muted);
   line-height: 1.45;
+  white-space: pre-line;
 }
 
 .momo-acc-actions {

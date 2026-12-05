@@ -364,7 +364,7 @@
 
     getWordFrequency(word, cur) {
       if (cur) {
-        if (cur.freq) return { text: `考频 ${cur.freq}次`, num: Number(cur.freq) };
+        if (cur.freq !== undefined && cur.freq !== null && cur.freq !== '') return { text: `考频 ${cur.freq}次`, num: Number(cur.freq) };
         if (cur.freqTier) return { text: cur.freqTier, num: parseInt(String(cur.freqTier).replace(/\D/g, '')) || 1 };
       }
       const wLow = String(word || '').toLowerCase().trim();
@@ -372,13 +372,25 @@
         if (!this._nanxiaoFreqMap || this._nanxiaoFreqLen !== window.NANXIAO_SUSHUA_VOCAB.length) {
           const m = new Map();
           window.NANXIAO_SUSHUA_VOCAB.forEach(x => {
-            if (x && x.word && x.freq) m.set(String(x.word).toLowerCase().trim(), Number(x.freq));
+            if (x && x.word && x.freq !== undefined) m.set(String(x.word).toLowerCase().trim(), Number(x.freq));
           });
           this._nanxiaoFreqMap = m;
           this._nanxiaoFreqLen = window.NANXIAO_SUSHUA_VOCAB.length;
         }
         const nf = this._nanxiaoFreqMap.get(wLow);
-        if (nf) return { text: `考频 ${nf}次`, num: nf };
+        if (nf !== undefined) return { text: `考频 ${nf}次`, num: nf };
+      }
+      if (window.EN2_CET6_VOCAB) {
+        if (!this._en2Cet6FreqMap || this._en2Cet6FreqLen !== window.EN2_CET6_VOCAB.length) {
+          const m = new Map();
+          window.EN2_CET6_VOCAB.forEach(x => {
+            if (x && x.word && x.freq !== undefined) m.set(String(x.word).toLowerCase().trim(), Number(x.freq));
+          });
+          this._en2Cet6FreqMap = m;
+          this._en2Cet6FreqLen = window.EN2_CET6_VOCAB.length;
+        }
+        const ef = this._en2Cet6FreqMap.get(wLow);
+        if (ef !== undefined) return { text: `考频 ${ef}次`, num: ef };
       }
       if (window.YUQUE_SUCHENG_VOCAB) {
         if (!this._suchengFreqMap || this._suchengFreqLen !== window.YUQUE_SUCHENG_VOCAB.length) {
@@ -817,6 +829,7 @@
                   <label class="vocab-filter-label">词库来源</label>
                   <select id="vocabSourceSelect" class="vocab-select vocab-select-primary">
                     <option value="nanxiao_sushua">📑 英语二高频速刷词库 (2,872词)</option>
+                    <option value="en2_cet6">📘 英二+六级 (4,848词)</option>
                     <option value="all">📚 全真题词库 (3,199词)</option>
                     <option value="bookmarked">⭐ 我的生词本 (已收藏词汇)</option>
                   </select>
@@ -1440,6 +1453,7 @@
         this.applyFiltersAndRender();
         let toastName = '📑 英语二高频速刷词库 (2,872词)';
         if (val === 'nanxiao_sushua') toastName = '📑 英语二高频速刷词库 (2,872词)';
+        else if (val === 'en2_cet6') toastName = '📘 英二+六级 (4,848词)';
         else if (val === 'all') toastName = '📚 全真题词库 (3,199词)';
         else if (val === 'bookmarked') toastName = '⭐ 我的生词本';
         this.showToast(`已切至：${toastName}`);
@@ -1832,6 +1846,16 @@
           { value: '偶考词汇 (1次)', label: '偶考 1次', count: 848 }
         ];
       }
+      if (source === 'en2_cet6') {
+        return [
+          { value: '核心高频 (20次以上)', label: '核心高频 ≥20次', count: 98 },
+          { value: '高频考词 (10-19次)', label: '高频 10-19次', count: 224 },
+          { value: '中频考词 (5-9次)', label: '中频 5-9次', count: 477 },
+          { value: '低频速刷 (2-4次)', label: '低频 2-4次', count: 1096 },
+          { value: '偶考词汇 (1次)', label: '偶考 1次', count: 1254 },
+          { value: '补充扩展 (0次)', label: '补充 0次', count: 1699 }
+        ];
+      }
       if (source === 'yuque_daxue') {
         return [
           { value: '考频5次以上', label: '考频 5次以上', count: 60 },
@@ -1950,6 +1974,20 @@
             <option value="偶考词汇 (1次)">偶考词汇 (1次 · 848词)</option>
           `;
         }
+      } else if (source === 'en2_cet6') {
+        if (els.filterLabel1) els.filterLabel1.textContent = '考频分层';
+        if (els.filterLabel2) els.filterLabel2.textContent = '频次细分';
+        if (els.yearSelect) {
+          els.yearSelect.innerHTML = `
+            <option value="all">全量考频 (4,848词)</option>
+            <option value="核心高频 (20次以上)">核心高频 (20次以上 · 98词)</option>
+            <option value="高频考词 (10-19次)">高频考词 (10-19次 · 224词)</option>
+            <option value="中频考词 (5-9次)">中频考词 (5-9次 · 477词)</option>
+            <option value="低频速刷 (2-4次)">低频速刷 (2-4次 · 1,096词)</option>
+            <option value="偶考词汇 (1次)">偶考词汇 (1次 · 1,254词)</option>
+            <option value="补充扩展 (0次)">补充扩展 (0次 · 1,699词)</option>
+          `;
+        }
       } else if (source === 'yuque_sucheng') {
         if (els.filterLabel1) els.filterLabel1.textContent = '构词分类';
         if (els.filterLabel2) els.filterLabel2.textContent = '分册定位';
@@ -2028,8 +2066,8 @@
     updateTextDropdown() {
       const source = appState.filters.source;
       const yearFilter = appState.filters.year || 'all';
-      if (source === 'nanxiao_sushua') {
-        const list = window.NANXIAO_SUSHUA_VOCAB || [];
+      if (source === 'nanxiao_sushua' || source === 'en2_cet6') {
+        const list = source === 'en2_cet6' ? (window.EN2_CET6_VOCAB || []) : (window.NANXIAO_SUSHUA_VOCAB || []);
         const subbooks = new Set();
         list.forEach(item => {
           if (matchesPrimaryFilter(item.category, yearFilter) && item.subbook) subbooks.add(item.subbook);
@@ -2090,6 +2128,7 @@
 
     ensureDatasetLoading(source) {
       if (source === 'nanxiao_sushua' && window.NANXIAO_SUSHUA_VOCAB) return Promise.resolve(true);
+      if (source === 'en2_cet6' && window.EN2_CET6_VOCAB) return Promise.resolve(true);
       if (source === 'yuque_sucheng' && window.YUQUE_SUCHENG_VOCAB) return Promise.resolve(true);
       if (source === 'yuque_daxue' && window.YUQUE_DAXUE_VOCAB) return Promise.resolve(true);
 
@@ -2103,6 +2142,9 @@
       if (source === 'nanxiao_sushua') {
         name = '📑 英语二高频速刷词库 (2,872词)';
         p = window.DataLoader.loadVocabNanxiao();
+      } else if (source === 'en2_cet6') {
+        name = '📘 英二+六级 (4,848词)';
+        p = window.DataLoader.loadVocabEn2Cet6();
       } else if (source === 'yuque_sucheng') {
         name = '⚡ 2-4天速成词库 (2,868词)';
         p = window.DataLoader.loadVocabSucheng();
@@ -2135,16 +2177,19 @@
       const { source, year, text, state, sort, search } = appState.filters;
       let list = [];
 
-      if (source === 'nanxiao_sushua') {
-        if (!window.NANXIAO_SUSHUA_VOCAB && typeof window !== 'undefined' && window.DataLoader && window.DataLoader.loadVocabNanxiao) {
-          this.ensureDatasetLoading('nanxiao_sushua');
+      if (source === 'nanxiao_sushua' || source === 'en2_cet6') {
+        const isEn2Cet6 = source === 'en2_cet6';
+        const rawList = isEn2Cet6 ? window.EN2_CET6_VOCAB : window.NANXIAO_SUSHUA_VOCAB;
+        const loaderFn = isEn2Cet6 ? 'loadVocabEn2Cet6' : 'loadVocabNanxiao';
+        if (!rawList && typeof window !== 'undefined' && window.DataLoader && window.DataLoader[loaderFn]) {
+          this.ensureDatasetLoading(source);
           return;
         }
-        list = (window.NANXIAO_SUSHUA_VOCAB || []).map(item => ({
+        list = (rawList || []).map(item => ({
           word: item.word,
           meaning: item.meaning,
           year: item.category,
-          text: item.subbook || '核心速刷',
+          text: item.subbook || (isEn2Cet6 ? '英二+六级' : '核心速刷'),
           freq: item.freq,
           morphology: item.morphology,
           sentence: item.sentence,
@@ -2429,8 +2474,18 @@
     getWordPhonetic(word) {
       if (!word) return { uk: '', us: '' };
       const wLow = word.trim().toLowerCase();
-      if (window.KAOYAN_VOCAB_PHONETICS && window.KAOYAN_VOCAB_PHONETICS[wLow]) {
-        return window.KAOYAN_VOCAB_PHONETICS[wLow];
+      if (window.KAOYAN_VOCAB_PHONETICS) {
+        if (window.KAOYAN_VOCAB_PHONETICS[wLow]) {
+          return window.KAOYAN_VOCAB_PHONETICS[wLow];
+        }
+        if (wLow.includes('/')) {
+          for (const part of wLow.split('/')) {
+            const p = part.trim();
+            if (p && window.KAOYAN_VOCAB_PHONETICS[p]) {
+              return window.KAOYAN_VOCAB_PHONETICS[p];
+            }
+          }
+        }
       }
       return { uk: '', us: '' };
     },
@@ -2479,14 +2534,22 @@
       return { pos, cleanDef };
     },
 
+    buildWordHighlightRegex(word) {
+      const variants = String(word || '')
+        .split('/')
+        .map(v => v.trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&'))
+        .filter(Boolean);
+      if (variants.length === 0) return null;
+      return new RegExp(`(\\b(?:${variants.join('|')})[a-z]*\\b)`, 'gi');
+    },
+
     getNormalizedExamUses(cur) {
       if (!cur || !cur.examUses || !Array.isArray(cur.examUses) || cur.examUses.length === 0) {
         return [];
       }
       const list = [];
       const word = cur.word || '';
-      const cleanW = word.trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-      const re = cleanW ? new RegExp(`(\\b${cleanW}[a-z]*\\b)`, 'gi') : null;
+      const re = this.buildWordHighlightRegex(word);
 
       cur.examUses.forEach((u, idx) => {
         if (!u) return;
@@ -2797,12 +2860,17 @@
           // Split definitions by commas, semicolons or spaces
           const defParts = cleanDef.replace(/^[a-zA-Z\.\/]+\s*/, '').split(/[；;，,]/).map(d => d.trim()).filter(Boolean);
           const posPrefix = pos ? `<span class="momo-pos">${pos}</span>` : '';
-          els.momoDefinitions.innerHTML = `
-            <div class="momo-def-row">
-              ${posPrefix}
-              ${defParts.map(part => `<span class="momo-meaning-item">${part}</span>`).join('')}
-            </div>
-          `;
+          if (defParts.length === 0 && !posPrefix) {
+            els.momoDefinitions.innerHTML = `${morphHtml}<div class="momo-def-row"><span class="momo-meaning-item" style="color:var(--momo-text-muted);text-decoration:none">（原词表暂无释义与例句记录）</span></div>`;
+          } else {
+            els.momoDefinitions.innerHTML = `
+              ${morphHtml}
+              <div class="momo-def-row">
+                ${posPrefix}
+                ${defParts.map(part => `<span class="momo-meaning-item">${part}</span>`).join('')}
+              </div>
+            `;
+          }
         }
       }
 
@@ -2820,9 +2888,8 @@
       }
 
       if (sentenceObj && sentenceObj.text) {
-        const cleanW = word.trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-        const re = new RegExp(`(\\b${cleanW}[a-z]*\\b)`, 'gi');
-        const highlightedEn = sentenceObj.text.replace(re, '<strong>$1</strong>');
+        const re = this.buildWordHighlightRegex(word);
+        const highlightedEn = re ? sentenceObj.text.replace(re, '<strong>$1</strong>') : sentenceObj.text;
         if (els.sentenceEn) els.sentenceEn.innerHTML = highlightedEn;
         if (els.sentenceZh) els.sentenceZh.textContent = sentenceObj.translation || '（真题核心考点例句）';
         if (els.cardSentence) els.cardSentence.style.display = (appState.isFlipped && !hasAccordion) ? 'block' : 'none';
@@ -3594,9 +3661,10 @@
     showStudyView(mode) {
       const src = appState.filters.source;
       const isNanxiao = src === 'nanxiao_sushua';
+      const isEn2Cet6 = src === 'en2_cet6';
       const isSucheng = src === 'yuque_sucheng';
       const isDaxue = src === 'yuque_daxue';
-      const needsLoad = (isNanxiao && !window.NANXIAO_SUSHUA_VOCAB) || (isSucheng && !window.YUQUE_SUCHENG_VOCAB) || (isDaxue && !window.YUQUE_DAXUE_VOCAB);
+      const needsLoad = (isNanxiao && !window.NANXIAO_SUSHUA_VOCAB) || (isEn2Cet6 && !window.EN2_CET6_VOCAB) || (isSucheng && !window.YUQUE_SUCHENG_VOCAB) || (isDaxue && !window.YUQUE_DAXUE_VOCAB);
 
       if (needsLoad && typeof window !== 'undefined' && window.DataLoader) {
         this.ensureDatasetLoading(src).then(() => {
@@ -3659,6 +3727,7 @@
       const src = appState.filters.source;
       let dictTitle = '📑 考频速刷词库';
       if (src === 'nanxiao_sushua') dictTitle = '📑 考频速刷词库';
+      else if (src === 'en2_cet6') dictTitle = '📘 英二+六级';
       else if (src === 'all') dictTitle = '📚 历年真题核心词库';
       else if (src === 'bookmarked') dictTitle = '⭐ 我的生词本';
       const curYear = appState.filters.year;
@@ -3673,6 +3742,8 @@
 
       if (src === 'nanxiao_sushua' && !window.NANXIAO_SUSHUA_VOCAB && typeof window !== 'undefined' && window.DataLoader && window.DataLoader.loadVocabNanxiao) {
         this.ensureDatasetLoading('nanxiao_sushua');
+      } else if (src === 'en2_cet6' && !window.EN2_CET6_VOCAB && typeof window !== 'undefined' && window.DataLoader && window.DataLoader.loadVocabEn2Cet6) {
+        this.ensureDatasetLoading('en2_cet6');
       } else if (src === 'yuque_sucheng' && !window.YUQUE_SUCHENG_VOCAB && typeof window !== 'undefined' && window.DataLoader && window.DataLoader.loadVocabSucheng) {
         this.ensureDatasetLoading('yuque_sucheng');
       } else if (src === 'yuque_daxue' && !window.YUQUE_DAXUE_VOCAB && typeof window !== 'undefined' && window.DataLoader && window.DataLoader.loadVocabDaxue) {
@@ -3697,6 +3768,7 @@
 
     getSourceItems(source) {
       if (source === 'nanxiao_sushua') return window.NANXIAO_SUSHUA_VOCAB || [];
+      if (source === 'en2_cet6') return window.EN2_CET6_VOCAB || [];
       if (source === 'yuque_sucheng') return window.YUQUE_SUCHENG_VOCAB || [];
       if (source === 'yuque_daxue') return window.YUQUE_DAXUE_VOCAB || [];
       if (source === 'bookmarked') return window.StorageModule ? window.StorageModule.getVocabBook() : [];
@@ -3962,6 +4034,9 @@
       } else if (src === 'nanxiao_sushua' && window.NANXIAO_SUSHUA_VOCAB && window.NANXIAO_SUSHUA_VOCAB.length > 0) {
         const randIdx = Math.floor(Math.random() * window.NANXIAO_SUSHUA_VOCAB.length);
         targetWord = window.NANXIAO_SUSHUA_VOCAB[randIdx];
+      } else if (src === 'en2_cet6' && window.EN2_CET6_VOCAB && window.EN2_CET6_VOCAB.length > 0) {
+        const randIdx = Math.floor(Math.random() * window.EN2_CET6_VOCAB.length);
+        targetWord = window.EN2_CET6_VOCAB[randIdx];
       } else if (src === 'yuque_sucheng' && window.YUQUE_SUCHENG_VOCAB && window.YUQUE_SUCHENG_VOCAB.length > 0) {
         const randIdx = Math.floor(Math.random() * window.YUQUE_SUCHENG_VOCAB.length);
         targetWord = window.YUQUE_SUCHENG_VOCAB[randIdx];
@@ -4003,7 +4078,8 @@
         if (typeof onEnd === 'function') onEnd();
         return;
       }
-      const cleanWord = String(word).trim().replace(/[^a-zA-Z\s\-']/g, '');
+      const primaryWord = String(word).split('/')[0].trim();
+      const cleanWord = primaryWord.replace(/[^a-zA-Z\s\-']/g, '');
       if (!cleanWord) {
         if (typeof onEnd === 'function') onEnd();
         return;
@@ -4139,6 +4215,18 @@
 
       if (typeof window !== 'undefined' && Array.isArray(window.NANXIAO_SUSHUA_VOCAB)) {
         const hit = window.NANXIAO_SUSHUA_VOCAB.find(item => item && item.word && item.word.toLowerCase() === wLow);
+        if (hit) {
+          def = hit.meaning || hit.def || '';
+          sentence = hit.sentence || '';
+          if (hit.provenance) {
+            const ym = String(hit.provenance).match(/(\d{4})/);
+            if (ym) year = ym[1];
+          }
+        }
+      }
+
+      if (!def && typeof window !== 'undefined' && Array.isArray(window.EN2_CET6_VOCAB)) {
+        const hit = window.EN2_CET6_VOCAB.find(item => item && item.word && item.word.toLowerCase() === wLow);
         if (hit) {
           def = hit.meaning || hit.def || '';
           sentence = hit.sentence || '';

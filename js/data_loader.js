@@ -201,6 +201,9 @@
   function loadVocabNanxiao() {
     return loadDataScript('vocab_nanxiao.js', '20261103_v1', () => !!window.NANXIAO_SUSHUA_VOCAB);
   }
+  function loadVocabEn2Cet6() {
+    return loadDataScript('vocab_en2_cet6.js', '20261205_v1', () => !!window.EN2_CET6_VOCAB);
+  }
 
   window.DataLoader = {
     loadYear,
@@ -212,6 +215,7 @@
     loadVocabRelations,
     loadVocabSucheng,
     loadVocabDaxue,
-    loadVocabNanxiao
+    loadVocabNanxiao,
+    loadVocabEn2Cet6
   };
 })();
