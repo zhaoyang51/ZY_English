@@ -7,9 +7,13 @@ const vm = require('node:vm');
 const root = path.resolve(__dirname, '..');
 const read = file => fs.readFileSync(path.join(root, file), 'utf8');
 
-function createRushEnv() {
+function createRushEnv(opts = {}) {
   const storageMap = new Map();
   const elements = new Map();
+  const fastTimers = Boolean(opts.fastTimers);
+  const timerFn = fastTimers
+    ? (fn, ms, ...args) => setTimeout(fn, Math.min(Number(ms) || 0, 2), ...args)
+    : setTimeout;
 
   const createEl = (id, tag = 'div') => {
     const el = {
@@ -70,7 +74,7 @@ function createRushEnv() {
       setItem: (k, v) => storageMap.set(k, String(v)),
       removeItem: k => storageMap.delete(k)
     },
-    setTimeout,
+    setTimeout: timerFn,
     clearTimeout,
     console,
     CustomEvent: class CustomEvent { constructor(type, detail) { this.type = type; this.detail = detail; } }
@@ -356,4 +360,54 @@ test('Audio Guard: interrupting Audio.play never triggers stale TTS fallback or 
   await new Promise(r => setTimeout(r, 20));
   assert.deepEqual(spokenTTS, ['beta']);
 });
+
+test('Rush Mode: autoNextPage toggle persists and automatically advances across pages until last page', async () => {
+  const { context, elements, storageMap } = createRushEnv({ fastTimers: true });
+  const vmMod = context.window.VocabModule;
+
+  const played = [];
+  vmMod.playWordAudio = (w, cb) => { played.push(w); if (cb) setTimeout(cb, 1); };
+  vmMod.speakText = (t, lang, cb) => { if (cb) setTimeout(cb, 1); };
+
+  elements.get('vocabHomeRushBar').onclick();
+
+  // Default: autoNextPage is ON
+  assert.equal(elements.get('vocabRushBtnAutoNext').textContent, '🔁 自动下组: 开');
+  assert.equal(elements.get('vocabRushBtnPlay').textContent, '▶ 连续带背');
+
+  // Start playback on page 1 (12 words); should advance automatically to page 2 (3 words: word13..word15) and finish
+  elements.get('vocabRushList').scrollTop = 180;
+  vmMod.startRushPlayback(10); // start near end of page 1 (idx 10, 11 -> auto next -> idx 0, 1, 2 on page 2)
+  const waitUntilDone = async (timeoutMs = 2000) => {
+    const start = Date.now();
+    while (elements.get('vocabRushStatusBar').style.display !== 'none' && Date.now() - start < timeoutMs) {
+      await new Promise(r => setTimeout(r, 15));
+    }
+  };
+  await waitUntilDone();
+
+  assert.match(elements.get('vocabRushSubtitle').textContent, /第 2\/2 组 · 本页 3 词 \/ 共 15 词/);
+  assert.ok(played.includes('word13'), 'Should automatically play words on page 2');
+  assert.ok(played.includes('word15'), 'Should finish through last word on page 2');
+  assert.equal(elements.get('vocabRushList').scrollTop, 0, 'Auto advancing to next page resets list scrollTop');
+  assert.equal(elements.get('vocabRushStatusBar').style.display, 'none', 'Playback stops cleanly after last page');
+  assert.match(elements.get('vocabRushCompleteBar').innerHTML, /已到最后一组，全部词组带背完成/);
+
+  // Toggle autoNextPage OFF -> persists to localStorage and stops at page 1 end without entering page 2
+  elements.get('vocabRushBtnAutoNext').onclick();
+  assert.equal(elements.get('vocabRushBtnAutoNext').textContent, '⏹️ 自动下组: 关');
+  assert.equal(elements.get('vocabRushBtnPlay').textContent, '▶ 顺序带背本页');
+  assert.equal(JSON.parse(storageMap.get('KAOYAN_VOCAB_RUSH_PREFS_V1')).autoNextPage, false);
+
+  played.length = 0;
+  vmMod.changeRushPage(0);
+  vmMod.startRushPlayback(11); // last word on page 1
+  await waitUntilDone();
+
+  assert.match(elements.get('vocabRushSubtitle').textContent, /第 1\/2 组/);
+  assert.equal(elements.get('vocabRushStatusBar').style.display, 'none', 'Stops cleanly at end of page 1 when autoNextPage is OFF');
+  assert.ok(!played.includes('word13'), 'Should not advance to page 2 when autoNextPage is OFF');
+  assert.match(elements.get('vocabRushCompleteBar').innerHTML, /本页 12 词带背完成/);
+});
+
 

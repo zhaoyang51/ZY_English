@@ -159,6 +159,7 @@
     enRepeats: 1,
     thinkMs: 2000,
     speakZh: true,
+    autoNextPage: true,
     isPlaying: false,
     activeRowIdx: -1,
     revealedRows: new Set(),
@@ -721,7 +722,7 @@
 
           <div class="vocab-rush-toolbar" id="vocabRushToolbar">
             <div class="rush-toolbar-group">
-              <button type="button" class="vocab-rush-pill-btn is-primary" id="vocabRushBtnPlay">▶ 顺序带背本页</button>
+              <button type="button" class="vocab-rush-pill-btn is-primary" id="vocabRushBtnPlay">▶ 连续带背</button>
               <button type="button" class="vocab-rush-pill-btn" id="vocabRushBtnDictation">🎧 本页乱序听写</button>
               <button type="button" class="vocab-rush-pill-btn" id="vocabRushMaskToggle" title="切换遮罩模式">🙈 遮中文</button>
             </div>
@@ -740,6 +741,7 @@
                 </select>
               </label>
               <button type="button" class="vocab-rush-pill-btn is-compact" id="vocabRushBtnSpeakZh" title="揭晓后是否中文播报释义">🗣️ 读中文: 开</button>
+              <button type="button" class="vocab-rush-pill-btn is-compact is-active" id="vocabRushBtnAutoNext" title="本页带背结束后自动翻到下一组继续朗读">🔁 自动下组: 开</button>
               <button type="button" class="vocab-rush-pill-btn is-compact" id="vocabRushBtnFilterMarked" title="只看/重背已标红单词">🚩 标红 (<span id="vocabRushMarkedCount">0</span>)</button>
               <button type="button" class="vocab-rush-pill-btn is-compact is-subtle" id="vocabRushBtnClearMarked" title="清空所有标红记录">清空标红</button>
             </div>
@@ -1279,6 +1281,7 @@
         rushRepeatSelect: document.getElementById('vocabRushRepeatSelect'),
         rushThinkSelect: document.getElementById('vocabRushThinkSelect'),
         rushBtnSpeakZh: document.getElementById('vocabRushBtnSpeakZh'),
+        rushBtnAutoNext: document.getElementById('vocabRushBtnAutoNext'),
         rushBtnFilterMarked: document.getElementById('vocabRushBtnFilterMarked'),
         rushMarkedCount: document.getElementById('vocabRushMarkedCount'),
         rushBtnClearMarked: document.getElementById('vocabRushBtnClearMarked'),
@@ -1922,6 +1925,14 @@
           rushState.speakZh = !rushState.speakZh;
           this.saveRushPrefs();
           this.updateRushToolbarUI();
+        };
+      }
+      if (els.rushBtnAutoNext) {
+        els.rushBtnAutoNext.onclick = () => {
+          rushState.autoNextPage = !rushState.autoNextPage;
+          this.saveRushPrefs();
+          this.updateRushToolbarUI();
+          this.showToast(rushState.autoNextPage ? '🔁 已开启：本页结束后自动下一组' : '⏹️ 已关闭：仅带背当前页');
         };
       }
       if (els.rushBtnPlay) {
@@ -4128,6 +4139,7 @@
             if ([1, 2].includes(Number(p.enRepeats))) rushState.enRepeats = Number(p.enRepeats);
             if ([1500, 2000, 3500].includes(Number(p.thinkMs))) rushState.thinkMs = Number(p.thinkMs);
             if (typeof p.speakZh === 'boolean') rushState.speakZh = p.speakZh;
+            if (typeof p.autoNextPage === 'boolean') rushState.autoNextPage = p.autoNextPage;
           }
         }
       } catch (e) {}
@@ -4148,7 +4160,8 @@
           maskMode: rushState.maskMode,
           enRepeats: rushState.enRepeats,
           thinkMs: rushState.thinkMs,
-          speakZh: rushState.speakZh
+          speakZh: rushState.speakZh,
+          autoNextPage: rushState.autoNextPage
         }));
       } catch (e) {}
     },
@@ -4303,8 +4316,14 @@
         els.rushBtnSpeakZh.textContent = rushState.speakZh ? '🗣️ 读中文: 开' : '🔇 读中文: 关';
         els.rushBtnSpeakZh.classList.toggle('is-active', rushState.speakZh);
       }
+      if (els.rushBtnAutoNext) {
+        els.rushBtnAutoNext.textContent = rushState.autoNextPage ? '🔁 自动下组: 开' : '⏹️ 自动下组: 关';
+        els.rushBtnAutoNext.classList.toggle('is-active', rushState.autoNextPage);
+      }
       if (els.rushBtnPlay) {
-        els.rushBtnPlay.textContent = rushState.isPlaying ? '⏸ 暂停带背' : '▶ 顺序带背本页';
+        els.rushBtnPlay.textContent = rushState.isPlaying
+          ? '⏸ 暂停带背'
+          : (rushState.autoNextPage ? '▶ 连续带背' : '▶ 顺序带背本页');
         els.rushBtnPlay.classList.toggle('is-playing', rushState.isPlaying);
       }
       if (els.rushBtnDictation) {
@@ -4557,11 +4576,41 @@
         ? startIdx
         : (rushState.activeRowIdx >= 0 && rushState.activeRowIdx < pageItems.length ? rushState.activeRowIdx : 0);
 
+      const isPlaybackAlive = () => (
+        runId === rushState.playRunId &&
+        rushState.isPlaying &&
+        appState.currentView === 'rush'
+      );
+
       const stepRow = (i) => {
-        if (runId !== rushState.playRunId || !rushState.isPlaying) return;
+        if (!isPlaybackAlive()) return;
         if (i >= pageItems.length) {
+          const { totalPages } = this.getRushPageData();
+          if (rushState.autoNextPage && rushState.page < totalPages - 1) {
+            const nextPageIdx = rushState.page + 1;
+            if (els.rushStatusText) {
+              els.rushStatusText.textContent = `⏭️ 第 ${rushState.page + 1}/${totalPages} 组完成，即将自动进入第 ${nextPageIdx + 1} 组...`;
+            }
+            rushState.playTimer = setTimeout(() => {
+              if (!isPlaybackAlive()) return;
+              const latest = this.getRushPageData();
+              if (rushState.page >= latest.totalPages - 1) {
+                this.stopRushPlayback();
+                this.showRushPageComplete(pageItems, true);
+                return;
+              }
+              rushState.page = Math.min(nextPageIdx, latest.totalPages - 1);
+              rushState.activeRowIdx = -1;
+              rushState.revealedRows.clear();
+              if (els.rushList) els.rushList.scrollTop = 0;
+              this.renderRushView();
+              this.startRushPlayback(0);
+            }, 900);
+            return;
+          }
+          const finishedAll = Boolean(rushState.autoNextPage && totalPages > 1 && rushState.page >= totalPages - 1);
           this.stopRushPlayback();
-          this.showRushPageComplete(pageItems);
+          this.showRushPageComplete(pageItems, finishedAll);
           return;
         }
         const item = pageItems[i];
@@ -4573,9 +4622,9 @@
         }
 
         const playRepeats = (left) => {
-          if (runId !== rushState.playRunId || !rushState.isPlaying) return;
+          if (!isPlaybackAlive()) return;
           this.playWordAudio(item.word, () => {
-            if (runId !== rushState.playRunId || !rushState.isPlaying) return;
+            if (!isPlaybackAlive()) return;
             if (left > 1) {
               rushState.playTimer = setTimeout(() => playRepeats(left - 1), 320);
             } else {
@@ -4583,7 +4632,7 @@
                 els.rushStatusText.textContent = `⏳ [${i + 1}/${pageItems.length}] 回忆思考中 (${(rushState.thinkMs / 1000).toFixed(1)}s)...`;
               }
               rushState.playTimer = setTimeout(() => {
-                if (runId !== rushState.playRunId || !rushState.isPlaying) return;
+                if (!isPlaybackAlive()) return;
                 rushState.revealedRows.add(item.word);
                 this.renderRushView();
                 this.syncRushActiveRowHighlight();
@@ -4594,7 +4643,7 @@
                     els.rushStatusText.textContent = `🗣️ [${i + 1}/${pageItems.length}] 揭晓释义：${zhText}`;
                   }
                   this.speakText(zhText, 'zh-CN', () => {
-                    if (runId !== rushState.playRunId || !rushState.isPlaying) return;
+                    if (!isPlaybackAlive()) return;
                     rushState.playTimer = setTimeout(() => stepRow(i + 1), 550);
                   });
                 } else {
@@ -4614,14 +4663,17 @@
       stepRow(idx);
     },
 
-    showRushPageComplete(pageItems) {
+    showRushPageComplete(pageItems, isAllDone = false) {
       if (!els.rushCompleteBar) return;
       const markedInPage = pageItems.filter(it => rushState.markedWords.has(it.word)).length;
       const { totalPages } = this.getRushPageData();
       const hasNext = rushState.page < totalPages - 1;
+      const msgPrefix = isAllDone
+        ? `🎉 已到最后一组，全部词组带背完成！`
+        : `🎉 本页 ${pageItems.length} 词带背完成！`;
       els.rushCompleteBar.style.display = 'flex';
       els.rushCompleteBar.innerHTML = `
-        <div class="rush-complete-msg">🎉 本页 ${pageItems.length} 词带背完成！本页标红 <strong>${markedInPage}</strong> 词</div>
+        <div class="rush-complete-msg">${msgPrefix}本页标红 <strong>${markedInPage}</strong> 词</div>
         <div class="rush-complete-actions">
           ${markedInPage > 0 ? '<button type="button" class="vocab-rush-pill-btn is-primary" id="vocabRushBtnRetryMarked">🚩 只重背标红词</button>' : ''}
           <button type="button" class="vocab-rush-pill-btn" id="vocabRushBtnCompleteDict">🎧 本页乱序听写</button>
