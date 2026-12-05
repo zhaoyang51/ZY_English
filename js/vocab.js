@@ -14,6 +14,8 @@
   const SETTINGS_KEY = 'KAOYAN_VOCAB_USER_SETTINGS_V1';
   const LAST_POSITION_KEY = 'KAOYAN_VOCAB_LAST_POSITION_V2';
   const DAILY_LOG_KEY = 'KAOYAN_VOCAB_DAILY_LOG_V1';
+  const RUSH_MARKED_KEY = 'KAOYAN_VOCAB_RUSH_MARKED_V1';
+  const RUSH_PREFS_KEY = 'KAOYAN_VOCAB_RUSH_PREFS_V1';
 
   // 艾宾浩斯 11 级复习周期 (Level 0 ~ Level 10, 毫秒)
   // [12小时, 1天, 2天, 3天, 4天, 5天, 6天, 7天, 8天, 9天, 10天]
@@ -148,6 +150,34 @@
     isInitialized: false
   };
 
+  const rushState = {
+    scope: 'all',        // 'all' | 'new' | 'due' | 'marked'
+    sort: 'default',     // 'default' | 'frequency' | 'random'
+    pageSize: 12,
+    page: 0,
+    maskMode: 'hide_zh', // 'hide_zh' | 'hide_en' | 'show_all'
+    enRepeats: 1,
+    thinkMs: 2000,
+    speakZh: true,
+    isPlaying: false,
+    activeRowIdx: -1,
+    revealedRows: new Set(),
+    expandedRows: new Set(),
+    markedWords: new Set(),
+    playRunId: 0,
+    playTimer: null,
+    randomKeys: [],
+    dictation: {
+      active: false,
+      queue: [],
+      index: 0,
+      results: [],
+      checked: false,
+      lastCorrect: false,
+      lastInput: ''
+    }
+  };
+
   let els = {};
   let toastTimer = null;
 
@@ -161,6 +191,7 @@
 
       if (!appState.isInitialized) {
         this.loadSettings();
+        this.loadRushState();
         this.renderHtmlStructure(container);
         this.cacheDomElements();
         this.loadRawData();
@@ -649,6 +680,96 @@
             <span class="forecast-preview" id="vocabHomeForecastPreview">今日 0 · 明日 0 · 后日 0</span>
             <span class="forecast-arrow">详情 ›</span>
           </button>
+
+          <button type="button" class="vocab-home-forecast-bar vocab-home-rush-bar" id="vocabHomeRushBar" title="一屏多词列表速刷 + 遮罩自测 + 顺序报听写带背">
+            <span class="forecast-title">🎧 列表带背速刷</span>
+            <span class="forecast-preview">一屏词表 · 遮罩自测 · 顺序报听写</span>
+            <span class="forecast-arrow">进入 ›</span>
+          </button>
+        </div>
+
+        <div class="vocab-rush-frame" id="vocabRushFrame" style="display:none">
+          <header class="vocab-rush-topbar">
+            <div class="rush-topbar-left">
+              <button type="button" class="momo-icon-btn momo-back-btn" id="vocabRushBtnBack" title="返回主页 (Esc)">‹</button>
+              <div class="rush-title-wrap">
+                <div class="rush-title-main" id="vocabRushTitle">🎧 列表带背速刷</div>
+                <div class="rush-title-sub" id="vocabRushSubtitle">第 1/1 组 · 共 0 词</div>
+              </div>
+            </div>
+            <div class="rush-topbar-right">
+              <select id="vocabRushScopeSelect" class="vocab-rush-mini-select" title="筛选背诵范围">
+                <option value="all" selected>当前范围全部</option>
+                <option value="new">🌱 仅未学</option>
+                <option value="due">🔥 仅待复习</option>
+                <option value="marked">🚩 仅标红词</option>
+              </select>
+              <select id="vocabRushSortSelect" class="vocab-rush-mini-select" title="词表排序">
+                <option value="default">词表顺序</option>
+                <option value="frequency">🔥 考频降序</option>
+                <option value="random">🔀 随机打乱</option>
+              </select>
+              <select id="vocabRushPageSizeSelect" class="vocab-rush-mini-select" title="每页词数">
+                <option value="10">10词/页</option>
+                <option value="12" selected>12词/页</option>
+                <option value="15">15词/页</option>
+                <option value="20">20词/页</option>
+              </select>
+              <button type="button" class="momo-icon-btn momo-more-btn" id="vocabRushBtnMore" title="切换词库与考频分层">···</button>
+            </div>
+          </header>
+
+          <div class="vocab-rush-toolbar" id="vocabRushToolbar">
+            <div class="rush-toolbar-group">
+              <button type="button" class="vocab-rush-pill-btn is-primary" id="vocabRushBtnPlay">▶ 顺序带背本页</button>
+              <button type="button" class="vocab-rush-pill-btn" id="vocabRushBtnDictation">🎧 本页乱序听写</button>
+              <button type="button" class="vocab-rush-pill-btn" id="vocabRushMaskToggle" title="切换遮罩模式">🙈 遮中文</button>
+            </div>
+            <div class="rush-toolbar-group rush-toolbar-prefs">
+              <label class="rush-inline-opt">读
+                <select id="vocabRushRepeatSelect" class="vocab-rush-tiny-select">
+                  <option value="1">1遍</option>
+                  <option value="2">2遍</option>
+                </select>
+              </label>
+              <label class="rush-inline-opt">停顿
+                <select id="vocabRushThinkSelect" class="vocab-rush-tiny-select">
+                  <option value="1500">1.5s</option>
+                  <option value="2000" selected>2.0s</option>
+                  <option value="3500">3.5s</option>
+                </select>
+              </label>
+              <button type="button" class="vocab-rush-pill-btn is-compact" id="vocabRushBtnSpeakZh" title="揭晓后是否中文播报释义">🗣️ 读中文: 开</button>
+              <button type="button" class="vocab-rush-pill-btn is-compact" id="vocabRushBtnFilterMarked" title="只看/重背已标红单词">🚩 标红 (<span id="vocabRushMarkedCount">0</span>)</button>
+              <button type="button" class="vocab-rush-pill-btn is-compact is-subtle" id="vocabRushBtnClearMarked" title="清空所有标红记录">清空标红</button>
+            </div>
+          </div>
+
+          <div class="vocab-rush-status-bar" id="vocabRushStatusBar" style="display:none">
+            <span class="rush-status-dot"></span>
+            <span class="rush-status-text" id="vocabRushStatusText">准备带背...</span>
+          </div>
+
+          <div class="vocab-rush-dictation-card" id="vocabRushDictationCard" style="display:none"></div>
+          <div class="vocab-rush-complete-bar" id="vocabRushCompleteBar" style="display:none"></div>
+
+          <div class="vocab-rush-table-wrap">
+            <div class="vocab-rush-table-head">
+              <span class="col-idx">#</span>
+              <span class="col-word">单词 · 音标 · 考频</span>
+              <span class="col-meaning">核心词义（点击遮罩可偷看）</span>
+              <span class="col-actions">操作</span>
+            </div>
+            <div class="vocab-rush-list" id="vocabRushList"></div>
+          </div>
+
+          <footer class="vocab-rush-pagination">
+            <button type="button" class="vocab-rush-page-btn" id="vocabRushPrevPage">‹ 上一组</button>
+            <div class="rush-page-indicator">
+              第 <input type="number" id="vocabRushPageInput" class="vocab-rush-page-input" min="1" value="1"> / <span id="vocabRushTotalPages">1</span> 组
+            </div>
+            <button type="button" class="vocab-rush-page-btn" id="vocabRushNextPage">下一组 ›</button>
+          </footer>
         </div>
 
         <div class="vocab-momo-frame" id="vocabMomoFrame" style="display:none">
@@ -1143,6 +1264,33 @@
         cloudSyncPill: document.getElementById('vocabCloudSyncPill'),
         homeForecastBar: document.getElementById('vocabHomeForecastBar'),
         homeForecastPreview: document.getElementById('vocabHomeForecastPreview'),
+        homeRushBar: document.getElementById('vocabHomeRushBar'),
+        rushFrame: document.getElementById('vocabRushFrame'),
+        rushBtnBack: document.getElementById('vocabRushBtnBack'),
+        rushTitle: document.getElementById('vocabRushTitle'),
+        rushSubtitle: document.getElementById('vocabRushSubtitle'),
+        rushScopeSelect: document.getElementById('vocabRushScopeSelect'),
+        rushSortSelect: document.getElementById('vocabRushSortSelect'),
+        rushPageSizeSelect: document.getElementById('vocabRushPageSizeSelect'),
+        rushBtnMore: document.getElementById('vocabRushBtnMore'),
+        rushBtnPlay: document.getElementById('vocabRushBtnPlay'),
+        rushBtnDictation: document.getElementById('vocabRushBtnDictation'),
+        rushMaskToggle: document.getElementById('vocabRushMaskToggle'),
+        rushRepeatSelect: document.getElementById('vocabRushRepeatSelect'),
+        rushThinkSelect: document.getElementById('vocabRushThinkSelect'),
+        rushBtnSpeakZh: document.getElementById('vocabRushBtnSpeakZh'),
+        rushBtnFilterMarked: document.getElementById('vocabRushBtnFilterMarked'),
+        rushMarkedCount: document.getElementById('vocabRushMarkedCount'),
+        rushBtnClearMarked: document.getElementById('vocabRushBtnClearMarked'),
+        rushStatusBar: document.getElementById('vocabRushStatusBar'),
+        rushStatusText: document.getElementById('vocabRushStatusText'),
+        rushDictationCard: document.getElementById('vocabRushDictationCard'),
+        rushCompleteBar: document.getElementById('vocabRushCompleteBar'),
+        rushList: document.getElementById('vocabRushList'),
+        rushPrevPage: document.getElementById('vocabRushPrevPage'),
+        rushNextPage: document.getElementById('vocabRushNextPage'),
+        rushPageInput: document.getElementById('vocabRushPageInput'),
+        rushTotalPages: document.getElementById('vocabRushTotalPages'),
         forecastModal: document.getElementById('vocabForecastModal'),
         forecastBtnClose: document.getElementById('vocabForecastBtnClose'),
         forecastBody: document.getElementById('vocabForecastBody'),
@@ -1688,6 +1836,168 @@
       if (els.btnCloudAccount) els.btnCloudAccount.onclick = openCloud;
       if (els.cloudSyncPill) els.cloudSyncPill.onclick = openCloud;
 
+      // Rush Mode (列表带背速刷) Events
+      if (els.homeRushBar) {
+        els.homeRushBar.onclick = () => this.showRushView();
+      }
+      if (els.rushBtnBack) {
+        els.rushBtnBack.onclick = () => this.showHomeView();
+      }
+      if (els.rushBtnMore) {
+        els.rushBtnMore.onclick = () => this.toggleSettingsSheet(true);
+      }
+      if (els.rushScopeSelect) {
+        els.rushScopeSelect.onchange = () => {
+          this.stopRushPlayback();
+          rushState.scope = els.rushScopeSelect.value || 'all';
+          rushState.page = 0;
+          rushState.activeRowIdx = -1;
+          rushState.revealedRows.clear();
+          this.saveRushPrefs();
+          this.renderRushView();
+        };
+      }
+      if (els.rushSortSelect) {
+        els.rushSortSelect.onchange = () => {
+          this.stopRushPlayback();
+          rushState.sort = els.rushSortSelect.value || 'default';
+          rushState.page = 0;
+          rushState.activeRowIdx = -1;
+          rushState.revealedRows.clear();
+          if (rushState.sort === 'random') {
+            this.reshuffleRushKeys();
+          }
+          this.saveRushPrefs();
+          this.renderRushView();
+        };
+      }
+      if (els.rushPageSizeSelect) {
+        els.rushPageSizeSelect.onchange = () => {
+          this.stopRushPlayback();
+          rushState.pageSize = parseInt(els.rushPageSizeSelect.value, 10) || 12;
+          rushState.page = 0;
+          rushState.activeRowIdx = -1;
+          this.saveRushPrefs();
+          this.renderRushView();
+        };
+      }
+      if (els.rushMaskToggle) {
+        els.rushMaskToggle.onclick = () => {
+          const order = ['hide_zh', 'hide_en', 'show_all'];
+          const nextIdx = (order.indexOf(rushState.maskMode) + 1) % order.length;
+          rushState.maskMode = order[nextIdx];
+          rushState.revealedRows.clear();
+          this.saveRushPrefs();
+          this.renderRushView();
+        };
+      }
+      if (els.rushRepeatSelect) {
+        els.rushRepeatSelect.onchange = () => {
+          rushState.enRepeats = parseInt(els.rushRepeatSelect.value, 10) || 1;
+          this.saveRushPrefs();
+        };
+      }
+      if (els.rushThinkSelect) {
+        els.rushThinkSelect.onchange = () => {
+          rushState.thinkMs = parseInt(els.rushThinkSelect.value, 10) || 2000;
+          this.saveRushPrefs();
+        };
+      }
+      if (els.rushBtnSpeakZh) {
+        els.rushBtnSpeakZh.onclick = () => {
+          rushState.speakZh = !rushState.speakZh;
+          this.saveRushPrefs();
+          this.updateRushToolbarUI();
+        };
+      }
+      if (els.rushBtnPlay) {
+        els.rushBtnPlay.onclick = () => {
+          if (rushState.isPlaying) {
+            this.stopRushPlayback();
+          } else {
+            this.startRushPlayback();
+          }
+        };
+      }
+      if (els.rushBtnDictation) {
+        els.rushBtnDictation.onclick = () => {
+          if (rushState.dictation.active) {
+            this.exitRushDictation();
+          } else {
+            this.startRushDictation();
+          }
+        };
+      }
+      if (els.rushBtnFilterMarked) {
+        els.rushBtnFilterMarked.onclick = () => {
+          this.stopRushPlayback();
+          if (rushState.scope === 'marked') {
+            rushState.scope = 'all';
+          } else {
+            if (rushState.markedWords.size === 0) {
+              this.showToast('🚩 当前暂无标红单词，点击任意词条上的「🚩」即可标记');
+              return;
+            }
+            rushState.scope = 'marked';
+          }
+          rushState.page = 0;
+          rushState.activeRowIdx = -1;
+          if (els.rushScopeSelect) els.rushScopeSelect.value = rushState.scope;
+          this.renderRushView();
+        };
+      }
+      if (els.rushBtnClearMarked) {
+        els.rushBtnClearMarked.onclick = () => {
+          if (rushState.markedWords.size === 0) return;
+          rushState.markedWords.clear();
+          this.saveRushMarked();
+          if (rushState.scope === 'marked') {
+            rushState.scope = 'all';
+            if (els.rushScopeSelect) els.rushScopeSelect.value = 'all';
+          }
+          this.renderRushView();
+          this.showToast('已清空标红记录');
+        };
+      }
+      if (els.rushPrevPage) {
+        els.rushPrevPage.onclick = () => this.changeRushPage(rushState.page - 1);
+      }
+      if (els.rushNextPage) {
+        els.rushNextPage.onclick = () => this.changeRushPage(rushState.page + 1);
+      }
+      if (els.rushPageInput) {
+        els.rushPageInput.onchange = () => {
+          const val = parseInt(els.rushPageInput.value, 10);
+          if (!isNaN(val)) this.changeRushPage(val - 1);
+        };
+      }
+      if (els.rushList) {
+        els.rushList.onclick = (e) => {
+          const target = e.target && e.target.closest ? e.target.closest('[data-rush-action]') : null;
+          if (!target) return;
+          const action = target.getAttribute('data-rush-action');
+          const word = decodeURIComponent(target.getAttribute('data-word') || '');
+          const rowIdx = parseInt(target.getAttribute('data-idx'), 10);
+          if (action === 'speak') {
+            this.playWordAudio(word);
+          } else if (action === 'reveal') {
+            this.toggleRushRowReveal(word);
+          } else if (action === 'expand') {
+            this.toggleRushRowExpand(word);
+          } else if (action === 'mark') {
+            this.toggleRushMark(word);
+          } else if (action === 'star') {
+            this.toggleRushBookmark(word);
+          } else if (action === 'speak-ex') {
+            const sent = decodeURIComponent(target.getAttribute('data-sent') || '');
+            this.speakSentence(sent);
+          } else if (action === 'select-row' && !isNaN(rowIdx)) {
+            rushState.activeRowIdx = rowIdx;
+            this.syncRushActiveRowHighlight();
+          }
+        };
+      }
+
       // Global Keyboard Shortcuts
       window.addEventListener('keydown', (e) => {
         if (!document.body.classList.contains('mode-vocab')) return;
@@ -1716,6 +2026,12 @@
             this.closeForecastModal();
           } else if (isSheetOpen) {
             this.toggleSettingsSheet(false);
+          } else if (appState.currentView === 'rush') {
+            if (rushState.dictation.active) {
+              this.exitRushDictation();
+            } else {
+              this.showHomeView();
+            }
           } else if (appState.currentView === 'study') {
             this.showHomeView();
           } else {
@@ -1724,8 +2040,27 @@
           return;
         }
 
+        if (isCitationsOpen || isForecastOpen || isSheetOpen || isCloudOpen || isSyncOpen) {
+          return;
+        }
+
+        if (appState.currentView === 'rush') {
+          if (e.key === ' ' || e.code === 'Space') {
+            e.preventDefault();
+            if (rushState.isPlaying) this.stopRushPlayback();
+            else this.startRushPlayback();
+          } else if (e.key === 'ArrowLeft') {
+            e.preventDefault();
+            this.changeRushPage(rushState.page - 1);
+          } else if (e.key === 'ArrowRight') {
+            e.preventDefault();
+            this.changeRushPage(rushState.page + 1);
+          }
+          return;
+        }
+
         // Prevent hotkeys from grading/flipping cards behind open modals
-        if (isCitationsOpen || isForecastOpen || isSheetOpen || isCloudOpen || isSyncOpen || appState.currentView !== 'study') {
+        if (appState.currentView !== 'study') {
           return;
         }
 
@@ -2434,6 +2769,15 @@
         } finally {
           this._skipNextSavePosition = false;
         }
+      }
+      if (appState.currentView === 'rush') {
+        rushState.page = 0;
+        rushState.activeRowIdx = -1;
+        rushState.revealedRows.clear();
+        if (rushState.sort === 'random') {
+          this.reshuffleRushKeys();
+        }
+        this.renderRushView();
       }
     },
 
@@ -3610,6 +3954,7 @@
     },
 
     stopAllAudio() {
+      this.stopRushPlayback();
       try {
         if (this._currentAudio) {
           this._currentAudio.pause();
@@ -3652,6 +3997,7 @@
       if (els.searchInput) els.searchInput.value = '';
       if (els.homeFrame) els.homeFrame.style.display = 'flex';
       if (els.frame) els.frame.style.display = 'none';
+      if (els.rushFrame) els.rushFrame.style.display = 'none';
       if (hadScopedFilter) {
         this.applyFiltersAndRender({ skipSavePosition: true, skipHomeUpdate: true });
       }
@@ -3659,6 +4005,7 @@
     },
 
     showStudyView(mode) {
+      this.stopRushPlayback();
       const src = appState.filters.source;
       const isNanxiao = src === 'nanxiao_sushua';
       const isEn2Cet6 = src === 'en2_cet6';
@@ -3717,10 +4064,705 @@
 
       appState.currentView = 'study';
       if (els.homeFrame) els.homeFrame.style.display = 'none';
+      if (els.rushFrame) els.rushFrame.style.display = 'none';
       if (els.frame) els.frame.style.display = 'flex';
 
       this.applyButtonOrder();
       this.renderCurrentCard();
+    },
+
+    // =========================================================================
+    // Rush Mode: 方案四「词表分屏速刷 + 顺序报听写」极简冲刺模式
+    // =========================================================================
+    loadRushState() {
+      try {
+        const rawMarked = localStorage.getItem(RUSH_MARKED_KEY);
+        if (rawMarked) {
+          const arr = JSON.parse(rawMarked);
+          if (Array.isArray(arr)) {
+            rushState.markedWords = new Set(arr.filter(Boolean));
+          }
+        }
+      } catch (e) {}
+      try {
+        const rawPrefs = localStorage.getItem(RUSH_PREFS_KEY);
+        if (rawPrefs) {
+          const p = JSON.parse(rawPrefs);
+          if (p && typeof p === 'object') {
+            if (['all', 'new', 'due', 'marked'].includes(p.scope)) rushState.scope = p.scope;
+            if (['default', 'frequency', 'random'].includes(p.sort)) rushState.sort = p.sort;
+            if ([10, 12, 15, 20].includes(Number(p.pageSize))) rushState.pageSize = Number(p.pageSize);
+            if (['hide_zh', 'hide_en', 'show_all'].includes(p.maskMode)) rushState.maskMode = p.maskMode;
+            if ([1, 2].includes(Number(p.enRepeats))) rushState.enRepeats = Number(p.enRepeats);
+            if ([1500, 2000, 3500].includes(Number(p.thinkMs))) rushState.thinkMs = Number(p.thinkMs);
+            if (typeof p.speakZh === 'boolean') rushState.speakZh = p.speakZh;
+          }
+        }
+      } catch (e) {}
+    },
+
+    saveRushMarked() {
+      try {
+        localStorage.setItem(RUSH_MARKED_KEY, JSON.stringify(Array.from(rushState.markedWords)));
+      } catch (e) {}
+    },
+
+    saveRushPrefs() {
+      try {
+        localStorage.setItem(RUSH_PREFS_KEY, JSON.stringify({
+          scope: rushState.scope,
+          sort: rushState.sort,
+          pageSize: rushState.pageSize,
+          maskMode: rushState.maskMode,
+          enRepeats: rushState.enRepeats,
+          thinkMs: rushState.thinkMs,
+          speakZh: rushState.speakZh
+        }));
+      } catch (e) {}
+    },
+
+    showRushView() {
+      const src = appState.filters.source;
+      const needsLoad =
+        (src === 'nanxiao_sushua' && !window.NANXIAO_SUSHUA_VOCAB) ||
+        (src === 'en2_cet6' && !window.EN2_CET6_VOCAB) ||
+        (src === 'yuque_sucheng' && !window.YUQUE_SUCHENG_VOCAB) ||
+        (src === 'yuque_daxue' && !window.YUQUE_DAXUE_VOCAB);
+      if (needsLoad && typeof window !== 'undefined' && window.DataLoader) {
+        this.ensureDatasetLoading(src).then(() => {
+          this.showRushView();
+        }).catch(() => {});
+        return;
+      }
+
+      this.stopAllAudio();
+      appState.currentView = 'rush';
+      if (els.homeFrame) els.homeFrame.style.display = 'none';
+      if (els.frame) els.frame.style.display = 'none';
+      if (els.rushFrame) els.rushFrame.style.display = 'flex';
+
+      if (rushState.sort === 'random' && rushState.randomKeys.length === 0) {
+        this.reshuffleRushKeys();
+      }
+      this.renderRushView();
+    },
+
+    getRushScopedItems() {
+      const { source, year, text, search } = appState.filters;
+      let items = this.getScopedSourceItems(source, year, text) || [];
+      const seen = new Set();
+      const deduped = [];
+      items.forEach(raw => {
+        const w = String(raw.word || raw.root || '').trim();
+        if (!w || seen.has(w)) return;
+        seen.add(w);
+        deduped.push({
+          word: w,
+          meaning: raw.meaning || raw.rootInfo || raw.def || '',
+          freq: raw.freq,
+          freqTier: raw.freqTier,
+          morphology: raw.morphology || '',
+          mindChain: raw.mindChain || raw.mnemonic || '',
+          examUses: raw.examUses || [],
+          examples: raw.examples || [],
+          sentence: raw.sentence || '',
+          sentenceZh: raw.sentenceZh || '',
+          provenance: raw.provenance || raw.source || '',
+          category: raw.category || raw.year || '',
+          subbook: raw.subbook || raw.text || ''
+        });
+      });
+
+      const now = Date.now();
+      let list = deduped;
+      if (rushState.scope === 'new') {
+        list = list.filter(w => isWordNewState(appState.progress[w.word]));
+      } else if (rushState.scope === 'due') {
+        list = list.filter(w => {
+          const rec = appState.progress[w.word];
+          return rec && !isWordNewState(rec) && rec.status !== 'mastered' && (!rec.nextReviewTime || rec.nextReviewTime <= now);
+        });
+      } else if (rushState.scope === 'marked') {
+        list = list.filter(w => rushState.markedWords.has(w.word));
+      }
+
+      if (search) {
+        const q = search.toLowerCase();
+        list = list.filter(w =>
+          w.word.toLowerCase().includes(q) ||
+          (w.meaning && w.meaning.toLowerCase().includes(q))
+        );
+      }
+
+      if (rushState.sort === 'frequency') {
+        list.sort((a, b) => {
+          const fA = this.getWordFrequency(a.word, a).num || 0;
+          const fB = this.getWordFrequency(b.word, b).num || 0;
+          if (fB !== fA) return fB - fA;
+          return a.word.toLowerCase().localeCompare(b.word.toLowerCase());
+        });
+      } else if (rushState.sort === 'random') {
+        if (!rushState.randomKeys || rushState.randomKeys.length === 0) {
+          this.reshuffleRushKeys(list);
+        }
+        const rankMap = new Map();
+        rushState.randomKeys.forEach((k, idx) => rankMap.set(k, idx));
+        list.sort((a, b) => (rankMap.get(a.word) ?? 999999) - (rankMap.get(b.word) ?? 999999));
+      }
+
+      return list;
+    },
+
+    reshuffleRushKeys(sourceList) {
+      const items = sourceList || this.getScopedSourceItems(appState.filters.source, appState.filters.year, appState.filters.text) || [];
+      const keys = Array.from(new Set(items.map(x => String(x.word || x.root || '').trim()).filter(Boolean)));
+      for (let i = keys.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [keys[i], keys[j]] = [keys[j], keys[i]];
+      }
+      rushState.randomKeys = keys;
+    },
+
+    getRushPageData() {
+      const all = this.getRushScopedItems();
+      const size = Math.max(5, Number(rushState.pageSize) || 12);
+      const totalPages = Math.max(1, Math.ceil(all.length / size));
+      if (rushState.page >= totalPages) rushState.page = totalPages - 1;
+      if (rushState.page < 0) rushState.page = 0;
+      const start = rushState.page * size;
+      return {
+        all,
+        totalPages,
+        start,
+        pageItems: all.slice(start, start + size)
+      };
+    },
+
+    changeRushPage(nextPage) {
+      this.stopRushPlayback();
+      const { totalPages } = this.getRushPageData();
+      const clamped = Math.max(0, Math.min(totalPages - 1, Number(nextPage) || 0));
+      rushState.page = clamped;
+      rushState.activeRowIdx = -1;
+      rushState.revealedRows.clear();
+      if (rushState.dictation.active) {
+        this.exitRushDictation(true);
+      }
+      this.renderRushView();
+    },
+
+    updateRushToolbarUI() {
+      if (els.rushScopeSelect) els.rushScopeSelect.value = rushState.scope;
+      if (els.rushSortSelect) els.rushSortSelect.value = rushState.sort;
+      if (els.rushPageSizeSelect) els.rushPageSizeSelect.value = String(rushState.pageSize);
+      if (els.rushRepeatSelect) els.rushRepeatSelect.value = String(rushState.enRepeats);
+      if (els.rushThinkSelect) els.rushThinkSelect.value = String(rushState.thinkMs);
+
+      if (els.rushMaskToggle) {
+        const labels = {
+          hide_zh: '🙈 遮中文',
+          hide_en: '🔤 遮英文',
+          show_all: '👁️ 全显示'
+        };
+        els.rushMaskToggle.textContent = labels[rushState.maskMode] || '🙈 遮中文';
+      }
+      if (els.rushBtnSpeakZh) {
+        els.rushBtnSpeakZh.textContent = rushState.speakZh ? '🗣️ 读中文: 开' : '🔇 读中文: 关';
+        els.rushBtnSpeakZh.classList.toggle('is-active', rushState.speakZh);
+      }
+      if (els.rushBtnPlay) {
+        els.rushBtnPlay.textContent = rushState.isPlaying ? '⏸ 暂停带背' : '▶ 顺序带背本页';
+        els.rushBtnPlay.classList.toggle('is-playing', rushState.isPlaying);
+      }
+      if (els.rushBtnDictation) {
+        els.rushBtnDictation.textContent = rushState.dictation.active ? '✕ 退出听写' : '🎧 本页乱序听写';
+        els.rushBtnDictation.classList.toggle('is-active', rushState.dictation.active);
+      }
+      if (els.rushMarkedCount) {
+        els.rushMarkedCount.textContent = String(rushState.markedWords.size);
+      }
+      if (els.rushBtnFilterMarked) {
+        els.rushBtnFilterMarked.classList.toggle('is-active', rushState.scope === 'marked');
+      }
+    },
+
+    getRushShortMeaning(item) {
+      if (!item) return '';
+      if (item.meaning) return item.meaning;
+      const wLow = String(item.word || '').toLowerCase();
+      if (window.KAOYAN_VOCAB_DICT && window.KAOYAN_VOCAB_DICT[wLow]) {
+        const d = window.KAOYAN_VOCAB_DICT[wLow];
+        return typeof d === 'string' ? d : `${d.pos || ''} ${d.def || ''}`.trim();
+      }
+      return '';
+    },
+
+    formatZhForSpeech(meaning) {
+      if (!meaning) return '';
+      let s = String(meaning)
+        .replace(/[（\(]\s*\d+\s*\+\s*\d+\s*=\s*\d+\s*[）\)]/g, '')
+        .replace(/\b(?:n|v|vt|vi|adj|adv|prep|conj|pron|num|art|int|modal|aux|phr)\.\s*/gi, '');
+      const parts = s.split(/[；;]/).map(p => p.trim()).filter(Boolean).slice(0, 2);
+      return parts.join('，');
+    },
+
+    renderRushView() {
+      const { all, totalPages, start, pageItems } = this.getRushPageData();
+      this.updateRushToolbarUI();
+
+      if (els.rushTitle) {
+        const src = appState.filters.source;
+        let name = '考频速刷词库';
+        if (src === 'en2_cet6') name = '英二+六级';
+        else if (src === 'all') name = '全真题词库';
+        else if (src === 'bookmarked') name = '我的生词本';
+        els.rushTitle.textContent = `🎧 列表带背 · ${name}`;
+      }
+      if (els.rushSubtitle) {
+        els.rushSubtitle.textContent = `第 ${rushState.page + 1}/${totalPages} 组 · 本页 ${pageItems.length} 词 / 共 ${all.length} 词`;
+      }
+      if (els.rushTotalPages) els.rushTotalPages.textContent = String(totalPages);
+      if (els.rushPageInput) {
+        els.rushPageInput.value = String(rushState.page + 1);
+        els.rushPageInput.max = String(totalPages);
+      }
+      if (els.rushPrevPage) els.rushPrevPage.disabled = rushState.page <= 0;
+      if (els.rushNextPage) els.rushNextPage.disabled = rushState.page >= totalPages - 1;
+
+      if (els.rushCompleteBar && !rushState.isPlaying) {
+        els.rushCompleteBar.style.display = 'none';
+      }
+
+      if (rushState.dictation.active) {
+        this.renderRushDictationCard();
+      } else if (els.rushDictationCard) {
+        els.rushDictationCard.style.display = 'none';
+      }
+
+      if (!els.rushList) return;
+      if (pageItems.length === 0) {
+        els.rushList.innerHTML = `
+          <div class="vocab-rush-empty">
+            <div style="font-size:32px;margin-bottom:8px">📭</div>
+            <div>当前筛选范围内暂无单词，请切换上方范围（如「当前范围全部」）或在设置中调整考频。</div>
+          </div>
+        `;
+        return;
+      }
+
+      const isUS = appState.audioAccent !== 'uk';
+      const effectiveMask = rushState.dictation.active ? 'hide_en' : rushState.maskMode;
+
+      els.rushList.innerHTML = pageItems.map((item, idx) => {
+        const w = item.word;
+        const encW = encodeURIComponent(w);
+        const ph = this.getWordPhonetic(w);
+        const ipa = (isUS ? (ph.us || ph.uk) : (ph.uk || ph.us)) || '';
+        const ipaStr = ipa ? `/${ipa.replace(/^\/+|\/+$/g, '')}/` : '';
+        const freqInfo = this.getWordFrequency(w, item);
+        const rawMeaning = this.getRushShortMeaning(item) || '（原词表暂无释义记录）';
+
+        const isRevealed = rushState.revealedRows.has(w) || effectiveMask === 'show_all';
+        const hideEn = effectiveMask === 'hide_en' && !isRevealed;
+        const hideZh = effectiveMask === 'hide_zh' && !isRevealed;
+        const isExpanded = rushState.expandedRows.has(w);
+        const isMarked = rushState.markedWords.has(w);
+        const isActive = rushState.activeRowIdx === idx;
+        const isStarred = window.StorageModule && (window.StorageModule.isBookmarked || window.StorageModule.isWordBookmarked)
+          ? Boolean((window.StorageModule.isBookmarked || window.StorageModule.isWordBookmarked).call(window.StorageModule, w))
+          : false;
+
+        let detailHtml = '';
+        if (isExpanded) {
+          const uses = this.getNormalizedExamUses(item);
+          const morphHtml = item.morphology
+            ? `<div class="rush-detail-morph"><span>🧩 构词拆解：</span>${this.escapeHtml(item.morphology)}</div>`
+            : '';
+          const usesHtml = uses.length > 0
+            ? uses.map(u => `
+                <div class="rush-detail-use">
+                  <div class="rush-detail-use-head">
+                    <span class="rush-detail-num">${u.num}</span>
+                    ${u.pos ? `<span class="rush-detail-pos">${this.escapeHtml(u.pos)}</span>` : ''}
+                    <span class="rush-detail-def">${this.escapeHtml(u.def)}</span>
+                    ${u.freq ? `<span class="rush-detail-freq">考频 ${u.freq}次</span>` : ''}
+                  </div>
+                  ${u.sentence ? `
+                    <div class="rush-detail-sent">
+                      <div class="rush-detail-en">${u.highlightedEn}</div>
+                      ${u.sentenceZh ? `<div class="rush-detail-zh">${this.escapeHtml(u.sentenceZh)}</div>` : ''}
+                      <div class="rush-detail-sent-meta">
+                        <span>${u.source ? `🏛️ ${this.escapeHtml(u.source)}` : ''}</span>
+                        <button type="button" class="rush-mini-speak-ex" data-rush-action="speak-ex" data-sent="${encodeURIComponent(u.sentence)}">🔊 听例句</button>
+                      </div>
+                    </div>
+                  ` : ''}
+                </div>
+              `).join('')
+            : (item.sentence ? `
+                <div class="rush-detail-sent">
+                  <div class="rush-detail-en">${this.escapeHtml(item.sentence)}</div>
+                  ${item.sentenceZh ? `<div class="rush-detail-zh">${this.escapeHtml(item.sentenceZh)}</div>` : ''}
+                </div>
+              ` : '<div class="rush-detail-empty">暂无更多例句记录</div>');
+
+          detailHtml = `
+            <div class="vocab-rush-detail-drawer">
+              ${morphHtml}
+              <div class="rush-detail-uses">${usesHtml}</div>
+            </div>
+          `;
+        }
+
+        return `
+          <div class="vocab-rush-row ${isActive ? 'is-rush-active' : ''} ${isMarked ? 'is-rush-marked' : ''} ${isRevealed ? 'is-revealed' : ''}" data-rush-row="${idx}" data-word="${encW}">
+            <div class="rush-row-main" data-rush-action="select-row" data-idx="${idx}" data-word="${encW}">
+              <span class="rush-col-idx">${String(start + idx + 1).padStart(2, '0')}</span>
+              <div class="rush-col-word">
+                <button type="button" class="rush-speak-btn" data-rush-action="speak" data-word="${encW}" title="朗读发音">🔊</button>
+                <span class="rush-word-text ${hideEn ? 'is-masked' : ''}" data-rush-action="reveal" data-word="${encW}" title="${hideEn ? '点击查看拼写' : ''}">
+                  ${hideEn ? '•••••• 点击看拼写' : this.escapeHtml(w)}
+                </span>
+                ${ipaStr && !hideEn ? `<span class="rush-phonetic">${this.escapeHtml(ipaStr)}</span>` : ''}
+                <span class="rush-freq-pill ${freqInfo.num >= 10 ? 'is-high' : ''}">${this.escapeHtml(freqInfo.text)}</span>
+              </div>
+              <div class="rush-col-meaning ${hideZh ? 'is-masked' : ''}" data-rush-action="reveal" data-word="${encW}" title="${hideZh ? '点击揭晓词义' : ''}">
+                ${hideZh
+                  ? `<span class="rush-mask-cover">🙈 点击揭晓词义</span><span class="rush-meaning-blur">${this.escapeHtml(rawMeaning)}</span>`
+                  : `<span class="rush-meaning-text">${this.escapeHtml(rawMeaning)}</span>`}
+              </div>
+              <div class="rush-col-actions">
+                <button type="button" class="rush-row-btn ${isExpanded ? 'is-active' : ''}" data-rush-action="expand" data-word="${encW}" title="展开构词与真题例句">${isExpanded ? '收起 ▴' : '详情 ▾'}</button>
+                <button type="button" class="rush-row-btn rush-flag-btn ${isMarked ? 'is-flagged' : ''}" data-rush-action="mark" data-word="${encW}" title="标红重背">🚩</button>
+                <button type="button" class="rush-row-btn rush-star-btn ${isStarred ? 'is-starred' : ''}" data-rush-action="star" data-word="${encW}" title="收藏到生词本">${isStarred ? '★' : '☆'}</button>
+              </div>
+            </div>
+            ${detailHtml}
+          </div>
+        `;
+      }).join('');
+    },
+
+    syncRushActiveRowHighlight() {
+      if (!els.rushList || !els.rushList.querySelectorAll) return;
+      const rows = els.rushList.querySelectorAll('.vocab-rush-row');
+      for (let i = 0; i < rows.length; i++) {
+        const r = rows[i];
+        const idx = parseInt(r.getAttribute('data-rush-row'), 10);
+        const active = idx === rushState.activeRowIdx;
+        if (r.classList) r.classList.toggle('is-rush-active', active);
+        if (active && typeof r.scrollIntoView === 'function') {
+          try { r.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (e) {}
+        }
+      }
+    },
+
+    toggleRushRowReveal(word) {
+      if (!word) return;
+      if (rushState.revealedRows.has(word)) {
+        rushState.revealedRows.delete(word);
+      } else {
+        rushState.revealedRows.add(word);
+      }
+      this.renderRushView();
+    },
+
+    toggleRushRowExpand(word) {
+      if (!word) return;
+      if (rushState.expandedRows.has(word)) {
+        rushState.expandedRows.delete(word);
+      } else {
+        rushState.expandedRows.add(word);
+      }
+      this.renderRushView();
+    },
+
+    toggleRushMark(word) {
+      if (!word) return;
+      if (rushState.markedWords.has(word)) {
+        rushState.markedWords.delete(word);
+      } else {
+        rushState.markedWords.add(word);
+      }
+      this.saveRushMarked();
+      this.renderRushView();
+    },
+
+    toggleRushBookmark(word) {
+      if (!word || !window.StorageModule || !window.StorageModule.toggleBookmark) return;
+      const items = this.getRushScopedItems();
+      const item = items.find(x => x.word === word) || { word, meaning: '' };
+      const res = window.StorageModule.toggleBookmark(word, item.meaning || '', item.sentence || '', item.category || '', item.subbook || '');
+      this.renderRushView();
+      this.showToast(res.added ? '⭐ 已加入生词本' : '🗑️ 已移出生词本');
+    },
+
+    stopRushPlayback() {
+      rushState.playRunId += 1;
+      rushState.isPlaying = false;
+      if (rushState.playTimer) {
+        clearTimeout(rushState.playTimer);
+        rushState.playTimer = null;
+      }
+      if (els.rushStatusBar) els.rushStatusBar.style.display = 'none';
+      this.updateRushToolbarUI();
+    },
+
+    startRushPlayback(startIdx) {
+      const { pageItems } = this.getRushPageData();
+      if (pageItems.length === 0) {
+        this.showToast('当前页没有可带背的单词');
+        return;
+      }
+      if (rushState.dictation.active) {
+        this.exitRushDictation(true);
+      }
+      this.stopRushPlayback();
+      const runId = rushState.playRunId;
+      rushState.isPlaying = true;
+      if (els.rushCompleteBar) els.rushCompleteBar.style.display = 'none';
+      if (els.rushStatusBar) els.rushStatusBar.style.display = 'flex';
+      this.updateRushToolbarUI();
+
+      let idx = (typeof startIdx === 'number' && startIdx >= 0 && startIdx < pageItems.length)
+        ? startIdx
+        : (rushState.activeRowIdx >= 0 && rushState.activeRowIdx < pageItems.length ? rushState.activeRowIdx : 0);
+
+      const stepRow = (i) => {
+        if (runId !== rushState.playRunId || !rushState.isPlaying) return;
+        if (i >= pageItems.length) {
+          this.stopRushPlayback();
+          this.showRushPageComplete(pageItems);
+          return;
+        }
+        const item = pageItems[i];
+        rushState.activeRowIdx = i;
+        this.syncRushActiveRowHighlight();
+
+        if (els.rushStatusText) {
+          els.rushStatusText.textContent = `🔊 [${i + 1}/${pageItems.length}] 朗读单词：${item.word}`;
+        }
+
+        const playRepeats = (left) => {
+          if (runId !== rushState.playRunId || !rushState.isPlaying) return;
+          this.playWordAudio(item.word, () => {
+            if (runId !== rushState.playRunId || !rushState.isPlaying) return;
+            if (left > 1) {
+              rushState.playTimer = setTimeout(() => playRepeats(left - 1), 320);
+            } else {
+              if (els.rushStatusText) {
+                els.rushStatusText.textContent = `⏳ [${i + 1}/${pageItems.length}] 回忆思考中 (${(rushState.thinkMs / 1000).toFixed(1)}s)...`;
+              }
+              rushState.playTimer = setTimeout(() => {
+                if (runId !== rushState.playRunId || !rushState.isPlaying) return;
+                rushState.revealedRows.add(item.word);
+                this.renderRushView();
+                this.syncRushActiveRowHighlight();
+
+                const zhText = this.formatZhForSpeech(this.getRushShortMeaning(item));
+                if (rushState.speakZh && zhText) {
+                  if (els.rushStatusText) {
+                    els.rushStatusText.textContent = `🗣️ [${i + 1}/${pageItems.length}] 揭晓释义：${zhText}`;
+                  }
+                  this.speakText(zhText, 'zh-CN', () => {
+                    if (runId !== rushState.playRunId || !rushState.isPlaying) return;
+                    rushState.playTimer = setTimeout(() => stepRow(i + 1), 550);
+                  });
+                } else {
+                  if (els.rushStatusText) {
+                    els.rushStatusText.textContent = `👁️ [${i + 1}/${pageItems.length}] 已揭晓释义`;
+                  }
+                  rushState.playTimer = setTimeout(() => stepRow(i + 1), 1200);
+                }
+              }, rushState.thinkMs);
+            }
+          });
+        };
+
+        playRepeats(rushState.enRepeats || 1);
+      };
+
+      stepRow(idx);
+    },
+
+    showRushPageComplete(pageItems) {
+      if (!els.rushCompleteBar) return;
+      const markedInPage = pageItems.filter(it => rushState.markedWords.has(it.word)).length;
+      const { totalPages } = this.getRushPageData();
+      const hasNext = rushState.page < totalPages - 1;
+      els.rushCompleteBar.style.display = 'flex';
+      els.rushCompleteBar.innerHTML = `
+        <div class="rush-complete-msg">🎉 本页 ${pageItems.length} 词带背完成！本页标红 <strong>${markedInPage}</strong> 词</div>
+        <div class="rush-complete-actions">
+          ${markedInPage > 0 ? '<button type="button" class="vocab-rush-pill-btn is-primary" id="vocabRushBtnRetryMarked">🚩 只重背标红词</button>' : ''}
+          <button type="button" class="vocab-rush-pill-btn" id="vocabRushBtnCompleteDict">🎧 本页乱序听写</button>
+          ${hasNext ? '<button type="button" class="vocab-rush-pill-btn" id="vocabRushBtnCompleteNext">下一组 ›</button>' : ''}
+        </div>
+      `;
+      const btnRetry = document.getElementById('vocabRushBtnRetryMarked');
+      const btnDict = document.getElementById('vocabRushBtnCompleteDict');
+      const btnNext = document.getElementById('vocabRushBtnCompleteNext');
+      if (btnRetry) {
+        btnRetry.onclick = () => {
+          rushState.scope = 'marked';
+          rushState.page = 0;
+          rushState.revealedRows.clear();
+          this.renderRushView();
+          this.startRushPlayback(0);
+        };
+      }
+      if (btnDict) btnDict.onclick = () => this.startRushDictation();
+      if (btnNext) btnNext.onclick = () => this.changeRushPage(rushState.page + 1);
+    },
+
+    startRushDictation() {
+      const { pageItems } = this.getRushPageData();
+      if (pageItems.length === 0) {
+        this.showToast('当前页没有可听写的单词');
+        return;
+      }
+      this.stopRushPlayback();
+      const queue = [...pageItems];
+      for (let i = queue.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [queue[i], queue[j]] = [queue[j], queue[i]];
+      }
+      rushState.dictation = {
+        active: true,
+        queue,
+        index: 0,
+        results: [],
+        checked: false,
+        lastCorrect: false,
+        lastInput: ''
+      };
+      rushState.revealedRows.clear();
+      this.renderRushView();
+      this.playWordAudio(queue[0].word);
+      const inp = document.getElementById('vocabRushDictInput');
+      if (inp && typeof inp.focus === 'function') inp.focus();
+    },
+
+    exitRushDictation(silent) {
+      rushState.dictation.active = false;
+      rushState.dictation.checked = false;
+      if (els.rushDictationCard) els.rushDictationCard.style.display = 'none';
+      if (!silent) this.renderRushView();
+    },
+
+    isRushSpellCorrect(input, targetWord) {
+      const norm = String(input || '').trim().toLowerCase();
+      if (!norm) return false;
+      const variants = String(targetWord || '').split('/').map(s => s.trim().toLowerCase()).filter(Boolean);
+      return variants.includes(norm);
+    },
+
+    submitRushDictation(skipAsWrong) {
+      const d = rushState.dictation;
+      if (!d.active || d.index >= d.queue.length) return;
+      const cur = d.queue[d.index];
+      const inp = document.getElementById('vocabRushDictInput');
+      const val = skipAsWrong ? '' : (inp ? inp.value : '');
+      const ok = !skipAsWrong && this.isRushSpellCorrect(val, cur.word);
+
+      d.checked = true;
+      d.lastCorrect = ok;
+      d.lastInput = val;
+      d.results.push({ word: cur.word, correct: ok, input: val });
+      rushState.revealedRows.add(cur.word);
+      if (!ok) {
+        rushState.markedWords.add(cur.word);
+        this.saveRushMarked();
+      }
+      this.renderRushView();
+    },
+
+    nextRushDictation() {
+      const d = rushState.dictation;
+      if (!d.active) return;
+      d.index += 1;
+      d.checked = false;
+      d.lastInput = '';
+      this.renderRushView();
+      if (d.index < d.queue.length) {
+        this.playWordAudio(d.queue[d.index].word);
+        const inp = document.getElementById('vocabRushDictInput');
+        if (inp && typeof inp.focus === 'function') inp.focus();
+      }
+    },
+
+    renderRushDictationCard() {
+      if (!els.rushDictationCard) return;
+      const d = rushState.dictation;
+      els.rushDictationCard.style.display = 'block';
+
+      if (d.index >= d.queue.length) {
+        const correctCnt = d.results.filter(r => r.correct).length;
+        const wrongList = d.results.filter(r => !r.correct);
+        els.rushDictationCard.innerHTML = `
+          <div class="rush-dict-summary">
+            <div class="rush-dict-score">🎯 本页乱序听写完成：<strong>${correctCnt} / ${d.queue.length}</strong> 正确</div>
+            ${wrongList.length > 0
+              ? `<div class="rush-dict-wrong-hint">拼错或跳过的 <strong>${wrongList.length}</strong> 个词已自动标红：${wrongList.map(w => `<code>${this.escapeHtml(w.word)}</code>`).join('、')}</div>`
+              : '<div class="rush-dict-wrong-hint">全部拼写正确！太稳了！</div>'}
+            <div class="rush-dict-actions">
+              <button type="button" class="vocab-rush-pill-btn is-primary" id="vocabRushDictRestart">↻ 再测一次本页</button>
+              <button type="button" class="vocab-rush-pill-btn" id="vocabRushDictClose">完成退出听写</button>
+            </div>
+          </div>
+        `;
+        const b1 = document.getElementById('vocabRushDictRestart');
+        const b2 = document.getElementById('vocabRushDictClose');
+        if (b1) b1.onclick = () => this.startRushDictation();
+        if (b2) b2.onclick = () => this.exitRushDictation();
+        return;
+      }
+
+      const cur = d.queue[d.index];
+      const meaning = this.getRushShortMeaning(cur) || '';
+      els.rushDictationCard.innerHTML = `
+        <div class="rush-dict-head">
+          <span class="rush-dict-badge">🎧 本页乱序听写 · 第 ${d.index + 1} / ${d.queue.length} 词</span>
+          <button type="button" class="rush-dict-exit" id="vocabRushDictExitBtn">退出听写</button>
+        </div>
+        <div class="rush-dict-prompt">
+          <button type="button" class="vocab-rush-pill-btn is-primary" id="vocabRushDictSpeakBtn">🔊 重听发音</button>
+          <span class="rush-dict-hint-zh">词义提示：${this.escapeHtml(meaning)}</span>
+        </div>
+        ${!d.checked ? `
+          <div class="rush-dict-input-row">
+            <input type="text" id="vocabRushDictInput" class="rush-dict-input" placeholder="输入听到的英文单词，回车核对..." autocomplete="off" spellcheck="false">
+            <button type="button" class="vocab-rush-pill-btn is-primary" id="vocabRushDictCheckBtn">核对</button>
+            <button type="button" class="vocab-rush-pill-btn is-subtle" id="vocabRushDictSkipBtn">不会 / 看答案</button>
+          </div>
+        ` : `
+          <div class="rush-dict-feedback ${d.lastCorrect ? 'is-ok' : 'is-err'}">
+            <span>${d.lastCorrect ? '✅ 拼写正确：' : `❌ 你的拼写「${this.escapeHtml(d.lastInput || '空')}」→ 正确拼写：`}<strong>${this.escapeHtml(cur.word)}</strong></span>
+            <button type="button" class="vocab-rush-pill-btn is-primary" id="vocabRushDictNextBtn">${d.index + 1 >= d.queue.length ? '查看结果 ›' : '下一词 (Enter) ›'}</button>
+          </div>
+        `}
+      `;
+
+      const exitBtn = document.getElementById('vocabRushDictExitBtn');
+      const speakBtn = document.getElementById('vocabRushDictSpeakBtn');
+      const inp = document.getElementById('vocabRushDictInput');
+      const checkBtn = document.getElementById('vocabRushDictCheckBtn');
+      const skipBtn = document.getElementById('vocabRushDictSkipBtn');
+      const nextBtn = document.getElementById('vocabRushDictNextBtn');
+
+      if (exitBtn) exitBtn.onclick = () => this.exitRushDictation();
+      if (speakBtn) speakBtn.onclick = () => this.playWordAudio(cur.word);
+      if (checkBtn) checkBtn.onclick = () => this.submitRushDictation(false);
+      if (skipBtn) skipBtn.onclick = () => this.submitRushDictation(true);
+      if (nextBtn) nextBtn.onclick = () => this.nextRushDictation();
+      if (inp) {
+        inp.onkeydown = (e) => {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            this.submitRushDictation(false);
+          }
+        };
+      }
     },
 
     updateHomeView() {
