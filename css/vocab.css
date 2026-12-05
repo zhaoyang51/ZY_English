@@ -240,7 +240,7 @@ body.mode-vocab .vocab-section {
   transform: translateY(-1px);
 }
 .vocab-home-dict-pill .dict-name {
-  max-width: 140px;
+  max-width: min(290px, 52vw);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;

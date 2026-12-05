@@ -829,7 +829,7 @@
                   <label class="vocab-filter-label">词库来源</label>
                   <select id="vocabSourceSelect" class="vocab-select vocab-select-primary">
                     <option value="nanxiao_sushua">📑 英语二高频速刷词库 (2,872词)</option>
-                    <option value="en2_cet6">📘 英二+六级 (4,848词)</option>
+                    <option value="en2_cet6">📘 英二+六级（六级考频+英二考频 · 4,848词）</option>
                     <option value="all">📚 全真题词库 (3,199词)</option>
                     <option value="bookmarked">⭐ 我的生词本 (已收藏词汇)</option>
                   </select>
@@ -1453,7 +1453,7 @@
         this.applyFiltersAndRender();
         let toastName = '📑 英语二高频速刷词库 (2,872词)';
         if (val === 'nanxiao_sushua') toastName = '📑 英语二高频速刷词库 (2,872词)';
-        else if (val === 'en2_cet6') toastName = '📘 英二+六级 (4,848词)';
+        else if (val === 'en2_cet6') toastName = '📘 英二+六级（六级考频+英二考频 · 4,848词）';
         else if (val === 'all') toastName = '📚 全真题词库 (3,199词)';
         else if (val === 'bookmarked') toastName = '⭐ 我的生词本';
         this.showToast(`已切至：${toastName}`);
@@ -2143,7 +2143,7 @@
         name = '📑 英语二高频速刷词库 (2,872词)';
         p = window.DataLoader.loadVocabNanxiao();
       } else if (source === 'en2_cet6') {
-        name = '📘 英二+六级 (4,848词)';
+        name = '📘 英二+六级（六级考频+英二考频 · 4,848词）';
         p = window.DataLoader.loadVocabEn2Cet6();
       } else if (source === 'yuque_sucheng') {
         name = '⚡ 2-4天速成词库 (2,868词)';
@@ -3727,7 +3727,7 @@
       const src = appState.filters.source;
       let dictTitle = '📑 考频速刷词库';
       if (src === 'nanxiao_sushua') dictTitle = '📑 考频速刷词库';
-      else if (src === 'en2_cet6') dictTitle = '📘 英二+六级';
+      else if (src === 'en2_cet6') dictTitle = '📘 英二+六级（六级考频+英二考频）';
       else if (src === 'all') dictTitle = '📚 历年真题核心词库';
       else if (src === 'bookmarked') dictTitle = '⭐ 我的生词本';
       const curYear = appState.filters.year;

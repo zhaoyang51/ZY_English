@@ -140,7 +140,7 @@ test('VocabModule integrates 英二+六级 deck with tier filtering, card render
   const sourceSelect = elements.get('vocabSourceSelect');
   const en2Cet6Opt = sourceSelect.options.find(o => o.value === 'en2_cet6');
   assert.ok(en2Cet6Opt, 'vocabSourceSelect must include en2_cet6 option');
-  assert.match(en2Cet6Opt.textContent, /英二\+六级/);
+  assert.match(en2Cet6Opt.textContent, /英二\+六级（六级考频\+英二考频/);
 
   // Switch source to en2_cet6 -> triggers DataLoader.loadVocabEn2Cet6
   sourceSelect.value = 'en2_cet6';
@@ -151,7 +151,7 @@ test('VocabModule integrates 英二+六级 deck with tier filtering, card render
   en2Script.onload();
   await new Promise(r => setTimeout(r, 20));
 
-  assert.match(elements.get('vocabHomeDictName').textContent, /英二\+六级/);
+  assert.match(elements.get('vocabHomeDictName').textContent, /英二\+六级（六级考频\+英二考频）/);
   assert.equal(elements.get('vocabCurrentListCount').textContent, '4848');
 
   const tiers = context.window.VocabModule.getPrimaryTierOptions('en2_cet6');
