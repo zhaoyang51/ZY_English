@@ -3199,6 +3199,11 @@ body.theme-dark .vocab-fc-word-row .fc-word-lv {
   letter-spacing: 0.1px;
   color: var(--momo-text-main, #0f172a);
   cursor: pointer;
+  transition: color 0.15s ease;
+}
+
+.rush-word-text:not(.is-masked):hover {
+  color: #047857;
 }
 
 .rush-word-text.is-masked {

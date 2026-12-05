@@ -164,6 +164,8 @@ test('Rush Mode: renders 12-word page, pagination, masking, detail drawer, and r
   const listHtml1 = elements.get('vocabRushList').innerHTML;
   assert.match(listHtml1, /federal/);
   assert.match(listHtml1, /点击揭晓词义/);
+  assert.ok(!listHtml1.includes('rush-speak-btn'), 'Should not render standalone speak button in rush word column');
+  assert.match(listHtml1, /data-rush-action="speak" data-word="federal"/);
 
   // Next page
   elements.get('vocabRushNextPage').onclick();
