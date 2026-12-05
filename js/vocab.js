@@ -1581,7 +1581,15 @@
       }
 
       // 12. Settings Sheet Dropdowns & Search
+      const stopRushIfActive = () => {
+        if (appState.currentView === 'rush') {
+          this.stopRushPlayback();
+          if (rushState.dictation.active) this.exitRushDictation(true);
+        }
+      };
+
       const handleSourceChange = () => {
+        stopRushIfActive();
         const val = els.sourceSelect.value;
         appState.filters.source = val;
 
@@ -1613,6 +1621,7 @@
 
       if (els.yearSelect) {
         els.yearSelect.onchange = () => {
+          stopRushIfActive();
           const val = els.yearSelect.value;
           if (val === '__multi__') return;
           appState.filters.year = val || 'all';
@@ -1647,6 +1656,7 @@
         els.yearMultiPills.onclick = (e) => {
           const btn = e.target && e.target.closest ? e.target.closest('.vocab-tier-pill') : null;
           if (!btn) return;
+          stopRushIfActive();
           const val = btn.getAttribute('data-tier-val');
           if (!val) return;
           const tierOpts = this.getPrimaryTierOptions(appState.filters.source) || [];
@@ -1678,6 +1688,7 @@
 
       if (els.textSelect) {
         els.textSelect.onchange = () => {
+          stopRushIfActive();
           appState.filters.text = els.textSelect.value;
           this.applyFiltersAndRender();
         };
@@ -1982,6 +1993,7 @@
           const word = decodeURIComponent(target.getAttribute('data-word') || '');
           const rowIdx = parseInt(target.getAttribute('data-idx'), 10);
           if (action === 'speak') {
+            if (rushState.isPlaying) this.stopRushPlayback();
             this.playWordAudio(word);
           } else if (action === 'reveal') {
             this.toggleRushRowReveal(word);
@@ -1992,6 +2004,7 @@
           } else if (action === 'star') {
             this.toggleRushBookmark(word);
           } else if (action === 'speak-ex') {
+            if (rushState.isPlaying) this.stopRushPlayback();
             const sent = decodeURIComponent(target.getAttribute('data-sent') || '');
             this.speakSentence(sent);
           } else if (action === 'select-row' && !isNaN(rowIdx)) {
@@ -4267,6 +4280,7 @@
       if (rushState.dictation.active) {
         this.exitRushDictation(true);
       }
+      if (els.rushList) els.rushList.scrollTop = 0;
       this.renderRushView();
     },
 
@@ -4369,6 +4383,7 @@
         return;
       }
 
+      const prevScrollTop = els.rushList.scrollTop || 0;
       const effectiveMask = rushState.dictation.active ? 'hide_en' : rushState.maskMode;
 
       els.rushList.innerHTML = pageItems.map((item, idx) => {
@@ -4454,6 +4469,7 @@
           </div>
         `;
       }).join('');
+      els.rushList.scrollTop = prevScrollTop;
     },
 
     syncRushActiveRowHighlight() {

@@ -240,6 +240,26 @@ test('Rush Mode: sequential playback advances, reveals, and stops cleanly on exi
   await new Promise(r => setTimeout(r, 30));
   assert.ok(played.includes('federal'));
 
+  // Scroll position is preserved on same-page row toggle and reset on page change
+  elements.get('vocabRushList').scrollTop = 240;
+  vmMod.toggleRushRowExpand('federal');
+  assert.equal(elements.get('vocabRushList').scrollTop, 240);
+  vmMod.changeRushPage(1);
+  assert.equal(elements.get('vocabRushList').scrollTop, 0);
+  vmMod.changeRushPage(0);
+
+  // Clicking a word manually during sequential playback stops sequential playback cleanly
+  vmMod.startRushPlayback(0);
+  assert.equal(elements.get('vocabRushStatusBar').style.display, 'flex');
+  elements.get('vocabRushList').onclick({
+    target: {
+      closest: () => ({
+        getAttribute: k => (k === 'data-rush-action' ? 'speak' : (k === 'data-word' ? 'federal' : ''))
+      })
+    }
+  });
+  assert.equal(elements.get('vocabRushStatusBar').style.display, 'none');
+
   // Leaving to Home cancels playback cleanly
   elements.get('vocabRushBtnBack').onclick();
   assert.equal(elements.get('vocabRushStatusBar').style.display, 'none');

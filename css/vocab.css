@@ -3531,13 +3531,64 @@ body.theme-dark .rush-page-indicator {
   color: #edf3ee;
 }
 
+body.theme-dark .rush-word-text:not(.is-masked):hover {
+  color: #34d399;
+}
+
+body.theme-dark .rush-title-sub,
+body.theme-dark .rush-inline-opt,
+body.theme-dark .rush-dict-exit,
+body.theme-dark .vocab-rush-table-head,
+body.theme-dark .rush-mask-cover,
+body.theme-dark .rush-detail-zh,
+body.theme-dark .rush-detail-sent-meta,
+body.theme-dark .rush-detail-pos {
+  color: #a3b8aa;
+}
+
+body.theme-dark .rush-dict-badge,
+body.theme-dark .rush-detail-morph > span,
+body.theme-dark .rush-detail-en strong,
+body.theme-dark .rush-mini-speak-ex {
+  color: #34d399;
+}
+
+body.theme-dark .rush-col-meaning.is-masked,
+body.theme-dark .rush-word-text.is-masked {
+  background: rgba(255, 255, 255, 0.1);
+  color: #cbd5e1;
+}
+
+body.theme-dark .rush-freq-pill {
+  background: rgba(255, 255, 255, 0.1);
+  color: #cbd5e1;
+}
+
+body.theme-dark .rush-freq-pill.is-high {
+  background: rgba(251, 191, 36, 0.2);
+  color: #fbbf24;
+}
+
+body.theme-dark .vocab-rush-status-bar,
+body.theme-dark .vocab-rush-complete-bar {
+  background: rgba(16, 185, 129, 0.16);
+  border-color: rgba(52, 211, 153, 0.35);
+  color: #a7f3d0;
+}
+
 body.theme-dark .vocab-rush-detail-drawer {
   background: rgba(15, 23, 20, 0.55);
+}
+
+body.theme-dark .rush-detail-morph {
+  background: rgba(16, 185, 129, 0.12);
+  color: #d1fae5;
 }
 
 body.theme-dark .rush-detail-use {
   background: rgba(30, 41, 35, 0.72);
   border-color: rgba(255, 255, 255, 0.08);
+  color: #edf3ee;
 }
 
 body.theme-dark .rush-dict-input,
