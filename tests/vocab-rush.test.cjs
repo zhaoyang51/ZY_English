@@ -276,3 +276,62 @@ test('Rush Mode: shuffled page dictation validates slash-variants and auto-flags
 
   assert.match(elements.get('vocabRushDictationCard').innerHTML, /本页乱序听写完成：<strong>0 \/ 3<\/strong> 正确/);
 });
+
+test('Audio Guard: interrupting Audio.play never triggers stale TTS fallback or double voice, and autoAudio only runs in study view', async () => {
+  const { context, elements, storageMap } = createRushEnv();
+  storageMap.set('KAOYAN_VOCAB_USER_SETTINGS_V1', JSON.stringify({ autoAudio: true }));
+
+  const spokenTTS = [];
+  const audioInstances = [];
+  context.window.speechSynthesis = {
+    paused: false,
+    cancel() {},
+    resume() {},
+    speak(u) { spokenTTS.push(u.text); }
+  };
+  context.window.SpeechSynthesisUtterance = class {
+    constructor(text) { this.text = text; }
+  };
+  context.window.Audio = class MockAudio {
+    constructor(src) {
+      this.src = src;
+      this.paused = false;
+      this._rejectPlay = null;
+      audioInstances.push(this);
+    }
+    pause() {
+      this.paused = true;
+      if (this._rejectPlay) {
+        const rej = this._rejectPlay;
+        this._rejectPlay = null;
+        rej(new Error('AbortError: interrupted by pause'));
+      }
+    }
+    play() {
+      return new Promise((resolve, reject) => {
+        this._rejectPlay = reject;
+      });
+    }
+  };
+
+  const vmMod = context.window.VocabModule;
+  // 1. Entering home view with autoAudio=true must NOT play audio in background
+  vmMod.loadSettings();
+  vmMod.showHomeView();
+  await new Promise(r => setTimeout(r, 150));
+  assert.equal(audioInstances.length, 0, 'autoAudio must not fire on Home view');
+
+  // 2. Rapidly switching playWordAudio('alpha') -> playWordAudio('beta') must NOT fall back to TTS for 'alpha'
+  vmMod.playWordAudio('alpha');
+  vmMod.playWordAudio('beta');
+  await new Promise(r => setTimeout(r, 20));
+  assert.deepEqual(spokenTTS, [], 'Interrupted Audio.play must not speak stale word via TTS');
+
+  // 3. Single failed Audio firing both onerror and play().catch only triggers TTS once
+  const failing = audioInstances[1];
+  failing.onerror();
+  if (failing._rejectPlay) failing._rejectPlay(new Error('NetworkError'));
+  await new Promise(r => setTimeout(r, 20));
+  assert.deepEqual(spokenTTS, ['beta']);
+});
+

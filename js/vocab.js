@@ -3265,9 +3265,18 @@
         if (els.revealedWrap) els.revealedWrap.style.display = 'block';
       }
 
-      // Auto Audio on card switch
-      if (appState.autoAudio && !appState.isFlipped) {
-        setTimeout(() => this.playAudio(), 100);
+      // Auto Audio on card switch (only when actively in study view, debounced)
+      if (this._autoAudioTimer) {
+        clearTimeout(this._autoAudioTimer);
+        this._autoAudioTimer = null;
+      }
+      if (appState.autoAudio && !appState.isFlipped && appState.currentView === 'study') {
+        this._autoAudioTimer = setTimeout(() => {
+          this._autoAudioTimer = null;
+          if (appState.currentView === 'study' && appState.autoAudio && !appState.isFlipped) {
+            this.playAudio();
+          }
+        }, 100);
       }
 
       // Sync Compatibility Elements for Tests
@@ -3957,9 +3966,16 @@
     },
 
     stopAllAudio() {
+      this._audioSeq = (this._audioSeq || 0) + 1;
+      if (this._autoAudioTimer) {
+        clearTimeout(this._autoAudioTimer);
+        this._autoAudioTimer = null;
+      }
       this.stopRushPlayback();
       try {
         if (this._currentAudio) {
+          this._currentAudio.onended = null;
+          this._currentAudio.onerror = null;
           this._currentAudio.pause();
           this._currentAudio.currentTime = 0;
           this._currentAudio = null;
@@ -5134,24 +5150,39 @@
         return;
       }
 
+      const seq = (this._audioSeq = (this._audioSeq || 0) + 1);
+      if (this._autoAudioTimer) {
+        clearTimeout(this._autoAudioTimer);
+        this._autoAudioTimer = null;
+      }
+
       if (els.momoPhoneticPill) els.momoPhoneticPill.classList.add('is-playing');
 
       let ended = false;
       const handleEnd = () => {
         if (ended) return;
         ended = true;
-        if (els.momoPhoneticPill) els.momoPhoneticPill.classList.remove('is-playing');
-        if (typeof onEnd === 'function') onEnd();
+        if (seq === this._audioSeq && els.momoPhoneticPill) {
+          els.momoPhoneticPill.classList.remove('is-playing');
+        }
+        if (seq === this._audioSeq && typeof onEnd === 'function') onEnd();
       };
 
       try {
         if (this._currentAudio) {
           try {
+            this._currentAudio.onended = null;
+            this._currentAudio.onerror = null;
             this._currentAudio.pause();
             this._currentAudio.currentTime = 0;
           } catch (e) {}
           this._currentAudio = null;
         }
+        try {
+          if (typeof window !== 'undefined' && window.speechSynthesis && typeof window.speechSynthesis.cancel === 'function') {
+            window.speechSynthesis.cancel();
+          }
+        } catch (e) {}
 
         // Online natural human pronunciation from Youdao audio API (type=2 US / type=1 UK)
         // Defaults to US American accent (type=2) per user request
@@ -5162,19 +5193,32 @@
         const audio = new Audio(audioUrl);
         this._currentAudio = audio;
 
-        audio.onended = handleEnd;
-        audio.onerror = () => {
-          this.speakText(cleanWord, langCode, handleEnd);
+        let settled = false;
+        const fallbackToTTS = () => {
+          if (settled || seq !== this._audioSeq) return;
+          settled = true;
+          audio.onended = null;
+          audio.onerror = null;
+          if (this._currentAudio === audio) this._currentAudio = null;
+          this.speakText(cleanWord, langCode, handleEnd, seq);
         };
+
+        audio.onended = () => {
+          if (settled || seq !== this._audioSeq) return;
+          settled = true;
+          if (this._currentAudio === audio) this._currentAudio = null;
+          handleEnd();
+        };
+        audio.onerror = fallbackToTTS;
 
         const playPromise = audio.play();
         if (playPromise !== undefined) {
-          playPromise.catch(() => {
-            this.speakText(cleanWord, langCode, handleEnd);
-          });
+          playPromise.catch(fallbackToTTS);
         }
       } catch (err) {
-        this.speakText(cleanWord, 'en-US', handleEnd);
+        if (seq === this._audioSeq) {
+          this.speakText(cleanWord, 'en-US', handleEnd, seq);
+        }
       }
     },
 
@@ -5207,9 +5251,19 @@
       this.playWordAudio(word);
     },
 
-    speakText(text, lang, onEnd) {
+    speakText(text, lang, onEnd, seqOverride) {
+      const seq = (typeof seqOverride === 'number') ? seqOverride : (this._audioSeq = (this._audioSeq || 0) + 1);
+      if (typeof seqOverride !== 'number' && this._currentAudio) {
+        try {
+          this._currentAudio.onended = null;
+          this._currentAudio.onerror = null;
+          this._currentAudio.pause();
+          this._currentAudio.currentTime = 0;
+        } catch (e) {}
+        this._currentAudio = null;
+      }
       if (!text || typeof window === 'undefined' || !('speechSynthesis' in window)) {
-        if (typeof onEnd === 'function') onEnd();
+        if (seq === this._audioSeq && typeof onEnd === 'function') onEnd();
         return;
       }
 
@@ -5224,7 +5278,7 @@
       const done = () => {
         if (ended) return;
         ended = true;
-        if (typeof onEnd === 'function') onEnd();
+        if (seq === this._audioSeq && typeof onEnd === 'function') onEnd();
       };
 
       try {
