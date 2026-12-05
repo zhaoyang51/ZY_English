@@ -403,6 +403,12 @@ body.mode-writing .writing-section {
   border-color: var(--w-ink);
 }
 
+.paper-text-btn.active {
+  background: var(--w-ink);
+  color: var(--w-paper);
+  border-color: var(--w-ink);
+}
+
 /* iOS-style Minimal Toggle Switch (中英对照) */
 .w-switch-label {
   display: inline-flex;

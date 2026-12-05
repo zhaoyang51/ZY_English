@@ -907,12 +907,70 @@
     'create a comfortable and harmonious living environment': '营造舒适和谐的生活环境'
   };
 
+  const CORPUS_PRESETS = [
+    {
+      id: 'core_compact',
+      label: '精选精简模板',
+      desc: '6 条故事线常用核心搭配（每格精选 1–2 项）',
+      picks: {
+        'foodLetters:object': ['Chinese food traditions'],
+        'foodLetters:highlight': ['warm family care, hospitality, and wisdom in daily life'],
+        'foodLetters:actions': [
+          'make dumplings together and taste famous local dishes',
+          'view the free exhibition at our university library now'
+        ],
+        'foodLetters:benefit': ['experience authentic everyday life in China'],
+
+        'crafts:object': ['traditional Chinese crafts like paper-cutting'],
+        'crafts:highlight': ['delicate handiwork with rich cultural meanings'],
+        'crafts:actions': [
+          'hold/join hands-on workshops to try craft making',
+          'put/putting up posters and set/setting up display tables'
+        ],
+        'crafts:benefit': ['spark greater interest in traditional Chinese arts'],
+
+        'sages:object': ['ancient scientist Zhang Heng'],
+        'sages:highlight': ['creative ancient inventions'],
+        'sages:actions': [
+          'collect reliable materials online',
+          'practice with partners for specific feedback',
+          'serve as a judge and give comments'
+        ],
+        'sages:benefit': ['improve practical skills and boost preparation efficiency'],
+
+        'classics:object': ['Journey to the West'],
+        'classics:highlight': ['vivid stories of teamwork and courage'],
+        'classics:actions': [
+          'discuss classic plots and characters together',
+          'exchange reading notes and personal reflections'
+        ],
+        'classics:benefit': ['broaden horizons and deepen cultural understanding'],
+
+        'heritage:object': ['the Great Wall and the Forbidden City'],
+        'heritage:highlight': ['classic traditional architecture and centuries-old local history'],
+        'heritage:actions': [
+          'check opening hours and plan the route ahead',
+          'take a guided tour and compare old photos with the sites today'
+        ],
+        'heritage:benefit': ['raise awareness of cultural heritage protection'],
+
+        'routine:actions': [
+          '(encourage students to) keep/keeping regular hours and exercise/exercising daily',
+          'upgrade sports facilities and hold regular campus runs',
+          'reschedule our visit for next month'
+        ],
+        'routine:benefit': ['stay energetic and boost study efficiency']
+      }
+    }
+  ];
+
   window.WRITING_SMALL_SYSTEM_DATA = {
     attribution: 'by Camellia, 南萧极简考研团队（南萧时刻自信冷静）',
     bookends: BOOKENDS,
     bodyByExam: BODY_BY_EXAM,
     storylines: STORYLINES,
     storylinePhraseCn: STORYLINE_PHRASE_CN,
+    corpusPresets: CORPUS_PRESETS,
     corpusByExam: CORPUS_BY_EXAM,
     formalGenres: FORMAL_GENRES
   };

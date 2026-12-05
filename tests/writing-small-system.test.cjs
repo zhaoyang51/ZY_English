@@ -276,4 +276,31 @@ test('Click-to-reveal Chinese translations cover all bookends, body routines, an
   mod.corpusPreviewAll = true;
   const previewHtml = mod.renderCorpusCellHtml('sages', 'object', d.storylines.sages.object, d.storylines.sages.objectCn);
   assert.ok(previewHtml.includes('古代科学家张衡') && previewHtml.includes('祖冲之'), 'Preview all must show full Chinese');
+
+  // Verify corpusPresets ('core_compact' / 精选精简模板)
+  assert.ok(Array.isArray(d.corpusPresets) && d.corpusPresets.length >= 1, 'corpusPresets must exist');
+  const preset = d.corpusPresets.find(p => p.id === 'core_compact');
+  assert.ok(preset, 'core_compact preset must exist');
+  for (const [cellKey, pickedList] of Object.entries(preset.picks)) {
+    const [sk, ck] = cellKey.split(':');
+    const allOpts = mod.parseCorpusCellOptions(d.storylines[sk][ck]);
+    const validSet = new Set(allOpts.map(o => o.en));
+    assert.ok(pickedList.length > 0 && pickedList.length < allOpts.length, `Preset ${cellKey} must pick a strict subset`);
+    for (const phrase of pickedList) {
+      assert.ok(validSet.has(phrase), `Preset phrase missing from ${cellKey}: ${phrase}`);
+    }
+  }
+
+  mod.corpusPicks = {};
+  mod.applyCorpusPreset('core_compact');
+  assert.strictEqual(mod.isCorpusPresetActive('core_compact'), true);
+  assert.ok(host.innerHTML.includes('已精简 22 格'), 'Applying core_compact must customize 22 cells');
+  assert.ok(host.innerHTML.includes('✓ 精选精简模板'), 'Active preset button must display checkmark');
+  assert.ok(host.innerHTML.includes('Chinese food traditions'));
+  assert.ok(host.innerHTML.includes('ancient scientist Zhang Heng'));
+  assert.ok(!host.innerHTML.includes('ancient mathematician Zu Chongzhi'), 'Unpicked phrases must be hidden in preset compact view');
+  assert.ok(host.innerHTML.includes('Journey to the West'));
+  assert.ok(!host.innerHTML.includes('Romance of the Three Kingdoms'));
+  assert.ok(host.innerHTML.includes('the Great Wall and the Forbidden City'));
+  assert.ok(!host.innerHTML.includes('Dujiangyan'));
 });

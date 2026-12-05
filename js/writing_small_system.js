@@ -162,6 +162,41 @@
       } catch (e) {}
     },
 
+    getCorpusPresets() {
+      return (this.getData().corpusPresets || []);
+    },
+
+    isCorpusPresetActive(presetId) {
+      const preset = this.getCorpusPresets().find(p => p.id === presetId);
+      if (!preset || !preset.picks) return false;
+      const presetKeys = Object.keys(preset.picks);
+      const currentKeys = Object.keys(this.corpusPicks || {}).filter(
+        k => Array.isArray(this.corpusPicks[k]) && this.corpusPicks[k].length > 0
+      );
+      if (presetKeys.length !== currentKeys.length) return false;
+      return presetKeys.every(k => {
+        const a = preset.picks[k] || [];
+        const b = this.corpusPicks[k] || [];
+        return a.length === b.length && a.every((v, i) => v === b[i]);
+      });
+    },
+
+    applyCorpusPreset(presetId) {
+      const preset = this.getCorpusPresets().find(p => p.id === presetId);
+      if (!preset || !preset.picks) return;
+      const next = {};
+      Object.keys(preset.picks).forEach(k => {
+        next[k] = preset.picks[k].slice();
+      });
+      this.corpusPicks = next;
+      this.corpusPreviewAll = false;
+      this.saveCorpusPicks();
+      this.refreshCorpusHost();
+      if (typeof window.showToast === 'function') {
+        window.showToast(`已套用「${preset.label}」`);
+      }
+    },
+
     parseCorpusCellOptions(rawStr) {
       const out = [];
       if (!rawStr || String(rawStr).trim() === '无') return out;
@@ -691,13 +726,17 @@
               <strong>${this.escapeHtml(corpusCfg.title)}</strong>
               <span style="font-size:0.88em;color:var(--w-muted)">点击格子展开中文释义 · 点红色词块同时复制 · 点「挑选」可精简显示</span>
             </div>
-            ${pickedCellCount > 0 ? `
-              <div class="paper-toolbar-right">
+            <div class="paper-toolbar-right" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+              ${(data.corpusPresets || []).map(p => {
+                const active = this.isCorpusPresetActive(p.id);
+                return `<button type="button" class="paper-text-btn sm-preset-btn ${active ? 'active' : ''}" data-preset="${this.escapeHtml(p.id)}" title="${this.escapeHtml(p.desc || '')}">${active ? '✓ ' : '✨ '}${this.escapeHtml(p.label)}</button>`;
+              }).join('')}
+              ${pickedCellCount > 0 ? `
                 <span class="sm-pick-summary">已精简 ${pickedCellCount} 格</span>
                 <button type="button" class="paper-text-btn" id="smCorpusPreviewToggle">${this.corpusPreviewAll ? '仅看已挑顺手项' : '展开全部对照'}</button>
                 <button type="button" class="paper-text-btn" id="smCorpusResetAll">恢复默认全部</button>
-              </div>
-            ` : ''}
+              ` : ''}
+            </div>
           </div>
           <div class="paper-section">
             <div class="paper-note-text" style="margin-top:0">${this.formatMarkup(corpusCfg.tip, true)}</div>
@@ -1012,6 +1051,12 @@
           this.refreshCorpusHost();
         });
       }
+
+      host.querySelectorAll('.sm-preset-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          this.applyCorpusPreset(btn.dataset.preset);
+        });
+      });
 
       const resetAllBtn = host.querySelector('#smCorpusResetAll');
       if (resetAllBtn) {
