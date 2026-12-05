@@ -4419,14 +4419,18 @@
             <div class="rush-row-main" data-rush-action="select-row" data-idx="${idx}" data-word="${encW}">
               <span class="rush-col-idx">${String(start + idx + 1).padStart(2, '0')}</span>
               <div class="rush-col-word">
-                <button type="button" class="rush-speak-btn" data-rush-action="speak" data-word="${encW}" title="朗读发音">🔊</button>
-                <span class="rush-word-text ${hideEn ? 'is-masked' : ''}" data-rush-action="reveal" data-word="${encW}" title="${hideEn ? '点击查看拼写' : ''}">
-                  ${hideEn ? '•••••• 点击看拼写' : this.escapeHtml(w)}
-                </span>
-                ${ipaStr && !hideEn ? `<span class="rush-phonetic">${this.escapeHtml(ipaStr)}</span>` : ''}
-                <span class="rush-freq-pill ${freqInfo.num >= 10 ? 'is-high' : ''}">${this.escapeHtml(freqInfo.text)}</span>
+                <div class="rush-word-main-line">
+                  <button type="button" class="rush-speak-btn" data-rush-action="speak" data-word="${encW}" title="朗读发音">🔊</button>
+                  <span class="rush-word-text ${hideEn ? 'is-masked' : ''}" data-rush-action="reveal" data-word="${encW}" title="${hideEn ? '点击查看拼写' : ''}">
+                    ${hideEn ? '•••••• 点击看拼写' : this.escapeHtml(w)}
+                  </span>
+                </div>
+                <div class="rush-word-meta-line">
+                  ${ipaStr && !hideEn ? `<span class="rush-phonetic">${this.escapeHtml(ipaStr)}</span>` : ''}
+                  <span class="rush-freq-pill ${freqInfo.num >= 10 ? 'is-high' : ''}">${this.escapeHtml(freqInfo.text)}</span>
+                </div>
               </div>
-              <div class="rush-col-meaning ${hideZh ? 'is-masked' : ''}" data-rush-action="reveal" data-word="${encW}" title="${hideZh ? '点击揭晓词义' : ''}">
+              <div class="rush-col-meaning ${hideZh ? 'is-masked' : ''}" data-rush-action="reveal" data-word="${encW}" title="${hideZh ? '点击揭晓词义' : this.escapeHtml(rawMeaning)}">
                 ${hideZh
                   ? `<span class="rush-mask-cover">🙈 点击揭晓词义</span><span class="rush-meaning-blur">${this.escapeHtml(rawMeaning)}</span>`
                   : `<span class="rush-meaning-text">${this.escapeHtml(rawMeaning)}</span>`}
