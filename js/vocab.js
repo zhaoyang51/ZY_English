@@ -756,7 +756,7 @@
           <div class="vocab-rush-table-wrap">
             <div class="vocab-rush-table-head">
               <span class="col-idx">#</span>
-              <span class="col-word">单词 · 音标 · 考频</span>
+              <span class="col-word">单词 · 考频</span>
               <span class="col-meaning">核心词义（点击遮罩可偷看）</span>
               <span class="col-actions">操作</span>
             </div>
@@ -4369,15 +4369,11 @@
         return;
       }
 
-      const isUS = appState.audioAccent !== 'uk';
       const effectiveMask = rushState.dictation.active ? 'hide_en' : rushState.maskMode;
 
       els.rushList.innerHTML = pageItems.map((item, idx) => {
         const w = item.word;
         const encW = encodeURIComponent(w);
-        const ph = this.getWordPhonetic(w);
-        const ipa = (isUS ? (ph.us || ph.uk) : (ph.uk || ph.us)) || '';
-        const ipaStr = ipa ? `/${ipa.replace(/^\/+|\/+$/g, '')}/` : '';
         const freqInfo = this.getWordFrequency(w, item);
         const rawMeaning = this.getRushShortMeaning(item) || '（原词表暂无释义记录）';
 
@@ -4438,16 +4434,11 @@
             <div class="rush-row-main" data-rush-action="select-row" data-idx="${idx}" data-word="${encW}">
               <span class="rush-col-idx">${String(start + idx + 1).padStart(2, '0')}</span>
               <div class="rush-col-word">
-                <div class="rush-word-main-line">
-                  <button type="button" class="rush-speak-btn" data-rush-action="speak" data-word="${encW}" title="朗读发音">🔊</button>
-                  <span class="rush-word-text ${hideEn ? 'is-masked' : ''}" data-rush-action="reveal" data-word="${encW}" title="${hideEn ? '点击查看拼写' : ''}">
-                    ${hideEn ? '•••••• 点击看拼写' : this.escapeHtml(w)}
-                  </span>
-                </div>
-                <div class="rush-word-meta-line">
-                  ${ipaStr && !hideEn ? `<span class="rush-phonetic">${this.escapeHtml(ipaStr)}</span>` : ''}
-                  <span class="rush-freq-pill ${freqInfo.num >= 10 ? 'is-high' : ''}">${this.escapeHtml(freqInfo.text)}</span>
-                </div>
+                <button type="button" class="rush-speak-btn" data-rush-action="speak" data-word="${encW}" title="朗读发音">🔊</button>
+                <span class="rush-word-text ${hideEn ? 'is-masked' : ''}" data-rush-action="reveal" data-word="${encW}" title="${hideEn ? '点击查看拼写' : ''}">
+                  ${hideEn ? '•••••• 点击看拼写' : this.escapeHtml(w)}
+                </span>
+                <span class="rush-freq-pill ${freqInfo.num >= 10 ? 'is-high' : ''}">${this.escapeHtml(freqInfo.text)}</span>
               </div>
               <div class="rush-col-meaning ${hideZh ? 'is-masked' : ''}" data-rush-action="reveal" data-word="${encW}" title="${hideZh ? '点击揭晓词义' : this.escapeHtml(rawMeaning)}">
                 ${hideZh
