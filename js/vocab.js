@@ -1848,8 +1848,9 @@
       }
       if (els.rushScopeSelect) {
         els.rushScopeSelect.onchange = () => {
+          const nextScope = els.rushScopeSelect.value || 'all';
           this.stopRushPlayback();
-          rushState.scope = els.rushScopeSelect.value || 'all';
+          rushState.scope = nextScope;
           rushState.page = 0;
           rushState.activeRowIdx = -1;
           rushState.revealedRows.clear();
@@ -1859,8 +1860,9 @@
       }
       if (els.rushSortSelect) {
         els.rushSortSelect.onchange = () => {
+          const nextSort = els.rushSortSelect.value || 'default';
           this.stopRushPlayback();
-          rushState.sort = els.rushSortSelect.value || 'default';
+          rushState.sort = nextSort;
           rushState.page = 0;
           rushState.activeRowIdx = -1;
           rushState.revealedRows.clear();
@@ -1873,8 +1875,9 @@
       }
       if (els.rushPageSizeSelect) {
         els.rushPageSizeSelect.onchange = () => {
+          const nextSize = parseInt(els.rushPageSizeSelect.value, 10) || 12;
           this.stopRushPlayback();
-          rushState.pageSize = parseInt(els.rushPageSizeSelect.value, 10) || 12;
+          rushState.pageSize = nextSize;
           rushState.page = 0;
           rushState.activeRowIdx = -1;
           this.saveRushPrefs();

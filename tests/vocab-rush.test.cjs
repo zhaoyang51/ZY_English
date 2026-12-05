@@ -193,6 +193,25 @@ test('Rush Mode: renders 12-word page, pagination, masking, detail drawer, and r
   assert.match(elements.get('vocabRushSubtitle').textContent, /第 1\/1 组 · 本页 1 词 \/ 共 1 词/);
   assert.match(elements.get('vocabRushList').innerHTML, /federal/);
 
+  // Scope select, Sort select, and PageSize select must persist chosen value across stopRushPlayback
+  elements.get('vocabRushScopeSelect').value = 'due';
+  elements.get('vocabRushScopeSelect').onchange();
+  assert.equal(elements.get('vocabRushScopeSelect').value, 'due');
+  assert.match(elements.get('vocabRushSubtitle').textContent, /共 0 词/);
+
+  elements.get('vocabRushScopeSelect').value = 'all';
+  elements.get('vocabRushScopeSelect').onchange();
+  assert.equal(elements.get('vocabRushScopeSelect').value, 'all');
+
+  elements.get('vocabRushPageSizeSelect').value = '10';
+  elements.get('vocabRushPageSizeSelect').onchange();
+  assert.equal(elements.get('vocabRushPageSizeSelect').value, '10');
+  assert.match(elements.get('vocabRushSubtitle').textContent, /本页 10 词 \/ 共 15 词/);
+
+  elements.get('vocabRushSortSelect').value = 'frequency';
+  elements.get('vocabRushSortSelect').onchange();
+  assert.equal(elements.get('vocabRushSortSelect').value, 'frequency');
+
   // formatZhForSpeech strips POS & (9+32=41)
   assert.equal(vmMod.formatZhForSpeech('adj. 联邦的；联邦政府的（9+32=41）；n. 联合'), '联邦的，联邦政府的');
 });
