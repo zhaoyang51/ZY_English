@@ -10,12 +10,25 @@
 body.mode-writing {
   width: 100% !important;
   height: 100vh !important;
+  height: 100dvh !important;
   max-height: 100vh !important;
+  max-height: 100dvh !important;
   overflow: hidden !important;
   display: flex !important;
   flex-direction: column !important;
   margin: 0 !important;
   padding: 0 !important;
+}
+
+body.mode-writing .layout,
+body.mode-writing #mainLayout,
+body.mode-writing #dataLoadStatus,
+body.mode-writing #mobileTabsBar,
+body.mode-writing .floating-nav-bar,
+body.mode-writing #yuqueContainer,
+body.mode-writing #vocabSection,
+body.mode-writing .vocab-section {
+  display: none !important;
 }
 
 body.mode-writing .topbar {
@@ -67,9 +80,9 @@ body.mode-writing.theme-dark {
 
 body.mode-writing .writing-section {
   display: block !important;
-  flex: 1 1 auto !important;
+  flex: 1 1 0% !important;
   min-height: 0 !important;
-  height: 100% !important;
+  height: auto !important;
   width: 100% !important;
   max-width: 100% !important;
   margin: 0 !important;
@@ -717,6 +730,7 @@ body.mode-writing .writing-section {
 .clean-table-wrap {
   width: 100%;
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
 }
 
 .clean-table {
@@ -831,8 +845,35 @@ body.mode-writing .writing-section {
 
 /* Responsive */
 @media (max-width: 768px) {
+  body.mode-writing .topbar {
+    padding: 8px 10px;
+    gap: 6px;
+  }
+  body.mode-writing .topbar-controls {
+    gap: 6px;
+  }
+  body.mode-writing .topbar .btn {
+    padding: 5px 8px;
+    font-size: 12.5px;
+    white-space: nowrap;
+  }
+  body.mode-writing .topbar .select-control {
+    padding: 5px 22px 5px 8px;
+    font-size: 12.5px;
+  }
   .writing-inner-container {
-    padding: 12px 12px 100px;
+    padding: 12px 12px calc(96px + env(safe-area-inset-bottom, 16px));
+  }
+  .writing-header-actions {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .system-switch-btn {
+    padding: 5px 10px;
+    font-size: 12.5px;
+  }
+  .sm-table {
+    min-width: 640px;
   }
   .paper-toolbar {
     padding: 12px 16px;
@@ -1651,7 +1692,12 @@ body.theme-parchment .sm-pick-btn.is-picked {
 }
 
 .sm-pick-list {
-  max-height: 360px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 52vh;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
 }
 
 .sm-pick-opt {

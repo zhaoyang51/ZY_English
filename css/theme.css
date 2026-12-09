@@ -96,3 +96,10 @@ body.mode-review {
   --mode-dark: var(--review-dark);
   --mode-bg: rgba(124, 58, 237, 0.08);
 }
+
+body.mode-writing {
+  --mode-color: var(--accent);
+  --mode-light: var(--accent-light);
+  --mode-dark: var(--accent-dark);
+  --mode-bg: rgba(37, 99, 235, 0.08);
+}
