@@ -129,6 +129,9 @@
     isFullscreen: false,
     corpusFilterId: 'civilization',
     corpusSearch: '',
+    hideCorpusEn: (function() {
+      try { return window.localStorage && window.localStorage.getItem('ZY_OP_CORPUS_HIDE_EN') === '1'; } catch (e) { return false; }
+    })(),
     practiceYear: 2026,
     practiceTier: 'full',
     practiceShowHighlight: true,
@@ -759,7 +762,14 @@
               </button>
             `).join('')}
           </div>
-          <input type="text" id="opCorpusSearchInput" value="${this.corpusSearch.replace(/"/g, '&quot;')}" placeholder="搜索短语或年份..." class="w-input">
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+            <label class="w-switch-label" title="隐藏英文词组，看中文提示练习默写（点击卡片可单独核对英文）">
+              <input type="checkbox" class="w-switch-input" id="opCorpusHideEnToggle" ${this.hideCorpusEn ? 'checked' : ''}>
+              <span class="w-switch-track"><span class="w-switch-thumb"></span></span>
+              <span>隐藏英文</span>
+            </label>
+            <input type="text" id="opCorpusSearchInput" value="${this.corpusSearch.replace(/"/g, '&quot;')}" placeholder="搜索短语或年份..." class="w-input">
+          </div>
         </div>
 
         ${filteredVals.map(val => {
@@ -770,10 +780,10 @@
             return `
               <div style="margin-bottom:18px">
                 <div style="font-size:0.9em;font-weight:700;color:var(--w-muted);margin-bottom:8px">${sm.label}</div>
-                <div class="clean-phrase-list">
+                <div class="clean-phrase-list ${this.hideCorpusEn ? 'is-dictation-mode' : ''}">
                   ${matched.map(it => `
-                    <div class="clean-phrase-row op-copy-phrase" data-raw="${encodeURIComponent(it.en || it.zh)}" title="点击复制">
-                      <div>
+                    <div class="clean-phrase-row op-copy-phrase" data-raw="${encodeURIComponent(it.en || it.zh)}" title="${this.hideCorpusEn ? '点击核对／收起英文' : '点击复制'}">
+                      <div class="clean-phrase-main">
                         ${it.en ? `<div class="clean-phrase-en">${it.en}</div>` : ''}
                         ${it.zh ? `<div class="clean-phrase-zh">${it.zh}</div>` : ''}
                       </div>
@@ -814,6 +824,17 @@
         });
       });
 
+      const hideEnEl = panel.querySelector('#opCorpusHideEnToggle');
+      if (hideEnEl) {
+        hideEnEl.addEventListener('change', (e) => {
+          this.hideCorpusEn = !!e.target.checked;
+          try { localStorage.setItem('ZY_OP_CORPUS_HIDE_EN', this.hideCorpusEn ? '1' : '0'); } catch (_) {}
+          const prevScroll = panel.scrollTop;
+          this.renderCorpusPanel();
+          panel.scrollTop = prevScroll;
+        });
+      }
+
       const searchEl = panel.querySelector('#opCorpusSearchInput');
       if (searchEl) {
         searchEl.addEventListener('input', (e) => {
@@ -847,6 +868,10 @@
 
       panel.querySelectorAll('.op-copy-phrase').forEach(row => {
         row.addEventListener('click', () => {
+          if (this.hideCorpusEn) {
+            row.classList.toggle('is-revealed');
+            return;
+          }
           this.copyText(decodeURIComponent(row.dataset.raw || ''), null);
         });
       });

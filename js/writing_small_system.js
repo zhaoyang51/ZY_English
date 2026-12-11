@@ -42,6 +42,12 @@
         return s === '1';
       } catch (e) { return false; }
     })(),
+    hideCorpusEn: (function() {
+      try {
+        const s = window.localStorage && window.localStorage.getItem('ZY_SM_CORPUS_HIDE_EN');
+        return s === '1';
+      } catch (e) { return false; }
+    })(),
     toggledCnKeys: new Set(),
     showFormalCn: (function() {
       try {
@@ -260,12 +266,52 @@
       const hasCn = Boolean(cnStr);
       const open = hasCn && this.isCnOpen(cnKey);
       const allOpts = this.parseCorpusCellOptions(rawStr);
-      if (allOpts.length <= 1) {
-        return this.renderTranslatableCell(cnKey, rawStr, cnStr, 'sm-en-cell', true);
-      }
+      const phraseCnMap = (this.getData().storylinePhraseCn || {});
       const picked = this.getPickedCorpusOptions(storyKey, colKey, allOpts);
       const isFiltered = picked.length > 0 && picked.length < allOpts.length;
       const showPickedView = isFiltered && !this.corpusPreviewAll;
+
+      if (this.hideCorpusEn && allOpts.length > 0) {
+        const itemsToShow = showPickedView ? picked : allOpts;
+        const btnLabel = isFiltered ? `已挑 ${picked.length}/${allOpts.length} · 调整` : '挑选';
+        const isPromptExample = storyKey === 'routine' && colKey === 'object';
+        return `
+          <td class="sm-en-cell sm-corpus-cell ${showPickedView ? 'sm-cell-customized' : ''} sm-dictation-cell">
+            <div class="sm-cell-body">
+              ${isPromptExample ? '<div class="sm-picked-note" style="margin-bottom:4px">无（直接用题干日常事项，示例）：</div>' : ''}
+              <div class="sm-dictation-list">
+                ${itemsToShow.map(o => {
+                  const zh = phraseCnMap[o.en] || o.en;
+                  const cleanNote = o.note ? o.note.replace(/[（）]/g, '') : '';
+                  const extraNote = (o.note && cleanNote && !zh.includes(cleanNote)) ? ` ${o.note}` : '';
+                  return `
+                    <div class="sm-dictation-item" title="点击核对／收起英文">
+                      <div class="sm-dictation-zh-line">
+                        ${o.step ? `<span class="sm-picked-step">${this.escapeHtml(o.step)}</span>` : ''}
+                        <span class="sm-dictation-zh">${this.escapeHtml(zh)}</span>
+                        ${extraNote ? `<span class="sm-picked-note">${this.escapeHtml(extraNote)}</span>` : ''}
+                      </div>
+                      <div class="sm-dictation-en-line">
+                        <span class="sm-dictation-peek">点击核对英文</span>
+                        <strong class="sm-r sm-copy-chip sm-dictation-en" data-copy="${this.escapeHtml(o.en)}" title="点击复制该英文词块">${this.escapeHtml(o.en)}</strong>
+                      </div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+            ${allOpts.length > 1 ? `
+              <div class="sm-cell-actions">
+                <button type="button" class="sm-pick-btn ${isFiltered ? 'is-picked' : ''}" data-story="${this.escapeHtml(storyKey)}" data-col="${this.escapeHtml(colKey)}" title="挑选 1–2 个最顺手的表达持久显示">${btnLabel}</button>
+              </div>
+            ` : ''}
+          </td>
+        `;
+      }
+
+      if (allOpts.length <= 1) {
+        return this.renderTranslatableCell(cnKey, rawStr, cnStr, 'sm-en-cell', true);
+      }
 
       const bodyHtml = showPickedView
         ? `<div class="sm-picked-list">
@@ -279,7 +325,6 @@
           </div>`
         : this.formatMarkup(rawStr, true);
 
-      const phraseCnMap = (this.getData().storylinePhraseCn || {});
       let displayCnStr = cnStr;
       if (showPickedView && hasCn) {
         const pickedCn = picked.map(o => {
@@ -379,7 +424,7 @@
       }).join('');
     },
 
-    renderToolbar({ showExamToggle = false, showEditionToggle = false, showAllCnToggle = false, showCnToggle = false } = {}) {
+    renderToolbar({ showExamToggle = false, showEditionToggle = false, showAllCnToggle = false, showHideEnToggle = false, showCnToggle = false } = {}) {
       const year = (window.WritingModule && window.WritingModule.selectedExamYear) || 2025;
       return `
         <div class="writing-inline-bar">
@@ -397,11 +442,18 @@
                 <button type="button" class="filter-btn sm-edition-btn ${this.editionFilter === 'advanced' ? 'active' : ''}" data-edition="advanced">仅看进阶版</button>
               </div>
             ` : ''}
-            ${showAllCnToggle ? `
+            ${showAllCnToggle && !(showHideEnToggle && this.hideCorpusEn) ? `
               <label class="w-switch-label" title="默认点击单句展开中文释义，开启后显示全部中文">
                 <input type="checkbox" class="w-switch-input" id="smAllCnToggle" ${this.showAllCn ? 'checked' : ''}>
                 <span class="w-switch-track"><span class="w-switch-thumb"></span></span>
                 <span>全部译文</span>
+              </label>
+            ` : ''}
+            ${showHideEnToggle ? `
+              <label class="w-switch-label" title="隐藏英文词块，看中文提示练习默写（点击单条中文可核对英文）">
+                <input type="checkbox" class="w-switch-input" id="smCorpusHideEnToggle" ${this.hideCorpusEn ? 'checked' : ''}>
+                <span class="w-switch-track"><span class="w-switch-thumb"></span></span>
+                <span>隐藏英文</span>
               </label>
             ` : ''}
             ${showCnToggle ? `
@@ -718,13 +770,13 @@
       });
 
       host.innerHTML = `
-        ${this.renderToolbar({ showExamToggle: true, showAllCnToggle: true })}
+        ${this.renderToolbar({ showExamToggle: true, showAllCnToggle: true, showHideEnToggle: true })}
 
         <div class="paper-sheet">
           <div class="paper-toolbar">
             <div class="paper-toolbar-left">
               <strong>${this.escapeHtml(corpusCfg.title)}</strong>
-              <span style="font-size:0.88em;color:var(--w-muted)">点击格子展开中文释义 · 点红色词块同时复制 · 点「挑选」可精简显示</span>
+              <span style="font-size:0.88em;color:var(--w-muted)">${this.hideCorpusEn ? '默写模式：已隐藏英文，点击各条中文可核对英文 · 点「挑选」可精简显示' : '点击格子展开中文释义 · 点红色词块同时复制 · 点「挑选」可精简显示'}</span>
             </div>
             <div class="paper-toolbar-right" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
               ${(data.corpusPresets || []).map(p => {
@@ -973,6 +1025,25 @@
 
       host.querySelectorAll('.sm-edition-btn').forEach(btn => {
         btn.addEventListener('click', () => this.setEditionFilter(btn.dataset.edition));
+      });
+
+      const hideEnToggle = host.querySelector('#smCorpusHideEnToggle');
+      if (hideEnToggle) {
+        hideEnToggle.addEventListener('change', e => {
+          this.hideCorpusEn = Boolean(e.target.checked);
+          try { localStorage.setItem('ZY_SM_CORPUS_HIDE_EN', this.hideCorpusEn ? '1' : '0'); } catch (err) {}
+          this.refreshCorpusHost();
+        });
+      }
+
+      host.querySelectorAll('.sm-dictation-item').forEach(item => {
+        item.addEventListener('click', e => {
+          if (e.target && e.target.closest && e.target.closest('.sm-dictation-en') && item.classList.contains('is-revealed')) {
+            return;
+          }
+          e.stopPropagation();
+          item.classList.toggle('is-revealed');
+        });
       });
 
       const allCnToggle = host.querySelector('#smAllCnToggle');
