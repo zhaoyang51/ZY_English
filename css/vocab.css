@@ -543,7 +543,7 @@ body.theme-dark .vocab-home-card-review .card-today-stat .stat-num {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 14px 18px 10px 18px;
+  padding: 12px 18px 6px 18px;
   flex-shrink: 0;
   z-index: 20;
 }
@@ -647,8 +647,9 @@ body.theme-dark .vocab-home-card-review .card-today-stat .stat-num {
 .momo-mastery-bar {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 0 20px 6px 20px;
+  gap: 6px;
+  padding: 0 20px 2px 20px;
+  line-height: 1.1;
   flex-shrink: 0;
   user-select: none;
 }
@@ -656,9 +657,10 @@ body.theme-dark .vocab-home-card-review .card-today-stat .stat-num {
 .momo-mastery-pill {
   display: inline-flex;
   align-items: center;
-  padding: 2px 8px;
+  padding: 0 6px;
   border-radius: 999px;
-  font-size: 11px;
+  font-size: 9.5px;
+  line-height: 1.45;
   font-weight: 700;
   letter-spacing: 0.2px;
   white-space: nowrap;
@@ -699,7 +701,7 @@ body.theme-dark .vocab-home-card-review .card-today-stat .stat-num {
 
 .momo-mastery-track {
   flex: 1;
-  height: 5px;
+  height: 3.5px;
   border-radius: 999px;
   background: rgba(22, 36, 27, 0.09);
   overflow: hidden;
@@ -734,7 +736,8 @@ body.theme-dark .vocab-home-card-review .card-today-stat .stat-num {
 }
 
 .momo-mastery-meta {
-  font-size: 11px;
+  font-size: 9.5px;
+  line-height: 1.2;
   font-weight: 600;
   color: var(--momo-text-subtle);
   white-space: nowrap;
@@ -788,7 +791,7 @@ body.theme-parchment .momo-mastery-track {
   min-height: 0;
   height: 0;
   overflow-y: auto;
-  padding: 10px 20px 6px 20px;
+  padding: 6px 20px 6px 20px;
   -webkit-overflow-scrolling: touch;
   display: flex;
   flex-direction: column;
