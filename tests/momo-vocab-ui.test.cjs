@@ -51,12 +51,13 @@ test('MoMo Vocab UI: JS Engine generates syllables, phonetics, and matches both 
   assert.ok(vocabJs.includes('vocabMomoBtnContinue') && vocabJs.includes('继续'), 'Must have 继续 button');
   assert.ok(vocabJs.includes('vocabMomoBtnWrong') && vocabJs.includes('记错了'), 'Must have 记错了 button');
 
-  // 5. Top bar controls: Back, Progress, Undo, Star, Mastered, More (Spelling removed per user request)
+  // 5. Top bar controls: Back, Progress, Undo, Star, More (Mastered moved inline beside 认识 / 继续)
   assert.ok(vocabJs.includes('vocabMomoBtnBack'), 'Must have Back button');
   assert.ok(vocabJs.includes('vocabMomoProgress'), 'Must have Progress text');
   assert.ok(vocabJs.includes('vocabMomoBtnUndo'), 'Must have Undo button');
   assert.ok(vocabJs.includes('vocabMomoBtnStar'), 'Must have Star button');
   assert.ok(vocabJs.includes('vocabMomoBtnMastered'), 'Must have 熟 Mastered button');
+  assert.ok(vocabJs.includes('vocabMomoBtnMasteredRevealed'), 'Must have revealed 熟 Mastered button');
   assert.strictEqual(vocabJs.includes('vocabMomoBtnSpelling'), false, 'Must not have abc Spelling button (removed per user request)');
   assert.ok(vocabJs.includes('vocabMomoBtnMore'), 'Must have ··· More button');
   assert.strictEqual(vocabJs.includes('vocabMomoMeaningAudioPill'), false, 'Must not have Chinese Meaning Audio pill');
@@ -78,4 +79,37 @@ test('MoMo Vocab UI: Word phonetics dictionary is bundled with 3,500+ authentic 
   assert.ok(txt.includes('nasty'), 'Must include nasty');
   assert.ok(txt.includes('ˈnɑːsti') || txt.includes('nɑ:sti'), 'Must have authentic phonetic for nasty');
   assert.ok(txt.length > 100000, 'Must contain complete comprehensive dictionary data');
+});
+
+test('MoMo Vocab UI: Mastered (熟) button sits smaller to the right of 认识 / 继续 and swaps with group', () => {
+  const vocabJs = fs.readFileSync(path.join(__dirname, '../js/vocab.js'), 'utf8');
+  const css = fs.readFileSync(path.join(__dirname, '../css/vocab.css'), 'utf8');
+
+  // 1. Top bar right should NOT contain vocabMomoBtnMastered
+  const topbarMatch = vocabJs.match(/<div class="momo-topbar-right">([\s\S]*?)<\/div>/);
+  assert.ok(topbarMatch, 'Topbar right container must exist');
+  assert.strictEqual(topbarMatch[1].includes('vocabMomoBtnMastered'), false, 'vocabMomoBtnMastered must be removed from topbar');
+
+  // 2. Unrevealed bottom group pairs 认识 then smaller 熟 on the right
+  const goodGroupMatch = vocabJs.match(/<div class="momo-good-group" id="vocabMomoGoodGroup">([\s\S]*?)<\/div>/);
+  assert.ok(goodGroupMatch, 'vocabMomoGoodGroup must exist');
+  const goodIdx = goodGroupMatch[1].indexOf('id="vocabMomoBtnGood"');
+  const masteredIdx = goodGroupMatch[1].indexOf('id="vocabMomoBtnMastered"');
+  assert.ok(goodIdx !== -1 && masteredIdx !== -1 && goodIdx < masteredIdx, 'vocabMomoBtnMastered must appear right after vocabMomoBtnGood');
+
+  // 3. Revealed bottom group pairs 继续 then smaller 熟 on the right
+  const continueGroupMatch = vocabJs.match(/<div class="momo-good-group" id="vocabMomoContinueGroup">([\s\S]*?)<\/div>/);
+  assert.ok(continueGroupMatch, 'vocabMomoContinueGroup must exist');
+  const continueIdx = continueGroupMatch[1].indexOf('id="vocabMomoBtnContinue"');
+  const revealedMasteredIdx = continueGroupMatch[1].indexOf('id="vocabMomoBtnMasteredRevealed"');
+  assert.ok(continueIdx !== -1 && revealedMasteredIdx !== -1 && continueIdx < revealedMasteredIdx, 'vocabMomoBtnMasteredRevealed must appear right after vocabMomoBtnContinue');
+
+  // 4. applyButtonOrder moves goodGroup and continueGroup intact
+  assert.ok(vocabJs.includes('const goodSlot = els.goodGroup'), 'applyButtonOrder must move goodGroup slot');
+  assert.ok(vocabJs.includes('const continueSlot = els.continueGroup'), 'applyButtonOrder must move continueGroup slot');
+
+  // 5. CSS defines inline group and smaller circular 熟 chip
+  assert.ok(css.includes('.momo-good-group'), 'CSS must define .momo-good-group');
+  assert.ok(css.includes('.momo-mastered-inline-btn'), 'CSS must define .momo-mastered-inline-btn');
+  assert.ok(css.includes('width: 30px;') && css.includes('font-size: 12.5px;'), 'Inline 熟 button must be visibly smaller than 认识 (17px)');
 });

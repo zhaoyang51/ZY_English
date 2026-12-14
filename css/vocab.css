@@ -6,7 +6,7 @@
  * 3. British / American Phonetic Badges with Native Speech Pronunciation
  * 4. Frosted Glass Translucent Cards for Context Sentences & Collocations
  * 5. Distinct Recall Phase (认识 / 模糊 / 忘记了) & Review Phase (继续 / 记错了)
- * 6. Top Bar: Back, Progress Count (9/10), Undo (↩), Star (☆), Mastered (熟), Settings (···)
+ * 6. Top Bar: Back, Progress Count (9/10), Undo (↩), Star (☆), Settings (···)
  * 7. Frosted Settings Modal Sheet for Dictionary Switcher & Ebbinghaus Filters
  */
 
@@ -631,12 +631,7 @@ body.theme-dark .vocab-home-card-review .card-today-stat .stat-num {
   color: var(--momo-text-muted);
 }
 
-.momo-mastered-btn {
-  font-family: "PingFang SC", "Noto Serif SC", serif;
-  font-weight: 700;
-  font-size: 16.5px !important;
-}
-
+/* Top bar right controls */
 .momo-star-btn.is-starred {
   color: #eab308 !important;
 }
@@ -1741,6 +1736,72 @@ body.theme-dark .vocab-citation-zh {
   align-items: center;
   justify-content: space-around;
   width: 100%;
+}
+
+.momo-good-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.momo-good-group .momo-grade-btn,
+.momo-good-group .momo-action-btn {
+  padding: 8px 10px 8px 14px;
+}
+
+.momo-mastered-inline-btn {
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-family: "PingFang SC", "Noto Serif SC", serif;
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--momo-green);
+  background: rgba(13, 148, 136, 0.10);
+  border: 1px solid rgba(13, 148, 136, 0.28);
+  cursor: pointer;
+  user-select: none;
+  outline: none;
+  margin-bottom: 4px;
+  transition: transform 0.12s ease, background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.momo-mastered-inline-btn:hover {
+  background: rgba(13, 148, 136, 0.18);
+  border-color: var(--momo-green);
+}
+
+.momo-mastered-inline-btn:active {
+  transform: scale(0.9);
+}
+
+body.theme-dark .momo-mastered-inline-btn {
+  background: rgba(16, 185, 129, 0.14);
+  border-color: rgba(16, 185, 129, 0.34);
+  color: var(--momo-green);
+}
+
+body.theme-dark .momo-mastered-inline-btn:hover {
+  background: rgba(16, 185, 129, 0.24);
+  border-color: var(--momo-green);
+}
+
+@media (max-width: 380px) {
+  .momo-grade-btn,
+  .momo-action-btn {
+    padding: 8px 12px;
+  }
+
+  .momo-good-group .momo-grade-btn,
+  .momo-good-group .momo-action-btn {
+    padding: 8px 8px 8px 12px;
+  }
 }
 
 .momo-grade-btn,

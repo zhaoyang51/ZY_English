@@ -6,7 +6,7 @@
  * - Revealed State: Syllabified word (nas·ty) + green check badge, phonetic pill,
  *   dotted-underlined Chinese definitions, Example Sentence Card, Collocations & Relations Card,
  *   and 2 action buttons: [继续 (green)], [记错了 (red)]
- * - Top Bar: Back (<), Progress count (9/10), Undo (↩), Star (☆), Mastered (熟), Settings (···)
+ * - Top Bar: Back (<), Progress count (9/10), Undo (↩), Star (☆), Settings (···)
  * - Frosted Settings Sheet: Dictionary Switcher, Year/Text Filter, Review Status, Sort Strategy, Search & Stats
  */
 (function() {
@@ -786,7 +786,6 @@
             <div class="momo-topbar-right">
               <button class="momo-icon-btn" id="vocabMomoBtnUndo" title="撤回评分 (快捷键 Z)">↩</button>
               <button class="momo-icon-btn momo-star-btn" id="vocabMomoBtnStar" title="收藏至生词本 (快捷键 S)">☆</button>
-              <button class="momo-icon-btn momo-mastered-btn" id="vocabMomoBtnMastered" title="标为熟词（不再安排背诵）">熟</button>
               <button class="momo-icon-btn momo-more-btn" id="vocabMomoBtnMore" title="切换词库与背诵设置">···</button>
             </div>
           </header>
@@ -863,10 +862,13 @@
                 思考后想起词义，选「模糊」
               </div>
               <div class="momo-buttons-row" id="vocabMomoUnrevealedRow">
-                <button class="momo-grade-btn" id="vocabMomoBtnGood" title="快捷键: 1 / ← / 空格">
-                  <span class="momo-btn-text">认识</span>
-                  <span class="momo-btn-bar bar-green"></span>
-                </button>
+                <div class="momo-good-group" id="vocabMomoGoodGroup">
+                  <button class="momo-grade-btn" id="vocabMomoBtnGood" title="快捷键: 1 / ← / 空格">
+                    <span class="momo-btn-text">认识</span>
+                    <span class="momo-btn-bar bar-green"></span>
+                  </button>
+                  <button type="button" class="momo-mastered-btn momo-mastered-inline-btn" id="vocabMomoBtnMastered" title="标为熟词（不再安排背诵）">熟</button>
+                </div>
                 <button class="momo-grade-btn" id="vocabMomoBtnHard" title="快捷键: 2 / ↓">
                   <span class="momo-btn-text">模糊</span>
                   <span class="momo-btn-bar bar-amber"></span>
@@ -888,10 +890,13 @@
                   <span class="momo-btn-text">记错了</span>
                   <span class="momo-btn-bar bar-red"></span>
                 </button>
-                <button class="momo-action-btn" id="vocabMomoBtnContinue" title="快捷键: 3 / → / 空格">
-                  <span class="momo-btn-text">继续</span>
-                  <span class="momo-btn-bar bar-green"></span>
-                </button>
+                <div class="momo-good-group" id="vocabMomoContinueGroup">
+                  <button class="momo-action-btn" id="vocabMomoBtnContinue" title="快捷键: 3 / → / 空格">
+                    <span class="momo-btn-text">继续</span>
+                    <span class="momo-btn-bar bar-green"></span>
+                  </button>
+                  <button type="button" class="momo-mastered-btn momo-mastered-inline-btn" id="vocabMomoBtnMasteredRevealed" title="标为熟词（不再安排背诵）">熟</button>
+                </div>
               </div>
               <div class="momo-swap-link-wrap">
                 <button type="button" class="momo-quick-swap-link" id="vocabQuickSwapRevealed" title="切换「记错了 / 继续」左右按键顺序">⇄ 切换左右顺序</button>
@@ -1225,8 +1230,11 @@
         btnUndo: document.getElementById('vocabMomoBtnUndo'),
         btnStar: document.getElementById('vocabMomoBtnStar'),
         btnMastered: document.getElementById('vocabMomoBtnMastered'),
+        btnMasteredRevealed: document.getElementById('vocabMomoBtnMasteredRevealed'),
         btnMore: document.getElementById('vocabMomoBtnMore'),
 
+        goodGroup: document.getElementById('vocabMomoGoodGroup'),
+        continueGroup: document.getElementById('vocabMomoContinueGroup'),
         btnGood: document.getElementById('vocabMomoBtnGood'),
         btnHard: document.getElementById('vocabMomoBtnHard'),
         btnForgot: document.getElementById('vocabMomoBtnForgot'),
@@ -1467,8 +1475,9 @@
       if (els.btnStarFront) els.btnStarFront.onclick = () => this.toggleBookmarkCurrentWord();
       if (els.btnStarBack) els.btnStarBack.onclick = () => this.toggleBookmarkCurrentWord();
 
-      // 4. Top bar: Mastered
+      // 4. Mastered (inline beside 认识 / 继续)
       if (els.btnMastered) els.btnMastered.onclick = () => this.markMastered();
+      if (els.btnMasteredRevealed) els.btnMasteredRevealed.onclick = () => this.markMastered();
 
       // 5. Top bar: More Menu Sheet
       if (els.btnMore) els.btnMore.onclick = () => this.toggleSettingsSheet(true);
@@ -2149,36 +2158,38 @@
 
     applyButtonOrder() {
       const unrevealedRow = els.unrevealedRow || (typeof document !== 'undefined' ? document.getElementById('vocabMomoUnrevealedRow') : null);
-      if (unrevealedRow && els.btnGood && els.btnHard && els.btnForgot && typeof unrevealedRow.appendChild === 'function') {
+      const goodSlot = els.goodGroup || (typeof document !== 'undefined' ? document.getElementById('vocabMomoGoodGroup') : null) || els.btnGood;
+      if (unrevealedRow && goodSlot && els.btnHard && els.btnForgot && typeof unrevealedRow.appendChild === 'function') {
         if (appState.unrevealedButtonOrder === 'forgot_hard_good') {
           unrevealedRow.appendChild(els.btnForgot);
           unrevealedRow.appendChild(els.btnHard);
-          unrevealedRow.appendChild(els.btnGood);
+          unrevealedRow.appendChild(goodSlot);
           if (typeof els.btnForgot.setAttribute === 'function') els.btnForgot.setAttribute('title', '快捷键: 1 / ←');
           if (typeof els.btnHard.setAttribute === 'function') els.btnHard.setAttribute('title', '快捷键: 2 / ↓');
-          if (typeof els.btnGood.setAttribute === 'function') els.btnGood.setAttribute('title', '快捷键: 3 / → / 空格');
+          if (els.btnGood && typeof els.btnGood.setAttribute === 'function') els.btnGood.setAttribute('title', '快捷键: 3 / → / 空格');
         } else {
-          unrevealedRow.appendChild(els.btnGood);
+          unrevealedRow.appendChild(goodSlot);
           unrevealedRow.appendChild(els.btnHard);
           unrevealedRow.appendChild(els.btnForgot);
-          if (typeof els.btnGood.setAttribute === 'function') els.btnGood.setAttribute('title', '快捷键: 1 / ← / 空格');
+          if (els.btnGood && typeof els.btnGood.setAttribute === 'function') els.btnGood.setAttribute('title', '快捷键: 1 / ← / 空格');
           if (typeof els.btnHard.setAttribute === 'function') els.btnHard.setAttribute('title', '快捷键: 2 / ↓');
           if (typeof els.btnForgot.setAttribute === 'function') els.btnForgot.setAttribute('title', '快捷键: 3 / →');
         }
       }
 
       const revealedRow = els.revealedRow || (typeof document !== 'undefined' ? document.getElementById('vocabMomoRevealedRow') : null);
-      if (revealedRow && els.btnWrong && els.btnContinue && typeof revealedRow.appendChild === 'function') {
+      const continueSlot = els.continueGroup || (typeof document !== 'undefined' ? document.getElementById('vocabMomoContinueGroup') : null) || els.btnContinue;
+      if (revealedRow && els.btnWrong && continueSlot && typeof revealedRow.appendChild === 'function') {
         if (appState.revealedButtonOrder === 'continue_wrong') {
-          revealedRow.appendChild(els.btnContinue);
+          revealedRow.appendChild(continueSlot);
           revealedRow.appendChild(els.btnWrong);
-          if (typeof els.btnContinue.setAttribute === 'function') els.btnContinue.setAttribute('title', '快捷键: 1 / ← / 空格');
+          if (els.btnContinue && typeof els.btnContinue.setAttribute === 'function') els.btnContinue.setAttribute('title', '快捷键: 1 / ← / 空格');
           if (typeof els.btnWrong.setAttribute === 'function') els.btnWrong.setAttribute('title', '快捷键: 3 / →');
         } else {
           revealedRow.appendChild(els.btnWrong);
-          revealedRow.appendChild(els.btnContinue);
+          revealedRow.appendChild(continueSlot);
           if (typeof els.btnWrong.setAttribute === 'function') els.btnWrong.setAttribute('title', '快捷键: 1 / ←');
-          if (typeof els.btnContinue.setAttribute === 'function') els.btnContinue.setAttribute('title', '快捷键: 3 / → / 空格');
+          if (els.btnContinue && typeof els.btnContinue.setAttribute === 'function') els.btnContinue.setAttribute('title', '快捷键: 3 / → / 空格');
         }
       }
 
