@@ -643,6 +643,143 @@ body.theme-dark .vocab-home-card-review .card-today-stat .stat-num {
   letter-spacing: 2px;
 }
 
+/* Top Word Mastery / Familiarity Bar */
+.momo-mastery-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 20px 6px 20px;
+  flex-shrink: 0;
+  user-select: none;
+}
+
+.momo-mastery-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  border: 1px solid transparent;
+}
+
+.momo-mastery-pill.tier-unseen {
+  background: rgba(100, 116, 139, 0.11);
+  border-color: rgba(100, 116, 139, 0.22);
+  color: var(--momo-text-muted);
+}
+
+.momo-mastery-pill.tier-lv0 {
+  background: rgba(239, 68, 68, 0.11);
+  border-color: rgba(239, 68, 68, 0.24);
+  color: #dc2626;
+}
+
+.momo-mastery-pill.tier-low {
+  background: rgba(245, 158, 11, 0.13);
+  border-color: rgba(245, 158, 11, 0.28);
+  color: #b45309;
+}
+
+.momo-mastery-pill.tier-mid {
+  background: rgba(13, 148, 136, 0.12);
+  border-color: rgba(13, 148, 136, 0.26);
+  color: #0f766e;
+}
+
+.momo-mastery-pill.tier-high,
+.momo-mastery-pill.tier-mastered {
+  background: rgba(16, 185, 129, 0.15);
+  border-color: rgba(16, 185, 129, 0.32);
+  color: #047857;
+}
+
+.momo-mastery-track {
+  flex: 1;
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(22, 36, 27, 0.09);
+  overflow: hidden;
+  min-width: 60px;
+}
+
+.momo-mastery-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.28s ease, background-color 0.25s ease;
+}
+
+.momo-mastery-fill.tier-unseen {
+  background: rgba(100, 116, 139, 0.45);
+}
+
+.momo-mastery-fill.tier-lv0 {
+  background: var(--momo-red);
+}
+
+.momo-mastery-fill.tier-low {
+  background: var(--momo-amber);
+}
+
+.momo-mastery-fill.tier-mid {
+  background: #14b8a6;
+}
+
+.momo-mastery-fill.tier-high,
+.momo-mastery-fill.tier-mastered {
+  background: var(--momo-green);
+}
+
+.momo-mastery-meta {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--momo-text-subtle);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+body.theme-dark .momo-mastery-track {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+body.theme-dark .momo-mastery-pill.tier-unseen {
+  background: rgba(255, 255, 255, 0.09);
+  border-color: rgba(255, 255, 255, 0.16);
+  color: #cbd5cd;
+}
+
+body.theme-dark .momo-mastery-pill.tier-lv0 {
+  background: rgba(248, 113, 113, 0.16);
+  border-color: rgba(248, 113, 113, 0.32);
+  color: #fca5a5;
+}
+
+body.theme-dark .momo-mastery-pill.tier-low {
+  background: rgba(251, 191, 36, 0.16);
+  border-color: rgba(251, 191, 36, 0.32);
+  color: #fcd34d;
+}
+
+body.theme-dark .momo-mastery-pill.tier-mid {
+  background: rgba(20, 184, 166, 0.18);
+  border-color: rgba(20, 184, 166, 0.34);
+  color: #5eead4;
+}
+
+body.theme-dark .momo-mastery-pill.tier-high,
+body.theme-dark .momo-mastery-pill.tier-mastered {
+  background: rgba(16, 185, 129, 0.2);
+  border-color: rgba(16, 185, 129, 0.36);
+  color: #6ee7b7;
+}
+
+body.theme-parchment .momo-mastery-track {
+  background: rgba(60, 48, 28, 0.1);
+}
+
 /* ==========================================================================
    2. MoMo Central Stage Area
    ========================================================================== */

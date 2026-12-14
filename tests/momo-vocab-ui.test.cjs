@@ -124,3 +124,15 @@ test('MoMo Vocab UI: Mastered (熟) button sits smaller at the far right of bott
   assert.ok(css.includes('.momo-mastered-inline-btn'), 'CSS must define .momo-mastered-inline-btn');
   assert.ok(css.includes('width: 30px;') && css.includes('font-size: 12.5px;'), 'Inline 熟 button must be visibly smaller than 认识 (17px)');
 });
+
+test('MoMo Vocab UI: Top word mastery level bar exists right below topbar with tier styles', () => {
+  const vocabJs = fs.readFileSync(path.join(__dirname, '../js/vocab.js'), 'utf8');
+  const css = fs.readFileSync(path.join(__dirname, '../css/vocab.css'), 'utf8');
+
+  assert.ok(vocabJs.includes('id="vocabMomoMasteryBar"'), 'Must render top mastery bar container');
+  assert.ok(vocabJs.includes('id="vocabMomoMasteryBadge"'), 'Must render mastery level badge');
+  assert.ok(vocabJs.includes('id="vocabMomoMasteryFill"'), 'Must render mastery level progress fill');
+  assert.ok(vocabJs.includes('id="vocabMomoMasteryMeta"'), 'Must render mastery numeric/review meta');
+  assert.ok(vocabJs.includes('getWordMasteryInfo(word)'), 'VocabModule must implement getWordMasteryInfo');
+  assert.ok(css.includes('.momo-mastery-bar') && css.includes('.momo-mastery-track') && css.includes('.momo-mastery-fill'), 'CSS must define top mastery bar styles');
+});

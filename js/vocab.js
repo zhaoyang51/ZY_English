@@ -801,6 +801,15 @@
             </div>
           </header>
 
+          <!-- Top Word Mastery / Familiarity Bar -->
+          <div class="momo-mastery-bar" id="vocabMomoMasteryBar" style="display:none" title="当前单词熟练度等级 (Lv.0 ~ Lv.10)">
+            <span class="momo-mastery-pill tier-unseen" id="vocabMomoMasteryBadge">新词 · Lv.0</span>
+            <div class="momo-mastery-track" aria-hidden="true">
+              <div class="momo-mastery-fill tier-unseen" id="vocabMomoMasteryFill" style="width:0%"></div>
+            </div>
+            <span class="momo-mastery-meta" id="vocabMomoMasteryMeta">0/10</span>
+          </div>
+
           <!-- Central Interactive Stage Area -->
           <main class="vocab-momo-stage" id="vocabMomoStage">
             
@@ -1223,6 +1232,10 @@
         momoCheckmark: document.getElementById('vocabMomoCheckmark'),
         momoFreqBadge: document.getElementById('vocabMomoFreqBadge'),
         momoProgress: document.getElementById('vocabMomoProgress'),
+        momoMasteryBar: document.getElementById('vocabMomoMasteryBar'),
+        momoMasteryBadge: document.getElementById('vocabMomoMasteryBadge'),
+        momoMasteryFill: document.getElementById('vocabMomoMasteryFill'),
+        momoMasteryMeta: document.getElementById('vocabMomoMasteryMeta'),
         momoPhoneticPill: document.getElementById('vocabMomoPhoneticPill'),
         momoPhoneticText: document.getElementById('vocabMomoPhoneticText'),
         momoSkeletons: document.getElementById('vocabMomoSkeletons'),
@@ -3157,12 +3170,74 @@
       return list;
     },
 
+    getWordMasteryInfo(word) {
+      const maxLevel = EBB_INTERVALS.length - 1;
+      const wKey = String(word || '').trim();
+      const rec = appState.progress
+        ? (appState.progress[wKey] || appState.progress[wKey.toLowerCase()] || null)
+        : null;
+      const reviewCount = rec ? (Number(rec.reviewCount) || 0) : 0;
+
+      if (rec && rec.status === 'mastered') {
+        return {
+          level: maxLevel,
+          maxLevel,
+          tier: 'mastered',
+          label: '熟词',
+          badgeText: `熟词 · Lv.${maxLevel}`,
+          percent: 100,
+          reviewCount
+        };
+      }
+
+      if (!rec) {
+        return {
+          level: 0,
+          maxLevel,
+          tier: 'unseen',
+          label: '新词',
+          badgeText: '新词 · Lv.0',
+          percent: 0,
+          reviewCount: 0
+        };
+      }
+
+      const level = Math.min(maxLevel, Math.max(0, Number(rec.level) || 0));
+      const percent = Math.round((level / maxLevel) * 100);
+      let tier = 'lv0';
+      let label = '初识';
+      if (level >= maxLevel) {
+        tier = 'mastered';
+        label = '精通';
+      } else if (level >= 6) {
+        tier = 'high';
+        label = '掌握';
+      } else if (level >= 3) {
+        tier = 'mid';
+        label = '熟悉';
+      } else if (level >= 1) {
+        tier = 'low';
+        label = '初记';
+      }
+
+      return {
+        level,
+        maxLevel,
+        tier,
+        label,
+        badgeText: `${label} · Lv.${level}`,
+        percent,
+        reviewCount
+      };
+    },
+
     renderCurrentCard() {
       const isRev = appState.studyMode === 'review' || appState.filters.state === 'due';
       const isNew = appState.studyMode === 'new' || appState.filters.state === 'new';
 
       if (appState.currentList.length === 0 || appState.currentIndex >= appState.currentList.length) {
         if (els.momoWord) els.momoWord.textContent = isRev ? '🎉 复习已全部完成！' : '🎉 新词已全部学完！';
+        if (els.momoMasteryBar) els.momoMasteryBar.style.display = 'none';
         if (els.momoCheckmark) els.momoCheckmark.style.display = 'none';
         if (els.momoFreqBadge) els.momoFreqBadge.style.display = 'none';
         if (els.momoPhoneticPill) els.momoPhoneticPill.style.display = 'none';
@@ -3223,6 +3298,23 @@
         }
       }
       if (els.sessionProgressText) els.sessionProgressText.textContent = `${idx + 1} / ${total}`;
+
+      // Top Word Mastery / Familiarity Bar
+      const mastery = this.getWordMasteryInfo(word);
+      if (els.momoMasteryBar) els.momoMasteryBar.style.display = 'flex';
+      if (els.momoMasteryBadge) {
+        els.momoMasteryBadge.textContent = mastery.badgeText;
+        els.momoMasteryBadge.className = `momo-mastery-pill tier-${mastery.tier}`;
+      }
+      if (els.momoMasteryFill) {
+        els.momoMasteryFill.style.width = `${mastery.percent}%`;
+        els.momoMasteryFill.className = `momo-mastery-fill tier-${mastery.tier}`;
+      }
+      if (els.momoMasteryMeta) {
+        els.momoMasteryMeta.textContent = mastery.reviewCount > 0
+          ? `${mastery.level}/${mastery.maxLevel} · 已复习${mastery.reviewCount}次`
+          : `${mastery.level}/${mastery.maxLevel}`;
+      }
 
       // Star status
       const isBookmarkedFn = window.StorageModule && (window.StorageModule.isBookmarked || window.StorageModule.isWordBookmarked);

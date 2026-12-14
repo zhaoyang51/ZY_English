@@ -584,3 +584,55 @@ test('Multi-select Frequency Tiers & Separate Learn/Review Strategies: exclude 1
   assert.strictEqual(elements.get('vocabLearnSortSelect').value, 'frequency', 'Learn sort must stay frequency');
   assert.strictEqual(elements.get('vocabReviewSortSelect').value, 'random', 'Review sort must stay random');
 });
+
+test('Top Word Mastery Bar: displays Lv.0-Lv.10 familiarity tier live and hides on completion', () => {
+  const { elements, storageMap } = setupForecastEnv();
+  const now = Date.now();
+
+  global.window.NANXIAO_SUSHUA_VOCAB = [
+    { rank: 1, word: 'novel', freq: 10, category: '高频考词 (10-19次)', meaning: 'adj. 新颖的', sentence: '', sentenceZh: '', provenance: '' },
+    { rank: 2, word: 'steady', freq: 8, category: '中频考词 (5-9次)', meaning: 'adj. 稳定的', sentence: '', sentenceZh: '', provenance: '' },
+    { rank: 3, word: 'fluent', freq: 6, category: '中频考词 (5-9次)', meaning: 'adj. 流利的', sentence: '', sentenceZh: '', provenance: '' },
+    { rank: 4, word: 'done', freq: 5, category: '中频考词 (5-9次)', meaning: 'adj. 完成的', sentence: '', sentenceZh: '', provenance: '' }
+  ];
+
+  storageMap.set('KAOYAN_VOCAB_PROGRESS_V2', JSON.stringify({
+    steady: { status: 'learning', level: 4, firstStudied: now - 50000, lastReviewed: now - 40000, nextReviewTime: now - 1000, reviewCount: 3 },
+    fluent: { status: 'learning', level: 7, firstStudied: now - 60000, lastReviewed: now - 40000, nextReviewTime: now - 1000, reviewCount: 6 },
+    done: { status: 'mastered', level: 10, firstStudied: now - 70000, lastReviewed: now - 30000, nextReviewTime: now + 9999999, reviewCount: 8 }
+  }));
+
+  global.window.VocabModule.init('vocabSection');
+
+  // 1) Unstudied word in Learn -> 新词 · Lv.0 (0%)
+  global.window.VocabModule.showStudyView('new');
+  assert.strictEqual(elements.get('vocabMomoMasteryBar').style.display, 'flex');
+  assert.strictEqual(elements.get('vocabMomoMasteryBadge').textContent, '新词 · Lv.0');
+  assert.strictEqual(elements.get('vocabMomoMasteryFill').style.width, '0%');
+  assert.strictEqual(elements.get('vocabMomoMasteryMeta').textContent, '0/10');
+
+  // 2) Grade 'good' updates live to 初记 · Lv.1 (10%, 已复习1次)
+  global.window.VocabModule.gradeWord('good');
+  assert.strictEqual(elements.get('vocabMomoMasteryBadge').textContent, '初记 · Lv.1');
+  assert.strictEqual(elements.get('vocabMomoMasteryFill').style.width, '10%');
+  assert.strictEqual(elements.get('vocabMomoMasteryMeta').textContent, '1/10 · 已复习1次');
+
+  // 3) Advance to completion hides mastery bar
+  global.window.VocabModule.goToNextCard();
+  assert.strictEqual(elements.get('vocabMomoMasteryBar').style.display, 'none');
+
+  // 4) Due review words reflect 熟悉 · Lv.4 and 掌握 · Lv.7, and getWordMasteryInfo handles mastered
+  global.window.VocabModule.showStudyView('review');
+  const firstWord = elements.get('vocabMomoWord').textContent;
+  if (firstWord === 'steady') {
+    assert.strictEqual(elements.get('vocabMomoMasteryBadge').textContent, '熟悉 · Lv.4');
+    assert.strictEqual(elements.get('vocabMomoMasteryFill').style.width, '40%');
+    assert.strictEqual(elements.get('vocabMomoMasteryMeta').textContent, '4/10 · 已复习3次');
+  } else {
+    assert.strictEqual(elements.get('vocabMomoMasteryBadge').textContent, '掌握 · Lv.7');
+    assert.strictEqual(elements.get('vocabMomoMasteryFill').style.width, '70%');
+  }
+  const doneInfo = global.window.VocabModule.getWordMasteryInfo('done');
+  assert.strictEqual(doneInfo.badgeText, '熟词 · Lv.10');
+  assert.strictEqual(doneInfo.percent, 100);
+});
