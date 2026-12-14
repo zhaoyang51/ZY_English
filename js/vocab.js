@@ -16,6 +16,7 @@
   const DAILY_LOG_KEY = 'KAOYAN_VOCAB_DAILY_LOG_V1';
   const RUSH_MARKED_KEY = 'KAOYAN_VOCAB_RUSH_MARKED_V1';
   const RUSH_PREFS_KEY = 'KAOYAN_VOCAB_RUSH_PREFS_V1';
+  const LOOKUP_HISTORY_KEY = 'KAOYAN_VOCAB_LOOKUP_HISTORY_V1';
 
   // 艾宾浩斯 11 级复习周期 (Level 0 ~ Level 10, 毫秒)
   // [12小时, 1天, 2天, 3天, 4天, 5天, 6天, 7天, 8天, 9天, 10天]
@@ -636,6 +637,13 @@
             </div>
           </div>
 
+          <div class="vocab-home-lookup-bar">
+            <button type="button" class="vocab-home-lookup-pill" id="vocabHomeLookupPill" title="下拉屏幕或点击查词 (快捷键 /)">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              <span>下拉或点击查词</span>
+            </button>
+          </div>
+
           <div class="vocab-home-center-stage" id="vocabHomeCenterStage">
             <div class="vocab-home-word-card" id="vocabHomeWordCard" title="点击发音">
               <h1 class="vocab-home-word" id="vocabHomeWord">Pastoral</h1>
@@ -784,6 +792,9 @@
             </div>
 
             <div class="momo-topbar-right">
+              <button class="momo-icon-btn momo-lookup-btn" id="vocabMomoBtnLookup" title="查词 (下拉屏幕或快捷键 /)" aria-label="查词">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              </button>
               <button class="momo-icon-btn" id="vocabMomoBtnUndo" title="撤回评分 (快捷键 Z)">↩</button>
               <button class="momo-icon-btn momo-star-btn" id="vocabMomoBtnStar" title="收藏至生词本 (快捷键 S)">☆</button>
               <button class="momo-icon-btn momo-more-btn" id="vocabMomoBtnMore" title="切换词库与背诵设置">···</button>
@@ -1091,6 +1102,27 @@
           </div>
         </div>
 
+        <!-- Pull-Down Quick Word Lookup Indicator & Slide-Down Drawer -->
+        <div class="vocab-pull-lookup-hint" id="vocabPullLookupHint" aria-hidden="true">
+          <span class="pull-hint-arrow">↓</span>
+          <span class="pull-hint-text" id="vocabPullLookupHintText">下拉查词</span>
+        </div>
+
+        <div class="vocab-lookup-overlay" id="vocabQuickLookupModal" aria-hidden="true">
+          <div class="vocab-lookup-panel" id="vocabQuickLookupPanel" role="dialog" aria-label="快速查词">
+            <div class="vocab-lookup-header">
+              <div class="vocab-lookup-input-box">
+                <svg class="vocab-lookup-search-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                <input type="search" id="vocabLookupInput" class="vocab-lookup-input" placeholder="输入英文单词或中文释义查词..." autocomplete="off" autocapitalize="off" spellcheck="false">
+                <button type="button" class="vocab-lookup-clear-btn" id="vocabLookupClearBtn" style="display:none" title="清空输入">✕</button>
+              </div>
+              <button type="button" class="vocab-lookup-close-btn" id="vocabLookupCloseBtn">取消</button>
+            </div>
+            <div class="vocab-lookup-body" id="vocabLookupBody"></div>
+            <button type="button" class="vocab-lookup-handle" id="vocabLookupHandle" title="收起查词面板" aria-label="收起查词面板"><span></span></button>
+          </div>
+        </div>
+
         <!-- Toast Feedback -->
         <div class="vocab-toast" id="vocabToast"></div>
 
@@ -1223,11 +1255,23 @@
         revealedWrap: document.getElementById('vocabMomoRevealedWrap'),
 
         btnBack: document.getElementById('vocabMomoBtnBack'),
+        btnMomoLookup: document.getElementById('vocabMomoBtnLookup'),
         btnUndo: document.getElementById('vocabMomoBtnUndo'),
         btnStar: document.getElementById('vocabMomoBtnStar'),
         btnMastered: document.getElementById('vocabMomoBtnMastered'),
         btnMasteredRevealed: document.getElementById('vocabMomoBtnMasteredRevealed'),
         btnMore: document.getElementById('vocabMomoBtnMore'),
+
+        homeLookupPill: document.getElementById('vocabHomeLookupPill'),
+        pullLookupHint: document.getElementById('vocabPullLookupHint'),
+        pullLookupHintText: document.getElementById('vocabPullLookupHintText'),
+        lookupModal: document.getElementById('vocabQuickLookupModal'),
+        lookupPanel: document.getElementById('vocabQuickLookupPanel'),
+        lookupInput: document.getElementById('vocabLookupInput'),
+        lookupClearBtn: document.getElementById('vocabLookupClearBtn'),
+        lookupCloseBtn: document.getElementById('vocabLookupCloseBtn'),
+        lookupBody: document.getElementById('vocabLookupBody'),
+        lookupHandle: document.getElementById('vocabLookupHandle'),
 
         btnGood: document.getElementById('vocabMomoBtnGood'),
         btnHard: document.getElementById('vocabMomoBtnHard'),
@@ -1405,6 +1449,99 @@
       if (els.homeDictPill) {
         els.homeDictPill.onclick = () => this.toggleSettingsSheet(true);
       }
+      if (els.homeLookupPill) {
+        els.homeLookupPill.onclick = () => this.openQuickLookup();
+      }
+      if (els.btnMomoLookup) {
+        els.btnMomoLookup.onclick = () => this.openQuickLookup();
+      }
+      if (els.lookupCloseBtn) {
+        els.lookupCloseBtn.onclick = () => this.closeQuickLookup();
+      }
+      if (els.lookupHandle) {
+        els.lookupHandle.onclick = () => this.closeQuickLookup();
+      }
+      if (els.lookupModal) {
+        els.lookupModal.onclick = (e) => {
+          if (e.target === els.lookupModal) this.closeQuickLookup();
+        };
+      }
+      if (els.lookupClearBtn) {
+        els.lookupClearBtn.onclick = () => {
+          if (els.lookupInput) {
+            els.lookupInput.value = '';
+            if (typeof els.lookupInput.focus === 'function') els.lookupInput.focus();
+          }
+          this.renderLookupResults('');
+        };
+      }
+      if (els.lookupInput) {
+        let lookupDebounce = null;
+        els.lookupInput.oninput = () => {
+          const val = els.lookupInput.value || '';
+          if (els.lookupClearBtn) {
+            els.lookupClearBtn.style.display = val.trim() ? 'inline-flex' : 'none';
+          }
+          clearTimeout(lookupDebounce);
+          lookupDebounce = setTimeout(() => {
+            this.renderLookupResults(val);
+          }, 70);
+        };
+        els.lookupInput.onkeydown = (e) => {
+          if (e.key === 'Escape') {
+            e.preventDefault();
+            this.closeQuickLookup();
+          } else if (e.key === 'Enter') {
+            e.preventDefault();
+            const q = (els.lookupInput.value || '').trim();
+            if (!q) return;
+            const res = this.searchLookupEntries(q, 24);
+            if (res.exactEntry) {
+              this.openLookupDetail(res.exactEntry, res.matchedFrom, res.items.length > 1);
+            } else if (res.items.length > 0) {
+              this.openLookupDetail(res.items[0].entry, res.items[0].matchedFrom, res.items.length > 1);
+            } else if (/^[a-zA-Z][a-zA-Z\s'-]*$/.test(q)) {
+              this.fetchOnlineDictionary(q);
+            }
+          }
+        };
+      }
+      if (els.lookupBody) {
+        els.lookupBody.onclick = (e) => {
+          const target = e.target && typeof e.target.closest === 'function' ? e.target.closest('[data-lookup-action]') : null;
+          if (!target) return;
+          const action = target.getAttribute('data-lookup-action');
+          const word = decodeURIComponent(target.getAttribute('data-word') || '');
+          if (action === 'select' || action === 'history-word') {
+            if (action === 'history-word' && els.lookupInput) {
+              els.lookupInput.value = word;
+              if (els.lookupClearBtn) els.lookupClearBtn.style.display = word ? 'inline-flex' : 'none';
+            }
+            const res = this.searchLookupEntries(word, 24);
+            if (res.exactEntry) {
+              this.openLookupDetail(res.exactEntry, res.matchedFrom, true);
+            } else if (res.items.length > 0) {
+              this.openLookupDetail(res.items[0].entry, res.items[0].matchedFrom, true);
+            }
+          } else if (action === 'back-list') {
+            this.renderLookupResults(els.lookupInput ? els.lookupInput.value : '');
+          } else if (action === 'speak') {
+            e.stopPropagation();
+            this.playWordAudio(word);
+          } else if (action === 'speak-sent') {
+            const sent = decodeURIComponent(target.getAttribute('data-sent') || '');
+            if (sent) this.speakSentence(sent);
+          } else if (action === 'star') {
+            this.toggleLookupBookmark(word, target);
+          } else if (action === 'clear-history') {
+            this.clearLookupHistory();
+            this.renderLookupResults('');
+          } else if (action === 'online') {
+            this.fetchOnlineDictionary(word);
+          }
+        };
+      }
+      this.bindPullDownLookup();
       if (els.homeBtnSettings) {
         els.homeBtnSettings.onclick = () => this.toggleSettingsSheet(true);
       }
@@ -2036,6 +2173,7 @@
           return;
         }
 
+        const isLookupOpen = els.lookupModal && els.lookupModal.classList && els.lookupModal.classList.contains('is-open');
         const isCitationsOpen = els.citationsModal && els.citationsModal.style.display && els.citationsModal.style.display !== 'none';
         const isForecastOpen = els.forecastModal && (els.forecastModal.classList.contains('is-open') || (els.forecastModal.style.display && els.forecastModal.style.display !== 'none'));
         const isSheetOpen = els.sheetModal && els.sheetModal.classList.contains('is-open');
@@ -2046,7 +2184,9 @@
 
         if (e.key === 'Escape') {
           e.preventDefault();
-          if (isCloudOpen && window.CloudSyncModule && typeof window.CloudSyncModule.closeModal === 'function') {
+          if (isLookupOpen) {
+            this.closeQuickLookup();
+          } else if (isCloudOpen && window.CloudSyncModule && typeof window.CloudSyncModule.closeModal === 'function') {
             window.CloudSyncModule.closeModal();
           } else if (isSyncOpen && window.VocabSyncUI && typeof window.VocabSyncUI.close === 'function') {
             window.VocabSyncUI.close();
@@ -2070,7 +2210,13 @@
           return;
         }
 
-        if (isCitationsOpen || isForecastOpen || isSheetOpen || isCloudOpen || isSyncOpen) {
+        if (isLookupOpen || isCitationsOpen || isForecastOpen || isSheetOpen || isCloudOpen || isSyncOpen) {
+          return;
+        }
+
+        if (e.key === '/') {
+          e.preventDefault();
+          this.openQuickLookup();
           return;
         }
 
@@ -5757,6 +5903,678 @@
         };
       } catch (e) {
         return { ok: false, message: '导入背诵进度失败，可能是数据格式错误或存储空间不足。' };
+      }
+    },
+
+    /* ======================================================================
+       Pull-Down Quick Word Lookup Engine
+       ====================================================================== */
+    bindPullDownLookup() {
+      if (this._pullLookupBound || typeof document === 'undefined') return;
+      const container = document.getElementById('vocabSection');
+      if (!container || typeof container.addEventListener !== 'function') return;
+      this._pullLookupBound = true;
+
+      const THRESHOLD_PX = 64;
+      let startX = 0;
+      let startY = 0;
+      let lastDy = 0;
+      let tracking = false;
+      let pulling = false;
+      let mouseTracking = false;
+
+      const hasScrolledAncestor = (target) => {
+        let node = target;
+        while (node && node !== container && node !== document.body) {
+          if (typeof node.scrollHeight === 'number' && typeof node.clientHeight === 'number' && node.scrollHeight > node.clientHeight + 2 && (node.scrollTop || 0) > 2) {
+            return true;
+          }
+          node = node.parentElement;
+        }
+        return false;
+      };
+
+      const isBlockedContext = (target) => {
+        if (!document.body || !document.body.classList || !document.body.classList.contains('mode-vocab')) return true;
+        const modals = ['vocabQuickLookupModal', 'vocabFilterModal', 'vocabForecastModal', 'vocabCitationsModal', 'cloudSyncAccountModal', 'vocabSyncModal'];
+        for (const id of modals) {
+          const m = document.getElementById(id);
+          if (!m) continue;
+          if ((m.classList && (m.classList.contains('is-open') || m.classList.contains('show'))) || (id === 'vocabCitationsModal' && m.style && m.style.display && m.style.display !== 'none')) {
+            return true;
+          }
+        }
+        if (target && typeof target.closest === 'function') {
+          if (target.closest('input, textarea, select, [contenteditable="true"], .vocab-lookup-overlay')) {
+            return true;
+          }
+        }
+        return hasScrolledAncestor(target);
+      };
+
+      const updatePullIndicator = (dy) => {
+        const hint = els.pullLookupHint || document.getElementById('vocabPullLookupHint');
+        const hintText = els.pullLookupHintText || document.getElementById('vocabPullLookupHintText');
+        if (!hint) return;
+        const clamped = Math.max(0, Math.min(84, dy * 0.58));
+        const progress = Math.min(1, dy / THRESHOLD_PX);
+        hint.classList.add('is-pulling');
+        hint.classList.toggle('is-ready', dy >= THRESHOLD_PX);
+        hint.style.transform = `translate(-50%, ${clamped.toFixed(1)}px)`;
+        hint.style.opacity = String(Math.max(0.15, progress));
+        if (hintText) {
+          hintText.textContent = dy >= THRESHOLD_PX ? '松开立即查词' : '下拉查词';
+        }
+      };
+
+      const resetPullIndicator = () => {
+        const hint = els.pullLookupHint || document.getElementById('vocabPullLookupHint');
+        if (hint) {
+          hint.classList.remove('is-pulling', 'is-ready');
+          hint.style.transform = '';
+          hint.style.opacity = '';
+        }
+        const hintText = els.pullLookupHintText || document.getElementById('vocabPullLookupHintText');
+        if (hintText) hintText.textContent = '下拉查词';
+        tracking = false;
+        pulling = false;
+        mouseTracking = false;
+        lastDy = 0;
+      };
+
+      container.addEventListener('touchstart', (e) => {
+        if (!e.touches || e.touches.length !== 1) {
+          resetPullIndicator();
+          return;
+        }
+        if (isBlockedContext(e.target)) {
+          tracking = false;
+          return;
+        }
+        startX = e.touches[0].clientX;
+        startY = e.touches[0].clientY;
+        lastDy = 0;
+        tracking = true;
+        pulling = false;
+      }, { passive: true });
+
+      container.addEventListener('touchmove', (e) => {
+        if (!tracking || !e.touches || e.touches.length !== 1) return;
+        const dx = e.touches[0].clientX - startX;
+        const dy = e.touches[0].clientY - startY;
+        if (!pulling) {
+          if (dy < -8 || Math.abs(dx) > 22) {
+            tracking = false;
+            return;
+          }
+          if (dy > 14 && dy > Math.abs(dx) * 1.35) {
+            if (hasScrolledAncestor(e.target)) {
+              tracking = false;
+              return;
+            }
+            pulling = true;
+          }
+        }
+        if (pulling) {
+          if (e.cancelable && typeof e.preventDefault === 'function') e.preventDefault();
+          lastDy = Math.max(0, dy);
+          updatePullIndicator(lastDy);
+        }
+      }, { passive: false });
+
+      const finishTouch = () => {
+        const shouldOpen = pulling && lastDy >= THRESHOLD_PX;
+        resetPullIndicator();
+        if (shouldOpen) this.openQuickLookup();
+      };
+      container.addEventListener('touchend', finishTouch, { passive: true });
+      container.addEventListener('touchcancel', resetPullIndicator, { passive: true });
+
+      // Desktop mouse drag fallback on non-text chrome zones
+      container.addEventListener('mousedown', (e) => {
+        if (e.button !== 0 || isBlockedContext(e.target)) return;
+        const zone = e.target && typeof e.target.closest === 'function'
+          ? e.target.closest('.vocab-home-frame, .vocab-momo-topbar, .vocab-momo-bottombar')
+          : null;
+        if (!zone || e.target.closest('button, a, input, select, textarea')) return;
+        startX = e.clientX;
+        startY = e.clientY;
+        lastDy = 0;
+        mouseTracking = true;
+        pulling = false;
+      });
+
+      if (typeof window !== 'undefined' && typeof window.addEventListener === 'function') {
+        window.addEventListener('mousemove', (e) => {
+          if (!mouseTracking) return;
+          const dx = e.clientX - startX;
+          const dy = e.clientY - startY;
+          if (!pulling && dy > 16 && dy > Math.abs(dx) * 1.4) {
+            pulling = true;
+          }
+          if (pulling) {
+            lastDy = Math.max(0, dy);
+            updatePullIndicator(lastDy);
+          }
+        });
+        window.addEventListener('mouseup', () => {
+          if (!mouseTracking) return;
+          const shouldOpen = pulling && lastDy >= THRESHOLD_PX;
+          resetPullIndicator();
+          if (shouldOpen) this.openQuickLookup();
+        });
+      }
+    },
+
+    getLookupLemmaCandidates(rawWord) {
+      const base = String(rawWord || '').toLowerCase().trim().replace(/’/g, "'").replace(/'s$/, '').replace(/^[“"'(]+|[”"').,!?;:]+$/g, '');
+      if (!base) return [];
+      const out = [];
+      const push = (w) => {
+        if (w && !out.includes(w)) out.push(w);
+      };
+      push(base);
+
+      const stripped = base.replace(/[^a-z-]/g, '');
+      if (stripped && stripped !== base) push(stripped);
+
+      if (base.endsWith('ies') && base.length > 4) push(base.slice(0, -3) + 'y');
+      if (base.endsWith('ves') && base.length > 4) {
+        push(base.slice(0, -3) + 'f');
+        push(base.slice(0, -3) + 'fe');
+      }
+      if (base.endsWith('es') && base.length > 3) {
+        push(base.slice(0, -2));
+        push(base.slice(0, -1));
+      }
+      if (base.endsWith('s') && base.length > 2) push(base.slice(0, -1));
+      if (base.endsWith('ied') && base.length > 4) push(base.slice(0, -3) + 'y');
+      if (base.endsWith('ed') && base.length > 3) {
+        push(base.slice(0, -2));
+        push(base.slice(0, -1));
+        if (base.length > 4 && base[base.length - 3] === base[base.length - 4]) push(base.slice(0, -3));
+      }
+      if (base.endsWith('ying') && base.length > 4) push(base.slice(0, -4) + 'y');
+      if (base.endsWith('ing') && base.length > 4) {
+        push(base.slice(0, -3));
+        push(base.slice(0, -3) + 'e');
+        if (base.length > 5 && base[base.length - 4] === base[base.length - 5]) push(base.slice(0, -4));
+      }
+      if (base.endsWith('ily') && base.length > 4) push(base.slice(0, -3) + 'y');
+      if (base.endsWith('ally') && base.length > 5) push(base.slice(0, -4));
+      if (base.endsWith('ly') && base.length > 3) push(base.slice(0, -2));
+      if (base.endsWith('ier') && base.length > 4) push(base.slice(0, -3) + 'y');
+      if (base.endsWith('er') && base.length > 3) {
+        push(base.slice(0, -2));
+        push(base.slice(0, -1));
+      }
+      if (base.endsWith('iest') && base.length > 5) push(base.slice(0, -4) + 'y');
+      if (base.endsWith('est') && base.length > 4) {
+        push(base.slice(0, -3));
+        push(base.slice(0, -2));
+      }
+
+      const IRREGULAR = {
+        bought: 'buy', brought: 'bring', built: 'build', caught: 'catch', chose: 'choose', chosen: 'choose',
+        came: 'come', dealt: 'deal', dug: 'dig', drew: 'draw', drawn: 'draw', dreamt: 'dream',
+        drank: 'drink', drunk: 'drink', drove: 'drive', driven: 'drive', ate: 'eat', eaten: 'eat',
+        fell: 'fall', fallen: 'fall', fed: 'feed', felt: 'feel', fought: 'fight', found: 'find',
+        fled: 'flee', flew: 'fly', flown: 'fly', forgot: 'forget', forgotten: 'forget', forgave: 'forgive',
+        forgiven: 'forgive', froze: 'freeze', frozen: 'freeze', got: 'get', gotten: 'get', gave: 'give',
+        given: 'give', went: 'go', gone: 'go', grew: 'grow', grown: 'grow', hung: 'hang',
+        heard: 'hear', held: 'hold', hurt: 'hurt', kept: 'keep', knew: 'know', known: 'know',
+        laid: 'lay', led: 'lead', left: 'leave', lent: 'lend', lost: 'lose',
+        made: 'make', meant: 'mean', met: 'meet', paid: 'pay', ran: 'run',
+        risen: 'rise', rose: 'rise', said: 'say', saw: 'see', seen: 'see', sold: 'sell',
+        sent: 'send', shook: 'shake', shaken: 'shake', shot: 'shoot', showed: 'show',
+        shown: 'show', sang: 'sing', sung: 'sing', sat: 'sit', slept: 'sleep',
+        spoke: 'speak', spoken: 'speak', spent: 'spend', stood: 'stand', stole: 'steal', stolen: 'steal',
+        struck: 'strike', stuck: 'stick', swore: 'swear', sworn: 'swear', swept: 'sweep', swam: 'swim',
+        took: 'take', taken: 'take', taught: 'teach', tore: 'tear', torn: 'tear', told: 'tell',
+        thought: 'think', threw: 'throw', thrown: 'throw', understood: 'understand', woke: 'wake', woken: 'wake',
+        wore: 'wear', worn: 'wear', won: 'win', wrote: 'write', written: 'write',
+        better: 'good', best: 'good', worse: 'bad', worst: 'bad', further: 'far', farthest: 'far',
+        children: 'child', men: 'man', women: 'woman', people: 'person', feet: 'foot', teeth: 'tooth', mice: 'mouse'
+      };
+      if (IRREGULAR[base]) push(IRREGULAR[base]);
+      if (base.includes('our')) push(base.replace(/our/g, 'or'));
+      if (base.includes('ise')) push(base.replace(/ise/g, 'ize'));
+      if (base.endsWith('re') && base.length > 3) push(base.slice(0, -2) + 'er');
+      return out;
+    },
+
+    getLookupIndex() {
+      const nanxiaoList = (typeof window !== 'undefined' && Array.isArray(window.NANXIAO_SUSHUA_VOCAB)) ? window.NANXIAO_SUSHUA_VOCAB : [];
+      const en2List = (typeof window !== 'undefined' && Array.isArray(window.EN2_CET6_VOCAB)) ? window.EN2_CET6_VOCAB : [];
+      const suchengList = (typeof window !== 'undefined' && Array.isArray(window.YUQUE_SUCHENG_VOCAB)) ? window.YUQUE_SUCHENG_VOCAB : [];
+      const bankList = (typeof window !== 'undefined' && Array.isArray(window.KAOYAN_VOCAB_BANK)) ? window.KAOYAN_VOCAB_BANK : [];
+      const dictObj = (typeof window !== 'undefined' && window.KAOYAN_VOCAB_DICT && typeof window.KAOYAN_VOCAB_DICT === 'object') ? window.KAOYAN_VOCAB_DICT : {};
+      const sig = `${nanxiaoList.length}:${en2List.length}:${suchengList.length}:${bankList.length}:${Object.keys(dictObj).length}`;
+
+      if (this._lookupIndexCache && this._lookupIndexCache.sig === sig) {
+        return this._lookupIndexCache;
+      }
+
+      const map = new Map();
+      const upsert = (rawWord, patch) => {
+        const displayWord = String(rawWord || '').trim();
+        const key = displayWord.toLowerCase();
+        if (!key) return;
+        let entry = map.get(key);
+        if (!entry) {
+          entry = {
+            key,
+            word: displayWord,
+            freq: 0,
+            pos: '',
+            meaning: '',
+            dictDef: '',
+            morphology: '',
+            sentence: '',
+            sentenceZh: '',
+            provenance: '',
+            sourceLabel: ''
+          };
+          map.set(key, entry);
+        }
+        if (patch.freq && patch.freq > entry.freq) entry.freq = patch.freq;
+        if (patch.pos && !entry.pos) entry.pos = String(patch.pos).trim();
+        if (patch.meaning && !entry.meaning) entry.meaning = String(patch.meaning).trim();
+        if (patch.dictDef && !entry.dictDef) entry.dictDef = String(patch.dictDef).trim();
+        if (patch.morphology && !entry.morphology) entry.morphology = String(patch.morphology).trim();
+        if (patch.sentence && !entry.sentence) {
+          entry.sentence = String(patch.sentence).trim();
+          entry.sentenceZh = String(patch.sentenceZh || '').trim();
+          entry.provenance = String(patch.provenance || '').trim();
+        }
+        if (patch.sourceLabel && !entry.sourceLabel) entry.sourceLabel = patch.sourceLabel;
+      };
+
+      const mergeWordbook = (list, sourceLabel) => {
+        list.forEach(item => {
+          if (!item || !item.word) return;
+          const meaning = item.meaning || item.def || (Array.isArray(item.examUses) && item.examUses[0] ? item.examUses[0].def : '');
+          const firstUse = Array.isArray(item.examUses) && item.examUses[0] ? item.examUses[0] : null;
+          upsert(item.word, {
+            freq: Number(item.freq) || 0,
+            pos: item.pos || (firstUse ? firstUse.pos : ''),
+            meaning,
+            morphology: item.morphology || '',
+            sentence: item.sentence || (firstUse ? firstUse.sentence : ''),
+            sentenceZh: item.sentenceZh || (firstUse ? firstUse.sentenceZh : ''),
+            provenance: item.provenance || (firstUse ? firstUse.source : ''),
+            sourceLabel
+          });
+        });
+      };
+
+      mergeWordbook(nanxiaoList, '英语二高频速刷');
+      mergeWordbook(en2List, '英二+六级');
+      mergeWordbook(suchengList, '真题速成');
+
+      bankList.forEach(block => {
+        if (!Array.isArray(block) || block.length < 3 || !Array.isArray(block[2])) return;
+        const prov = `${block[0]} · ${block[1]}`;
+        block[2].forEach(pair => {
+          if (!Array.isArray(pair) || !pair[0]) return;
+          upsert(pair[0], {
+            meaning: pair[1] || '',
+            provenance: prov,
+            sourceLabel: '真题精读词库'
+          });
+        });
+      });
+
+      Object.keys(dictObj).forEach(k => {
+        const d = dictObj[k];
+        if (!d) return;
+        const defText = d.def || d.full || '';
+        upsert(k, {
+          pos: d.pos || '',
+          dictDef: defText,
+          meaning: defText,
+          sourceLabel: '考研离线词典'
+        });
+      });
+
+      const list = Array.from(map.values()).map(entry => {
+        const primary = entry.meaning || entry.dictDef || '';
+        const alt = (entry.dictDef && entry.dictDef !== primary) ? entry.dictDef : '';
+        return {
+          ...entry,
+          meaning: primary,
+          dictDef: alt,
+          searchBlob: `${primary} ${alt}`.toLowerCase()
+        };
+      });
+
+      const index = { sig, map, list };
+      this._lookupIndexCache = index;
+      return index;
+    },
+
+    searchLookupEntries(rawQuery, limit = 24) {
+      const q = String(rawQuery || '').trim();
+      if (!q) return { query: '', exactEntry: null, matchedFrom: '', items: [] };
+
+      const qLower = q.toLowerCase();
+      const idx = this.getLookupIndex();
+      let exactEntry = idx.map.get(qLower) ? idx.list.find(x => x.key === qLower) : null;
+      let matchedFrom = '';
+
+      if (!exactEntry && /^[a-zA-Z'’-]+$/.test(q)) {
+        const candidates = this.getLookupLemmaCandidates(q);
+        for (const cand of candidates) {
+          if (idx.map.has(cand)) {
+            exactEntry = idx.list.find(x => x.key === cand) || null;
+            if (exactEntry && cand !== qLower) matchedFrom = q;
+            break;
+          }
+        }
+      }
+
+      const scored = [];
+      const seen = new Set();
+      if (exactEntry) {
+        scored.push({ entry: exactEntry, matchedFrom, score: 10000 + (exactEntry.freq || 0) });
+        seen.add(exactEntry.key);
+      }
+
+      const isAsciiQuery = /[a-zA-Z]/.test(qLower);
+      for (const entry of idx.list) {
+        if (seen.has(entry.key)) continue;
+        let score = 0;
+        if (isAsciiQuery && entry.key.startsWith(qLower)) {
+          score = 5000 + (entry.freq || 0) * 5 - Math.min(200, entry.key.length * 4);
+        } else if (isAsciiQuery && entry.key.includes(qLower)) {
+          score = 2000 + (entry.freq || 0) * 3 - Math.min(200, entry.key.length * 3);
+        } else if (entry.searchBlob && entry.searchBlob.includes(qLower)) {
+          score = 1200 + (entry.freq || 0) * 3;
+        }
+        if (score > 0) {
+          scored.push({ entry, matchedFrom: '', score });
+          seen.add(entry.key);
+        }
+      }
+
+      scored.sort((a, b) => {
+        if (b.score !== a.score) return b.score - a.score;
+        return a.entry.key.localeCompare(b.entry.key);
+      });
+
+      return {
+        query: q,
+        exactEntry,
+        matchedFrom,
+        items: scored.slice(0, limit)
+      };
+    },
+
+    getLookupHistory() {
+      try {
+        const raw = localStorage.getItem(LOOKUP_HISTORY_KEY);
+        const arr = raw ? JSON.parse(raw) : [];
+        return Array.isArray(arr) ? arr.filter(x => typeof x === 'string' && x.trim()) : [];
+      } catch (e) {
+        return [];
+      }
+    },
+
+    addLookupHistory(word) {
+      const clean = String(word || '').trim();
+      if (!clean) return;
+      const list = this.getLookupHistory().filter(w => w.toLowerCase() !== clean.toLowerCase());
+      list.unshift(clean);
+      try {
+        localStorage.setItem(LOOKUP_HISTORY_KEY, JSON.stringify(list.slice(0, 12)));
+      } catch (e) {}
+    },
+
+    clearLookupHistory() {
+      try {
+        localStorage.removeItem(LOOKUP_HISTORY_KEY);
+      } catch (e) {}
+    },
+
+    openQuickLookup(initialQuery) {
+      if (rushState && rushState.isPlaying) {
+        this.stopRushPlayback();
+      }
+      if (els.lookupModal) {
+        if (els.lookupModal.classList) els.lookupModal.classList.add('is-open');
+        if (typeof els.lookupModal.setAttribute === 'function') els.lookupModal.setAttribute('aria-hidden', 'false');
+      }
+      if (els.lookupInput) {
+        if (typeof initialQuery === 'string') {
+          els.lookupInput.value = initialQuery;
+        }
+        const curVal = els.lookupInput.value || '';
+        if (els.lookupClearBtn) els.lookupClearBtn.style.display = curVal.trim() ? 'inline-flex' : 'none';
+        this.renderLookupResults(curVal);
+        setTimeout(() => {
+          if (els.lookupInput && typeof els.lookupInput.focus === 'function') {
+            els.lookupInput.focus();
+            if (typeof els.lookupInput.select === 'function' && curVal) els.lookupInput.select();
+          }
+        }, 40);
+      } else {
+        this.renderLookupResults(initialQuery || '');
+      }
+    },
+
+    closeQuickLookup() {
+      if (!els.lookupModal) return;
+      if (els.lookupModal.classList) els.lookupModal.classList.remove('is-open');
+      if (typeof els.lookupModal.setAttribute === 'function') els.lookupModal.setAttribute('aria-hidden', 'true');
+      if (els.lookupInput && typeof els.lookupInput.blur === 'function') {
+        els.lookupInput.blur();
+      }
+    },
+
+    renderLookupResults(rawQuery) {
+      if (!els.lookupBody) return;
+      const q = String(rawQuery || '').trim();
+      if (!q) {
+        const history = this.getLookupHistory();
+        const historyHtml = history.length > 0 ? `
+          <div class="vocab-lookup-history-head">
+            <span>最近查词</span>
+            <button type="button" class="vocab-lookup-clear-hist" data-lookup-action="clear-history">清空记录</button>
+          </div>
+          <div class="vocab-lookup-history-chips">
+            ${history.map(w => `<button type="button" class="vocab-lookup-chip" data-lookup-action="history-word" data-word="${encodeURIComponent(w)}">${this.escapeHtml(w)}</button>`).join('')}
+          </div>
+        ` : '';
+        els.lookupBody.innerHTML = `
+          ${historyHtml}
+          <div class="vocab-lookup-tip-card">
+            <div class="lookup-tip-title">📖 离线考研双语查词</div>
+            <div class="lookup-tip-desc">支持输入 <strong>英文单词（含过去式/复数/分词自动还原）</strong> 或 <strong>中文关键词</strong> 查释义、考频、词根与真题例句；也可在界面顶部随时向下滑动呼出。</div>
+          </div>
+        `;
+        return;
+      }
+
+      const res = this.searchLookupEntries(q, 24);
+      if (res.items.length === 0) {
+        const safeQ = this.escapeHtml(q);
+        const isAscii = /^[a-zA-Z][a-zA-Z\s'-]*$/.test(q);
+        els.lookupBody.innerHTML = `
+          <div class="vocab-lookup-empty">
+            <div class="lookup-empty-title">本地词库暂未收录 “${safeQ}”</div>
+            <div class="lookup-empty-actions">
+              ${isAscii ? `<button type="button" class="vocab-lookup-action-btn" data-lookup-action="speak" data-word="${encodeURIComponent(q)}">🔊 试听发音</button>` : ''}
+              ${isAscii ? `<button type="button" class="vocab-lookup-action-btn primary" data-lookup-action="online" data-word="${encodeURIComponent(q)}">🌐 在线英英词典查询</button>` : ''}
+            </div>
+            <div id="vocabLookupOnlineResult" class="vocab-lookup-online-box"></div>
+          </div>
+        `;
+        return;
+      }
+
+      // If exact/lemmatized match exists and query looks like a finished word (>= 2 chars), show full hero card + related suggestions
+      if (res.exactEntry && q.length >= 2 && /^[a-zA-Z'’-]+$/.test(q)) {
+        const rest = res.items.slice(1, 9);
+        const detailHtml = this.buildLookupDetailHtml(res.exactEntry, res.matchedFrom, false);
+        const restHtml = rest.length > 0 ? `
+          <div class="vocab-lookup-subhead">相关词汇 (${rest.length})</div>
+          <div class="vocab-lookup-list">${rest.map(item => this.buildLookupRowHtml(item.entry)).join('')}</div>
+        ` : '';
+        els.lookupBody.innerHTML = `${detailHtml}${restHtml}`;
+        return;
+      }
+
+      els.lookupBody.innerHTML = `
+        <div class="vocab-lookup-subhead">匹配结果 (${res.items.length})</div>
+        <div class="vocab-lookup-list">${res.items.map(item => this.buildLookupRowHtml(item.entry)).join('')}</div>
+      `;
+    },
+
+    openLookupDetail(entry, matchedFrom, showBackBtn) {
+      if (!els.lookupBody || !entry) return;
+      this.addLookupHistory(entry.word);
+      els.lookupBody.innerHTML = this.buildLookupDetailHtml(entry, matchedFrom, !!showBackBtn);
+      els.lookupBody.scrollTop = 0;
+    },
+
+    buildLookupRowHtml(entry) {
+      const freqBadge = entry.freq > 0 ? `<span class="lookup-row-freq">考频 ${entry.freq}次</span>` : '';
+      return `
+        <div class="vocab-lookup-item" data-lookup-action="select" data-word="${encodeURIComponent(entry.word)}">
+          <div class="lookup-row-main">
+            <div class="lookup-row-top">
+              <span class="lookup-row-word">${this.escapeHtml(entry.word)}</span>
+              ${freqBadge}
+            </div>
+            <div class="lookup-row-def">${this.escapeHtml(entry.meaning || entry.dictDef || '暂无释义')}</div>
+          </div>
+          <button type="button" class="lookup-row-speak" data-lookup-action="speak" data-word="${encodeURIComponent(entry.word)}" title="朗读发音">🔊</button>
+        </div>
+      `;
+    },
+
+    buildLookupDetailHtml(entry, matchedFrom, showBackBtn) {
+      const word = entry.word;
+      const wLow = word.toLowerCase();
+      const ph = this.getWordPhonetic(word);
+      const isUS = appState.audioAccent !== 'uk';
+      const phStr = isUS ? (ph.us || ph.uk) : (ph.uk || ph.us);
+      const accentTag = isUS ? '美' : '英';
+
+      const rec = appState.progress ? (appState.progress[word] || appState.progress[wLow]) : null;
+      let statusBadge = '<span class="lookup-badge is-new">未学</span>';
+      if (rec) {
+        if (rec.status === 'mastered') statusBadge = '<span class="lookup-badge is-mastered">已标熟</span>';
+        else if ((Number(rec.level) || 0) > 0) statusBadge = `<span class="lookup-badge is-learning">熟悉度 Lv.${rec.level}</span>`;
+        else statusBadge = '<span class="lookup-badge is-new">新学中</span>';
+      }
+
+      const freqBadge = entry.freq > 0 ? `<span class="lookup-badge is-freq">🔥 考频 ${entry.freq}次</span>` : '';
+      const lemmaBadge = matchedFrom ? `<span class="lookup-badge is-lemma">词形还原自 ${this.escapeHtml(matchedFrom)}</span>` : '';
+
+      const relData = (typeof window !== 'undefined' && window.KAOYAN_VOCAB_RELATIONS)
+        ? (window.KAOYAN_VOCAB_RELATIONS[wLow] || window.KAOYAN_VOCAB_RELATIONS[word] || null)
+        : null;
+      const sentText = entry.sentence || (relData && Array.isArray(relData.sentences) && relData.sentences[0] ? relData.sentences[0].en : '');
+      const sentZh = entry.sentenceZh || (relData && Array.isArray(relData.sentences) && relData.sentences[0] ? relData.sentences[0].zh : '');
+      const phrases = (relData && Array.isArray(relData.phrases)) ? relData.phrases.slice(0, 3) : [];
+
+      const isBookmarked = (typeof window !== 'undefined' && window.StorageModule && typeof window.StorageModule.isBookmarked === 'function')
+        ? window.StorageModule.isBookmarked(word)
+        : false;
+
+      return `
+        <div class="vocab-lookup-detail-card">
+          ${showBackBtn ? `<button type="button" class="vocab-lookup-back-btn" data-lookup-action="back-list">‹ 返回搜索列表</button>` : ''}
+          <div class="lookup-detail-head">
+            <h2 class="lookup-detail-word">${this.escapeHtml(word)}</h2>
+            <button type="button" class="lookup-detail-phonetic" data-lookup-action="speak" data-word="${encodeURIComponent(word)}" title="点击发音">
+              <span>${accentTag} 🔊 ${this.escapeHtml(phStr || '点击发音')}</span>
+            </button>
+          </div>
+          <div class="vocab-lookup-badges">${lemmaBadge}${freqBadge}${statusBadge}</div>
+          <div class="vocab-lookup-meaning">${this.escapeHtml(entry.meaning || entry.dictDef || '暂无中文释义')}</div>
+          ${entry.dictDef ? `<div class="vocab-lookup-alt-def">📚 简明词典：${this.escapeHtml(entry.dictDef)}</div>` : ''}
+          ${entry.morphology ? `<div class="vocab-lookup-extra"><span>🧬 构词拆解：</span>${this.escapeHtml(entry.morphology)}</div>` : ''}
+          ${sentText ? `
+            <div class="vocab-lookup-sentence">
+              <div class="lookup-sent-en">
+                <span>${this.escapeHtml(sentText)}</span>
+                <button type="button" class="lookup-row-speak" data-lookup-action="speak-sent" data-sent="${encodeURIComponent(sentText)}" title="朗读例句">🔊</button>
+              </div>
+              ${sentZh ? `<div class="lookup-sent-zh">${this.escapeHtml(sentZh)}</div>` : ''}
+              ${entry.provenance ? `<div class="lookup-sent-prov">🏛️ ${this.escapeHtml(entry.provenance)}</div>` : ''}
+            </div>
+          ` : ''}
+          ${phrases.length > 0 ? `
+            <div class="vocab-lookup-phrases">
+              ${phrases.map(p => `<div class="lookup-phrase-row"><strong>${this.escapeHtml(p.phrase || '')}</strong> <span>${this.escapeHtml(p.meaning || p.zh || '')}</span></div>`).join('')}
+            </div>
+          ` : ''}
+          <div class="vocab-lookup-actions">
+            <button type="button" class="vocab-lookup-action-btn" data-lookup-action="speak" data-word="${encodeURIComponent(word)}">🔊 发音</button>
+            <button type="button" class="vocab-lookup-action-btn ${isBookmarked ? 'is-starred' : ''}" data-lookup-action="star" data-word="${encodeURIComponent(word)}">${isBookmarked ? '★ 已在生词本' : '☆ 加入生词本'}</button>
+          </div>
+        </div>
+      `;
+    },
+
+    toggleLookupBookmark(word, btnEl) {
+      if (!word || typeof window === 'undefined' || !window.StorageModule || typeof window.StorageModule.toggleBookmark !== 'function') return;
+      const resSearch = this.searchLookupEntries(word, 1);
+      const entry = resSearch.exactEntry || (resSearch.items[0] ? resSearch.items[0].entry : null);
+      const def = entry ? (entry.meaning || entry.dictDef || '') : '';
+      const sentence = entry ? (entry.sentence || '') : '';
+      const res = window.StorageModule.toggleBookmark(word, def, sentence, '', entry ? (entry.provenance || '') : '');
+      const added = !!(res && res.added);
+      if (btnEl) {
+        btnEl.textContent = added ? '★ 已在生词本' : '☆ 加入生词本';
+        if (btnEl.classList) btnEl.classList.toggle('is-starred', added);
+      }
+      if (appState.currentList && appState.currentList[appState.currentIndex]) {
+        const cur = appState.currentList[appState.currentIndex];
+        const curWord = (cur.word || cur.root || '').toLowerCase();
+        if (curWord === word.toLowerCase() && els.btnStar) {
+          els.btnStar.textContent = added ? '★' : '☆';
+          if (els.btnStar.classList) els.btnStar.classList.toggle('is-starred', added);
+        }
+      }
+      if (appState.filters.source === 'bookmarked') {
+        this.updateStats();
+        this.updateHomeView();
+      }
+      this.showToast(added ? `⭐ 已加入生词本: ${word}` : `已移出生词本: ${word}`);
+    },
+
+    async fetchOnlineDictionary(word) {
+      const box = typeof document !== 'undefined' ? document.getElementById('vocabLookupOnlineResult') : null;
+      if (!box || !word) return;
+      box.innerHTML = '<div class="lookup-online-status">正在查询在线英英词典...</div>';
+      const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+      const timer = controller ? setTimeout(() => controller.abort(), 6000) : null;
+      try {
+        const resp = await fetch(`https://api.dictionaryapi.dev/api/v2/entries/en/${encodeURIComponent(word)}`, {
+          signal: controller ? controller.signal : undefined
+        });
+        if (timer) clearTimeout(timer);
+        if (!resp.ok) throw new Error('Not found');
+        const data = await resp.json();
+        const item = Array.isArray(data) ? data[0] : null;
+        if (!item || !Array.isArray(item.meanings)) throw new Error('Empty');
+        const phonetic = item.phonetic || (Array.isArray(item.phonetics) && item.phonetics.find(p => p.text)?.text) || '';
+        const meaningsHtml = item.meanings.slice(0, 3).map(m => {
+          const defs = (m.definitions || []).slice(0, 2).map(d => `<li>${this.escapeHtml(d.definition || '')}</li>`).join('');
+          return `<div class="lookup-online-pos"><strong>${this.escapeHtml(m.partOfSpeech || '')}</strong><ul>${defs}</ul></div>`;
+        }).join('');
+        box.innerHTML = `
+          <div class="lookup-online-card">
+            <div class="lookup-online-head"><strong>${this.escapeHtml(item.word || word)}</strong> ${phonetic ? `<span>${this.escapeHtml(phonetic)}</span>` : ''}</div>
+            ${meaningsHtml}
+          </div>
+        `;
+      } catch (e) {
+        if (timer) clearTimeout(timer);
+        box.innerHTML = '<div class="lookup-online-status is-err">暂未查到在线释义，请检查拼写或稍后再试。</div>';
       }
     },
 

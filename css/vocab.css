@@ -57,6 +57,7 @@ body.mode-vocab {
   height: 100vh !important;
   max-height: 100vh !important;
   overflow: hidden !important;
+  overscroll-behavior-y: contain;
   display: flex !important;
   flex-direction: column !important;
   background: var(--momo-bg-gradient) !important;
@@ -3681,4 +3682,576 @@ body.theme-dark .vocab-rush-page-input {
   .vocab-rush-detail-drawer {
     padding: 8px 12px 10px 16px;
   }
+}
+
+/* ==========================================================================
+   Pull-Down Quick Word Lookup (下拉查词)
+   ========================================================================== */
+.vocab-home-lookup-bar {
+  display: flex;
+  justify-content: center;
+  margin-top: 2px;
+  z-index: 8;
+}
+
+.vocab-home-lookup-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  background: rgba(255, 255, 255, 0.48);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: var(--momo-text-muted);
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: transform 0.14s ease, background-color 0.16s ease, color 0.16s ease;
+}
+
+.vocab-home-lookup-pill:hover {
+  background: rgba(255, 255, 255, 0.72);
+  color: var(--momo-text-main);
+}
+
+.vocab-home-lookup-pill:active {
+  transform: scale(0.96);
+}
+
+.momo-lookup-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+}
+
+.vocab-pull-lookup-hint {
+  position: fixed;
+  top: 0;
+  left: 50%;
+  transform: translate(-50%, -44px);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 255;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--momo-text-main);
+  border: 1px solid rgba(13, 148, 136, 0.28);
+  box-shadow: 0 8px 24px rgba(15, 35, 22, 0.14);
+  font-size: 12.5px;
+  font-weight: 600;
+  transition: opacity 0.12s ease, background-color 0.15s ease, color 0.15s ease;
+}
+
+.vocab-pull-lookup-hint .pull-hint-arrow {
+  display: inline-block;
+  transition: transform 0.18s ease;
+}
+
+.vocab-pull-lookup-hint.is-ready {
+  background: var(--momo-green);
+  color: #ffffff;
+  border-color: transparent;
+}
+
+.vocab-pull-lookup-hint.is-ready .pull-hint-arrow {
+  transform: rotate(180deg);
+}
+
+.vocab-lookup-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 18, 0.38);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  z-index: 260;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.22s ease;
+}
+
+.vocab-lookup-overlay.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.vocab-lookup-panel {
+  width: 100%;
+  max-width: 540px;
+  max-height: 82vh;
+  background: rgba(248, 251, 249, 0.96);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-radius: 0 0 22px 22px;
+  box-shadow: 0 18px 46px rgba(15, 30, 20, 0.22);
+  display: flex;
+  flex-direction: column;
+  padding: 14px 16px 8px;
+  box-sizing: border-box;
+  transform: translateY(-100%);
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.vocab-lookup-overlay.is-open .vocab-lookup-panel {
+  transform: translateY(0);
+}
+
+.vocab-lookup-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.vocab-lookup-input-box {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1.5px solid rgba(13, 148, 136, 0.25);
+  border-radius: 14px;
+  padding: 8px 10px;
+  box-sizing: border-box;
+}
+
+.vocab-lookup-input-box:focus-within {
+  border-color: var(--momo-green);
+  box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.12);
+}
+
+.vocab-lookup-search-svg {
+  color: var(--momo-text-muted);
+  flex-shrink: 0;
+}
+
+.vocab-lookup-input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--momo-text-main);
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.vocab-lookup-clear-btn {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(0, 0, 0, 0.08);
+  color: var(--momo-text-muted);
+  font-size: 11px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.vocab-lookup-close-btn {
+  border: none;
+  background: transparent;
+  color: var(--momo-green);
+  font-size: 14.5px;
+  font-weight: 600;
+  padding: 6px 4px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.vocab-lookup-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 12px 2px 6px;
+  -webkit-overflow-scrolling: touch;
+}
+
+.vocab-lookup-handle {
+  border: none;
+  background: transparent;
+  padding: 8px 0 4px;
+  display: flex;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.vocab-lookup-handle span {
+  width: 42px;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(72, 92, 79, 0.25);
+}
+
+.vocab-lookup-history-head,
+.vocab-lookup-subhead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--momo-text-muted);
+  margin: 4px 2px 8px;
+}
+
+.vocab-lookup-clear-hist {
+  border: none;
+  background: transparent;
+  color: var(--momo-text-subtle);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.vocab-lookup-history-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.vocab-lookup-chip {
+  border: 1px solid rgba(13, 148, 136, 0.2);
+  background: rgba(255, 255, 255, 0.78);
+  color: var(--momo-text-main);
+  border-radius: 999px;
+  padding: 5px 12px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.vocab-lookup-tip-card,
+.vocab-lookup-empty {
+  background: rgba(255, 255, 255, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: 14px;
+  padding: 14px 16px;
+  color: var(--momo-text-muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.lookup-tip-title,
+.lookup-empty-title {
+  font-weight: 700;
+  color: var(--momo-text-main);
+  margin-bottom: 6px;
+  font-size: 14px;
+}
+
+.lookup-empty-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.vocab-lookup-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.vocab-lookup-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  border-radius: 12px;
+  padding: 10px 12px;
+  cursor: pointer;
+  transition: transform 0.1s ease, border-color 0.14s ease;
+}
+
+.vocab-lookup-item:hover {
+  border-color: rgba(13, 148, 136, 0.35);
+}
+
+.vocab-lookup-item:active {
+  transform: scale(0.985);
+}
+
+.lookup-row-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.lookup-row-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 3px;
+}
+
+.lookup-row-word {
+  font-family: "Newsreader", Georgia, "Times New Roman", serif;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--momo-text-main);
+}
+
+.lookup-row-freq {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--momo-green);
+  background: rgba(13, 148, 136, 0.1);
+  border-radius: 999px;
+  padding: 1px 7px;
+}
+
+.lookup-row-def {
+  font-size: 13px;
+  color: var(--momo-text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.lookup-row-speak {
+  border: none;
+  background: rgba(13, 148, 136, 0.1);
+  color: var(--momo-green);
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.vocab-lookup-detail-card {
+  background: rgba(255, 255, 255, 0.86);
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  border-radius: 16px;
+  padding: 14px 16px;
+  margin-bottom: 12px;
+}
+
+.vocab-lookup-back-btn {
+  border: none;
+  background: transparent;
+  color: var(--momo-green);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 0 0 8px;
+  cursor: pointer;
+}
+
+.lookup-detail-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.lookup-detail-word {
+  margin: 0;
+  font-family: "Newsreader", Georgia, "Times New Roman", serif;
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--momo-text-main);
+}
+
+.lookup-detail-phonetic {
+  border: 1px solid rgba(13, 148, 136, 0.25);
+  background: rgba(13, 148, 136, 0.08);
+  color: var(--momo-text-main);
+  border-radius: 999px;
+  padding: 4px 11px;
+  font-size: 12.5px;
+  cursor: pointer;
+}
+
+.vocab-lookup-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 8px 0 10px;
+}
+
+.lookup-badge {
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(72, 92, 79, 0.1);
+  color: var(--momo-text-muted);
+}
+
+.lookup-badge.is-freq {
+  background: rgba(245, 158, 11, 0.14);
+  color: #b45309;
+}
+
+.lookup-badge.is-lemma,
+.lookup-badge.is-mastered {
+  background: rgba(13, 148, 136, 0.12);
+  color: var(--momo-green);
+}
+
+.vocab-lookup-meaning {
+  font-size: 15.5px;
+  font-weight: 600;
+  line-height: 1.55;
+  color: var(--momo-text-main);
+}
+
+.vocab-lookup-alt-def,
+.vocab-lookup-extra {
+  margin-top: 8px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--momo-text-muted);
+}
+
+.vocab-lookup-sentence {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgba(13, 148, 136, 0.06);
+  border-left: 3px solid var(--momo-green);
+}
+
+.lookup-sent-en {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--momo-text-main);
+}
+
+.lookup-sent-zh {
+  margin-top: 4px;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--momo-text-muted);
+}
+
+.lookup-sent-prov {
+  margin-top: 4px;
+  font-size: 11.5px;
+  color: var(--momo-text-subtle);
+}
+
+.vocab-lookup-phrases {
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 12.5px;
+  color: var(--momo-text-muted);
+}
+
+.vocab-lookup-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.vocab-lookup-action-btn {
+  border: 1px solid rgba(13, 148, 136, 0.26);
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--momo-text-main);
+  border-radius: 10px;
+  padding: 6px 12px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.vocab-lookup-action-btn.primary {
+  background: var(--momo-green);
+  border-color: var(--momo-green);
+  color: #ffffff;
+}
+
+.vocab-lookup-action-btn.is-starred {
+  color: #b45309;
+  border-color: rgba(234, 179, 8, 0.45);
+  background: rgba(234, 179, 8, 0.12);
+}
+
+.vocab-lookup-online-box {
+  margin-top: 10px;
+}
+
+.lookup-online-card {
+  background: rgba(255, 255, 255, 0.72);
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 13px;
+}
+
+.lookup-online-pos ul {
+  margin: 4px 0 8px 18px;
+  padding: 0;
+}
+
+body.theme-dark .vocab-home-lookup-pill {
+  background: rgba(24, 34, 28, 0.56);
+  border-color: rgba(255, 255, 255, 0.14);
+  color: #cbd5cd;
+}
+
+body.theme-dark .vocab-pull-lookup-hint {
+  background: rgba(22, 32, 26, 0.94);
+  color: #edf3ee;
+  border-color: rgba(16, 185, 129, 0.36);
+}
+
+body.theme-dark .vocab-pull-lookup-hint.is-ready {
+  background: var(--momo-green);
+  color: #0b1610;
+}
+
+body.theme-dark .vocab-lookup-panel {
+  background: rgba(20, 29, 24, 0.97);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+body.theme-dark .vocab-lookup-input-box,
+body.theme-dark .vocab-lookup-item,
+body.theme-dark .vocab-lookup-detail-card,
+body.theme-dark .vocab-lookup-tip-card,
+body.theme-dark .vocab-lookup-empty,
+body.theme-dark .vocab-lookup-chip,
+body.theme-dark .vocab-lookup-action-btn,
+body.theme-dark .lookup-online-card {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.12);
+  color: #edf3ee;
+}
+
+body.theme-dark .vocab-lookup-action-btn.primary {
+  background: var(--momo-green);
+  color: #0b1610;
+}
+
+body.theme-dark .lookup-detail-phonetic {
+  background: rgba(16, 185, 129, 0.14);
+  color: #edf3ee;
+}
+
+body.theme-dark .lookup-badge.is-freq {
+  color: #fbbf24;
 }
