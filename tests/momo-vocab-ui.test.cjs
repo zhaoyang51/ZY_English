@@ -81,7 +81,7 @@ test('MoMo Vocab UI: Word phonetics dictionary is bundled with 3,500+ authentic 
   assert.ok(txt.length > 100000, 'Must contain complete comprehensive dictionary data');
 });
 
-test('MoMo Vocab UI: Mastered (熟) button sits smaller to the right of 认识 / 继续 and swaps with group', () => {
+test('MoMo Vocab UI: Mastered (熟) button sits smaller at the far right of bottom bar', () => {
   const vocabJs = fs.readFileSync(path.join(__dirname, '../js/vocab.js'), 'utf8');
   const css = fs.readFileSync(path.join(__dirname, '../css/vocab.css'), 'utf8');
 
@@ -90,26 +90,37 @@ test('MoMo Vocab UI: Mastered (熟) button sits smaller to the right of 认识 /
   assert.ok(topbarMatch, 'Topbar right container must exist');
   assert.strictEqual(topbarMatch[1].includes('vocabMomoBtnMastered'), false, 'vocabMomoBtnMastered must be removed from topbar');
 
-  // 2. Unrevealed bottom group pairs 认识 then smaller 熟 on the right
-  const goodGroupMatch = vocabJs.match(/<div class="momo-good-group" id="vocabMomoGoodGroup">([\s\S]*?)<\/div>/);
-  assert.ok(goodGroupMatch, 'vocabMomoGoodGroup must exist');
-  const goodIdx = goodGroupMatch[1].indexOf('id="vocabMomoBtnGood"');
-  const masteredIdx = goodGroupMatch[1].indexOf('id="vocabMomoBtnMastered"');
-  assert.ok(goodIdx !== -1 && masteredIdx !== -1 && goodIdx < masteredIdx, 'vocabMomoBtnMastered must appear right after vocabMomoBtnGood');
+  // 2. Unrevealed bottom row puts smaller 熟 at the far right after 认识 / 模糊 / 忘记了
+  const unrevealedMatch = vocabJs.match(/<div class="momo-buttons-row" id="vocabMomoUnrevealedRow">([\s\S]*?)<\/div>\s*<div class="momo-swap-link-wrap">/);
+  assert.ok(unrevealedMatch, 'vocabMomoUnrevealedRow must exist');
+  const goodIdx = unrevealedMatch[1].indexOf('id="vocabMomoBtnGood"');
+  const hardIdx = unrevealedMatch[1].indexOf('id="vocabMomoBtnHard"');
+  const forgotIdx = unrevealedMatch[1].indexOf('id="vocabMomoBtnForgot"');
+  const masteredIdx = unrevealedMatch[1].indexOf('id="vocabMomoBtnMastered"');
+  assert.ok(
+    goodIdx !== -1 && hardIdx !== -1 && forgotIdx !== -1 &&
+    masteredIdx > goodIdx && masteredIdx > hardIdx && masteredIdx > forgotIdx,
+    'vocabMomoBtnMastered must appear at the far right of vocabMomoUnrevealedRow'
+  );
 
-  // 3. Revealed bottom group pairs 继续 then smaller 熟 on the right
-  const continueGroupMatch = vocabJs.match(/<div class="momo-good-group" id="vocabMomoContinueGroup">([\s\S]*?)<\/div>/);
-  assert.ok(continueGroupMatch, 'vocabMomoContinueGroup must exist');
-  const continueIdx = continueGroupMatch[1].indexOf('id="vocabMomoBtnContinue"');
-  const revealedMasteredIdx = continueGroupMatch[1].indexOf('id="vocabMomoBtnMasteredRevealed"');
-  assert.ok(continueIdx !== -1 && revealedMasteredIdx !== -1 && continueIdx < revealedMasteredIdx, 'vocabMomoBtnMasteredRevealed must appear right after vocabMomoBtnContinue');
+  // 3. Revealed bottom row puts smaller 熟 at the far right after 记错了 / 继续
+  const revealedMatch = vocabJs.match(/<div class="momo-buttons-row" id="vocabMomoRevealedRow"[^>]*>([\s\S]*?)<\/div>\s*<div class="momo-swap-link-wrap">/);
+  assert.ok(revealedMatch, 'vocabMomoRevealedRow must exist');
+  const wrongIdx = revealedMatch[1].indexOf('id="vocabMomoBtnWrong"');
+  const continueIdx = revealedMatch[1].indexOf('id="vocabMomoBtnContinue"');
+  const revealedMasteredIdx = revealedMatch[1].indexOf('id="vocabMomoBtnMasteredRevealed"');
+  assert.ok(
+    wrongIdx !== -1 && continueIdx !== -1 &&
+    revealedMasteredIdx > wrongIdx && revealedMasteredIdx > continueIdx,
+    'vocabMomoBtnMasteredRevealed must appear at the far right of vocabMomoRevealedRow'
+  );
 
-  // 4. applyButtonOrder moves goodGroup and continueGroup intact
-  assert.ok(vocabJs.includes('const goodSlot = els.goodGroup'), 'applyButtonOrder must move goodGroup slot');
-  assert.ok(vocabJs.includes('const continueSlot = els.continueGroup'), 'applyButtonOrder must move continueGroup slot');
+  // 4. applyButtonOrder pins btnMastered / btnMasteredRevealed to far right after swapping
+  assert.ok(vocabJs.includes('if (btnMastered) unrevealedRow.appendChild(btnMastered);'), 'applyButtonOrder must keep btnMastered at far right');
+  assert.ok(vocabJs.includes('if (btnMasteredRevealed) revealedRow.appendChild(btnMasteredRevealed);'), 'applyButtonOrder must keep btnMasteredRevealed at far right');
 
-  // 5. CSS defines inline group and smaller circular 熟 chip
-  assert.ok(css.includes('.momo-good-group'), 'CSS must define .momo-good-group');
+  // 5. CSS styles #vocabMomoUnrevealedRow and smaller circular 熟 chip
+  assert.ok(css.includes('#vocabMomoUnrevealedRow'), 'CSS must style #vocabMomoUnrevealedRow');
   assert.ok(css.includes('.momo-mastered-inline-btn'), 'CSS must define .momo-mastered-inline-btn');
   assert.ok(css.includes('width: 30px;') && css.includes('font-size: 12.5px;'), 'Inline 熟 button must be visibly smaller than 认识 (17px)');
 });

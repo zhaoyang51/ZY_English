@@ -1738,15 +1738,8 @@ body.theme-dark .vocab-citation-zh {
   width: 100%;
 }
 
-.momo-good-group {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-}
-
-.momo-good-group .momo-grade-btn,
-.momo-good-group .momo-action-btn {
-  padding: 8px 10px 8px 14px;
+#vocabMomoUnrevealedRow {
+  justify-content: space-between;
 }
 
 .momo-mastered-inline-btn {
@@ -1768,6 +1761,7 @@ body.theme-dark .vocab-citation-zh {
   cursor: pointer;
   user-select: none;
   outline: none;
+  margin-left: 4px;
   margin-bottom: 4px;
   transition: transform 0.12s ease, background-color 0.15s ease, border-color 0.15s ease;
 }
@@ -1795,12 +1789,7 @@ body.theme-dark .momo-mastered-inline-btn:hover {
 @media (max-width: 380px) {
   .momo-grade-btn,
   .momo-action-btn {
-    padding: 8px 12px;
-  }
-
-  .momo-good-group .momo-grade-btn,
-  .momo-good-group .momo-action-btn {
-    padding: 8px 8px 8px 12px;
+    padding: 8px 10px;
   }
 }
 
