@@ -1909,3 +1909,27 @@ body.theme-dark .sm-translatable-cell.is-cn-open {
 .sm-dictation-item.is-revealed .sm-dictation-en {
   display: inline;
 }
+
+
+/* English II Quick Memorization Filter in Corpus */
+.op-quick-banner {
+  margin-bottom: 14px;
+  padding: 8px 12px;
+  border-radius: 6px;
+  background: var(--w-pill-bg);
+  border-left: 3px solid var(--w-accent);
+  font-size: 0.85em;
+  color: var(--w-muted);
+  line-height: 1.5;
+}
+
+.op-quick-scene {
+  display: inline-block;
+  margin-top: 5px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  font-size: 0.76em;
+  font-weight: 600;
+  color: var(--w-accent);
+  background: var(--w-pill-bg);
+}

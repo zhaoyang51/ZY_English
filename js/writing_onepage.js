@@ -122,6 +122,40 @@
     passage: '文本评论'
   };
 
+  const EN2_QUICK_BEHAVIORS = {
+    civilization: [
+      { en: 'pursue knowledge actively and think critically', scene: '求知 / 阅读 / 素养' },
+      { en: 'learn through observation and hands-on practice', scene: '实践 / 户外 / 技能' },
+      { en: 'appreciate cultural heritage and cultivate refined tastes', scene: '文化 / 传统 / 审美' }
+    ],
+    harmony: [
+      { en: 'make use of public services and facilities', scene: '民生 / 健身 / 公共设施' },
+      { en: 'connect genuinely with others and nurture community bonds', scene: '人际 / 社区 / 亲子邻里' },
+      { en: 'conserve resources and protect the environment', scene: '环保 / 低碳 / 绿色生活' }
+    ],
+    dedication: [
+      { en: 'fulfill their duties and pursue excellence', scene: '职场 / 学业 / 责任感' },
+      { en: 'persist through obstacles and refine their skills consistently', scene: '坚持 / 技能提升 / 成长' }
+    ],
+    prosperity: [
+      { en: 'apply technology to solve practical problems', scene: '科技 / 互联网 / 便民服务' },
+      { en: 'make use of economic opportunities and improved facilities', scene: '经济发展 / 就业 / 设施升级' }
+    ],
+    kindness: [
+      { en: 'offer help proactively and care for those in need', scene: '公益 / 志愿 / 助老互助' },
+      { en: 'treat others with genuine respect and consideration', scene: '人际沟通 / 包容 / 和睦相处' }
+    ],
+    patriotism: [
+      { en: 'take pride in traditions and contribute to collective goals', scene: '文化自信 / 国潮 / 集体贡献' },
+      { en: 'participate in cultural practices and preserve shared customs', scene: '非遗 / 民俗 / 节日体验' }
+    ],
+    integrity: [
+      { en: 'deal honestly and consistently honor commitments', scene: '商业交易 / 履约 / 学术诚信' },
+      { en: 'act transparently and maintain ethical standards', scene: '消费透明 / 行业规范 / 职业伦理' }
+    ]
+  };
+  const EN2_QUICK_SLOT_KEYS = new Set(['behavior', 'domain', 'socialEffect']);
+
   const WritingOnePageModule = {
     container: null,
     currentSubTab: 'opPaper',
@@ -131,6 +165,9 @@
     corpusSearch: '',
     hideCorpusEn: (function() {
       try { return window.localStorage && window.localStorage.getItem('ZY_OP_CORPUS_HIDE_EN') === '1'; } catch (e) { return false; }
+    })(),
+    en2QuickMode: (function() {
+      try { return window.localStorage && window.localStorage.getItem('ZY_OP_CORPUS_EN2_QUICK') === '1'; } catch (e) { return false; }
     })(),
     practiceYear: 2026,
     practiceTier: 'full',
@@ -748,21 +785,28 @@
       ];
 
       const q = (this.corpusSearch || '').trim().toLowerCase();
-      const activeId = corpus.some(v => v.id === this.corpusFilterId)
+      const visibleCorpus = this.en2QuickMode ? corpus.filter(v => v.index <= 7) : corpus;
+      const activeId = visibleCorpus.some(v => v.id === this.corpusFilterId)
         ? this.corpusFilterId
-        : ((corpus[0] && corpus[0].id) || '');
-      const filteredVals = q ? corpus : corpus.filter(v => v.id === activeId);
+        : ((visibleCorpus[0] && visibleCorpus[0].id) || '');
+      const filteredVals = q ? visibleCorpus : visibleCorpus.filter(v => v.id === activeId);
+      const activeSlotMeta = this.en2QuickMode ? slotMeta.filter(sm => EN2_QUICK_SLOT_KEYS.has(sm.key)) : slotMeta;
 
       panel.innerHTML = `
         <div class="writing-inline-bar">
           <div class="filter-group">
-            ${corpus.map(v => `
+            ${visibleCorpus.map(v => `
               <button class="filter-btn op-val-btn ${activeId === v.id ? 'active' : ''}" data-vid="${v.id}">
                 ${v.index <= 7 ? v.index + '. ' : ''}${v.name}
               </button>
             `).join('')}
           </div>
           <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+            <label class="w-switch-label" title="英二速记模式：每个价值观精选 2–3 个高通用行为，仅展示具体行为、相关领域、社会效果 3 个核心槽位">
+              <input type="checkbox" class="w-switch-input" id="opCorpusEn2QuickToggle" ${this.en2QuickMode ? 'checked' : ''}>
+              <span class="w-switch-track"><span class="w-switch-thumb"></span></span>
+              <span>英二速记</span>
+            </label>
             <label class="w-switch-label" title="隐藏英文词组，看中文提示练习默写（点击卡片可单独核对英文）">
               <input type="checkbox" class="w-switch-input" id="opCorpusHideEnToggle" ${this.hideCorpusEn ? 'checked' : ''}>
               <span class="w-switch-track"><span class="w-switch-thumb"></span></span>
@@ -773,9 +817,20 @@
         </div>
 
         ${filteredVals.map(val => {
-          const sectionsHtml = slotMeta.map(sm => {
-            const items = (val.slots && val.slots[sm.key]) || [];
-            const matched = q ? items.filter(it => (it.en + ' ' + it.zh).toLowerCase().includes(q)) : items;
+          const quickBehaviorList = (this.en2QuickMode && EN2_QUICK_BEHAVIORS[val.id]) || null;
+          const quickCount = quickBehaviorList ? quickBehaviorList.length : 0;
+          const sectionsHtml = activeSlotMeta.map(sm => {
+            let items = (val.slots && val.slots[sm.key]) || [];
+            if (sm.key === 'behavior' && quickBehaviorList) {
+              const byEn = new Map(items.map(it => [it.en, it]));
+              items = quickBehaviorList
+                .map(entry => {
+                  const found = byEn.get(entry.en);
+                  return found ? Object.assign({}, found, { _scene: entry.scene }) : null;
+                })
+                .filter(Boolean);
+            }
+            const matched = q ? items.filter(it => (it.en + ' ' + it.zh + ' ' + (it._scene || '')).toLowerCase().includes(q)) : items;
             if (!matched.length) return '';
             return `
               <div style="margin-bottom:18px">
@@ -786,6 +841,7 @@
                       <div class="clean-phrase-main">
                         ${it.en ? `<div class="clean-phrase-en">${it.en}</div>` : ''}
                         ${it.zh ? `<div class="clean-phrase-zh">${it.zh}</div>` : ''}
+                        ${this.en2QuickMode && it._scene ? `<span class="op-quick-scene">${this.escapeHtml(it._scene)}</span>` : ''}
                       </div>
                       ${it.en ? `<button class="clean-link-btn op-fill-slot" data-slot="${sm.key}" data-val="${encodeURIComponent(it.en)}" data-vid="${val.id}" style="flex-shrink:0">填入</button>` : ''}
                     </div>
@@ -809,6 +865,7 @@
                 ${VALUE_PRESETS[val.id] ? `<button class="paper-text-btn op-use-value-preset" data-vid="${val.id}">套用此主题词示范</button>` : ''}
               </div>
               <div class="paper-section" style="border-bottom:none">
+                ${this.en2QuickMode && quickCount ? `<div class="op-quick-banner">英二速记模式：仅保留简化版核心 3 槽（具体行为精选 ${quickCount} 条 + 相关领域 + 社会效果），全 7 类共 16 条高通用行为，兼顾覆盖面与记忆负担。</div>` : ''}
                 ${sectionsHtml || '<div style="color:var(--w-muted)">无匹配条目</div>'}
               </div>
             </div>
@@ -823,6 +880,18 @@
           panel.scrollTop = 0;
         });
       });
+
+      const en2QuickEl = panel.querySelector('#opCorpusEn2QuickToggle');
+      if (en2QuickEl) {
+        en2QuickEl.addEventListener('change', (e) => {
+          this.en2QuickMode = !!e.target.checked;
+          try { localStorage.setItem('ZY_OP_CORPUS_EN2_QUICK', this.en2QuickMode ? '1' : '0'); } catch (_) {}
+          const resetScroll = this.en2QuickMode && this.corpusFilterId === 'supplementary';
+          const prevScroll = resetScroll ? 0 : panel.scrollTop;
+          this.renderCorpusPanel();
+          panel.scrollTop = prevScroll;
+        });
+      }
 
       const hideEnEl = panel.querySelector('#opCorpusHideEnToggle');
       if (hideEnEl) {
