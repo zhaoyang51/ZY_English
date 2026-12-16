@@ -15,7 +15,7 @@
     activeSystem: (function() {
       try {
         const s = window.localStorage && window.localStorage.getItem('ZY_WRITING_ACTIVE_SYSTEM');
-        return (s === 'onepage' || s === 'simplified5' || s === 'small_system') ? s : 'onepage';
+        return (s === 'onepage' || s === 'simplified5' || s === 'small_system' || s === 'en2_sprint') ? s : 'onepage';
       } catch (e) { return 'onepage'; }
     })(),
     fontSize: (function() {
@@ -79,7 +79,7 @@
     },
 
     switchSystem(sysKey, skipSave) {
-      this.activeSystem = (sysKey === 'simplified5' || sysKey === 'small_system') ? sysKey : 'onepage';
+      this.activeSystem = (sysKey === 'simplified5' || sysKey === 'small_system' || sysKey === 'en2_sprint') ? sysKey : 'onepage';
       if (!skipSave) {
         try { localStorage.setItem('ZY_WRITING_ACTIVE_SYSTEM', this.activeSystem); } catch (e) {}
       }
@@ -87,6 +87,7 @@
       const onepageBox = this.container.querySelector('#onePageSystemContainer');
       const s5Box = this.container.querySelector('#simplified5SystemContainer');
       const smallSysBox = this.container.querySelector('#smallSystemContainer');
+      const sprintBox = this.container.querySelector('#en2SprintSystemContainer');
       this.container.querySelectorAll('.system-switch-btn').forEach(btn => {
         btn.classList.toggle('active', btn.dataset.system === this.activeSystem);
       });
@@ -94,6 +95,7 @@
       if (onepageBox) onepageBox.style.display = 'none';
       if (s5Box) s5Box.style.display = 'none';
       if (smallSysBox) smallSysBox.style.display = 'none';
+      if (sprintBox) sprintBox.style.display = 'none';
 
       if (this.activeSystem === 'simplified5') {
         if (s5Box) {
@@ -109,6 +111,14 @@
           if (window.WritingSmallSystemModule && !smallSysBox.dataset.mounted) {
             window.WritingSmallSystemModule.mount(smallSysBox);
             smallSysBox.dataset.mounted = '1';
+          }
+        }
+      } else if (this.activeSystem === 'en2_sprint') {
+        if (sprintBox) {
+          sprintBox.style.display = '';
+          if (window.WritingEn2SprintModule && !sprintBox.dataset.mounted) {
+            window.WritingEn2SprintModule.mount(sprintBox);
+            sprintBox.dataset.mounted = '1';
           }
         }
       } else {
@@ -149,6 +159,9 @@
                 <button class="system-switch-btn ${this.activeSystem === 'small_system' ? 'active' : ''}" data-system="small_system">
                   小作文套路与语料
                 </button>
+                <button class="system-switch-btn ${this.activeSystem === 'en2_sprint' ? 'active' : ''}" data-system="en2_sprint">
+                  英二带背
+                </button>
               </div>
             </div>
           </div>
@@ -161,6 +174,9 @@
 
           <!-- 体系三容器 (南萧极简考研 · 小作文套路与语料) -->
           <div id="smallSystemContainer" style="display:none"></div>
+
+          <!-- 体系四容器 (英二带背 · 考前速通) -->
+          <div id="en2SprintSystemContainer" style="display:none"></div>
         </div>
       `;
     },
