@@ -2218,23 +2218,24 @@ body.theme-dark .sp-prio-badge.is-p1 {
 }
 
 .sp-cn-block {
-  font-size: 0.88em;
+  font-size: 0.78em;
   color: var(--w-muted);
-  line-height: 1.55;
-  margin-bottom: 5px;
+  line-height: 1.6;
+  margin-bottom: 6px;
 }
 
 .sp-en-block {
-  font-size: 0.94em;
+  font-size: 1.04em;
   font-weight: 600;
   color: var(--w-ink);
-  line-height: 1.65;
+  line-height: 1.7;
 }
 
 .sp-big-en {
   font-family: "Times New Roman", Times, Georgia, "PingFang SC", "Microsoft YaHei", serif;
-  font-size: 0.98em;
-  font-weight: 400;
+  font-size: 1.18em;
+  font-weight: 500;
+  line-height: 1.85;
 }
 
 .sp-slot {
@@ -2246,6 +2247,20 @@ body.theme-dark .sp-prio-badge.is-p1 {
   color: var(--w-accent);
   background: rgba(37, 99, 235, 0.08);
   border-bottom: 1.5px solid var(--w-accent);
+}
+
+.sp-big-en .sp-slot {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-size: 0.8em;
+  padding: 0 5px;
+  vertical-align: 1px;
+}
+
+.sp-cn-block .sp-slot {
+  font-size: 0.94em;
+  font-weight: 600;
+  padding: 0 3px;
+  border-bottom: none;
 }
 
 body.theme-parchment .sp-slot {
@@ -2372,7 +2387,7 @@ body.theme-dark .sp-slot {
 .sp-hide-en .sp-cn-block {
   color: var(--w-ink);
   font-weight: 600;
-  font-size: 0.94em;
+  font-size: 0.95em;
 }
 
 .sp-hide-en .sp-en-block {
