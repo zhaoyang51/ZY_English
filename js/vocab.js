@@ -3490,12 +3490,11 @@
       // Render Definitions with dotted underline OR Frequency-Folded Accordion
       if (els.momoDefinitions) {
         if (hasAccordion) {
-          const autoExpandUses = appState.filters.source === 'en2_2020_2026_key';
           let accHtml = `
             ${morphHtml}
             <div class="momo-freq-accordion" id="vocabMomoAccordion">
               <div class="momo-acc-toolbar">
-                <button type="button" class="momo-acc-toggle-all-btn" id="vocabAccToggleAll" title="一键展开/折叠所有义项例句">${autoExpandUses ? '全部折叠' : '全部展开'}</button>
+                <button type="button" class="momo-acc-toggle-all-btn" id="vocabAccToggleAll" title="一键展开/折叠所有义项例句">全部展开</button>
               </div>
               <div class="momo-acc-list">
           `;
@@ -3512,10 +3511,9 @@
               ? use.sentences
               : (use.sentence ? [{ sentence: use.sentence, sentenceZh: use.sentenceZh, source: use.source, highlightedEn: use.highlightedEn }] : []);
             const hasSentence = sentEntries.length > 0;
-            const showBody = autoExpandUses && hasSentence;
 
             accHtml += `
-              <div class="momo-acc-item ${showBody ? 'is-expanded' : ''}" data-acc-idx="${i}">
+              <div class="momo-acc-item" data-acc-idx="${i}">
                 <div class="momo-acc-header" data-toggle-acc="${i}">
                   <span class="momo-acc-index">${use.num}</span>
                   ${posHtml}
@@ -3524,7 +3522,7 @@
                   ${hasSentence ? '<span class="momo-acc-chevron">▾</span>' : ''}
                 </div>
                 ${hasSentence ? `
-                  <div class="momo-acc-body" style="display:${showBody ? 'block' : 'none'}">
+                  <div class="momo-acc-body" style="display:none">
                     ${sentEntries.map(se => `
                       <div class="momo-acc-sentence-card">
                         ${se.source ? `<div class="momo-acc-prov">🏛️ ${this.escapeHtml(se.source)}</div>` : ''}

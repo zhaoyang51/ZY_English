@@ -177,15 +177,16 @@ test('2020-2026 En2 Key Wordbook: integrates into VocabModule, auto-expands per-
   assert.strictEqual(elements.get('vocabHomeCountLearn').textContent, '350');
   assert.ok(elements.get('vocabHomeDictName').textContent.includes('2020-2026英二真题关键词'));
 
-  // 4. Enter Study on a polysemous word (e.g. decline / measure) -> auto-expands distinct per-sense provenance sentences
+  // 4. Enter Study on a polysemous word (e.g. decline / measure) -> provenance sentences default collapsed, ready to expand
   vm.showStudyView('new');
   const measureItem = global.window.EN2_2020_2026_KEY_VOCAB.find(x => x.word === 'measure');
   assert.ok(measureItem && measureItem.examUses.length >= 2, 'measure must appear with 2+ distinct senses');
   vm.flipCard(true);
   const defHtml = elements.get('vocabMomoDefinitions').innerHTML;
-  assert.ok(defHtml.includes('momo-acc-item is-expanded'), 'Provenance sentence drawer must auto-expand for 2020-2026 key wordbook');
-  assert.ok(defHtml.includes('momo-acc-prov') && /202[0-6]/.test(defHtml), 'Revealed meaning card must show 2020-2026 provenance');
-  assert.ok(defHtml.includes('全部折叠'), 'Toggle button should offer collapse-all when auto-expanded');
+  assert.strictEqual(defHtml.includes('momo-acc-item is-expanded'), false, 'Provenance sentence drawer must default to collapsed');
+  assert.ok(defHtml.includes('<div class="momo-acc-body" style="display:none">'), 'Accordion body must default to hidden');
+  assert.ok(defHtml.includes('momo-acc-prov') && /202[0-6]/.test(defHtml), 'Revealed meaning card must carry 2020-2026 provenance');
+  assert.ok(defHtml.includes('全部展开'), 'Toggle button should offer expand-all by default');
 
   // 5. Quick Lookup also indexes the 350-word dataset
   const sampleWord = global.window.EN2_2020_2026_KEY_VOCAB[0].word;
