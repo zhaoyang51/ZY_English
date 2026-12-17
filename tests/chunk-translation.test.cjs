@@ -67,5 +67,5 @@ test('all sentences and paragraphs across 2010-2026 have valid 1:1 chunk alignme
     });
   }
 
-  assert.equal(totalSentences, 1273, 'Expected 1273 total sentences across all 17 years');
+  assert.equal(totalSentences, 1269, 'Expected 1269 total sentences across all 17 years');
 });

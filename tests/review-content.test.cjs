@@ -53,7 +53,7 @@ test('all 68 reviews remain directly readable, with no form fields or answer-gat
   assert.equal(count, 68);
 });
 
-test('recent 12 passages have 60 literal paragraph evidence anchors and 36 sourced writing examples', () => {
+test('recent 12 passages have 69 literal paragraph evidence anchors and 36 sourced writing examples', () => {
   let paragraphs = 0, writing = 0;
   for (const year of [2024, 2025, 2026]) for (const t of db[year].texts) {
     for (const f of t.macro_logic.paragraph_functions) {
@@ -71,13 +71,37 @@ test('recent 12 passages have 60 literal paragraph evidence anchors and 36 sourc
       assert.ok(pb.options.some(o => o.key === p.correct_key && !o.is_distractor));
     }
   }
-  assert.equal(paragraphs, 60);
+  assert.equal(paragraphs, 69);
   assert.equal(writing, 36);
   assert.match(db[2024].texts[0].macro_logic.main_theme, /数字经济/);
   assert.doesNotMatch(db[2024].texts[0].macro_logic.main_theme, /龋齿|骨骼/);
   assert.match(db[2024].texts[2].macro_logic.main_theme, /老年|医生/);
   assert.match(db[2024].texts[3].macro_logic.main_theme, /健康应用/);
   assert.match(db[2026].texts[3].macro_logic.paragraph_functions[3].core_point, /商业赞助/);
+
+  // Verify authentic 2025 & 2026 English II reading passages and official answers
+  const expectedAuthentic = {
+    2025: [
+      { prefix: 'U.S. customers historically tipped people', ans: 'BCADA' },
+      { prefix: 'When it was established, the National Health Service (NHS) was visionary', ans: 'BCCBC' },
+      { prefix: 'Heat action plans, or HAPs', ans: 'ABABD' },
+      { prefix: 'Navigating beyond the organised pavements', ans: 'CDADD' },
+    ],
+    2026: [
+      { prefix: 'Ask people about public libraries', ans: 'DCAAC' },
+      { prefix: 'According to our research, around one in five workers', ans: 'BACDA' },
+      { prefix: 'Since the 2008 launch of the high-speed rail network', ans: 'BACDB' },
+      { prefix: 'In 2023, Chicago lost one of its most beloved street festivals', ans: 'DCCBB' },
+    ],
+  };
+  for (const [yr, specs] of Object.entries(expectedAuthentic)) {
+    specs.forEach((sp, idx) => {
+      const t = db[yr].texts[idx];
+      assert.ok(t.paragraphs[0].text.startsWith(sp.prefix), `${yr} T${idx + 1} should open with authentic text`);
+      const gotAns = t.questions.map(q => q.options.find(o => o.is_correct).key).join('');
+      assert.equal(gotAns, sp.ans, `${yr} T${idx + 1} official answer key mismatch`);
+    });
+  }
 });
 
 test('vocabulary context does not guess using a phrase first word', () => {

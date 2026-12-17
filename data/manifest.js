@@ -417,7 +417,7 @@ window.KAOYAN_MANIFEST = [
   },
   {
     "year": 2026,
-    "version": "92111a550513",
+    "version": "dd5ab1da2c77",
     "texts": [
       {
         "id": 1,
