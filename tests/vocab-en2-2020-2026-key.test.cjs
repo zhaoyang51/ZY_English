@@ -100,17 +100,18 @@ function setupEn2KeyEnv() {
   return { elements, storageMap };
 }
 
-test('2020-2026 En2 Key Dataset: exactly 200 curated words with authentic exam provenance sentences', () => {
+test('2020-2026 En2 Key Dataset: exactly 350 curated words with per-sense Reading & Part B provenance', () => {
   const win = {};
   const fn = new Function('window', fs.readFileSync(path.join(root, 'data/vocab_en2_2020_2026_key.js'), 'utf8'));
   fn(win);
 
   const list = win.EN2_2020_2026_KEY_VOCAB;
   assert.ok(Array.isArray(list), 'Dataset must be an array');
-  assert.strictEqual(list.length, 200, 'Wordbook must contain strictly 200 curated words');
+  assert.strictEqual(list.length, 350, 'Wordbook must contain strictly 350 curated words');
 
   const seenWords = new Set();
   let qHitCount = 0;
+  let polyCount = 0;
   for (const item of list) {
     assert.ok(item.word && typeof item.word === 'string', 'Every entry must have a word');
     const lw = item.word.toLowerCase();
@@ -122,18 +123,32 @@ test('2020-2026 En2 Key Dataset: exactly 200 curated words with authentic exam p
     assert.ok(item.sentenceZh && item.sentenceZh.trim().length > 0, `${item.word} missing Chinese sentence translation`);
     assert.ok(/202[0-6]/.test(item.provenance || ''), `${item.word} provenance must reference 2020-2026: ${item.provenance}`);
     assert.ok(Array.isArray(item.examUses) && item.examUses.length >= 1, `${item.word} must have examUses`);
-    assert.ok(item.examUses[0].sentence && item.examUses[0].translation, `${item.word} primary examUse must carry sentence + translation`);
-    assert.ok(item.examUses.every(u => u.sentence && /202[0-6]/.test(u.provenance)), `${item.word} examUses must all carry 2020-2026 sentence & provenance`);
+
+    const seenMeaningHeaders = new Set();
+    for (const u of item.examUses) {
+      assert.ok(u.posMeaning && u.posMeaning.trim().length > 0, `${item.word} examUse missing posMeaning`);
+      const headerKey = `${u.pos || ''}::${u.posMeaning}`;
+      assert.strictEqual(seenMeaningHeaders.has(headerKey), false, `${item.word} has duplicate sense header: ${headerKey}`);
+      seenMeaningHeaders.add(headerKey);
+      assert.ok(u.sentence && u.translation && /202[0-6]/.test(u.provenance), `${item.word} examUse must carry 2020-2026 sentence + translation`);
+      assert.ok(/阅读|新题型/.test(u.provenance), `${item.word} provenance must come from Reading or Part B: ${u.provenance}`);
+      assert.ok(Array.isArray(u.sentences) && u.sentences.length >= 1, `${item.word} examUse must include sentences[]`);
+      assert.ok(u.sentences.every(s => s.sentence && s.translation && /202[0-6]/.test(s.provenance)), `${item.word} all sub-sentences must carry 2020-2026 sentence + translation`);
+    }
+
     assert.strictEqual(JSON.stringify(item).includes('整理中'), false, `${item.word} must not contain placeholder text`);
     if (item.examHits > 0) qHitCount++;
+    if (item.examUses.length >= 2) polyCount++;
   }
 
-  assert.ok(list.some(x => JSON.stringify(x).includes('2025')), 'Dataset must include 2025 exam examples');
-  assert.ok(list.some(x => JSON.stringify(x).includes('2026')), 'Dataset must include 2026 exam examples');
-  assert.ok(qHitCount >= 180, `Expected >= 180 words directly in 2020-2026 questions/options, got ${qHitCount}`);
+  for (const y of ['2020', '2021', '2022', '2023', '2024', '2025', '2026']) {
+    assert.ok(list.some(x => JSON.stringify(x).includes(`${y} ·`)), `Dataset must include authentic ${y} exam citations`);
+  }
+  assert.ok(polyCount >= 60, `Expected >= 60 polysemous words with distinct per-sense citations, got ${polyCount}`);
+  assert.ok(qHitCount >= 300, `Expected >= 300 words hitting Reading stems/options or Part B options, got ${qHitCount}`);
 });
 
-test('2020-2026 En2 Key Wordbook: integrates into VocabModule, auto-expands provenance sentences, and supports filters & lookup', () => {
+test('2020-2026 En2 Key Wordbook: integrates into VocabModule, auto-expands per-sense provenance sentences, and supports filters & lookup', () => {
   const { elements } = setupEn2KeyEnv();
   const vm = global.window.VocabModule;
 
@@ -146,7 +161,7 @@ test('2020-2026 En2 Key Wordbook: integrates into VocabModule, auto-expands prov
   const tierOpts = vm.getPrimaryTierOptions('en2_2020_2026_key');
   assert.ok(Array.isArray(tierOpts) && tierOpts.length === 4, 'Should expose 4 curated tier categories');
   const sumTierCounts = tierOpts.reduce((s, o) => s + o.count, 0);
-  assert.strictEqual(sumTierCounts, 200, 'Category tier counts must sum to 200');
+  assert.strictEqual(sumTierCounts, 350, 'Category tier counts must sum to 350');
 
   const actualCatCounts = new Map();
   for (const item of global.window.EN2_2020_2026_KEY_VOCAB) {
@@ -156,21 +171,23 @@ test('2020-2026 En2 Key Wordbook: integrates into VocabModule, auto-expands prov
     assert.strictEqual(actualCatCounts.get(opt.value), opt.count, `Mismatch for tier ${opt.value}`);
   }
 
-  // 3. Switch to en2_2020_2026_key -> Home Learn = 200
+  // 3. Switch to en2_2020_2026_key -> Home Learn = 350
   srcSelect.value = 'en2_2020_2026_key';
   srcSelect.onchange();
-  assert.strictEqual(elements.get('vocabHomeCountLearn').textContent, '200');
+  assert.strictEqual(elements.get('vocabHomeCountLearn').textContent, '350');
   assert.ok(elements.get('vocabHomeDictName').textContent.includes('2020-2026英二真题关键词'));
 
-  // 4. Enter Study -> auto-expands authentic 2020-2026 provenance sentence directly under meaning
+  // 4. Enter Study on a polysemous word (e.g. decline / measure) -> auto-expands distinct per-sense provenance sentences
   vm.showStudyView('new');
+  const measureItem = global.window.EN2_2020_2026_KEY_VOCAB.find(x => x.word === 'measure');
+  assert.ok(measureItem && measureItem.examUses.length >= 2, 'measure must appear with 2+ distinct senses');
   vm.flipCard(true);
   const defHtml = elements.get('vocabMomoDefinitions').innerHTML;
   assert.ok(defHtml.includes('momo-acc-item is-expanded'), 'Provenance sentence drawer must auto-expand for 2020-2026 key wordbook');
   assert.ok(defHtml.includes('momo-acc-prov') && /202[0-6]/.test(defHtml), 'Revealed meaning card must show 2020-2026 provenance');
   assert.ok(defHtml.includes('全部折叠'), 'Toggle button should offer collapse-all when auto-expanded');
 
-  // 5. Quick Lookup also indexes the 200-word dataset
+  // 5. Quick Lookup also indexes the 350-word dataset
   const sampleWord = global.window.EN2_2020_2026_KEY_VOCAB[0].word;
   const lookup = vm.searchLookupEntries(sampleWord, 5);
   assert.ok(lookup.exactEntry && /202[0-6]/.test(lookup.exactEntry.provenance), 'Quick Lookup must index 2020-2026 provenance');

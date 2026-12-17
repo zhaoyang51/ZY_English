@@ -1,8 +1,8 @@
 /**
- * Build Curated 2020-2026 Kaoyan English II Key Wordbook (~200 words)
- * Prioritizes high-value Kaoyan syllabus words appearing in 2020-2026
- * question stems, options, cloze choices, Part B choices, and synonym pairs,
- * attaching authentic exam provenance sentences beneath every meaning.
+ * Build Curated 2020-2026 Kaoyan English II Key Wordbook (350 words)
+ * Strictly sourced from 2020-2026 Reading (stems, options, locate_sentences, passage sentences)
+ * and Part B options, with per-sense alignment so each meaning displays its own
+ * authentic 2020-2026 exam provenance sentence(s) and Chinese translation.
  */
 const fs = require('fs');
 const path = require('path');
@@ -22,7 +22,6 @@ for (const item of nanxiaoList) {
   }
 }
 
-// Clean PDF OCR gaps inside Chinese text (e.g. "角 度" -> "角度", "轻量 的" -> "轻量的")
 function cleanCn(str) {
   let s = String(str || '').trim();
   if (!s || s.includes('整理中')) return '';
@@ -39,521 +38,9 @@ function cleanEn(str) {
     .trim();
 }
 
-// Words to exclude: basic A1/A2 everyday words, exam stem boilerplate, and narrow single-article concrete nouns
-const EXCLUDE_WORDS = new Set([
-  // Exam stem boilerplate
-  'paragraph', 'paragraphs', 'author', 'authors', 'text', 'passage', 'following', 'according',
-  'true', 'false', 'title', 'word', 'phrase', 'line', 'sentence', 'meaning', 'closest',
-  'refer', 'refers', 'mentioned', 'mention', 'mainly', 'mostly', 'probably', 'likely',
-  'best', 'most', 'least', 'example', 'examples', 'based', 'learn', 'learned', 'conclude',
-  'inferred', 'infer', 'implies', 'imply', 'suggests', 'suggest', 'shows', 'show',
-  'indicates', 'indicate', 'states', 'state', 'discusses', 'discuss', 'describes', 'describe',
-  'explains', 'explain', 'believes', 'believe', 'argues', 'argue', 'thinks', 'think',
-  'feels', 'feel', 'says', 'say', 'writes', 'write', 'tells', 'tell', 'gives', 'give',
-  'makes', 'make', 'takes', 'take', 'uses', 'use', 'gets', 'get', 'goes', 'go',
-  'comes', 'come', 'sees', 'see', 'knows', 'know', 'wants', 'want', 'needs', 'need',
-  'finds', 'find', 'keeps', 'keep', 'seems', 'seem', 'helps', 'help', 'turns', 'turn',
-  'starts', 'start', 'reads', 'read', 'holds', 'hold', 'brings', 'bring',
-
-  // Elementary everyday vocabulary
-  'people', 'person', 'man', 'men', 'woman', 'women', 'child', 'children', 'kid', 'kids',
-  'teenager', 'adult', 'family', 'parent', 'mother', 'father', 'friend', 'neighbor',
-  'student', 'teacher', 'professor', 'doctor', 'driver', 'visitor', 'worker', 'user',
-  'public', 'social', 'national', 'local', 'modern', 'personal', 'natural', 'human',
-  'good', 'bad', 'great', 'nice', 'fine', 'best', 'better', 'worst', 'worse', 'high', 'low',
-  'long', 'short', 'big', 'small', 'large', 'little', 'new', 'old', 'young', 'right', 'left',
-  'same', 'different', 'other', 'another', 'many', 'much', 'more', 'most', 'less', 'few',
-  'several', 'certain', 'common', 'special', 'general', 'real', 'easy', 'hard', 'difficult',
-  'important', 'possible', 'able', 'clear', 'sure', 'free', 'open', 'close', 'early', 'late',
-  'full', 'empty', 'simple', 'strong', 'weak', 'heavy', 'light', 'dark', 'bright', 'warm',
-  'cold', 'hot', 'cool', 'fresh', 'clean', 'dirty', 'safe', 'rich', 'poor', 'happy', 'sad',
-  'time', 'year', 'month', 'week', 'day', 'hour', 'minute', 'morning', 'night', 'today',
-  'future', 'past', 'present', 'history', 'world', 'country', 'city', 'town', 'home', 'house',
-  'room', 'school', 'college', 'university', 'class', 'book', 'paper', 'letter', 'name',
-  'number', 'part', 'side', 'place', 'area', 'point', 'line', 'way', 'thing', 'fact', 'case',
-  'idea', 'problem', 'question', 'answer', 'reason', 'result', 'effect', 'cause', 'change',
-  'plan', 'rule', 'order', 'level', 'form', 'kind', 'sort', 'type', 'group', 'team', 'party',
-  'company', 'business', 'market', 'money', 'price', 'cost', 'value', 'pay', 'buy', 'sell',
-  'spend', 'save', 'work', 'job', 'career', 'task', 'life', 'live', 'stay', 'move', 'play',
-  'run', 'walk', 'drive', 'wait', 'stop', 'begin', 'continue', 'end', 'finish', 'become',
-  'happen', 'appear', 'remain', 'allow', 'let', 'put', 'set', 'try', 'ask', 'talk', 'speak',
-  'hear', 'listen', 'watch', 'look', 'expect', 'hope', 'wish', 'love', 'like', 'enjoy', 'hate',
-  'prefer', 'choose', 'decide', 'agree', 'mean', 'understand', 'remember', 'forget', 'study',
-  'learn', 'teach', 'report', 'news', 'story', 'program', 'system', 'service', 'product',
-  'health', 'food', 'water', 'fruit', 'meat', 'egg', 'eggs', 'coffee', 'tree', 'plant',
-  'animal', 'climate', 'weather', 'land', 'street', 'road', 'car', 'train', 'ship', 'plane',
-  'phone', 'computer', 'video', 'music', 'art', 'game', 'sport', 'shop', 'store', 'bank',
-  'office', 'center', 'library', 'festival', 'timber', 'plastic', 'farming', 'patient',
-  'green', 'blue', 'red', 'white', 'black', 'brown', 'color', 'sound', 'voice', 'hand',
-  'head', 'eye', 'face', 'heart', 'body', 'mind', 'sense', 'view', 'power', 'force',
-  'energy', 'action', 'activity', 'event', 'chance', 'risk', 'danger', 'safety', 'peace',
-  'war', 'law', 'court', 'government', 'policy', 'society', 'community', 'culture',
-  'education', 'experience', 'knowledge', 'skill', 'ability', 'effort', 'attention',
-  'interest', 'support', 'offer', 'provide', 'create', 'build', 'produce', 'develop',
-  'grow', 'increase', 'raise', 'rise', 'fall', 'drop', 'reduce', 'improve', 'protect',
-  'share', 'follow', 'lead', 'pass', 'reach', 'serve', 'avoid', 'prevent', 'include',
-  'involve', 'require', 'depend', 'exist', 'focus', 'matter', 'care', 'trust', 'doubt',
-  'fear', 'worry', 'smile', 'laugh', 'cry', 'sleep', 'eat', 'drink', 'wear', 'carry',
-  'break', 'cut', 'pull', 'push', 'draw', 'hit', 'win', 'lose', 'fail', 'succeed', 'success',
-  'senior', 'living', 'heating', 'heat', 'cool', 'staff', 'firm', 'top', 'far', 'self',
-  'note', 'card', 'sign', 'list', 'test', 'check', 'cover', 'record', 'return', 'step',
-  'stage', 'rate', 'scale', 'range', 'limit', 'total', 'average', 'major', 'minor',
-  'main', 'basic', 'extra', 'final', 'only', 'just', 'still', 'even', 'also', 'well',
-  'almost', 'nearly', 'quite', 'rather', 'very', 'really', 'simply', 'quickly', 'slowly',
-  'usually', 'always', 'often', 'sometimes', 'never', 'already', 'yet', 'soon', 'later',
-  'again', 'together', 'alone', 'away', 'back', 'down', 'inside', 'outside', 'above',
-  'below', 'under', 'over', 'between', 'among', 'through', 'across', 'around', 'against',
-  'toward', 'towards', 'during', 'before', 'after', 'since', 'while', 'because', 'although',
-  'though', 'however', 'therefore', 'thus', 'besides', 'instead', 'otherwise', 'unless',
-  'whether', 'until', 'enough', 'every', 'each', 'both', 'either', 'neither', 'other',
-  'decade', 'century', 'generation', 'population', 'industry', 'economy', 'economic',
-  'financial', 'commercial', 'corporate', 'private', 'official', 'legal', 'political',
-  'historical', 'scientific', 'academic', 'medical', 'technical', 'digital', 'online',
-  'global', 'foreign', 'native', 'urban', 'rural', 'domestic', 'central', 'western',
-  'eastern', 'southern', 'northern', 'traditional', 'normal', 'regular', 'similar',
-  'popular', 'famous', 'serious', 'active', 'positive', 'negative', 'complex', 'effective',
-  'helpful', 'useful', 'successful', 'careful', 'responsible', 'necessary', 'possible',
-  'likely', 'willing', 'able', 'ready', 'aware', 'proud', 'afraid', 'worried', 'tired',
-  'patient', 'honest', 'polite', 'smart', 'clever', 'wise', 'brave', 'calm', 'quiet',
-  'loud', 'fast', 'quick', 'slow', 'cheap', 'expensive', 'deep', 'wide', 'narrow', 'thick',
-  'thin', 'soft', 'sweet', 'bitter', 'sharp', 'smooth', 'rough', 'heavy', 'empty', 'crowded',
-  'ancient', 'recent', 'current', 'present', 'previous', 'former', 'latter', 'final',
-  'single', 'double', 'various', 'several', 'numerous', 'entire', 'whole', 'complete',
-  'exact', 'direct', 'obvious', 'secret', 'strange', 'familiar', 'unusual', 'ordinary',
-  'customer', 'consumer', 'employee', 'employer', 'manager', 'leader', 'expert', 'scientist',
-  'researcher', 'artist', 'author', 'editor', 'designer', 'creator', 'owner', 'buyer',
-  'seller', 'partner', 'member', 'citizen', 'resident', 'graduate', 'freshman', 'teenager',
-  'billion', 'million', 'thousand', 'hundred', 'dozen', 'percent', 'quarter', 'half',
-  'couple', 'pair', 'double', 'triple', 'single', 'first', 'second', 'third', 'fourth',
-  'memory', 'brain', 'thought', 'opinion', 'advice', 'suggestion', 'choice', 'option',
-  'decision', 'solution', 'method', 'approach', 'process', 'progress', 'issue', 'topic',
-  'detail', 'feature', 'factor', 'element', 'source', 'origin', 'basis', 'standard',
-  'quality', 'quantity', 'amount', 'balance', 'relation', 'relationship', 'connection',
-  'difference', 'similarity', 'advantage', 'disadvantage', 'benefit', 'profit', 'damage',
-  'harm', 'loss', 'threat', 'challenge', 'difficulty', 'trouble', 'pressure', 'stress',
-  'fear', 'anger', 'pain', 'pleasure', 'joy', 'trust', 'faith', 'respect', 'pride',
-  'honor', 'freedom', 'justice', 'equality', 'truth', 'fact', 'evidence', 'proof',
-  'example', 'model', 'pattern', 'style', 'habit', 'custom', 'tradition', 'culture',
-  'science', 'technology', 'software', 'platform', 'network', 'channel', 'media',
-  'press', 'website', 'internet', 'email', 'message', 'data', 'information', 'research',
-  'survey', 'experiment', 'study', 'analysis', 'review', 'report', 'article', 'paper',
-  'project', 'program', 'course', 'lesson', 'degree', 'grade', 'score', 'exam', 'test',
-  'housing', 'teen', 'tipping', 'humidity', 'workplace', 'healthcare', 'extracurricular',
-  'adolescence', 'neighborhood', 'manufacturer', 'maintenance', 'environmental', 'environment',
-  'opportunity', 'responsibility', 'independence', 'communication', 'organization', 'competition',
-  'performance', 'management', 'development', 'investment', 'production', 'consumption',
-  'population', 'generation', 'innovation', 'condition', 'situation', 'position', 'location',
-  'direction', 'purpose', 'target', 'goal', 'aim', 'step', 'measure', 'effort', 'attempt',
-  'practice', 'training', 'exercise', 'habit', 'design', 'pattern', 'structure', 'system',
-  'equipment', 'material', 'resource', 'energy', 'supply', 'demand', 'trade', 'export',
-  'import', 'income', 'salary', 'wage', 'profit', 'budget', 'tax', 'debt', 'loan', 'fund',
-  'funding', 'grant', 'reward', 'prize', 'award', 'gift', 'offer', 'deal', 'contract',
-  'agree', 'argue', 'claim', 'prove', 'explain', 'describe', 'discuss', 'mention', 'state',
-  'suggest', 'indicate', 'show', 'reveal', 'warn', 'advise', 'encourage', 'inspire',
-  'support', 'help', 'assist', 'guide', 'teach', 'train', 'protect', 'save', 'keep',
-  'hold', 'maintain', 'control', 'manage', 'handle', 'solve', 'deal', 'treat', 'cure',
-  'heal', 'fix', 'repair', 'improve', 'increase', 'grow', 'expand', 'rise', 'raise',
-  'boost', 'reduce', 'decrease', 'drop', 'fall', 'lower', 'limit', 'prevent', 'stop',
-  'avoid', 'escape', 'leave', 'quit', 'cancel', 'delay', 'miss', 'fail', 'lose', 'suffer',
-  'hurt', 'harm', 'damage', 'destroy', 'break', 'waste', 'spend', 'cost', 'charge',
-  'pay', 'earn', 'gain', 'win', 'achieve', 'reach', 'complete', 'finish', 'succeed',
-  'create', 'invent', 'discover', 'explore', 'search', 'seek', 'find', 'notice', 'observe',
-  'watch', 'check', 'examine', 'test', 'measure', 'compare', 'judge', 'decide', 'choose',
-  'select', 'prefer', 'accept', 'receive', 'refuse', 'reject', 'deny', 'admit', 'allow',
-  'permit', 'force', 'require', 'need', 'demand', 'expect', 'hope', 'wish', 'want',
-  'desire', 'enjoy', 'love', 'hate', 'fear', 'doubt', 'wonder', 'think', 'believe',
-  'consider', 'regard', 'view', 'suppose', 'guess', 'imagine', 'remember', 'recall',
-  'forget', 'recognize', 'realize', 'understand', 'know', 'learn', 'seem', 'appear',
-  'look', 'sound', 'feel', 'taste', 'smell', 'become', 'turn', 'remain', 'stay',
-  'continue', 'last', 'exist', 'live', 'die', 'born', 'happen', 'occur', 'take', 'make',
-  'give', 'get', 'bring', 'send', 'deliver', 'share', 'divide', 'separate', 'connect',
-  'link', 'join', 'combine', 'mix', 'add', 'include', 'contain', 'involve', 'cover',
-  'fill', 'empty', 'open', 'close', 'shut', 'lock', 'start', 'begin', 'open', 'end',
-  'enter', 'exit', 'arrive', 'reach', 'visit', 'travel', 'move', 'shift', 'change',
-  'replace', 'exchange', 'switch', 'copy', 'repeat', 'follow', 'lead', 'influence',
-  'affect', 'cause', 'produce', 'generate', 'form', 'build', 'design', 'plan', 'prepare',
-  'arrange', 'organize', 'collect', 'gather', 'store', 'publish', 'print', 'write',
-  'read', 'speak', 'say', 'tell', 'ask', 'answer', 'reply', 'respond', 'express',
-  'communicate', 'inform', 'introduce', 'recommend', 'praise', 'thank', 'apologize',
-  'excuse', 'forgive', 'blame', 'criticize', 'complain', 'warn', 'promise', 'guarantee',
-  'trust', 'rely', 'depend', 'count', 'wait', 'serve', 'attend', 'participate', 'act',
-  'behave', 'perform', 'work', 'operate', 'function', 'run', 'use', 'apply', 'employ',
-  'hire', 'fire', 'retire', 'belong', 'own', 'possess', 'lack', 'miss', 'fit', 'match',
-  'suit', 'stand', 'sit', 'lie', 'sleep', 'wake', 'wear', 'dress', 'eat', 'feed',
-  'drink', 'cook', 'clean', 'wash', 'sweep', 'carry', 'lift', 'drop', 'throw', 'catch',
-  'touch', 'hold', 'shake', 'knock', 'kick', 'jump', 'climb', 'swim', 'fly', 'ride',
-  'drive', 'park', 'cross', 'turn', 'return', 'come', 'go', 'walk', 'step', 'rush',
-  'hurry', 'slow', 'pause', 'rest', 'relax', 'laugh', 'smile', 'cry', 'shout', 'call',
-  'ring', 'blow', 'burn', 'shine', 'melt', 'freeze', 'boil', 'dry', 'wet', 'paint',
-  'draw', 'sing', 'dance', 'play', 'fight', 'kill', 'shoot', 'hunt', 'fish', 'plant',
-  'water', 'harvest', 'dig', 'pour', 'fold', 'tie', 'stick', 'hang', 'hide', 'cover',
-  'wrap', 'pack', 'open', 'unlock', 'press', 'push', 'pull', 'drag', 'roll', 'spin',
-  'swing', 'bend', 'stretch', 'spread', 'tear', 'split', 'crack', 'crash', 'burn',
-  'smoke', 'breathe', 'cough', 'bleed', 'hurt', 'ache', 'sweat', 'tremble',
-  'state', 'concern', 'feature', 'account', 'supply', 'matter', 'sense', 'present', 'track',
-  'upgrade', 'driving', 'making', 'reading', 'living', 'better', 'further', 'excessive',
-  'nation', 'space', 'quest', 'employment', 'existing', 'individual', 'emotion'
-]);
-
-// Curated high-value Kaoyan English II syllabus words tested or critical in 2020-2026
-// Note: a few words above in EXCLUDE_WORDS are intentionally overridden if listed in CURATED_PRIORITY below.
-const CURATED_SEEDS = [
-  // Attitude, tone & evaluation (critical for reading stems/options)
-  'skeptical', 'optimistic', 'pessimistic', 'cautious', 'reluctant', 'hesitant',
-  'tolerant', 'controversial', 'critical', 'indifferent', 'ambiguous', 'objective',
-  'subjective', 'pragmatic', 'rational', 'radical', 'conventional', 'arbitrary',
-  'prominent', 'prevailing', 'inevitable', 'indispensable', 'vulnerable', 'substantial',
-  'sufficient', 'significant', 'fundamental', 'vital', 'crucial', 'relevant',
-  'valid', 'viable', 'tangible', 'superficial', 'trivial', 'marginal',
-  'redundant', 'obsolete', 'chronic', 'severe', 'rigid', 'steady',
-  'widespread', 'isolated', 'deliberate', 'spontaneous', 'simultaneous', 'unprecedented',
-  'sustainable', 'resilient', 'transparent', 'sophisticated', 'versatile', 'vigorous',
-  'tentative', 'ultimate', 'initial', 'immediate', 'preliminary', 'underlying',
-  'pervasive', 'intrinsic', 'explicit', 'implicit', 'plausible', 'compelling',
-  'anonymous', 'conscious', 'curious', 'desperate', 'eligible', 'fragile',
-  'hostile', 'humble', 'immune', 'incentive', 'modest', 'mutual',
-
-  // High-frequency academic & logic verbs in stems/options/synonym_pairs/cloze
-  'undermine', 'disrupt', 'dismantle', 'mitigate', 'alleviate', 'curb',
-  'hinder', 'hamper', 'restrain', 'constrain', 'prohibit', 'restrict',
-  'eliminate', 'eradicate', 'suspend', 'withdraw', 'compromise', 'violate',
-  'contradict', 'overlook', 'neglect', 'ignore', 'dismiss', 'reject',
-  'endorse', 'advocate', 'embrace', 'foster', 'cultivate', 'nurture',
-  'stimulate', 'prompt', 'trigger', 'induce', 'provoke', 'accelerate',
-  'enhance', 'strengthen', 'reinforce', 'preserve', 'sustain', 'retain',
-  'restore', 'revive', 'reverse', 'transform', 'adapt', 'adopt',
-  'modify', 'revise', 'refine', 'adjust', 'reconcile', 'compensate',
-  'allocate', 'incorporate', 'integrate', 'implement', 'enforce', 'execute',
-  'comply', 'conform', 'consent', 'consult', 'undertake', 'commit',
-  'assess', 'evaluate', 'estimate', 'interpret', 'distinguish', 'identify',
-  'demonstrate', 'illustrate', 'highlight', 'emphasize', 'verify', 'justify',
-  'perceive', 'assume', 'speculate', 'anticipate', 'predict', 'acknowledge',
-  'attribute', 'derive', 'dedicate', 'devote', 'contribute', 'prioritize',
-  'facilitate', 'enable', 'entitle', 'oblige', 'compel', 'discourage',
-  'deter', 'interfere', 'intervene', 'impose', 'manipulate', 'exploit',
-  'utilize', 'consume', 'exhaust', 'deprive', 'erode', 'deteriorate',
-  'shrink', 'decline', 'collapse', 'stagnate', 'fluctuate', 'thrive',
-  'flourish', 'emerge', 'prevail', 'persist', 'yield', 'surpass',
-  'outweigh', 'exceed', 'exclude', 'exempt', 'substitute', 'supplement',
-  'remedy', 'relieve', 'tackle', 'confront', 'overcome', 'withstand',
-  'tolerate', 'resent', 'envy', 'tempt', 'persuade', 'convince',
-  'recruit', 'retain', 'pursue', 'seek', 'strive', 'struggle',
-  'sponsor', 'subsidize', 'finance', 'invest', 'regulate', 'monitor',
-  'scrutinize', 'inspect', 'diagnose', 'detect', 'uncover', 'expose',
-  'reveal', 'conceal', 'obscure', 'distort', 'exaggerate', 'underestimate',
-  'overestimate', 'postpone', 'terminate', 'cease', 'resume', 'retrieve',
-  'transmit', 'transfer', 'distribute', 'circulate', 'assemble', 'coordinate',
-  'correspond', 'resemble', 'differentiate', 'stabilize', 'minimize', 'maximize',
-
-  // High-value nouns & connectors in 2020-2026 questions/options/cloze
-  'infrastructure', 'reform', 'authority', 'regulation', 'privacy', 'capacity',
-  'strategy', 'shortage', 'opposition', 'objective', 'revenue', 'recession',
-  'deficit', 'subsidy', 'obstacle', 'barrier', 'dilemma', 'crisis',
-  'resistance', 'alternative', 'potential', 'efficiency', 'awareness', 'trait',
-  'perception', 'implication', 'insight', 'mechanism', 'prejudice', 'bias',
-  'prospect', 'threshold', 'transition', 'productivity', 'priority', 'agency',
-  'mandate', 'adjustment', 'guarantee', 'acquisition', 'restoration', 'extension',
-  'interaction', 'sacrifice', 'impact', 'margin', 'surplus', 'scarcity',
-  'burden', 'strain', 'hazard', 'paradox', 'consensus', 'diversity',
-  'integrity', 'flexibility', 'reliability', 'credibility', 'accountability', 'legitimacy',
-  'autonomy', 'prosperity', 'welfare', 'equity', 'virtue', 'merit',
-  'flaw', 'defect', 'gap', 'shift', 'means', 'proportion',
-  'criterion', 'premise', 'hypothesis', 'phenomenon', 'context', 'perspective',
-  'sentiment', 'reputation', 'discipline', 'commitment', 'obligation', 'privilege',
-  'despite', 'whereas', 'nonetheless', 'meanwhile', 'moreover', 'consequently',
-  'primarily', 'exclusively', 'eventually', 'substantially', 'considerably', 'dramatically',
-  'approximately', 'explicitly', 'ironically', 'literally', 'merely', 'barely'
-];
-
-const CURATED_SET = new Set(CURATED_SEEDS);
-
-// Split raw paragraph text into sentences cleanly
-function splitSentences(text) {
-  return cleanEn(text)
-    .split(/(?<=[.!?])\s+(?=[A-Z“"'(0-9_])/)
-    .map(s => s.trim())
-    .filter(Boolean);
-}
-
-// Match only valid grammatical inflections (prevents e.g. quest -> question, nation -> national)
-function wordRegexFor(w) {
-  const esc = w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-  let pattern = `${esc}(?:s|es|ed|d|ing|er|est|ly)?`;
-  if (w.endsWith('y') && w.length > 3 && !/[aeiou]y$/i.test(w)) {
-    const base = w.slice(0, -1).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-    pattern = `(?:${esc}(?:s|ing)?|${base}i(?:es|ed|ly|er|est))`;
-  } else if (w.endsWith('e') && w.length > 3) {
-    const base = w.slice(0, -1).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-    pattern = `(?:${esc}(?:s|d|ly)?|${base}(?:ing|ed|es|er|est))`;
-  }
-  return new RegExp(`\\b${pattern}\\b`, 'i');
-}
-
-function getAllForms(baseWord) {
-  const map = new Map();
-  for (const w of CURATED_SET) {
-    map.set(w, wordRegexFor(w));
-  }
-  // Also include nanxiao words length >= 5 that aren't excluded
-  for (const item of nanxiaoList) {
-    const w = (item.word || '').toLowerCase().trim();
-    if (!w || !/^[a-z]{5,}$/.test(w)) continue;
-    if (EXCLUDE_WORDS.has(w) && !CURATED_SET.has(w)) continue;
-    if (!map.has(w)) map.set(w, wordRegexFor(w));
-  }
-  return map;
-}
-
-const candidateRegexes = getAllForms();
-
-// Collect occurrences from 2020-2026
-const occMap = new Map(); // word -> Array<occ>
-const synHitMap = new Map(); // word -> Set<year>
-
-function recordOcc(word, occ) {
-  if (!occMap.has(word)) occMap.set(word, []);
-  occMap.get(word).push(occ);
-}
-
-function scanTextForCandidates(text, callback) {
-  const clean = cleanEn(text);
-  if (!clean) return;
-  for (const [w, re] of candidateRegexes.entries()) {
-    if (re.test(clean)) callback(w);
-  }
-}
-
-for (let year = 2020; year <= 2026; year++) {
-  const data = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', `${year}.json`), 'utf8'));
-
-  // 1. Reading comprehension (Texts 1-4)
-  for (const t of (data.texts || [])) {
-    const tid = t.text_id || 1;
-    for (const q of (t.questions || [])) {
-      const qid = q.qid;
-      const stemEn = cleanEn(q.stem);
-      const stemCn = cleanCn(q.stem_cn);
-
-      // Check synonym_pairs as bonus keyword signal
-      for (const sp of (q.synonym_pairs || [])) {
-        scanTextForCandidates(`${sp.source || ''} ${sp.target || ''}`, (w) => {
-          if (!synHitMap.has(w)) synHitMap.set(w, new Set());
-          synHitMap.get(w).add(year);
-        });
-      }
-
-      // Options (highest priority: words tested right in choices)
-      for (const opt of (q.options || [])) {
-        const optEn = cleanEn(opt.text);
-        const optCn = cleanCn(opt.text_cn);
-        const isCorrect = Boolean(opt.is_correct || (q.answer && opt.key === q.answer));
-        let combinedEn = '';
-        if (/_{2,}/.test(stemEn)) {
-          combinedEn = stemEn.replace(/_{2,}/, `[${opt.key}] ${optEn}`);
-        } else {
-          combinedEn = `${stemEn} → [${opt.key}] ${optEn}`;
-        }
-        let combinedCn = '';
-        if (stemCn && optCn) {
-          combinedCn = /_{2,}/.test(stemCn)
-            ? stemCn.replace(/_{2,}/, `【${optCn}】`)
-            : `${stemCn} → [${opt.key}] ${optCn}`;
-        } else {
-          combinedCn = optCn || stemCn;
-        }
-        const prov = `${year} · 阅读 Text ${tid} · 第${qid}题 选项[${opt.key}]${isCorrect ? ' (正解)' : ''}`;
-
-        scanTextForCandidates(optEn, (w) => {
-          recordOcc(w, {
-            year,
-            channel: 'reading_option',
-            priority: isCorrect ? 100 : 92,
-            isQuestionOrOption: true,
-            sentence: combinedEn,
-            translation: combinedCn,
-            provenance: prov
-          });
-        });
-      }
-
-      // Reading question stem
-      if (stemEn) {
-        scanTextForCandidates(stemEn, (w) => {
-          recordOcc(w, {
-            year,
-            channel: 'reading_stem',
-            priority: stemCn ? 95 : 78,
-            isQuestionOrOption: true,
-            sentence: stemEn,
-            translation: stemCn,
-            provenance: `${year} · 阅读 Text ${tid} · 第${qid}题 题干`
-          });
-        });
-      }
-
-      // Locate sentence (supporting fallback + extra context)
-      const locEn = cleanEn(q.locate_sentence);
-      const locCn = cleanCn(q.locate_sentence_cn);
-      if (locEn) {
-        scanTextForCandidates(locEn, (w) => {
-          recordOcc(w, {
-            year,
-            channel: 'locate_sentence',
-            priority: locCn ? 60 : 45,
-            isQuestionOrOption: false,
-            sentence: locEn,
-            translation: locCn,
-            provenance: `${year} · 阅读 Text ${tid} · 第${qid}题 原文定位句`
-          });
-        });
-      }
-    }
-  }
-
-  // 2. Cloze (Use of English)
-  const cloze = data.use_of_english;
-  if (cloze && Array.isArray(cloze.questions)) {
-    // Map qid -> { sentence, translation }
-    const blankContext = new Map();
-    for (const p of (cloze.paragraphs || [])) {
-      const sents = splitSentences(p.text || '');
-      const paraCn = cleanCn(p.translation || '');
-      for (const s of sents) {
-        const matches = s.matchAll(/__(\d+)__/g);
-        for (const m of matches) {
-          blankContext.set(Number(m[1]), { sentence: s, paraCn });
-        }
-      }
-    }
-
-    for (const cq of cloze.questions) {
-      const qid = cq.qid;
-      const ctx = blankContext.get(Number(qid));
-      const baseSent = ctx ? ctx.sentence : cleanEn(cq.context_clue || '');
-      for (const [key, optWord] of Object.entries(cq.options || {})) {
-        const wClean = cleanEn(optWord);
-        const isAns = key === cq.answer;
-        const rawOptCn = cq.options_cn && cq.options_cn[key] ? cleanCn(cq.options_cn[key]) : '';
-        const optCnClean = rawOptCn.replace(new RegExp(`\\(${wClean}\\)`, 'i'), '').trim();
-        let displayEn = baseSent;
-        if (displayEn && displayEn.includes(`__${qid}__`)) {
-          displayEn = displayEn.replace(`__${qid}__`, `[${key}. ${wClean}]`);
-        } else if (displayEn) {
-          displayEn = `${displayEn} [${key}. ${wClean}]`;
-        } else {
-          displayEn = `[第${qid}题 ${key}] ${wClean}`;
-        }
-        const displayCn = [
-          optCnClean ? `选项[${key}]释义：${optCnClean}` : '',
-          ctx && ctx.paraCn ? `语境参考：${ctx.paraCn}` : ''
-        ].filter(Boolean).join(' ｜ ');
-
-        scanTextForCandidates(wClean, (w) => {
-          recordOcc(w, {
-            year,
-            channel: 'cloze_option',
-            priority: isAns ? 88 : 80,
-            isQuestionOrOption: true,
-            sentence: displayEn,
-            translation: displayCn,
-            provenance: `${year} · 完形填空 · 第${qid}题 选项[${key}]${isAns ? ' (正解)' : ''}`
-          });
-        });
-      }
-    }
-  }
-
-  // 3. Part B options / headings
-  const pb = data.part_b;
-  if (pb && pb.options) {
-    for (const [key, optText] of Object.entries(pb.options)) {
-      const optEn = cleanEn(optText);
-      const optCn = cleanCn((pb.options_cn && pb.options_cn[key]) || '');
-      if (!optEn || !optCn) continue;
-      scanTextForCandidates(optEn, (w) => {
-        recordOcc(w, {
-          year,
-          channel: 'part_b_option',
-          priority: 82,
-          isQuestionOrOption: true,
-          sentence: `[选项 ${key}] ${optEn}`,
-          translation: optCn,
-          provenance: `${year} · 新题型 Part B · 选项[${key}]`
-        });
-      });
-    }
-  }
-}
-
-// Score & select best 200 words
-const scoredCandidates = [];
-for (const [w, occs] of occMap.entries()) {
-  const validOccs = occs.filter(o => o.sentence);
-  const translatedOccs = validOccs.filter(o => o.translation);
-  const qOccs = validOccs.filter(o => o.isQuestionOrOption);
-  if (translatedOccs.length === 0) continue;
-  if (qOccs.length === 0 && (!CURATED_SET.has(w) || !(nanxiaoMap.get(w)?.freq >= 4))) continue;
-
-  const years = new Set(validOccs.map(o => o.year));
-  const synYears = synHitMap.get(w) ? synHitMap.get(w).size : 0;
-  const nanxiao = nanxiaoMap.get(w);
-  const nanxiaoFreq = nanxiao ? (Number(nanxiao.freq) || 0) : 0;
-  const dict = dictObj[w];
-
-  // Must have valid Chinese definition in nanxiao or dict
-  if (!nanxiao && !dict) continue;
-
-  const isSeed = CURATED_SET.has(w);
-  const readingQOccs = qOccs.filter(o => o.channel === 'reading_stem' || o.channel === 'reading_option');
-  const hasClozeOrPartB = qOccs.some(o => o.channel === 'cloze_option' || o.channel === 'part_b_option');
-  const hasCorrectAnswer = qOccs.some(o => o.provenance.includes('(正解)'));
-
-  const score =
-    (isSeed ? 120 : 0) +
-    (readingQOccs.length > 0 ? 55 : 0) +
-    (hasCorrectAnswer ? 20 : 0) +
-    (synYears * 18) +
-    (qOccs.length * 14) +
-    (years.size * 12) +
-    Math.min(40, nanxiaoFreq * 1.6);
-
-  // Pick one of 4 clear categories
-  let category = '考纲高频核心词';
-  if (hasClozeOrPartB && readingQOccs.length === 0) {
-    category = '完形与新题型辨析词';
-  } else if (synYears > 0 || (hasCorrectAnswer && readingQOccs.length > 0 && isSeed)) {
-    category = '同义替换与解题词';
-  } else if (readingQOccs.length >= 2 || (readingQOccs.length >= 1 && qOccs.length >= 2)) {
-    category = '题干选项高频词';
-  } else if (readingQOccs.length === 1) {
-    category = nanxiaoFreq >= 5 ? '考纲高频核心词' : '题干选项高频词';
-  }
-
-  scoredCandidates.push({
-    word: w,
-    score,
-    qCount: qOccs.length,
-    yearCount: years.size,
-    years: Array.from(years).sort((a, b) => b - a),
-    nanxiaoFreq,
-    isSeed,
-    synYears,
-    category,
-    occs: validOccs
-  });
-}
-
-scoredCandidates.sort((a, b) => {
-  if (b.score !== a.score) return b.score - a.score;
-  if (b.nanxiaoFreq !== a.nanxiaoFreq) return b.nanxiaoFreq - a.nanxiaoFreq;
-  return a.word.localeCompare(b.word);
-});
-
-const TARGET_COUNT = 200;
-const selected = scoredCandidates.slice(0, TARGET_COUNT);
-
 function sanitizeSense(raw) {
   let s = cleanCn(raw)
+    .replace(/^【[^】]+】\s*/, '')
     .replace(/（[^）]*\.\.\.$/, '')
     .replace(/\([^)]*\.\.\.$/, '')
     .replace(/\.\.\.$/, '')
@@ -565,110 +52,916 @@ function sanitizeSense(raw) {
   return s.replace(/[；;，,]+$/, '').trim();
 }
 
-function extractMeaningAndPos(word) {
-  const dict = dictObj[word];
-  const nx = nanxiaoMap.get(word);
+// High-value polysemous ("熟词僻义") & core Kaoyan English II words to prioritize even if short
+const POLYSEMOUS_AND_ELITE_OVERRIDE = new Set([
+  'address', 'account', 'measure', 'conduct', 'critical', 'decline', 'shift', 'prompt',
+  'grant', 'yield', 'compromise', 'reflect', 'retain', 'sustain', 'reserve', 'feature',
+  'credit', 'burden', 'strike', 'stress', 'scale', 'press', 'pose', 'observe', 'operate',
+  'appeal', 'approach', 'concern', 'consume', 'deliver', 'discipline', 'embrace', 'expose',
+  'impose', 'issue', 'launch', 'maintain', 'margin', 'means', 'objective', 'pitch',
+  'pledge', 'project', 'promote', 'prospect', 'register', 'render', 'resort', 'restore',
+  'reverse', 'secure', 'shape', 'spark', 'sponsor', 'spur', 'stage', 'stem', 'strain',
+  'subject', 'submit', 'tap', 'term', 'trace', 'track', 'transfer', 'trigger', 'undergo',
+  'undermine', 'undertake', 'warrant', 'weigh', 'withdraw', 'gap', 'light', 'boost',
+  'charge', 'claim', 'commit', 'engage', 'favor', 'figure', 'frame', 'fund', 'guard',
+  'highlight', 'identify', 'impact', 'implement', 'involve', 'justify', 'lack', 'lean',
+  'limit', 'match', 'matter', 'mind', 'neglect', 'notice', 'overlook', 'patent',
+  'perceive', 'permit', 'persist', 'present', 'preserve', 'prevent', 'process', 'produce',
+  'prove', 'pursue', 'rank', 'rate', 'recall', 'recognize', 'record', 'reform', 'regard',
+  'regulate', 'reject', 'relate', 'release', 'relieve', 'rely', 'remark', 'remedy',
+  'remove', 'replace', 'represent', 'require', 'resist', 'resolve', 'respond', 'restrict',
+  'resume', 'reveal', 'review', 'reward', 'rival', 'root', 'rule', 'run', 'rush',
+  'sacrifice', 'satisfy', 'seek', 'select', 'sense', 'serve', 'settle', 'share',
+  'shelter', 'shrink', 'signal', 'skip', 'solid', 'solve', 'sort', 'source', 'spare',
+  'split', 'spread', 'stable', 'stand', 'state', 'steady', 'stick', 'stimulate',
+  'stretch', 'struggle', 'suffer', 'suggest', 'suit', 'supply', 'support', 'suppress',
+  'surge', 'surpass', 'survey', 'survive', 'suspect', 'suspend', 'switch', 'tackle',
+  'target', 'tend', 'test', 'threaten', 'thrive', 'tolerate', 'tough', 'transform',
+  'treat', 'trend', 'trial', 'trust', 'turn', 'ultimate', 'unprecedented', 'update',
+  'upgrade', 'urge', 'value', 'vary', 'venture', 'view', 'violate', 'virtue', 'vital',
+  'voice', 'vulnerable', 'wage', 'warn', 'waste', 'weaken', 'welfare', 'witness', 'worth'
+]);
 
-  let pos = dict && dict.pos ? String(dict.pos).trim() : '';
-  let meaning = '';
+const CURATED_SEEDS = Array.from(new Set([
+  ...POLYSEMOUS_AND_ELITE_OVERRIDE,
+  // Attitude, tone & academic qualifiers
+  'skeptical', 'optimistic', 'pessimistic', 'cautious', 'reluctant', 'hesitant',
+  'tolerant', 'controversial', 'indifferent', 'ambiguous', 'subjective', 'pragmatic',
+  'rational', 'radical', 'conventional', 'arbitrary', 'prominent', 'prevailing',
+  'inevitable', 'indispensable', 'substantial', 'sufficient', 'significant', 'fundamental',
+  'crucial', 'relevant', 'valid', 'viable', 'tangible', 'superficial', 'trivial',
+  'marginal', 'redundant', 'obsolete', 'chronic', 'severe', 'rigid', 'widespread',
+  'isolated', 'deliberate', 'spontaneous', 'simultaneous', 'sustainable', 'resilient',
+  'transparent', 'sophisticated', 'versatile', 'vigorous', 'tentative', 'initial',
+  'immediate', 'preliminary', 'underlying', 'pervasive', 'intrinsic', 'explicit',
+  'implicit', 'plausible', 'compelling', 'anonymous', 'conscious', 'curious',
+  'desperate', 'eligible', 'fragile', 'hostile', 'humble', 'immune', 'incentive',
+  'modest', 'mutual', 'excessive', 'permanent', 'vulnerable', 'crucial', 'adverse',
+  'consistent', 'distinct', 'diverse', 'dominant', 'dramatic', 'dynamic', 'emerging',
+  'empirical', 'enthusiastic', 'essential', 'ethical', 'exclusive', 'extensive',
+  'flexible', 'fragile', 'genuine', 'inherent', 'innovative', 'intact', 'intensive',
+  'legitimate', 'lucrative', 'mandatory', 'notable', 'novel', 'partial', 'passive',
+  'profound', 'progressive', 'prospective', 'reliable', 'remarkable', 'scarce',
+  'sensitive', 'specific', 'strategic', 'strict', 'subtle', 'superior', 'temporary',
+  'uncertain', 'urgent', 'valid', 'valuable', 'visible', 'widespread',
 
-  if (nx && nx.meaning) {
-    // Take concise top 2 senses cleanly
-    const rawParts = cleanCn(nx.meaning)
-      .split(/[；;]/)
-      .map(s => sanitizeSense(s))
-      .filter(Boolean);
-    const merged = [];
-    for (const part of rawParts) {
-      if (merged.length >= 2) break;
-      merged.push(part);
-    }
-    meaning = merged.join('；');
-    if (!pos) {
-      const m = meaning.match(/^([a-zA-Z\.\/]+)\s+/);
-      if (m) pos = m[1];
-    }
+  // High-frequency reading & Part B verbs
+  'mitigate', 'alleviate', 'curb', 'hinder', 'hamper', 'restrain', 'constrain',
+  'prohibit', 'eliminate', 'eradicate', 'violate', 'contradict', 'dismiss',
+  'endorse', 'advocate', 'foster', 'cultivate', 'nurture', 'stimulate', 'accelerate',
+  'enhance', 'strengthen', 'reinforce', 'revive', 'adapt', 'adopt', 'modify',
+  'revise', 'refine', 'adjust', 'reconcile', 'compensate', 'allocate', 'incorporate',
+  'integrate', 'enforce', 'execute', 'comply', 'conform', 'consent', 'consult',
+  'assess', 'evaluate', 'estimate', 'interpret', 'distinguish', 'demonstrate',
+  'illustrate', 'verify', 'assume', 'speculate', 'anticipate', 'predict', 'acknowledge',
+  'attribute', 'derive', 'dedicate', 'devote', 'contribute', 'prioritize', 'facilitate',
+  'enable', 'entitle', 'oblige', 'compel', 'discourage', 'deter', 'interfere',
+  'intervene', 'manipulate', 'exploit', 'utilize', 'exhaust', 'deprive', 'erode',
+  'deteriorate', 'collapse', 'stagnate', 'fluctuate', 'flourish', 'emerge', 'prevail',
+  'outweigh', 'exceed', 'exclude', 'exempt', 'substitute', 'supplement', 'confront',
+  'overcome', 'withstand', 'resent', 'persuade', 'convince', 'recruit', 'sponsor',
+  'subsidize', 'monitor', 'scrutinize', 'inspect', 'diagnose', 'detect', 'uncover',
+  'conceal', 'obscure', 'distort', 'exaggerate', 'underestimate', 'overestimate',
+  'postpone', 'terminate', 'cease', 'retrieve', 'transmit', 'distribute', 'circulate',
+  'coordinate', 'correspond', 'resemble', 'differentiate', 'stabilize', 'minimize',
+  'maximize', 'disrupt', 'dismantle', 'accommodate', 'accumulate', 'acknowledge',
+  'acquire', 'advise', 'affirm', 'align', 'alter', 'analyze', 'anticipate', 'approve',
+  'assert', 'assign', 'assist', 'associate', 'assure', 'attain', 'attract', 'avoid',
+  'balance', 'ban', 'boost', 'challenge', 'clarify', 'cooperate', 'cope', 'correct',
+  'create', 'criticize', 'damage', 'debate', 'declare', 'decrease', 'defend', 'define',
+  'delay', 'demand', 'deny', 'depend', 'deserve', 'design', 'destroy', 'determine',
+  'develop', 'devote', 'disagree', 'disappear', 'discover', 'display', 'dispute',
+  'dominate', 'doubt', 'drag', 'earn', 'encourage', 'endure', 'ensure', 'establish',
+  'evolve', 'examine', 'expand', 'expect', 'explore', 'express', 'extend', 'extract',
+  'fail', 'focus', 'force', 'forecast', 'gain', 'generate', 'guarantee', 'handle',
+  'harm', 'hesitate', 'ignore', 'improve', 'include', 'increase', 'indicate', 'induce',
+  'influence', 'inform', 'initiate', 'insist', 'inspire', 'install', 'intend', 'interact',
+  'invest', 'investigate', 'isolate', 'judge', 'launch', 'lead', 'locate', 'lose',
+  'lower', 'manage', 'measure', 'mention', 'miss', 'motivate', 'navigate', 'negotiate',
+  'obtain', 'occur', 'offer', 'oppose', 'organize', 'participate', 'perform', 'persuade',
+  'plan', 'possess', 'practice', 'praise', 'prefer', 'prepare', 'propose', 'protect',
+  'provide', 'publish', 'punish', 'question', 'raise', 'reach', 'react', 'realize',
+  'receive', 'recommend', 'recover', 'reduce', 'refer', 'reflect', 'refuse', 'remain',
+  'remember', 'repair', 'repeat', 'report', 'request', 'research', 'respect', 'result',
+  'return', 'rise', 'save', 'search', 'separate', 'settle', 'shift', 'show', 'shrink',
+
+  // High-value Kaoyan nouns & discourse markers
+  'infrastructure', 'authority', 'regulation', 'privacy', 'capacity', 'strategy',
+  'shortage', 'opposition', 'revenue', 'recession', 'deficit', 'subsidy', 'obstacle',
+  'barrier', 'dilemma', 'crisis', 'resistance', 'alternative', 'potential', 'efficiency',
+  'awareness', 'trait', 'perception', 'implication', 'insight', 'mechanism', 'prejudice',
+  'bias', 'threshold', 'transition', 'productivity', 'priority', 'agency', 'mandate',
+  'adjustment', 'acquisition', 'restoration', 'extension', 'interaction', 'surplus',
+  'scarcity', 'hazard', 'paradox', 'consensus', 'diversity', 'integrity', 'flexibility',
+  'reliability', 'credibility', 'accountability', 'legitimacy', 'autonomy', 'prosperity',
+  'equity', 'merit', 'flaw', 'defect', 'proportion', 'criterion', 'premise', 'hypothesis',
+  'phenomenon', 'context', 'perspective', 'sentiment', 'reputation', 'commitment',
+  'obligation', 'privilege', 'phenomena', 'consequence', 'controversy', 'correlation',
+  'criticism', 'decade', 'disruption', 'distribution', 'diversity', 'dividend', 'domain',
+  'emphasis', 'employment', 'enterprise', 'enthusiasm', 'equity', 'erosion', 'estimate',
+  'evaluation', 'evidence', 'evolution', 'exception', 'expansion', 'expenditure',
+  'expertise', 'exposure', 'factor', 'fashion', 'flexibility', 'forecast', 'formation',
+  'fraction', 'framework', 'frequency', 'friction', 'frustration', 'function',
+  'generation', 'gravity', 'guidance', 'guideline', 'harmony', 'heritage', 'hierarchy',
+  'horizon', 'hostility', 'identity', 'illusion', 'immigrant', 'immunity', 'incentive',
+  'incidence', 'income', 'index', 'indicator', 'inequality', 'inflation', 'initiative',
+  'innovation', 'inspection', 'instance', 'instinct', 'institution', 'instrument',
+  'intensity', 'intent', 'intention', 'intervention', 'intuition', 'invention',
+  'investment', 'judgment', 'justification', 'landscape', 'legislation', 'liability',
+  'likelihood', 'limitation', 'lobby', 'logic', 'loyalty', 'luxury', 'maintenance',
+  'majority', 'manipulation', 'milestone', 'minority', 'misconception', 'mobility',
+  'momentum', 'monitoring', 'monopoly', 'morality', 'mortality', 'motivation', 'motive',
+  'myth', 'necessity', 'negotiation', 'network', 'norm', 'notion', 'obstacle',
+  'occupation', 'occurrence', 'outcome', 'outlook', 'output', 'ownership', 'pace',
+  'parameter', 'participation', 'partnership', 'passion', 'pattern', 'penalty',
+  'pension', 'percentage', 'performance', 'permanence', 'permission', 'persistence',
+  'pessimism', 'phase', 'philosophy', 'policy', 'popularity', 'portion', 'position',
+  'possibility', 'potential', 'poverty', 'precaution', 'precedent', 'precision',
+  'prediction', 'preference', 'prejudice', 'presence', 'pressure', 'prevalence',
+  'prevention', 'principle', 'priority', 'probability', 'procedure', 'process',
+  'profession', 'profile', 'profit', 'progress', 'prohibition', 'promise', 'promotion',
+  'proof', 'property', 'proposal', 'prospect', 'prosperity', 'protection', 'protest',
+  'provision', 'psychology', 'publication', 'purpose', 'pursuit', 'qualification',
+  'quality', 'quantity', 'quarter', 'quest', 'quota', 'ratio', 'reaction', 'reality',
+  'recognition', 'recommendation', 'recovery', 'reduction', 'reference', 'reflection',
+  'reform', 'region', 'regulation', 'rejection', 'relation', 'relationship', 'relevance',
+  'reliance', 'relief', 'reluctance', 'remark', 'remedy', 'reminder', 'removal',
+  'reputation', 'requirement', 'research', 'resemblance', 'reservation', 'residence',
+  'resilience', 'resistance', 'resolution', 'resource', 'respect', 'response',
+  'responsibility', 'restriction', 'retail', 'retention', 'retirement', 'return',
+  'revelation', 'revenue', 'reversal', 'review', 'revision', 'revival', 'revolution',
+  'reward', 'rhetoric', 'rigor', 'risk', 'rival', 'routine', 'ruin', 'rumor',
+  'sacrifice', 'safety', 'salary', 'sanction', 'satisfaction', 'saving', 'scale',
+  'scandal', 'scarcity', 'scenario', 'schedule', 'scheme', 'scholarship', 'scope',
+  'scrutiny', 'sector', 'security', 'segment', 'selection', 'sentiment', 'sequence',
+  'session', 'settlement', 'severity', 'shadow', 'share', 'shelter', 'shift', 'shock',
+  'shortage', 'shortcoming', 'signal', 'significance', 'similarity', 'simplicity',
+  'situation', 'skepticism', 'skill', 'slope', 'software', 'solution', 'source',
+  'specialty', 'species', 'speculation', 'speed', 'sphere', 'spirit', 'sponsor',
+  'stability', 'stack', 'staff', 'stage', 'stake', 'stance', 'standard', 'statement',
+  'status', 'stimulus', 'stock', 'storage', 'strain', 'strategy', 'strength', 'stress',
+  'stretch', 'strike', 'structure', 'struggle', 'subsidy', 'substance', 'substitute',
+  'success', 'succession', 'sufficiency', 'suggestion', 'summary', 'supervision',
+  'supplement', 'supply', 'support', 'supposition', 'surface', 'surge', 'surplus',
+  'survey', 'survival', 'suspicion', 'sustainability', 'switch', 'symbol', 'symptom',
+  'system', 'tactic', 'talent', 'target', 'tariff', 'task', 'taste', 'tax', 'technique',
+  'technology', 'temperament', 'tendency', 'tension', 'term', 'territory', 'test',
+  'theme', 'theory', 'therapy', 'threat', 'threshold', 'tide', 'tolerance', 'tone',
+  'tool', 'topic', 'trace', 'track', 'trade', 'tradition', 'traffic', 'tragedy',
+  'trait', 'transaction', 'transfer', 'transformation', 'transition', 'transmission',
+  'transparency', 'transport', 'trap', 'treatment', 'trend', 'trial', 'trick',
+  'trigger', 'triumph', 'trouble', 'trust', 'truth', 'tuition', 'turbulence',
+  'turnout', 'turnover', 'uncertainty', 'undergraduate', 'understanding', 'undertaking',
+  'unemployment', 'union', 'unity', 'universe', 'update', 'upgrade', 'urgency',
+  'usage', 'utility', 'utilization', 'vacuum', 'validity', 'value', 'variable',
+  'variation', 'variety', 'vehicle', 'venture', 'verdict', 'version', 'vessel',
+  'veteran', 'viability', 'vice', 'victim', 'victory', 'viewpoint', 'vigor',
+  'violation', 'virtue', 'vision', 'vitality', 'voice', 'volume', 'volunteer',
+  'vulnerability', 'wage', 'warning', 'warrant', 'waste', 'wealth', 'wear', 'welfare',
+  'whereas', 'widely', 'willingness', 'wisdom', 'withdrawal', 'witness', 'workforce',
+  'worth', 'yield', 'zone', 'primarily', 'exclusively', 'eventually', 'substantially',
+  'considerably', 'dramatically', 'approximately', 'explicitly', 'ironically',
+  'literally', 'merely', 'barely', 'despite', 'nonetheless', 'moreover', 'consequently'
+]));
+
+// Elementary words & exam stem boilerplate to strictly skip (unless overridden by POLYSEMOUS_AND_ELITE_OVERRIDE)
+const EXCLUDE_WORDS = new Set([
+  // Exam boilerplate
+  'paragraph', 'paragraphs', 'author', 'authors', 'text', 'passage', 'following', 'according',
+  'true', 'false', 'title', 'word', 'phrase', 'line', 'sentence', 'meaning', 'closest',
+  'refer', 'refers', 'mentioned', 'mention', 'mainly', 'mostly', 'probably', 'likely',
+  'best', 'most', 'least', 'example', 'examples', 'based', 'learn', 'learned', 'conclude',
+  'inferred', 'infer', 'implies', 'imply', 'suggests', 'suggest', 'shows', 'show',
+  'indicates', 'indicate', 'discusses', 'discuss', 'describes', 'describe', 'explains', 'explain',
+  'believes', 'believe', 'argues', 'argue', 'thinks', 'think', 'feels', 'feel', 'says', 'say',
+  'writes', 'write', 'tells', 'tell', 'gives', 'give', 'makes', 'make', 'takes', 'take',
+  'gets', 'get', 'goes', 'go', 'comes', 'come', 'sees', 'see', 'knows', 'know',
+  'wants', 'want', 'needs', 'need', 'finds', 'find', 'keeps', 'keep', 'seems', 'seem',
+  'helps', 'help', 'starts', 'start', 'reads', 'read', 'holds', 'hold', 'brings', 'bring',
+
+  // Elementary everyday nouns/verbs/adjectives
+  'people', 'person', 'man', 'men', 'woman', 'women', 'child', 'children', 'kid', 'kids',
+  'teenager', 'adult', 'family', 'parent', 'mother', 'father', 'friend', 'neighbor',
+  'student', 'teacher', 'professor', 'doctor', 'driver', 'visitor', 'worker', 'user',
+  'public', 'social', 'national', 'local', 'modern', 'personal', 'natural', 'human',
+  'good', 'bad', 'great', 'nice', 'fine', 'worst', 'worse', 'high', 'low', 'long', 'short',
+  'big', 'small', 'large', 'little', 'new', 'old', 'young', 'right', 'left', 'same',
+  'different', 'other', 'another', 'many', 'much', 'more', 'less', 'few', 'several',
+  'certain', 'common', 'special', 'general', 'real', 'easy', 'hard', 'difficult',
+  'important', 'possible', 'able', 'clear', 'sure', 'free', 'open', 'close', 'early',
+  'late', 'full', 'empty', 'simple', 'strong', 'weak', 'heavy', 'dark', 'bright', 'warm',
+  'cold', 'hot', 'cool', 'fresh', 'clean', 'dirty', 'safe', 'rich', 'poor', 'happy', 'sad',
+  'time', 'year', 'month', 'week', 'day', 'hour', 'minute', 'morning', 'night', 'today',
+  'future', 'past', 'history', 'world', 'country', 'city', 'town', 'home', 'house', 'room',
+  'school', 'college', 'university', 'class', 'book', 'paper', 'letter', 'name', 'number',
+  'part', 'side', 'place', 'area', 'point', 'way', 'thing', 'fact', 'case', 'idea',
+  'problem', 'question', 'answer', 'reason', 'result', 'effect', 'cause', 'change', 'plan',
+  'order', 'form', 'kind', 'group', 'team', 'party', 'company', 'business', 'market',
+  'money', 'price', 'cost', 'pay', 'buy', 'sell', 'spend', 'life', 'live', 'stay', 'move',
+  'play', 'walk', 'wait', 'stop', 'begin', 'continue', 'end', 'finish', 'become', 'happen',
+  'remain', 'allow', 'let', 'put', 'set', 'try', 'ask', 'talk', 'speak', 'hear', 'listen',
+  'watch', 'look', 'expect', 'hope', 'wish', 'love', 'like', 'enjoy', 'hate', 'prefer',
+  'choose', 'decide', 'agree', 'mean', 'understand', 'remember', 'forget', 'study', 'teach',
+  'report', 'news', 'story', 'program', 'system', 'service', 'product', 'health', 'food',
+  'water', 'fruit', 'meat', 'egg', 'eggs', 'coffee', 'tree', 'plant', 'animal', 'climate',
+  'weather', 'land', 'street', 'road', 'car', 'train', 'ship', 'plane', 'phone', 'computer',
+  'video', 'music', 'art', 'game', 'sport', 'shop', 'store', 'bank', 'office', 'center',
+  'library', 'festival', 'timber', 'plastic', 'farming', 'patient', 'green', 'blue', 'red',
+  'white', 'black', 'brown', 'color', 'sound', 'voice', 'hand', 'head', 'eye', 'face',
+  'heart', 'body', 'power', 'action', 'activity', 'event', 'chance', 'risk', 'danger',
+  'peace', 'war', 'law', 'court', 'society', 'community', 'culture', 'education',
+  'experience', 'memory', 'brain', 'thought', 'opinion', 'advice', 'suggestion', 'choice',
+  'option', 'decision', 'solution', 'method', 'progress', 'detail', 'factor', 'element',
+  'quality', 'quantity', 'amount', 'balance', 'relation', 'relationship', 'connection',
+  'difference', 'similarity', 'advantage', 'disadvantage', 'benefit', 'profit', 'damage',
+  'harm', 'loss', 'threat', 'challenge', 'difficulty', 'trouble', 'pressure', 'fear',
+  'anger', 'pain', 'pleasure', 'joy', 'faith', 'respect', 'pride', 'honor', 'freedom',
+  'justice', 'equality', 'truth', 'evidence', 'proof', 'model', 'pattern', 'style',
+  'habit', 'custom', 'tradition', 'science', 'technology', 'software', 'platform',
+  'network', 'channel', 'media', 'website', 'internet', 'email', 'message', 'data',
+  'information', 'research', 'survey', 'experiment', 'analysis', 'article', 'project',
+  'course', 'lesson', 'degree', 'grade', 'score', 'exam', 'housing', 'teen', 'tipping',
+  'humidity', 'workplace', 'healthcare', 'extracurricular', 'adolescence', 'neighborhood',
+  'manufacturer', 'environmental', 'environment', 'opportunity', 'responsibility',
+  'independence', 'communication', 'organization', 'competition', 'performance', 'management',
+  'development', 'investment', 'production', 'consumption', 'population', 'generation',
+  'innovation', 'condition', 'situation', 'position', 'location', 'direction', 'purpose',
+  'goal', 'aim', 'effort', 'attempt', 'practice', 'training', 'exercise', 'design',
+  'structure', 'equipment', 'material', 'resource', 'energy', 'trade', 'export', 'import',
+  'income', 'salary', 'tax', 'debt', 'loan', 'reward', 'prize', 'award', 'gift', 'offer',
+  'deal', 'contract', 'claim', 'prove', 'warn', 'advise', 'encourage', 'inspire', 'assist',
+  'guide', 'protect', 'control', 'handle', 'solve', 'improve', 'increase', 'grow', 'expand',
+  'rise', 'reduce', 'decrease', 'drop', 'fall', 'lower', 'avoid', 'escape', 'leave',
+  'quit', 'cancel', 'delay', 'miss', 'suffer', 'hurt', 'destroy', 'break', 'waste',
+  'earn', 'gain', 'win', 'achieve', 'reach', 'complete', 'succeed', 'success', 'create',
+  'invent', 'discover', 'explore', 'search', 'notice', 'check', 'examine', 'compare',
+  'judge', 'accept', 'receive', 'refuse', 'deny', 'admit', 'force', 'require', 'need',
+  'demand', 'desire', 'wonder', 'consider', 'suppose', 'guess', 'imagine', 'realize',
+  'appear', 'look', 'last', 'exist', 'die', 'born', 'occur', 'deliver', 'divide',
+  'separate', 'connect', 'link', 'join', 'combine', 'mix', 'add', 'include', 'contain',
+  'fill', 'shut', 'lock', 'enter', 'exit', 'arrive', 'visit', 'travel', 'exchange',
+  'follow', 'influence', 'affect', 'cause', 'generate', 'build', 'prepare', 'arrange',
+  'collect', 'gather', 'publish', 'print', 'inform', 'introduce', 'recommend', 'praise',
+  'thank', 'apologize', 'excuse', 'forgive', 'blame', 'complain', 'promise', 'rely',
+  'depend', 'count', 'attend', 'participate', 'act', 'behave', 'apply', 'employ',
+  'hire', 'fire', 'retire', 'belong', 'own', 'possess', 'fit', 'sit', 'lie', 'sleep',
+  'wake', 'wear', 'dress', 'eat', 'feed', 'drink', 'cook', 'sweep', 'lift', 'throw',
+  'catch', 'touch', 'shake', 'knock', 'kick', 'jump', 'climb', 'swim', 'fly', 'ride',
+  'park', 'cross', 'rush', 'hurry', 'slow', 'pause', 'rest', 'relax', 'laugh', 'smile',
+  'cry', 'shout', 'call', 'ring', 'blow', 'burn', 'shine', 'melt', 'freeze', 'boil',
+  'dry', 'wet', 'paint', 'sing', 'dance', 'fight', 'kill', 'shoot', 'hunt', 'fish',
+  'harvest', 'dig', 'pour', 'fold', 'tie', 'hang', 'hide', 'wrap', 'pack', 'unlock',
+  'bend', 'roll', 'spin', 'swing', 'tear', 'crack', 'crash', 'smoke', 'breathe',
+  'cough', 'bleed', 'ache', 'sweat', 'tremble', 'nation', 'space', 'quest', 'existing',
+  'individual', 'emotion', 'given', 'understanding', 'making', 'driving', 'living',
+  'reading', 'better', 'further', 'senior', 'heat', 'staff', 'firm', 'top', 'self',
+  'rule', 'sign', 'test', 'list', 'card', 'note', 'check', 'return', 'step', 'rate',
+  'average', 'major', 'minor', 'main', 'basic', 'extra', 'final', 'only', 'just',
+  'still', 'even', 'also', 'almost', 'nearly', 'quite', 'rather', 'very', 'really',
+  'simply', 'quickly', 'slowly', 'usually', 'always', 'often', 'sometimes', 'never',
+  'already', 'yet', 'soon', 'later', 'again', 'together', 'alone', 'away', 'down',
+  'inside', 'outside', 'above', 'below', 'under', 'over', 'between', 'among',
+  'through', 'across', 'around', 'against', 'toward', 'towards', 'during', 'before',
+  'after', 'since', 'while', 'because', 'although', 'though', 'however', 'therefore',
+  'thus', 'besides', 'instead', 'otherwise', 'unless', 'whether', 'until', 'enough',
+  'every', 'each', 'both', 'either', 'neither', 'century', 'industry', 'economy',
+  'economic', 'financial', 'commercial', 'corporate', 'private', 'official', 'legal',
+  'political', 'historical', 'scientific', 'academic', 'medical', 'technical', 'digital',
+  'online', 'global', 'foreign', 'native', 'urban', 'rural', 'domestic', 'central',
+  'western', 'eastern', 'southern', 'northern', 'normal', 'regular', 'similar',
+  'popular', 'famous', 'serious', 'active', 'positive', 'negative', 'complex',
+  'effective', 'helpful', 'useful', 'successful', 'careful', 'responsible', 'necessary',
+  'willing', 'ready', 'aware', 'proud', 'afraid', 'worried', 'tired', 'honest',
+  'polite', 'smart', 'clever', 'wise', 'brave', 'calm', 'quiet', 'loud', 'fast',
+  'quick', 'cheap', 'expensive', 'deep', 'wide', 'narrow', 'thick', 'thin', 'soft',
+  'sweet', 'bitter', 'sharp', 'smooth', 'rough', 'crowded', 'ancient', 'recent',
+  'current', 'previous', 'former', 'latter', 'single', 'double', 'various',
+  'numerous', 'entire', 'whole', 'complete', 'exact', 'direct', 'obvious', 'secret',
+  'strange', 'familiar', 'unusual', 'ordinary', 'customer', 'consumer', 'employee',
+  'employer', 'manager', 'leader', 'expert', 'scientist', 'researcher', 'artist',
+  'editor', 'designer', 'creator', 'owner', 'buyer', 'seller', 'partner', 'member',
+  'citizen', 'resident', 'graduate', 'freshman', 'billion', 'million', 'thousand',
+  'hundred', 'dozen', 'percent', 'quarter', 'half', 'couple', 'pair', 'triple',
+  'first', 'second', 'third', 'fourth', 'ability', 'attention', 'interest', 'nature',
+  'safety', 'health', 'decade', 'growth', 'feature', 'record', 'report', 'study',
+  'research', 'system', 'result', 'public', 'support', 'offer', 'provide', 'share',
+  'follow', 'lead', 'pass', 'serve', 'avoid', 'prevent', 'include', 'involve',
+  'require', 'depend', 'exist', 'focus', 'matter', 'care', 'trust', 'doubt',
+  'worry', 'smile', 'laugh', 'wait', 'watch', 'listen', 'work', 'turn', 'move',
+  'open', 'close', 'show', 'tell', 'ask', 'feel', 'seem', 'keep', 'hold', 'bring',
+  'give', 'make', 'take', 'find', 'use', 'know', 'think', 'need', 'want', 'mean'
+]);
+
+const EFFECTIVE_CURATED = new Set([...CURATED_SEEDS].filter(w => !EXCLUDE_WORDS.has(w) || POLYSEMOUS_AND_ELITE_OVERRIDE.has(w)));
+
+// Build exact inflection regex for both matching and clean highlighting
+function wordRegexFor(w) {
+  const esc = w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  let pattern = `${esc}(?:s|es|ed|d|ing|er|est|ly)?`;
+  if (w.endsWith('y') && w.length > 3 && !/[aeiou]y$/i.test(w)) {
+    const base = w.slice(0, -1).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    pattern = `(?:${esc}(?:s|ing)?|${base}i(?:es|ed|ly|er|est))`;
+  } else if (w.endsWith('e') && w.length > 3) {
+    const base = w.slice(0, -1).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    pattern = `(?:${esc}(?:s|d|ly)?|${base}(?:ing|ed|es|er|est))`;
   }
-
-  if (dict && (dict.def || dict.full)) {
-    const dictDefClean = sanitizeSense(dict.def || dict.full);
-    if (!meaning) {
-      meaning = dictDefClean;
-    }
-  }
-
-  return {
-    pos,
-    meaning: sanitizeSense(meaning)
-  };
+  return new RegExp(`\\b(${pattern})\\b`, 'i');
 }
 
-function pickBestOccurrences(occs) {
-  // Prefer occurrences with both English sentence and Chinese translation for primary slot,
-  // then maximize distinct years & channels across 2020-2026.
-  const sorted = [...occs].sort((a, b) => {
-    const aHasTr = a.translation ? 1 : 0;
-    const bHasTr = b.translation ? 1 : 0;
-    if (bHasTr !== aHasTr) return bHasTr - aHasTr;
-    if (b.priority !== a.priority) return b.priority - a.priority;
-    return b.year - a.year;
+const candidateRegexes = new Map();
+for (const w of EFFECTIVE_CURATED) {
+  candidateRegexes.set(w, wordRegexFor(w));
+}
+for (const item of nanxiaoList) {
+  const w = (item.word || '').toLowerCase().trim();
+  if (!w || !/^[a-z]{5,}$/.test(w)) continue;
+  if (EXCLUDE_WORDS.has(w) && !POLYSEMOUS_AND_ELITE_OVERRIDE.has(w)) continue;
+  if (!candidateRegexes.has(w)) candidateRegexes.set(w, wordRegexFor(w));
+}
+
+const occMap = new Map(); // word -> Array<occ>
+const synHitMap = new Map(); // word -> Set<year>
+const paraVocabMap = new Map(); // word -> Array<{ year, tid, pid, pos, def }>
+
+function recordOcc(word, occ) {
+  if (!occMap.has(word)) occMap.set(word, []);
+  occMap.get(word).push(occ);
+}
+
+function scanTextForCandidates(text, callback) {
+  const clean = cleanEn(text);
+  if (!clean) return;
+  for (const [w, re] of candidateRegexes.entries()) {
+    const m = clean.match(re);
+    if (m) callback(w, m[1], m.index || 0, clean);
+  }
+}
+
+for (let year = 2020; year <= 2026; year++) {
+  const data = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', `${year}.json`), 'utf8'));
+
+  for (const t of (data.texts || [])) {
+    const tid = t.text_id || 1;
+
+    // Index paragraphs[].vocabulary for clean paragraph-level human annotations
+    const paraWordAnnots = new Map(); // `${pid}:${w}` -> { pos, def }
+    for (const p of (t.paragraphs || [])) {
+      const pid = Number(p.pid) || 0;
+      for (const v of (p.vocabulary || [])) {
+        if (!v || !v.word || !v.definition) continue;
+        const rawW = String(v.word).toLowerCase().trim();
+        const defClean = sanitizeSense(v.definition);
+        if (!defClean || /【|】/.test(v.definition)) continue;
+        if (/(?:的复数|的过去式|的过去分词|的第三人称单数|的现在分词|层组|写有收件人)/.test(defClean)) continue;
+        if (!/^[a-z-]+$/.test(rawW) || !candidateRegexes.has(rawW)) continue;
+
+        let matchedKey = rawW;
+        let posClean = cleanEn(v.pos || '');
+        let defBody = defClean;
+        const pm = defBody.match(/^([a-zA-Z\.\/]+)\s*(.+)$/);
+        if (pm && /^(?:adj?|adv?|v|vt|vi|n|prep|conj|pron|num)\.?$/i.test(pm[1])) {
+          if (!posClean) posClean = pm[1];
+          defBody = pm[2].trim();
+        }
+        posClean = posClean
+          .replace(/^a\.$/i, 'adj.')
+          .replace(/^ad\.$/i, 'adv.')
+          .replace(/^(vt|vi)\.$/i, 'v.');
+        if (!defBody || /[\u4e00-\u9fff]/.test(defBody) === false) continue;
+
+        paraWordAnnots.set(`${pid}:${matchedKey}`, { pos: posClean, def: defBody });
+        if (!paraVocabMap.has(matchedKey)) paraVocabMap.set(matchedKey, []);
+        paraVocabMap.get(matchedKey).push({ year, tid, pid, pos: posClean, def: defBody });
+      }
+    }
+
+    // 1 & 2 & 4: Questions (Options, Stems, Synonym Pairs, Locate Sentences)
+    for (const q of (t.questions || [])) {
+      const qid = q.qid;
+      const stemEn = cleanEn(q.stem);
+      const stemCn = cleanCn(q.stem_cn);
+
+      for (const sp of (q.synonym_pairs || [])) {
+        scanTextForCandidates(`${sp.source || ''} ${sp.target || ''}`, (w) => {
+          if (!synHitMap.has(w)) synHitMap.set(w, new Set());
+          synHitMap.get(w).add(year);
+        });
+      }
+
+      for (const opt of (q.options || [])) {
+        const optEn = cleanEn(opt.text);
+        const optCn = cleanCn(opt.text_cn);
+        const isCorrect = Boolean(opt.is_correct || (q.answer && opt.key === q.answer));
+        const combinedEn = /_{2,}/.test(stemEn)
+          ? stemEn.replace(/_{2,}/, `[${opt.key}] ${optEn}`)
+          : `${stemEn} → [${opt.key}] ${optEn}`;
+        const combinedCn = (stemCn && optCn)
+          ? (/_{2,}/.test(stemCn) ? stemCn.replace(/_{2,}/, `【${optCn}】`) : `${stemCn} → [${opt.key}] ${optCn}`)
+          : (optCn || stemCn);
+        if (!combinedEn || !combinedCn) continue;
+        const prov = `${year} · 阅读 Text ${tid} · 第${qid}题 选项[${opt.key}]${isCorrect ? ' (正解)' : ''}`;
+
+        scanTextForCandidates(optEn, (w, matchedForm, idx, textFull) => {
+          recordOcc(w, {
+            year,
+            tid,
+            pid: Number(q.locate_pid) || 0,
+            channel: 'reading_option',
+            priority: isCorrect ? 100 : 92,
+            isQuestionOrOption: true,
+            sentence: combinedEn,
+            translation: combinedCn,
+            provenance: prov,
+            matchedForm,
+            localCtx: textFull.slice(Math.max(0, idx - 24), idx + matchedForm.length + 24),
+            exactParaSense: null
+          });
+        });
+      }
+
+      if (stemEn && stemCn) {
+        scanTextForCandidates(stemEn, (w, matchedForm, idx, textFull) => {
+          recordOcc(w, {
+            year,
+            tid,
+            pid: Number(q.locate_pid) || 0,
+            channel: 'reading_stem',
+            priority: 95,
+            isQuestionOrOption: true,
+            sentence: stemEn,
+            translation: stemCn,
+            provenance: `${year} · 阅读 Text ${tid} · 第${qid}题 题干`,
+            matchedForm,
+            localCtx: textFull.slice(Math.max(0, idx - 24), idx + matchedForm.length + 24),
+            exactParaSense: null
+          });
+        });
+      }
+
+      const locEn = cleanEn(q.locate_sentence);
+      const locCn = cleanCn(q.locate_sentence_cn);
+      if (locEn && locCn) {
+        scanTextForCandidates(locEn, (w, matchedForm, idx, textFull) => {
+          const lp = Number(q.locate_pid) || 0;
+          recordOcc(w, {
+            year,
+            tid,
+            pid: lp,
+            channel: 'locate_sentence',
+            priority: 76,
+            isQuestionOrOption: false,
+            sentence: locEn,
+            translation: locCn,
+            provenance: `${year} · 阅读 Text ${tid} · 第${qid}题 原文定位句`,
+            matchedForm,
+            localCtx: textFull.slice(Math.max(0, idx - 24), idx + matchedForm.length + 24),
+            exactParaSense: paraWordAnnots.get(`${lp}:${w}`) || null
+          });
+        });
+      }
+    }
+
+    // 5: Reading passage sentences (carries exact sentence-level Chinese translations + para vocab tags)
+    for (const s of (t.sentences || [])) {
+      const sEn = cleanEn(s.text);
+      const sCn = cleanCn(s.translation);
+      if (!sEn || !sCn) continue;
+      const pid = Number(s.pid) || 0;
+      scanTextForCandidates(sEn, (w, matchedForm, idx, textFull) => {
+        const annot = paraWordAnnots.get(`${pid}:${w}`) || null;
+        recordOcc(w, {
+          year,
+          tid,
+          pid,
+          channel: 'passage_sentence',
+          priority: annot ? 70 : 56,
+          isQuestionOrOption: false,
+          sentence: sEn,
+          translation: sCn,
+          provenance: `${year} · 阅读 Text ${tid} · 第${pid + 1}段原文`,
+          matchedForm,
+          localCtx: textFull.slice(Math.max(0, idx - 24), idx + matchedForm.length + 24),
+          exactParaSense: annot
+        });
+      });
+    }
+  }
+
+  // 3: Part B options / headings
+  const pb = data.part_b;
+  if (pb && pb.options) {
+    for (const [key, optText] of Object.entries(pb.options)) {
+      const optEn = cleanEn(optText);
+      const optCn = cleanCn((pb.options_cn && pb.options_cn[key]) || '');
+      if (!optEn || !optCn) continue;
+      scanTextForCandidates(optEn, (w, matchedForm, idx, textFull) => {
+        recordOcc(w, {
+          year,
+          tid: 0,
+          pid: 0,
+          channel: 'part_b_option',
+          priority: 90,
+          isQuestionOrOption: true,
+          sentence: `[选项 ${key}] ${optEn}`,
+          translation: optCn,
+          provenance: `${year} · 新题型 Part B · 选项[${key}]`,
+          matchedForm,
+          localCtx: textFull.slice(Math.max(0, idx - 24), idx + matchedForm.length + 24),
+          exactParaSense: null
+        });
+      });
+    }
+  }
+}
+
+// Parse all candidate senses for a word
+function parseNanxiaoSenses(word, nx) {
+  const senses = [];
+  if (!nx || !Array.isArray(nx.examUses)) return senses;
+  nx.examUses.forEach((rawUse, idx) => {
+    if (typeof rawUse !== 'string') return;
+    let s = rawUse.trim().replace(/^\d+\.\s*/, '');
+    let freq = 0;
+    const fm = s.match(/[（\(]\s*(\d+)\s*[）\)]/);
+    if (fm) {
+      freq = parseInt(fm[1], 10) || 0;
+      s = s.substring(0, fm.index).trim();
+    }
+    let pos = '';
+    const pm = s.match(/^(前缀|后缀|短语|词组|[a-zA-Z\.\/]+)\s+(.+)$/);
+    if (pm) {
+      pos = pm[1].trim().replace(/^a\.$/i, 'adj.').replace(/^ad\.$/i, 'adv.').replace(/^(vt|vi)\.$/i, 'v.');
+      s = pm[2].trim();
+    }
+    const cleanDef = sanitizeSense(s);
+    if (!cleanDef) return;
+    const ex = Array.isArray(nx.examples) && nx.examples[idx] ? nx.examples[idx] : null;
+    senses.push({
+      pos,
+      def: cleanDef,
+      freq,
+      nanxiaoExEn: ex ? cleanEn(ex.en) : '',
+      nanxiaoExProv: ex ? String(ex.provenance || '') : ''
+    });
   });
-
-  const chosen = [];
-  const usedYears = new Set();
-  const usedProvs = new Set();
-
-  // First pass: prefer distinct years & high priority question/option hits
-  for (const o of sorted) {
-    if (!o.sentence) continue;
-    if (chosen.length === 0 && !o.translation) continue;
-    if (usedProvs.has(o.provenance)) continue;
-    if (chosen.length === 0 || (!usedYears.has(o.year) && o.isQuestionOrOption)) {
-      chosen.push(o);
-      usedYears.add(o.year);
-      usedProvs.add(o.provenance);
-      if (chosen.length >= 2) break;
-    }
-  }
-
-  // Second pass: top up to 2 if available from remaining distinct occurrences
-  if (chosen.length < 2) {
-    for (const o of sorted) {
-      if (!o.sentence) continue;
-      if (usedProvs.has(o.provenance)) continue;
-      chosen.push(o);
-      usedProvs.add(o.provenance);
-      if (chosen.length >= 2) break;
-    }
-  }
-
-  return chosen;
+  return senses;
 }
+
+function buildCandidateSenses(word) {
+  const nx = nanxiaoMap.get(word);
+  const dict = dictObj[word];
+  const paraAnnots = paraVocabMap.get(word) || [];
+  const rawSenses = [];
+
+  // Deduplicate by normalized POS + core meaning
+  const seenKeys = new Set();
+  const pushSense = (pos, def, freq = 0, meta = {}) => {
+    const d = sanitizeSense(def);
+    if (!d) return;
+    const p = cleanEn(pos)
+      .replace(/^a\.$/i, 'adj.')
+      .replace(/^ad\.$/i, 'adv.')
+      .replace(/^(vt|vi)\.$/i, 'v.');
+    const normCore = d.replace(/（[^）]*）|\([^)]*\)/g, '').replace(/[；;，,。、\s]+/g, '');
+    if (!normCore) return;
+    const dupKey = `${p}:${normCore.slice(0, 12)}`;
+    if (seenKeys.has(dupKey)) return;
+    for (const existing of rawSenses) {
+      const exCore = existing.def.replace(/（[^）]*）|\([^)]*\)/g, '').replace(/[；;，,。、\s]+/g, '');
+      const exLead = exCore.slice(0, 2);
+      const newLead = normCore.slice(0, 2);
+      if (existing.pos === p && (exCore === normCore || (exCore.includes(normCore) && normCore.length >= 2) || (normCore.includes(exCore) && exCore.length >= 2) || (exLead.length === 2 && exLead === newLead))) {
+        return;
+      }
+    }
+    seenKeys.add(dupKey);
+    rawSenses.push({
+      pos: p,
+      def: d,
+      freq,
+      nanxiaoExEn: meta.nanxiaoExEn || '',
+      nanxiaoExProv: meta.nanxiaoExProv || ''
+    });
+  };
+
+  for (const s of parseNanxiaoSenses(word, nx)) {
+    pushSense(s.pos, s.def, s.freq, s);
+  }
+
+  for (const a of paraAnnots) {
+    // Only add paragraph annotation as an extra sense if it differs meaningfully from existing senses
+    pushSense(a.pos, a.def, 1);
+  }
+
+  if (rawSenses.length === 0 && nx && nx.meaning) {
+    for (const part of cleanCn(nx.meaning).split(/[；;]/)) {
+      let p = '';
+      let body = sanitizeSense(part);
+      const pm = body.match(/^([a-zA-Z\.\/]+)\s+(.+)$/);
+      if (pm) { p = pm[1]; body = pm[2]; }
+      pushSense(p, body, Number(nx.freq) || 1);
+    }
+  }
+
+  if (rawSenses.length === 0 && dict && (dict.def || dict.full)) {
+    const rawDict = sanitizeSense(dict.def || dict.full);
+    const dPos = dict.pos ? String(dict.pos).trim() : '';
+    pushSense(dPos, rawDict.replace(/^[a-zA-Z\.\/]+\s+/, ''), 1);
+  }
+
+  return rawSenses;
+}
+
+// Extract Chinese semantic tokens (2-char bigrams + segmented chunks) for matching a sense to a sentence translation
+function extractCnMatchTokens(defText) {
+  const cleaned = String(defText || '')
+    .replace(/（[^）]*）|\([^)]*\)/g, ' ')
+    .replace(/[a-zA-Z\.\-\/\d]+/g, ' ');
+  const chunks = cleaned
+    .split(/[；;，,、。：:！？\s……]+/)
+    .map(c => c.replace(/^(的|地|得|了|着|过|与|和|或|被|把|将|向|对|给|在|为|由|所|使|让|之)/, '').replace(/(的|地|得|了|着|过|者|性)$/, '').trim())
+    .filter(c => /[\u4e00-\u9fff]{2,}/.test(c));
+
+  const bigrams = new Set();
+  for (const c of chunks) {
+    const chars = c.match(/[\u4e00-\u9fff]/g) || [];
+    for (let i = 0; i < chars.length - 1; i++) {
+      bigrams.add(chars[i] + chars[i + 1]);
+    }
+  }
+  return { chunks: Array.from(new Set(chunks)), bigrams: Array.from(bigrams) };
+}
+
+function estimateInflectionPos(word, occ) {
+  const form = (occ.matchedForm || '').toLowerCase();
+  const ctx = (occ.localCtx || '').toLowerCase();
+  const wEsc = form.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+  if (form.endsWith('ly') && !word.endsWith('ly')) return 'adv';
+  if ((form.endsWith('ed') || form.endsWith('ing')) && !word.endsWith('ed') && !word.endsWith('ing')) {
+    if (new RegExp(`\\b(the|a|an)\\s+${wEsc}\\b`).test(ctx) && form.endsWith('ing')) return 'n';
+    return 'v';
+  }
+  if (new RegExp(`\\b(to|will|would|can|could|should|must|may|might|not)\\s+${wEsc}\\b`).test(ctx)) return 'v';
+  if (new RegExp(`\\b(the|a|an|this|that|these|those|his|her|their|its|our|my|any|some|no)\\s+${wEsc}\\b`).test(ctx)) return 'n';
+  return '';
+}
+
+function posCompatible(sensePos, infPos) {
+  if (!sensePos || !infPos) return 0;
+  const sp = sensePos.toLowerCase();
+  if (infPos === 'v') {
+    if (/\b(v|vt|vi)\b/.test(sp)) return 6;
+    if (/\b(n|adj|adv)\b/.test(sp)) return -4;
+  }
+  if (infPos === 'n') {
+    if (/\b(n)\b/.test(sp)) return 5;
+    if (/\b(v|vt|vi)\b/.test(sp) && !/\bn\b/.test(sp)) return -3;
+  }
+  if (infPos === 'adv' && /adv/.test(sp)) return 6;
+  return 0;
+}
+
+function scoreSenseFit(word, sense, occ) {
+  let score = 0;
+
+  // 1. Direct Nanxiao 2020-2026 example sentence match
+  if (sense.nanxiaoExEn) {
+    const head = sense.nanxiaoExEn.slice(0, 48).toLowerCase();
+    if (head && occ.sentence.toLowerCase().includes(head)) {
+      score += 48;
+    }
+  }
+
+  // 2. Chinese semantic overlap against sentence translation (ground truth)
+  const tr = occ.translation || '';
+  const { chunks, bigrams } = extractCnMatchTokens(sense.def);
+  let cnOverlap = 0;
+  for (const ch of chunks) {
+    if (tr.includes(ch)) {
+      cnOverlap += 14 + Math.min(8, ch.length * 2);
+    }
+  }
+  if (cnOverlap === 0) {
+    let bgHits = 0;
+    for (const bg of bigrams) {
+      if (tr.includes(bg)) bgHits++;
+    }
+    cnOverlap += Math.min(18, bgHits * 6);
+  }
+  score += cnOverlap;
+
+  // 3. Paragraph annotation bonus (only when POS isn't conflicted and Chinese context doesn't contradict)
+  if (occ.exactParaSense) {
+    const epNorm = occ.exactParaSense.def.replace(/[；;，,\s]+/g, '');
+    const sNorm = sense.def.replace(/[；;，,\s]+/g, '');
+    if (epNorm && (sNorm.includes(epNorm.slice(0, 3)) || epNorm.includes(sNorm.slice(0, 3)))) {
+      score += cnOverlap > 0 ? 24 : 8;
+    }
+  }
+
+  // 4. POS compatibility
+  const infPos = estimateInflectionPos(word, occ);
+  score += posCompatible(sense.pos, infPos);
+
+  return score;
+}
+
+function alignOccurrencesToSenses(word, occs) {
+  const senses = buildCandidateSenses(word);
+  if (senses.length === 0) return [];
+
+  const buckets = senses.map(s => ({ sense: s, occs: [], bestScore: -999 }));
+  const unmatchedOccs = [];
+
+  for (const occ of occs) {
+    let bestIdx = 0;
+    let bestFit = -999;
+    let secondFit = -999;
+
+    for (let i = 0; i < senses.length; i++) {
+      const fit = scoreSenseFit(word, senses[i], occ);
+      if (fit > bestFit) {
+        secondFit = bestFit;
+        bestFit = fit;
+        bestIdx = i;
+      } else if (fit > secondFit) {
+        secondFit = fit;
+      }
+    }
+
+    if (senses.length === 1 || bestFit >= 10 || (bestFit > secondFit && bestFit >= 4)) {
+      buckets[bestIdx].occs.push({ ...occ, fitScore: bestFit });
+      if (bestFit > buckets[bestIdx].bestScore) buckets[bestIdx].bestScore = bestFit;
+    } else {
+      unmatchedOccs.push(occ);
+    }
+  }
+
+  // If no bucket got a strong match, attach unmatched occs to primary sense (0) cleanly
+  const nonEmptyCount = buckets.filter(b => b.occs.length > 0).length;
+  if (nonEmptyCount === 0 && unmatchedOccs.length > 0) {
+    buckets[0].occs = unmatchedOccs.map(o => ({ ...o, fitScore: 0 }));
+  } else if (nonEmptyCount > 0 && unmatchedOccs.length > 0) {
+    // Only keep unmatched occs if primary bucket has fewer than 2 sentences and word only has 1 sense bucket
+    if (nonEmptyCount === 1) {
+      const activeBucket = buckets.find(b => b.occs.length > 0);
+      if (activeBucket.occs.length < 2) {
+        activeBucket.occs.push(...unmatchedOccs.slice(0, 2 - activeBucket.occs.length).map(o => ({ ...o, fitScore: 0 })));
+      }
+    }
+  }
+
+  const verifiedBuckets = buckets.filter(b => b.occs.length > 0 && b.bestScore >= 10);
+  const effectiveBuckets = verifiedBuckets.length > 0 ? verifiedBuckets : buckets.filter(b => b.occs.length > 0);
+
+  const activeBuckets = effectiveBuckets
+    .map(b => {
+      // Pick up to 2 best distinct-year sentences for THIS sense
+      const sorted = [...b.occs].sort((a, c) => {
+        if ((c.fitScore || 0) !== (a.fitScore || 0) && Math.abs((c.fitScore || 0) - (a.fitScore || 0)) >= 8) {
+          return (c.fitScore || 0) - (a.fitScore || 0);
+        }
+        if (c.priority !== a.priority) return c.priority - a.priority;
+        return c.year - a.year;
+      });
+      const chosenSents = [];
+      const seenProvs = new Set();
+      const seenYears = new Set();
+      for (const o of sorted) {
+        if (seenProvs.has(o.provenance)) continue;
+        if (chosenSents.length === 0 || !seenYears.has(o.year)) {
+          chosenSents.push(o);
+          seenProvs.add(o.provenance);
+          seenYears.add(o.year);
+          if (chosenSents.length >= 2) break;
+        }
+      }
+      if (chosenSents.length < 2) {
+        for (const o of sorted) {
+          if (seenProvs.has(o.provenance)) continue;
+          chosenSents.push(o);
+          seenProvs.add(o.provenance);
+          if (chosenSents.length >= 2) break;
+        }
+      }
+      const topPri = Math.max(...chosenSents.map(x => x.priority));
+      return {
+        sense: b.sense,
+        sentences: chosenSents,
+        rankScore: topPri + (b.bestScore > 0 ? Math.min(25, b.bestScore) : 0) + (chosenSents.length * 4)
+      };
+    });
+
+  activeBuckets.sort((a, b) => b.rankScore - a.rankScore);
+  return activeBuckets.slice(0, 4);
+}
+
+// Score all candidates and select top 350
+const scoredCandidates = [];
+for (const [w, occs] of occMap.entries()) {
+  const validOccs = occs.filter(o => o.sentence && o.translation);
+  if (validOccs.length === 0) continue;
+  const nanxiao = nanxiaoMap.get(w);
+  const dict = dictObj[w];
+  if (!nanxiao && !dict) continue;
+
+  const qOccs = validOccs.filter(o => o.isQuestionOrOption);
+  const readingQOccs = qOccs.filter(o => o.channel === 'reading_stem' || o.channel === 'reading_option');
+  const partBOccs = qOccs.filter(o => o.channel === 'part_b_option');
+  const paraAnnotCount = (paraVocabMap.get(w) || []).length;
+
+  // Must appear in a question/option/Part B OR be a multi-year/annotated core word
+  if (qOccs.length === 0 && paraAnnotCount === 0 && !POLYSEMOUS_AND_ELITE_OVERRIDE.has(w)) continue;
+
+  const senseBuckets = alignOccurrencesToSenses(w, validOccs);
+  if (senseBuckets.length === 0) continue;
+
+  const years = new Set(validOccs.map(o => o.year));
+  const synYears = synHitMap.get(w) ? synHitMap.get(w).size : 0;
+  const nanxiaoFreq = nanxiao ? (Number(nanxiao.freq) || 0) : 0;
+  const isSeed = EFFECTIVE_CURATED.has(w);
+  const isPolysemous = senseBuckets.length >= 2;
+  const hasCorrectAnswer = qOccs.some(o => o.provenance.includes('(正解)'));
+
+  const score =
+    (isSeed ? 95 : 0) +
+    (POLYSEMOUS_AND_ELITE_OVERRIDE.has(w) ? 25 : 0) +
+    (isPolysemous ? 32 : 0) +
+    (readingQOccs.length > 0 ? 55 : 0) +
+    (partBOccs.length > 0 ? 36 : 0) +
+    (hasCorrectAnswer ? 22 : 0) +
+    (synYears * 18) +
+    (qOccs.length * 14) +
+    (paraAnnotCount * 10) +
+    (years.size * 12) +
+    Math.min(42, nanxiaoFreq * 1.6);
+
+  let category = '阅读文章核心考纲词';
+  if (partBOccs.length > 0 || (isPolysemous && readingQOccs.length <= 1 && synYears === 0)) {
+    category = '新题型与多义考点词';
+  } else if (readingQOccs.length === 0) {
+    category = '阅读文章核心考纲词';
+  } else if (synYears > 0 || (hasCorrectAnswer && readingQOccs.length >= 2)) {
+    category = '同义替换与解题词';
+  } else if (readingQOccs.length >= 2) {
+    category = '阅读题干选项高频词';
+  } else {
+    category = isPolysemous ? '新题型与多义考点词' : '阅读题干选项高频词';
+  }
+
+  scoredCandidates.push({
+    word: w,
+    score,
+    qCount: qOccs.length,
+    examHits: validOccs.length,
+    years: Array.from(years).sort((a, b) => b - a),
+    nanxiaoFreq,
+    category,
+    senseBuckets
+  });
+}
+
+scoredCandidates.sort((a, b) => {
+  if (b.score !== a.score) return b.score - a.score;
+  if (b.nanxiaoFreq !== a.nanxiaoFreq) return b.nanxiaoFreq - a.nanxiaoFreq;
+  return a.word.localeCompare(b.word);
+});
+
+const TARGET_COUNT = 350;
+const selected = scoredCandidates.slice(0, TARGET_COUNT);
 
 const dataset = selected.map((cand, index) => {
   const w = cand.word;
   const nx = nanxiaoMap.get(w);
-  const { pos, meaning } = extractMeaningAndPos(w);
-  const chosenOccs = pickBestOccurrences(cand.occs);
-  const primaryOcc = chosenOccs[0];
-  const latestYear = Math.max(...chosenOccs.map(o => o.year));
+  const buckets = cand.senseBuckets;
 
-  // Strip leading POS from posMeaning to keep clean tag + meaning display
-  let shortDef = meaning;
-  if (pos && shortDef.startsWith(pos)) {
-    shortDef = shortDef.slice(pos.length).trim();
-  }
-  const freqNum = Math.max(cand.nanxiaoFreq || 0, cand.qCount || 0);
+  const examUses = buckets.map((b, idx) => {
+    const primarySent = b.sentences[0];
+    return {
+      itemNum: idx + 1,
+      pos: b.sense.pos || '',
+      posMeaning: b.sense.def,
+      freq: Math.max(b.sense.freq || 0, b.sentences.length),
+      sentence: primarySent.sentence,
+      translation: primarySent.translation,
+      provenance: primarySent.provenance,
+      sentences: b.sentences.map(s => ({
+        sentence: s.sentence,
+        translation: s.translation,
+        provenance: s.provenance
+      }))
+    };
+  });
 
-  const examUses = chosenOccs.map((o, idx) => ({
-    itemNum: idx + 1,
-    pos,
-    posMeaning: shortDef,
-    freq: freqNum,
-    sentence: o.sentence,
-    translation: o.translation,
-    provenance: o.provenance
-  }));
+  const meaning = buckets
+    .map(b => (b.sense.pos ? `${b.sense.pos} ${b.sense.def}` : b.sense.def))
+    .join('；');
+
+  const allChosenSents = buckets.flatMap(b => b.sentences);
+  const primary = allChosenSents[0];
+  const latestYear = Math.max(...allChosenSents.map(s => s.year));
+  const freqNum = Math.max(cand.nanxiaoFreq || 0, cand.qCount || 0, allChosenSents.length);
 
   return {
     rank: index + 1,
@@ -680,28 +973,31 @@ const dataset = selected.map((cand, index) => {
     morphology: nx && nx.morphology ? cleanCn(nx.morphology) : '',
     meaning,
     examUses,
-    sentence: primaryOcc ? primaryOcc.sentence : '',
-    sentenceZh: primaryOcc ? primaryOcc.translation : '',
-    provenance: primaryOcc ? primaryOcc.provenance : '',
-    examples: chosenOccs.map(o => ({
-      en: o.sentence,
-      zh: o.translation,
-      provenance: o.provenance
+    sentence: primary.sentence,
+    sentenceZh: primary.translation,
+    provenance: primary.provenance,
+    examples: allChosenSents.map(s => ({
+      en: s.sentence,
+      zh: s.translation,
+      provenance: s.provenance
     }))
   };
 });
 
-// Summary & verification
 const catCounts = {};
 const yearCounts = {};
+let polyCount = 0;
+let qHitWords = 0;
 for (const d of dataset) {
   catCounts[d.category] = (catCounts[d.category] || 0) + 1;
   yearCounts[d.subbook] = (yearCounts[d.subbook] || 0) + 1;
+  if (d.examUses.length >= 2) polyCount++;
+  if (d.examHits > 0) qHitWords++;
 }
 
 const outContent = `/**
  * Curated 2020-2026 Kaoyan English II Key Vocabulary (${dataset.length} words)
- * Generated from data/2020.json - data/2026.json + data/vocab_nanxiao.js + data/vocab_dict.js
+ * Generated from authentic 2020.json - 2026.json Reading & Part B + vocab_nanxiao.js + vocab_dict.js
  */
 window.EN2_2020_2026_KEY_VOCAB = ${JSON.stringify(dataset, null, 2)};
 `;
@@ -712,6 +1008,12 @@ fs.writeFileSync(outPath, outContent, 'utf8');
 console.log(`Generated ${dataset.length} words -> ${outPath} (${(Buffer.byteLength(outContent) / 1024).toFixed(1)} KB)`);
 console.log('Category counts:', JSON.stringify(catCounts));
 console.log('Latest-year subbook counts:', JSON.stringify(yearCounts));
-console.log('Words in stems/options/cloze/partB:', dataset.filter(d => d.examHits > 0).length);
-console.log('Sample top 15 words:', dataset.slice(0, 15).map(d => `${d.word}[${d.category}/${d.subbook}]`).join(', '));
-console.log('Sample bottom 15 words:', dataset.slice(-15).map(d => `${d.word}[${d.category}/${d.subbook}]`).join(', '));
+console.log('Polysemous (>=2 senses with distinct provenance sentences):', polyCount);
+console.log('Direct Reading stem/option or Part B option hits:', qHitWords);
+for (const probe of ['address', 'decline', 'measure', 'critical', 'conduct', 'shift', 'credit', 'grant', 'appeal']) {
+  const hit = dataset.find(d => d.word === probe);
+  if (hit) {
+    console.log(`\n[SAMPLE ${hit.word}] senses=${hit.examUses.length}, cat=${hit.category}`);
+    hit.examUses.forEach(u => console.log(`  ${u.itemNum}. ${u.pos} ${u.posMeaning} -> [${u.provenance}] ${u.sentence.slice(0, 85)}`));
+  }
+}

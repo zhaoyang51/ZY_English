@@ -985,7 +985,7 @@
                   <label class="vocab-filter-label">词库来源</label>
                   <select id="vocabSourceSelect" class="vocab-select vocab-select-primary">
                     <option value="nanxiao_sushua">📑 英语二高频速刷词库 (2,872词)</option>
-                    <option value="en2_2020_2026_key">🎯 2020-2026英二真题关键词 (题干/选项精选 · 200词)</option>
+                    <option value="en2_2020_2026_key">🎯 2020-2026英二真题关键词 (阅读/新题型精选 · 350词)</option>
                     <option value="en2_cet6">📘 英二+六级（六级考频+英二考频 · 4,848词）</option>
                     <option value="all">📚 全真题词库 (3,199词)</option>
                     <option value="bookmarked">⭐ 我的生词本 (已收藏词汇)</option>
@@ -1778,7 +1778,7 @@
         this.applyFiltersAndRender();
         let toastName = '📑 英语二高频速刷词库 (2,872词)';
         if (val === 'nanxiao_sushua') toastName = '📑 英语二高频速刷词库 (2,872词)';
-        else if (val === 'en2_2020_2026_key') toastName = '🎯 2020-2026英二真题关键词 (200词)';
+        else if (val === 'en2_2020_2026_key') toastName = '🎯 2020-2026英二真题关键词 (350词)';
         else if (val === 'en2_cet6') toastName = '📘 英二+六级（六级考频+英二考频 · 4,848词）';
         else if (val === 'all') toastName = '📚 全真题词库 (3,199词)';
         else if (val === 'bookmarked') toastName = '⭐ 我的生词本';
@@ -2390,10 +2390,10 @@
       }
       if (source === 'en2_2020_2026_key') {
         return [
-          { value: '题干选项高频词', label: '题干选项高频', count: 94 },
-          { value: '同义替换与解题词', label: '同义替换解题', count: 72 },
-          { value: '完形与新题型辨析词', label: '完形/新题型辨析', count: 27 },
-          { value: '考纲高频核心词', label: '考纲高频核心', count: 7 }
+          { value: '阅读题干选项高频词', label: '阅读题干选项', count: 162 },
+          { value: '同义替换与解题词', label: '同义替换解题', count: 104 },
+          { value: '新题型与多义考点词', label: '新题型/多义词', count: 71 },
+          { value: '阅读文章核心考纲词', label: '阅读原文考纲词', count: 13 }
         ];
       }
       if (source === 'en2_cet6') {
@@ -2529,11 +2529,11 @@
         if (els.filterLabel2) els.filterLabel2.textContent = '真题年份';
         if (els.yearSelect) {
           els.yearSelect.innerHTML = `
-            <option value="all">全部精选 (200词)</option>
-            <option value="题干选项高频词">题干选项高频词 (94词)</option>
-            <option value="同义替换与解题词">同义替换与解题词 (72词)</option>
-            <option value="完形与新题型辨析词">完形与新题型辨析词 (27词)</option>
-            <option value="考纲高频核心词">考纲高频核心词 (7词)</option>
+            <option value="all">全部精选 (350词)</option>
+            <option value="阅读题干选项高频词">阅读题干选项高频词 (162词)</option>
+            <option value="同义替换与解题词">同义替换与解题词 (104词)</option>
+            <option value="新题型与多义考点词">新题型与多义考点词 (71词)</option>
+            <option value="阅读文章核心考纲词">阅读文章核心考纲词 (13词)</option>
           `;
         }
       } else if (source === 'en2_cet6') {
@@ -2721,7 +2721,7 @@
         name = '📑 英语二高频速刷词库 (2,872词)';
         p = window.DataLoader.loadVocabNanxiao();
       } else if (source === 'en2_2020_2026_key') {
-        name = '🎯 2020-2026英二真题关键词 (200词)';
+        name = '🎯 2020-2026英二真题关键词 (350词)';
         p = window.DataLoader.loadVocabEn2Key2020_2026();
       } else if (source === 'en2_cet6') {
         name = '📘 英二+六级（六级考频+英二考频 · 4,848词）';
@@ -3209,6 +3209,20 @@
           const sentence = u.sentence || '';
           const sentenceZh = u.translation || u.sentenceZh || '';
           const source = u.provenance || u.source || '';
+          const rawSents = Array.isArray(u.sentences) && u.sentences.length > 0
+            ? u.sentences
+            : (sentence ? [{ sentence, translation: sentenceZh, provenance: source }] : []);
+          const sentences = rawSents
+            .filter(item => item && item.sentence)
+            .map(item => {
+              const sText = item.sentence;
+              return {
+                sentence: sText,
+                sentenceZh: item.translation || item.sentenceZh || '',
+                source: item.provenance || item.source || '',
+                highlightedEn: re ? sText.replace(re, '<strong>$1</strong>') : sText
+              };
+            });
           list.push({
             num,
             pos,
@@ -3217,7 +3231,8 @@
             sentence,
             sentenceZh,
             source,
-            highlightedEn: (re && sentence) ? sentence.replace(re, '<strong>$1</strong>') : sentence
+            highlightedEn: (re && sentence) ? sentence.replace(re, '<strong>$1</strong>') : sentence,
+            sentences
           });
         }
       });
@@ -3493,7 +3508,10 @@
               </span>
             ` : '';
             const posHtml = use.pos ? `<span class="momo-acc-pos">${this.escapeHtml(use.pos)}</span>` : '';
-            const hasSentence = Boolean(use.sentence);
+            const sentEntries = (Array.isArray(use.sentences) && use.sentences.length > 0)
+              ? use.sentences
+              : (use.sentence ? [{ sentence: use.sentence, sentenceZh: use.sentenceZh, source: use.source, highlightedEn: use.highlightedEn }] : []);
+            const hasSentence = sentEntries.length > 0;
             const showBody = autoExpandUses && hasSentence;
 
             accHtml += `
@@ -3507,14 +3525,16 @@
                 </div>
                 ${hasSentence ? `
                   <div class="momo-acc-body" style="display:${showBody ? 'block' : 'none'}">
-                    <div class="momo-acc-sentence-card">
-                      ${use.source ? `<div class="momo-acc-prov">🏛️ ${this.escapeHtml(use.source)}</div>` : ''}
-                      <div class="momo-acc-en">${use.highlightedEn}</div>
-                      ${use.sentenceZh ? `<div class="momo-acc-zh">${this.escapeHtml(use.sentenceZh)}</div>` : ''}
-                      <div class="momo-acc-actions">
-                        <button type="button" class="momo-acc-btn-speak" data-speak-en="${encodeURIComponent(use.sentence)}" title="朗读该义项真题例句">🔊 听例句</button>
+                    ${sentEntries.map(se => `
+                      <div class="momo-acc-sentence-card">
+                        ${se.source ? `<div class="momo-acc-prov">🏛️ ${this.escapeHtml(se.source)}</div>` : ''}
+                        <div class="momo-acc-en">${se.highlightedEn}</div>
+                        ${se.sentenceZh ? `<div class="momo-acc-zh">${this.escapeHtml(se.sentenceZh)}</div>` : ''}
+                        <div class="momo-acc-actions">
+                          <button type="button" class="momo-acc-btn-speak" data-speak-en="${encodeURIComponent(se.sentence)}" title="朗读该义项真题例句">🔊 听例句</button>
+                        </div>
                       </div>
-                    </div>
+                    `).join('')}
                   </div>
                 ` : ''}
               </div>
@@ -4732,7 +4752,11 @@
             ? `<div class="rush-detail-morph"><span>🧩 构词拆解：</span>${this.escapeHtml(item.morphology)}</div>`
             : '';
           const usesHtml = uses.length > 0
-            ? uses.map(u => `
+            ? uses.map(u => {
+                const sentList = (Array.isArray(u.sentences) && u.sentences.length > 0)
+                  ? u.sentences
+                  : (u.sentence ? [{ sentence: u.sentence, sentenceZh: u.sentenceZh, source: u.source, highlightedEn: u.highlightedEn }] : []);
+                return `
                 <div class="rush-detail-use">
                   <div class="rush-detail-use-head">
                     <span class="rush-detail-num">${u.num}</span>
@@ -4740,18 +4764,19 @@
                     <span class="rush-detail-def">${this.escapeHtml(u.def)}</span>
                     ${u.freq ? `<span class="rush-detail-freq">考频 ${u.freq}次</span>` : ''}
                   </div>
-                  ${u.sentence ? `
+                  ${sentList.map(se => `
                     <div class="rush-detail-sent">
-                      <div class="rush-detail-en">${u.highlightedEn}</div>
-                      ${u.sentenceZh ? `<div class="rush-detail-zh">${this.escapeHtml(u.sentenceZh)}</div>` : ''}
+                      <div class="rush-detail-en">${se.highlightedEn}</div>
+                      ${se.sentenceZh ? `<div class="rush-detail-zh">${this.escapeHtml(se.sentenceZh)}</div>` : ''}
                       <div class="rush-detail-sent-meta">
-                        <span>${u.source ? `🏛️ ${this.escapeHtml(u.source)}` : ''}</span>
-                        <button type="button" class="rush-mini-speak-ex" data-rush-action="speak-ex" data-sent="${encodeURIComponent(u.sentence)}">🔊 听例句</button>
+                        <span>${se.source ? `🏛️ ${this.escapeHtml(se.source)}` : ''}</span>
+                        <button type="button" class="rush-mini-speak-ex" data-rush-action="speak-ex" data-sent="${encodeURIComponent(se.sentence)}">🔊 听例句</button>
                       </div>
                     </div>
-                  ` : ''}
+                  `).join('')}
                 </div>
-              `).join('')
+              `;
+              }).join('')
             : (item.sentence ? `
                 <div class="rush-detail-sent">
                   <div class="rush-detail-en">${this.escapeHtml(item.sentence)}</div>

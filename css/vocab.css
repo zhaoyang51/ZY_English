@@ -1379,6 +1379,11 @@ body.theme-dark .momo-acc-body {
   padding-top: 8px;
 }
 
+.momo-acc-sentence-card + .momo-acc-sentence-card {
+  margin-top: 8px;
+  border-top: 1px dashed rgba(4, 120, 87, 0.14);
+}
+
 .momo-acc-prov {
   font-size: 11.5px;
   font-weight: 600;
