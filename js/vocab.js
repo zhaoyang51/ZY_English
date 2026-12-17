@@ -413,6 +413,18 @@
         const nf = this._nanxiaoFreqMap.get(wLow);
         if (nf !== undefined) return { text: `考频 ${nf}次`, num: nf };
       }
+      if (window.EN2_2020_2026_KEY_VOCAB) {
+        if (!this._en2Key2020_2026FreqMap || this._en2Key2020_2026FreqLen !== window.EN2_2020_2026_KEY_VOCAB.length) {
+          const m = new Map();
+          window.EN2_2020_2026_KEY_VOCAB.forEach(x => {
+            if (x && x.word && x.freq !== undefined) m.set(String(x.word).toLowerCase().trim(), Number(x.freq));
+          });
+          this._en2Key2020_2026FreqMap = m;
+          this._en2Key2020_2026FreqLen = window.EN2_2020_2026_KEY_VOCAB.length;
+        }
+        const kf = this._en2Key2020_2026FreqMap.get(wLow);
+        if (kf !== undefined) return { text: `考频 ${kf}次`, num: kf };
+      }
       if (window.EN2_CET6_VOCAB) {
         if (!this._en2Cet6FreqMap || this._en2Cet6FreqLen !== window.EN2_CET6_VOCAB.length) {
           const m = new Map();
@@ -973,6 +985,7 @@
                   <label class="vocab-filter-label">词库来源</label>
                   <select id="vocabSourceSelect" class="vocab-select vocab-select-primary">
                     <option value="nanxiao_sushua">📑 英语二高频速刷词库 (2,872词)</option>
+                    <option value="en2_2020_2026_key">🎯 2020-2026英二真题关键词 (题干/选项精选 · 200词)</option>
                     <option value="en2_cet6">📘 英二+六级（六级考频+英二考频 · 4,848词）</option>
                     <option value="all">📚 全真题词库 (3,199词)</option>
                     <option value="bookmarked">⭐ 我的生词本 (已收藏词汇)</option>
@@ -1765,6 +1778,7 @@
         this.applyFiltersAndRender();
         let toastName = '📑 英语二高频速刷词库 (2,872词)';
         if (val === 'nanxiao_sushua') toastName = '📑 英语二高频速刷词库 (2,872词)';
+        else if (val === 'en2_2020_2026_key') toastName = '🎯 2020-2026英二真题关键词 (200词)';
         else if (val === 'en2_cet6') toastName = '📘 英二+六级（六级考频+英二考频 · 4,848词）';
         else if (val === 'all') toastName = '📚 全真题词库 (3,199词)';
         else if (val === 'bookmarked') toastName = '⭐ 我的生词本';
@@ -2374,6 +2388,14 @@
           { value: '偶考词汇 (1次)', label: '偶考 1次', count: 848 }
         ];
       }
+      if (source === 'en2_2020_2026_key') {
+        return [
+          { value: '题干选项高频词', label: '题干选项高频', count: 94 },
+          { value: '同义替换与解题词', label: '同义替换解题', count: 72 },
+          { value: '完形与新题型辨析词', label: '完形/新题型辨析', count: 27 },
+          { value: '考纲高频核心词', label: '考纲高频核心', count: 7 }
+        ];
+      }
       if (source === 'en2_cet6') {
         return [
           { value: '核心高频 (20次以上)', label: '核心高频 ≥20次', count: 98 },
@@ -2502,6 +2524,18 @@
             <option value="偶考词汇 (1次)">偶考词汇 (1次 · 848词)</option>
           `;
         }
+      } else if (source === 'en2_2020_2026_key') {
+        if (els.filterLabel1) els.filterLabel1.textContent = '考查分类';
+        if (els.filterLabel2) els.filterLabel2.textContent = '真题年份';
+        if (els.yearSelect) {
+          els.yearSelect.innerHTML = `
+            <option value="all">全部精选 (200词)</option>
+            <option value="题干选项高频词">题干选项高频词 (94词)</option>
+            <option value="同义替换与解题词">同义替换与解题词 (72词)</option>
+            <option value="完形与新题型辨析词">完形与新题型辨析词 (27词)</option>
+            <option value="考纲高频核心词">考纲高频核心词 (7词)</option>
+          `;
+        }
       } else if (source === 'en2_cet6') {
         if (els.filterLabel1) els.filterLabel1.textContent = '考频分层';
         if (els.filterLabel2) els.filterLabel2.textContent = '频次细分';
@@ -2594,7 +2628,22 @@
     updateTextDropdown() {
       const source = appState.filters.source;
       const yearFilter = appState.filters.year || 'all';
-      if (source === 'nanxiao_sushua' || source === 'en2_cet6') {
+      if (source === 'en2_2020_2026_key') {
+        const list = window.EN2_2020_2026_KEY_VOCAB || [];
+        const years = new Set();
+        list.forEach(item => {
+          if (matchesPrimaryFilter(item.category, yearFilter) && item.subbook) years.add(item.subbook);
+        });
+        if (els.textSelect) {
+          els.textSelect.innerHTML = '<option value="all">全部真题年份</option>' +
+            Array.from(years).sort((a, b) => {
+              const numA = parseInt(a.replace(/\D/g, '')) || 0;
+              const numB = parseInt(b.replace(/\D/g, '')) || 0;
+              return numB - numA;
+            }).map(sb => `<option value="${sb}">${sb}</option>`).join('');
+          els.textSelect.value = 'all';
+        }
+      } else if (source === 'nanxiao_sushua' || source === 'en2_cet6') {
         const list = source === 'en2_cet6' ? (window.EN2_CET6_VOCAB || []) : (window.NANXIAO_SUSHUA_VOCAB || []);
         const subbooks = new Set();
         list.forEach(item => {
@@ -2656,6 +2705,7 @@
 
     ensureDatasetLoading(source) {
       if (source === 'nanxiao_sushua' && window.NANXIAO_SUSHUA_VOCAB) return Promise.resolve(true);
+      if (source === 'en2_2020_2026_key' && window.EN2_2020_2026_KEY_VOCAB) return Promise.resolve(true);
       if (source === 'en2_cet6' && window.EN2_CET6_VOCAB) return Promise.resolve(true);
       if (source === 'yuque_sucheng' && window.YUQUE_SUCHENG_VOCAB) return Promise.resolve(true);
       if (source === 'yuque_daxue' && window.YUQUE_DAXUE_VOCAB) return Promise.resolve(true);
@@ -2670,6 +2720,9 @@
       if (source === 'nanxiao_sushua') {
         name = '📑 英语二高频速刷词库 (2,872词)';
         p = window.DataLoader.loadVocabNanxiao();
+      } else if (source === 'en2_2020_2026_key') {
+        name = '🎯 2020-2026英二真题关键词 (200词)';
+        p = window.DataLoader.loadVocabEn2Key2020_2026();
       } else if (source === 'en2_cet6') {
         name = '📘 英二+六级（六级考频+英二考频 · 4,848词）';
         p = window.DataLoader.loadVocabEn2Cet6();
@@ -2705,10 +2758,11 @@
       const { source, year, text, state, sort, search } = appState.filters;
       let list = [];
 
-      if (source === 'nanxiao_sushua' || source === 'en2_cet6') {
+      if (source === 'nanxiao_sushua' || source === 'en2_cet6' || source === 'en2_2020_2026_key') {
         const isEn2Cet6 = source === 'en2_cet6';
-        const rawList = isEn2Cet6 ? window.EN2_CET6_VOCAB : window.NANXIAO_SUSHUA_VOCAB;
-        const loaderFn = isEn2Cet6 ? 'loadVocabEn2Cet6' : 'loadVocabNanxiao';
+        const isEn2Key = source === 'en2_2020_2026_key';
+        const rawList = isEn2Key ? window.EN2_2020_2026_KEY_VOCAB : (isEn2Cet6 ? window.EN2_CET6_VOCAB : window.NANXIAO_SUSHUA_VOCAB);
+        const loaderFn = isEn2Key ? 'loadVocabEn2Key2020_2026' : (isEn2Cet6 ? 'loadVocabEn2Cet6' : 'loadVocabNanxiao');
         if (!rawList && typeof window !== 'undefined' && window.DataLoader && window.DataLoader[loaderFn]) {
           this.ensureDatasetLoading(source);
           return;
@@ -2717,7 +2771,7 @@
           word: item.word,
           meaning: item.meaning,
           year: item.category,
-          text: item.subbook || (isEn2Cet6 ? '英二+六级' : '核心速刷'),
+          text: item.subbook || (isEn2Key ? '2025真题' : (isEn2Cet6 ? '英二+六级' : '核心速刷')),
           freq: item.freq,
           morphology: item.morphology,
           sentence: item.sentence,
@@ -3421,11 +3475,12 @@
       // Render Definitions with dotted underline OR Frequency-Folded Accordion
       if (els.momoDefinitions) {
         if (hasAccordion) {
+          const autoExpandUses = appState.filters.source === 'en2_2020_2026_key';
           let accHtml = `
             ${morphHtml}
             <div class="momo-freq-accordion" id="vocabMomoAccordion">
               <div class="momo-acc-toolbar">
-                <button type="button" class="momo-acc-toggle-all-btn" id="vocabAccToggleAll" title="一键展开/折叠所有义项例句">全部展开</button>
+                <button type="button" class="momo-acc-toggle-all-btn" id="vocabAccToggleAll" title="一键展开/折叠所有义项例句">${autoExpandUses ? '全部折叠' : '全部展开'}</button>
               </div>
               <div class="momo-acc-list">
           `;
@@ -3439,9 +3494,10 @@
             ` : '';
             const posHtml = use.pos ? `<span class="momo-acc-pos">${this.escapeHtml(use.pos)}</span>` : '';
             const hasSentence = Boolean(use.sentence);
+            const showBody = autoExpandUses && hasSentence;
 
             accHtml += `
-              <div class="momo-acc-item" data-acc-idx="${i}">
+              <div class="momo-acc-item ${showBody ? 'is-expanded' : ''}" data-acc-idx="${i}">
                 <div class="momo-acc-header" data-toggle-acc="${i}">
                   <span class="momo-acc-index">${use.num}</span>
                   ${posHtml}
@@ -3450,7 +3506,7 @@
                   ${hasSentence ? '<span class="momo-acc-chevron">▾</span>' : ''}
                 </div>
                 ${hasSentence ? `
-                  <div class="momo-acc-body" style="display:none">
+                  <div class="momo-acc-body" style="display:${showBody ? 'block' : 'none'}">
                     <div class="momo-acc-sentence-card">
                       ${use.source ? `<div class="momo-acc-prov">🏛️ ${this.escapeHtml(use.source)}</div>` : ''}
                       <div class="momo-acc-en">${use.highlightedEn}</div>
@@ -4296,10 +4352,11 @@
       this.stopRushPlayback();
       const src = appState.filters.source;
       const isNanxiao = src === 'nanxiao_sushua';
+      const isEn2Key = src === 'en2_2020_2026_key';
       const isEn2Cet6 = src === 'en2_cet6';
       const isSucheng = src === 'yuque_sucheng';
       const isDaxue = src === 'yuque_daxue';
-      const needsLoad = (isNanxiao && !window.NANXIAO_SUSHUA_VOCAB) || (isEn2Cet6 && !window.EN2_CET6_VOCAB) || (isSucheng && !window.YUQUE_SUCHENG_VOCAB) || (isDaxue && !window.YUQUE_DAXUE_VOCAB);
+      const needsLoad = (isNanxiao && !window.NANXIAO_SUSHUA_VOCAB) || (isEn2Key && !window.EN2_2020_2026_KEY_VOCAB) || (isEn2Cet6 && !window.EN2_CET6_VOCAB) || (isSucheng && !window.YUQUE_SUCHENG_VOCAB) || (isDaxue && !window.YUQUE_DAXUE_VOCAB);
 
       if (needsLoad && typeof window !== 'undefined' && window.DataLoader) {
         this.ensureDatasetLoading(src).then(() => {
@@ -4415,6 +4472,7 @@
       const src = appState.filters.source;
       const needsLoad =
         (src === 'nanxiao_sushua' && !window.NANXIAO_SUSHUA_VOCAB) ||
+        (src === 'en2_2020_2026_key' && !window.EN2_2020_2026_KEY_VOCAB) ||
         (src === 'en2_cet6' && !window.EN2_CET6_VOCAB) ||
         (src === 'yuque_sucheng' && !window.YUQUE_SUCHENG_VOCAB) ||
         (src === 'yuque_daxue' && !window.YUQUE_DAXUE_VOCAB);
@@ -4610,7 +4668,8 @@
       if (els.rushTitle) {
         const src = appState.filters.source;
         let name = '考频速刷词库';
-        if (src === 'en2_cet6') name = '英二+六级';
+        if (src === 'en2_2020_2026_key') name = '2020-2026真题关键词';
+        else if (src === 'en2_cet6') name = '英二+六级';
         else if (src === 'all') name = '全真题词库';
         else if (src === 'bookmarked') name = '我的生词本';
         els.rushTitle.textContent = `🎧 列表带背 · ${name}`;
@@ -5095,6 +5154,7 @@
       const src = appState.filters.source;
       let dictTitle = '📑 考频速刷词库';
       if (src === 'nanxiao_sushua') dictTitle = '📑 考频速刷词库';
+      else if (src === 'en2_2020_2026_key') dictTitle = '🎯 2020-2026英二真题关键词';
       else if (src === 'en2_cet6') dictTitle = '📘 英二+六级（六级考频+英二考频）';
       else if (src === 'all') dictTitle = '📚 历年真题核心词库';
       else if (src === 'bookmarked') dictTitle = '⭐ 我的生词本';
@@ -5110,6 +5170,8 @@
 
       if (src === 'nanxiao_sushua' && !window.NANXIAO_SUSHUA_VOCAB && typeof window !== 'undefined' && window.DataLoader && window.DataLoader.loadVocabNanxiao) {
         this.ensureDatasetLoading('nanxiao_sushua');
+      } else if (src === 'en2_2020_2026_key' && !window.EN2_2020_2026_KEY_VOCAB && typeof window !== 'undefined' && window.DataLoader && window.DataLoader.loadVocabEn2Key2020_2026) {
+        this.ensureDatasetLoading('en2_2020_2026_key');
       } else if (src === 'en2_cet6' && !window.EN2_CET6_VOCAB && typeof window !== 'undefined' && window.DataLoader && window.DataLoader.loadVocabEn2Cet6) {
         this.ensureDatasetLoading('en2_cet6');
       } else if (src === 'yuque_sucheng' && !window.YUQUE_SUCHENG_VOCAB && typeof window !== 'undefined' && window.DataLoader && window.DataLoader.loadVocabSucheng) {
@@ -5136,6 +5198,7 @@
 
     getSourceItems(source) {
       if (source === 'nanxiao_sushua') return window.NANXIAO_SUSHUA_VOCAB || [];
+      if (source === 'en2_2020_2026_key') return window.EN2_2020_2026_KEY_VOCAB || [];
       if (source === 'en2_cet6') return window.EN2_CET6_VOCAB || [];
       if (source === 'yuque_sucheng') return window.YUQUE_SUCHENG_VOCAB || [];
       if (source === 'yuque_daxue') return window.YUQUE_DAXUE_VOCAB || [];
@@ -5402,6 +5465,9 @@
       } else if (src === 'nanxiao_sushua' && window.NANXIAO_SUSHUA_VOCAB && window.NANXIAO_SUSHUA_VOCAB.length > 0) {
         const randIdx = Math.floor(Math.random() * window.NANXIAO_SUSHUA_VOCAB.length);
         targetWord = window.NANXIAO_SUSHUA_VOCAB[randIdx];
+      } else if (src === 'en2_2020_2026_key' && window.EN2_2020_2026_KEY_VOCAB && window.EN2_2020_2026_KEY_VOCAB.length > 0) {
+        const randIdx = Math.floor(Math.random() * window.EN2_2020_2026_KEY_VOCAB.length);
+        targetWord = window.EN2_2020_2026_KEY_VOCAB[randIdx];
       } else if (src === 'en2_cet6' && window.EN2_CET6_VOCAB && window.EN2_CET6_VOCAB.length > 0) {
         const randIdx = Math.floor(Math.random() * window.EN2_CET6_VOCAB.length);
         targetWord = window.EN2_CET6_VOCAB[randIdx];
@@ -5621,6 +5687,18 @@
 
       if (typeof window !== 'undefined' && Array.isArray(window.NANXIAO_SUSHUA_VOCAB)) {
         const hit = window.NANXIAO_SUSHUA_VOCAB.find(item => item && item.word && item.word.toLowerCase() === wLow);
+        if (hit) {
+          def = hit.meaning || hit.def || '';
+          sentence = hit.sentence || '';
+          if (hit.provenance) {
+            const ym = String(hit.provenance).match(/(\d{4})/);
+            if (ym) year = ym[1];
+          }
+        }
+      }
+
+      if (!def && typeof window !== 'undefined' && Array.isArray(window.EN2_2020_2026_KEY_VOCAB)) {
+        const hit = window.EN2_2020_2026_KEY_VOCAB.find(item => item && item.word && item.word.toLowerCase() === wLow);
         if (hit) {
           def = hit.meaning || hit.def || '';
           sentence = hit.sentence || '';
@@ -6237,11 +6315,12 @@
 
     getLookupIndex() {
       const nanxiaoList = (typeof window !== 'undefined' && Array.isArray(window.NANXIAO_SUSHUA_VOCAB)) ? window.NANXIAO_SUSHUA_VOCAB : [];
+      const en2KeyList = (typeof window !== 'undefined' && Array.isArray(window.EN2_2020_2026_KEY_VOCAB)) ? window.EN2_2020_2026_KEY_VOCAB : [];
       const en2List = (typeof window !== 'undefined' && Array.isArray(window.EN2_CET6_VOCAB)) ? window.EN2_CET6_VOCAB : [];
       const suchengList = (typeof window !== 'undefined' && Array.isArray(window.YUQUE_SUCHENG_VOCAB)) ? window.YUQUE_SUCHENG_VOCAB : [];
       const bankList = (typeof window !== 'undefined' && Array.isArray(window.KAOYAN_VOCAB_BANK)) ? window.KAOYAN_VOCAB_BANK : [];
       const dictObj = (typeof window !== 'undefined' && window.KAOYAN_VOCAB_DICT && typeof window.KAOYAN_VOCAB_DICT === 'object') ? window.KAOYAN_VOCAB_DICT : {};
-      const sig = `${nanxiaoList.length}:${en2List.length}:${suchengList.length}:${bankList.length}:${Object.keys(dictObj).length}`;
+      const sig = `${nanxiaoList.length}:${en2KeyList.length}:${en2List.length}:${suchengList.length}:${bankList.length}:${Object.keys(dictObj).length}`;
 
       if (this._lookupIndexCache && this._lookupIndexCache.sig === sig) {
         return this._lookupIndexCache;
@@ -6300,6 +6379,7 @@
         });
       };
 
+      mergeWordbook(en2KeyList, '2020-2026英二真题关键');
       mergeWordbook(nanxiaoList, '英语二高频速刷');
       mergeWordbook(en2List, '英二+六级');
       mergeWordbook(suchengList, '真题速成');

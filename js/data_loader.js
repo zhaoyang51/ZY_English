@@ -204,6 +204,9 @@
   function loadVocabEn2Cet6() {
     return loadDataScript('vocab_en2_cet6.js', '20261205_v1', () => !!window.EN2_CET6_VOCAB);
   }
+  function loadVocabEn2Key2020_2026() {
+    return loadDataScript('vocab_en2_2020_2026_key.js', '20261217_v1', () => !!window.EN2_2020_2026_KEY_VOCAB);
+  }
 
   window.DataLoader = {
     loadYear,
@@ -216,6 +219,7 @@
     loadVocabSucheng,
     loadVocabDaxue,
     loadVocabNanxiao,
-    loadVocabEn2Cet6
+    loadVocabEn2Cet6,
+    loadVocabEn2Key2020_2026
   };
 })();
