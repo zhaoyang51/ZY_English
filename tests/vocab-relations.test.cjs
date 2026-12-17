@@ -117,8 +117,8 @@ test('Vocabulary Disambiguation: means is verified as verb 3rd person singular (
   assert.ok(meansVocab.definition.includes('意味着'), 'means in this context must mean 意味着');
 
   // 2. Verify vocab_dict has means as verb / noun with mean 3rd person singular
-  const dictCode = fs.readFileSync('data/vocab_dict.js', 'utf8').replace(/^window\.KAOYAN_VOCAB_DICT\s*=\s*/, '').replace(/;\s*$/, '');
-  const dict = JSON.parse(dictCode);
+  const dictCode = fs.readFileSync('data/vocab_dict.js', 'utf8');
+  const dict = new Function('window', dictCode + '; return window.KAOYAN_VOCAB_DICT;')({});
   assert.ok(dict['means'], 'dict should have means entry');
   assert.ok(dict['means'].def.includes('意味着'), 'dict means def should include 意味着');
   assert.ok(dict['means'].def.includes('mean'), 'dict means def should reference root verb mean');

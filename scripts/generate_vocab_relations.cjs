@@ -16,10 +16,9 @@ const path = require('path');
 console.log('🚀 开始编译考研英语二五维单词知识库 (v2)...');
 
 // 1. 读取基础词典与词库
-const dictRaw = fs.readFileSync('data/vocab_dict.js', 'utf8')
-  .replace(/^window\.KAOYAN_VOCAB_DICT\s*=\s*/, '')
-  .replace(/;\s*$/, '');
-const dict = JSON.parse(dictRaw);
+const dictCode = fs.readFileSync('data/vocab_dict.js', 'utf8');
+const dictFn = new Function('window', dictCode + '; return window.KAOYAN_VOCAB_DICT;');
+const dict = dictFn({});
 
 const bankCode = fs.readFileSync('data/vocab_bank.js', 'utf8');
 const bankFn = new Function('window', bankCode + '; return window.KAOYAN_VOCAB_BANK || compactVocabData;');
