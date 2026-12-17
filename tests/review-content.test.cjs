@@ -53,7 +53,7 @@ test('all 68 reviews remain directly readable, with no form fields or answer-gat
   assert.equal(count, 68);
 });
 
-test('recent 12 passages have 69 literal paragraph evidence anchors and 36 sourced writing examples', () => {
+test('recent 12 passages have 73 literal paragraph evidence anchors and 36 sourced writing examples', () => {
   let paragraphs = 0, writing = 0;
   for (const year of [2024, 2025, 2026]) for (const t of db[year].texts) {
     for (const f of t.macro_logic.paragraph_functions) {
@@ -71,7 +71,7 @@ test('recent 12 passages have 69 literal paragraph evidence anchors and 36 sourc
       assert.ok(pb.options.some(o => o.key === p.correct_key && !o.is_distractor));
     }
   }
-  assert.equal(paragraphs, 69);
+  assert.equal(paragraphs, 73);
   assert.equal(writing, 36);
   assert.match(db[2024].texts[0].macro_logic.main_theme, /数字经济/);
   assert.doesNotMatch(db[2024].texts[0].macro_logic.main_theme, /龋齿|骨骼/);
@@ -79,8 +79,14 @@ test('recent 12 passages have 69 literal paragraph evidence anchors and 36 sourc
   assert.match(db[2024].texts[3].macro_logic.main_theme, /健康应用/);
   assert.match(db[2026].texts[3].macro_logic.paragraph_functions[3].core_point, /商业赞助/);
 
-  // Verify authentic 2025 & 2026 English II reading passages and official answers
+  // Verify authentic 2024, 2025 & 2026 English II reading passages and official answers
   const expectedAuthentic = {
+    2024: [
+      { prefix: 'In her new book Cogs and Monsters: What Economics Is, and What It Should Be, Diane Coyle', ans: 'CCDAD' },
+      { prefix: 'The UK is facing a future construction crisis because of a failure to plant trees to produce wood', ans: 'AABDC' },
+      { prefix: 'One of the biggest challenges in keeping unsafe aging drivers off the road', ans: 'CDBBB' },
+      { prefix: 'If you look at the apps on your phone, chances are you have at least one related to your health', ans: 'AADBD' },
+    ],
     2025: [
       { prefix: 'U.S. customers historically tipped people', ans: 'BCADA' },
       { prefix: 'When it was established, the National Health Service (NHS) was visionary', ans: 'BCCBC' },
@@ -102,6 +108,11 @@ test('recent 12 passages have 69 literal paragraph evidence anchors and 36 sourc
       assert.equal(gotAns, sp.ans, `${yr} T${idx + 1} official answer key mismatch`);
     });
   }
+
+  // Spot checks on repaired 2020-2023 official passages
+  assert.ok(db[2020].texts[2].paragraphs[0].text.includes('public health beacon'));
+  assert.ok(db[2022].texts[1].paragraphs[2].text.includes('About 72% of'));
+  assert.ok(db[2023].texts[1].paragraphs[0].text.includes("federal government’s") || db[2023].texts[1].paragraphs[0].text.includes("federal government's"));
 });
 
 test('vocabulary context does not guess using a phrase first word', () => {

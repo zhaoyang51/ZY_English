@@ -118,9 +118,9 @@
         },
         {
           "pid": 1,
-          "text": "These eggs, which are making their debut now on shelves for as much as $8 a dozen, are still labeled organic and animal-friendly, but they’re also from birds that live on farms using regenerative agriculture—special techniques to cultivate rich soils that can trap green-house gases. Such eggs could be marketed as helping to fight climate change.",
-          "translation": "这些鸡蛋首次在货架上亮相，售价高达 8 美元一打，仍然贴有有机和动物友好型标签，但它们也来自生活在采用再生农业农场的鸟类，这是一种培育肥沃土壤的特殊技术，可以捕获温室气体。这些鸡蛋可以作为有助于应对气候变化的产品进行营销。",
-          "slashed_text": "These eggs , / which are making their debut now / on shelves for as much as $8 a dozen , / are still labeled organic and animal-friendly , / but they’re also / from birds / that live / on farms using regenerative agriculture — / special techniques to cultivate rich soils / that can trap green-house gases. / Such eggs could be marketed as helping to fight climate change.",
+          "text": "These eggs, which are making their debut now on shelves for as much as $8 a dozen, are still labeled organic and animal-friendly, but they’re also from birds that live on farms using regenerative agriculture—special techniques to cultivate rich soils that can trap greenhouse gases. Such eggs could be marketed as helping to fight climate change.",
+          "translation": "这些鸡蛋首次亮相货架，价格高达每打 8 美元，仍然贴有有机和动物友好型标签，但它们也来自生活在采用再生农业农场的鸟类，农场采用特殊技术培育肥沃的土壤，捕获温室气体。这些鸡蛋可以作为有助于应对气候变化的产品进行营销。",
+          "slashed_text": "These eggs , / which are making their debut now / on shelves for as much as $8 a dozen , / are still labeled organic and animal-friendly , / but they’re also / from birds / that live / on farms using regenerative agriculture — / special techniques to cultivate rich soils / that can trap greenhouse gases. / Such eggs could be marketed as helping to fight climate change.",
           "chunk_translation": "这些鸡蛋， / 如今正首次亮相 / 于货架之上，售价高达每打8美元， / 依然被贴上“有机”和“动物友好”的标签， / 但它们还来自 / 那些母鸡， / 它们生活在 / 采用再生农业技术的农场中—— / 这是一种用来培育肥沃土壤的特殊技术， / 能够有效封存温室气体。 / 这类鸡蛋在营销时可以宣传为有助于应对气候变化。",
           "vocabulary": [
             {
@@ -252,10 +252,10 @@
         },
         {
           "pid": 2,
-          "text": "“I’m excited about our progress,” says Brown, who is adding more cover crops that draw worms and crickets for the chickens to eat. The birds’ waste then fertilizes fields. Such improvements “allow our hens to forage for higher-quality natural feed that will be good for the land, the hens, and the eggs that we supply to our customers.”",
-          "translation": "“我对我们的进展感到很兴奋，”布朗说，他正在增加更多的覆盖作物，吸引蠕虫和蟋蟀来供鸡吃。然后鸟类的排泄物可以给田地施肥。这些改进“使我们的母鸡能够觅食更高质量的天然饲料，这对土地、母鸡和我们向客户提供的鸡蛋都有好处。”",
-          "slashed_text": "“I’m excited about our progress , / ” says Brown , / who is adding more cover crops / that draw worms and crickets for the chickens to eat. / The birds’ waste then fertilizes fields. / Such improvements “allow our hens to forage / for higher-quality natural feed / that will be good for the land , / the hens , / and the eggs / that we supply to our customers.”",
-          "chunk_translation": "“我对我们的进展感到兴奋，” / 布朗说， / 他正在增加种植更多的覆盖作物， / 这些作物能引来蠕虫和蟋蟀供鸡群食用。 / 鸡群的粪便随后又能为田地施肥。 / 这些改进“使我们的母鸡能够觅食 / 更高质量的天然食料， / 这将有益于土地、 / 母鸡本身， / 以及我们供应给 / 广大客户的鸡蛋。”",
+          "text": "“I’m excited about our progress,” says Brown, who harvests eggs for Denver-based Nest Fresh Eggs and is adding more cover crops that draw worms and crickets for the chickens to eat. The birds’ waste then fertilizes fields. Such improvements “allow our hens to forage for higher-quality natural feed that will be good for the land, the hens, and the eggs that we supply to our customers.”",
+          "translation": "“我对我们的进展感到兴奋，”为总部位于丹佛的 Nest Fresh Eggs 供应鸡蛋的布朗说道，他正在种植更多覆盖作物来吸引蠕虫和蟋蟀供鸡群食用。然后鸟类的排泄物可以给田地施肥。这些改进“使我们的母鸡能够觅食更高质量的天然饲料，这对土地、母鸡和我们向客户提供的鸡蛋都有好处。”",
+          "slashed_text": "“I’m excited about our progress , / ” says Brown , / who harvests eggs for Denver-based Nest Fresh Eggs / and is adding more cover crops / that draw worms and crickets for the chickens to eat. / The birds’ waste then fertilizes fields. / Such improvements “allow our hens to forage / for higher-quality natural feed / that will be good for the land , / the hens , / and the eggs / that we supply to our customers.”",
+          "chunk_translation": "“我对我们的进展感到兴奋，” / 布朗说道， / 他为丹佛的 Nest Fresh Eggs 公司供应鸡蛋 / 并正在增加种植更多覆盖作物， / 这些作物能引来蠕虫和蟋蟀供鸡群食用。 / 鸡群的粪便随后又能为田地施肥。 / 这些改进“使我们的母鸡能够觅食 / 更高质量的天然食料， / 这将有益于土地、 / 母鸡本身， / 以及我们供应给 / 广大客户的鸡蛋。”",
           "vocabulary": [
             {
               "word": "creating a sustainable system",
@@ -382,7 +382,7 @@
         {
           "pid": 3,
           "text": "The egg industry’s push is the first major test of whether animal products from regenerative farms can become the next premium offering. In barely more than a decade, organic eggs went from being dismissed as a niche product in natural foods stores to being sold at Walmart. More recently there were similar doubts about probiotics and plant-based meats, but both have exploded into major supermarket categories. If the sustainable-egg rollout is successful, it could open the floodgates for regenerative beef, broccoli, and beyond.",
-          "translation": "鸡蛋行业的推动是对再生农场的动物产品能否成为下一个高端产品的首次重大考验。在短短十多年间，有机鸡蛋从在天然食品店被视为小众产品，转变为在沃尔玛销售。最近，人们对益生菌和植物肉也有类似的怀疑，但两者都已迅速发展成为主要的超市品类。如果可持续鸡蛋的推广获得成功，它可能会为再生牛肉、西兰花等产品打开闸门。",
+          "translation": "鸡蛋行业的推动是再生农场动物产品能否成为下一个优质产品的首次重大考验。在不到十年的时间里，有机鸡蛋从被视为天然食品商店的小众产品而被忽视，变成了在沃尔玛出售。最近，人们对益生菌和植物性肉类也存在类似的质疑，但这两种产品都已成为超市的主要品类。如果可持续鸡蛋的推广成功，它可能会为再生牛肉、西兰花等产品打开大门。",
           "slashed_text": "The egg industry’s push is the first major test of whether animal products / from regenerative farms can become the next premium offering. / In barely more than a decade , / organic eggs went / from being dismissed as a niche product / in natural foods stores to being sold / at Walmart. / More recently there were similar doubts / about probiotics and plant-based meats , / but both have exploded / into major supermarket categories. / If the sustainable-egg rollout is successful , / it could open the floodgates / for regenerative beef , / broccoli , / and beyond.",
           "chunk_translation": "鸡蛋产业的这一推动是对来自再生农场的动物产品 / 能否成为下一代高端主打产品的首次重大考验。 / 在短短十余年间， / 有机鸡蛋的地位经历转变， / 从起初在天然食品商店里被视作小众边缘产品， / 发展到上架销售 / 于沃尔玛这样的主流零售巨头。 / 近来人们对于益生菌和植物人造肉 / 也曾有过类似的怀疑， / 但这二者均已迅速爆发， / 成为超市的核心大类。 / 如果可持续鸡蛋的推广获得成功， / 它可能会打开市场的大门， / 为再生牛肉、 / 西兰花 / 以及更多品类铺平道路。",
           "vocabulary": [
@@ -586,7 +586,7 @@
         {
           "pid": 4,
           "text": "Regenerative products could be a hard sell, because the concept is tough to define quickly, says Julie Stanton, associate professor of agricultural economics at Pennsylvania State University Brandywine. Such farming also brings minimal, if any, improvement to the food products (though some producers say their eggs have more protein).",
-          "translation": "宾夕法尼亚州立大学布兰迪万分校农业经济学副教授朱莉·斯坦顿（Julie Stanton）表示，再生产品可能很难推销，因为这个概念很难迅速定义。这种耕作方式对食品本身带来的改善即便有也是微乎其微的（尽管一些生产商表示他们的鸡蛋含有更多蛋白质）。",
+          "translation": "宾夕法尼亚州立大学布兰迪万分校农业经济学副教授朱莉·斯坦顿表示，再生产品可能很难推销，因为这个概念很难快速定义。这种农业对食品的改善（如果有的话）也是微乎其微的（尽管一些生产商说他们的鸡蛋含有更多的蛋白质）。",
           "slashed_text": "Regenerative products could be a hard sell , / because the concept is tough to define quickly , / says Julie Stanton , / associate professor of agricultural economics / at Pennsylvania State University Brandywine. / Such farming also brings minimal , / if any , / improvement to the food products ( / though some producers say their eggs have more protein).",
           "chunk_translation": "再生农产品可能并不容易推销， / 因为这一概念很难在短时间内解释清楚， / 宾夕法尼亚州立大学布兰迪万分校 / 农业经济学副教授 / 朱莉·斯坦顿指出。 / 这类农耕方式对食品本身带来的改善即便存在， / 也是微乎其微的 / （虽然一些生产商 / 坚称他们的鸡蛋含有更高的蛋白质）。",
           "vocabulary": [
@@ -740,7 +740,7 @@
         {
           "pid": 5,
           "text": "The industry is betting that the same consumers paying more for premium attributes such as free-range, non-GMO, and pasture-raised eggs will embrace sustainability. Surveys show that younger generations are more concerned about climate change, and some of the success of plant-based meat can be chalked up to shoppers wanting to signal their desire to protect the environment. Young adults “really care about the planet,” says John Brunnquell, president of Egg Innovations. “They are absolutely altering the food chain beyond what I think even they understand what they’re doing.”",
-          "translation": "该行业押注，为自由放养、非转基因和牧场饲养鸡蛋等优质产品支付更多费用的消费者将接受可持续发展。调查显示，年轻一代更关心气候变化，植物性肉类的成功部分可以归因于购物者希望表达他们保护环境的愿望。 Egg Innovations 总裁约翰·布伦奎尔 (John Brunnquell) 表示，年轻人“真正关心地球”。 “他们绝对正在改变食物链，超出了我的想象，即使他们明白自己在做什么。”",
+          "translation": "该行业押注，为自由放养、非转基因和牧场饲养鸡蛋等优质产品支付更多费用的消费者将接受可持续发展。调查显示，年轻一代更关心气候变化，植物性肉类的成功部分可以归因于购物者希望表达他们保护环境的愿望。Egg Innovations 总裁约翰·布伦奎尔 (John Brunnquell) 表示，年轻人“真正关心地球”。“他们绝对正在改变食物链，超出了我的想象，即使他们明白自己在做什么。”",
           "slashed_text": "The industry is betting / that the same consumers paying more / for premium attributes such as free-range , / non-GMO , / and pasture-raised eggs will embrace sustainability. / Surveys show / that younger generations are more concerned / about climate change , / and some of the success of plant-based meat can be chalked up to shoppers wanting to signal their desire to protect the environment. / Young adults “really care about the planet , / ” says John Brunnquell , / president of Egg Innovations. / “They are absolutely altering the food chain beyond what I think even they understand what they’re doing.”",
           "chunk_translation": "该行业正押注 / 那些愿意为优质特性支付更高溢价的消费者， / 例如散养、 / 非转基因 / 以及草场放养鸡蛋的购买者，也将欣然接受可持续性概念。 / 调查显示， / 年轻一代更加关切 / 气候变化问题， / 而植物肉的部分成功可以归因于消费者希望借此展现自己保护环境的意愿。 / 年轻群体“确实非常关爱我们的星球，” / “创新鸡蛋”公司总裁 / 约翰·布伦奎尔说道。 / “他们绝对正在改变食物链，其深远影响甚至超出了他们对自己行为的认知。”",
           "vocabulary": [
@@ -1062,9 +1062,9 @@
           "sid": 5,
           "pid": 1,
           "sentence_index": 0,
-          "text": "These eggs, which are making their debut now on shelves for as much as $8 a dozen, are still labeled organic and animal-friendly, but they’re also from birds that live on farms using regenerative agriculture—special techniques to cultivate rich soils that can trap green-house gases.",
+          "text": "These eggs, which are making their debut now on shelves for as much as $8 a dozen, are still labeled organic and animal-friendly, but they’re also from birds that live on farms using regenerative agriculture—special techniques to cultivate rich soils that can trap greenhouse gases.",
           "translation": "这些鸡蛋首次亮相货架，价格高达每打 8 美元，仍然贴有有机和动物友好型标签，但它们也来自生活在采用再生农业农场的鸟类，农场采用特殊技术培育肥沃的土壤，捕获温室气体。",
-          "slashed_text": "These eggs , / which are making their debut now / on shelves for as much as $8 a dozen , / are still labeled organic and animal-friendly , / but they’re also / from birds / that live / on farms using regenerative agriculture — / special techniques to cultivate rich soils / that can trap green-house gases.",
+          "slashed_text": "These eggs , / which are making their debut now / on shelves for as much as $8 a dozen , / are still labeled organic and animal-friendly , / but they’re also / from birds / that live / on farms using regenerative agriculture — / special techniques to cultivate rich soils / that can trap greenhouse gases.",
           "chunk_translation": "这些鸡蛋， / 如今正首次亮相 / 于货架之上，售价高达每打8美元， / 依然被贴上“有机”和“动物友好”的标签， / 但它们还来自 / 那些母鸡， / 它们生活在 / 采用再生农业技术的农场中—— / 这是一种用来培育肥沃土壤的特殊技术， / 能够有效封存温室气体。",
           "syntax": {
             "breakdown": [
@@ -1113,10 +1113,10 @@
           "sid": 7,
           "pid": 2,
           "sentence_index": 0,
-          "text": "“I’m excited about our progress,” says Brown, who is adding more cover crops that draw worms and crickets for the chickens to eat.",
-          "translation": "“我对我们的进展感到兴奋，”布朗说，他正在增加更多的覆盖作物，吸引蠕虫和蟋蟀来供鸡吃。",
-          "slashed_text": "“I’m excited about our progress , / ” says Brown , / who is adding more cover crops / that draw worms and crickets for the chickens to eat.",
-          "chunk_translation": "“我对我们的进展感到兴奋，” / 布朗说， / 他正在增加种植更多的覆盖作物， / 这些作物能引来蠕虫和蟋蟀供鸡群食用。",
+          "text": "“I’m excited about our progress,” says Brown, who harvests eggs for Denver-based Nest Fresh Eggs and is adding more cover crops that draw worms and crickets for the chickens to eat.",
+          "translation": "“我对我们的进展感到兴奋，”为总部位于丹佛的 Nest Fresh Eggs 供应鸡蛋的布朗说道，他正在种植更多覆盖作物来吸引蠕虫和蟋蟀供鸡群食用。",
+          "slashed_text": "“I’m excited about our progress , / ” says Brown , / who harvests eggs for Denver-based Nest Fresh Eggs / and is adding more cover crops / that draw worms and crickets for the chickens to eat.",
+          "chunk_translation": "“我对我们的进展感到兴奋，” / 布朗说道， / 他为丹佛的 Nest Fresh Eggs 公司供应鸡蛋 / 并正在增加种植更多覆盖作物， / 这些作物能引来蠕虫和蟋蟀供鸡群食用。",
           "syntax": {
             "breakdown": [
               {
@@ -1461,7 +1461,7 @@
           "stem_cn": "这种气候友好型鸡蛋是在______生产的。",
           "type": "事实细节题",
           "locate_pid": 0,
-          "locate_sentence": "This all seems random, but it’s by design, part of what the $6.1 billion U.S. egg industry bets will be its next big thing: climate-friendly eggs. These eggs... are also from birds that live on farms using regenerative agriculture—special techniques to cultivate rich soils that can trap green-house gases.",
+          "locate_sentence": "This all seems random, but it’s by design, part of what the $6.1 billion U.S. egg industry bets will be its next big thing: climate-friendly eggs. These eggs... are also from birds that live on farms using regenerative agriculture—special techniques to cultivate rich soils that can trap greenhouse gases.",
           "locate_sentence_cn": "这一切看似随意，但都是精心设计的，是价值61亿美元的美国鸡蛋产业押注的下一个重大风口的一部分：气候友好型鸡蛋。这些鸡蛋……还来自生活在采用再生农业的农场里的鸡——这种农业采用特殊技术培育能吸收温室气体的肥沃土壤。",
           "options": [
             {
@@ -1548,7 +1548,7 @@
           "stem_cn": "拉里·布朗对他自己在______方面的进展感到兴奋。",
           "type": "因果推断题",
           "locate_pid": 2,
-          "locate_sentence": "“I’m excited about our progress,” says Brown, who is adding more cover crops that draw worms and crickets for the chickens to eat. The birds’ waste then fertilizes fields. Such improvements “allow our hens to forage for higher-quality natural feed that will be good for the land, the hens, and the eggs that we supply to our customers.”",
+          "locate_sentence": "“I’m excited about our progress,” says Brown, who harvests eggs for Denver-based Nest Fresh Eggs and is adding more cover crops that draw worms and crickets for the chickens to eat.",
           "locate_sentence_cn": "“我对我们的进展感到兴奋，”布朗说，他正在增加更多的覆盖作物，以吸引蠕虫和蟋蟀供鸡食用。鸡的粪便随后为田地施肥。这样的改进“让我们的母鸡能够觅食更高质量的天然饲料，这将有益于土地、母鸡以及我们供应给客户的鸡蛋。”",
           "options": [
             {
@@ -1640,7 +1640,7 @@
           "options": [
             {
               "key": "A",
-              "text": "the doubts over natural foods",
+              "text": "the doubts over natural feeds.",
               "text_cn": "对天然食品的怀疑",
               "is_correct": false,
               "trap_type": "以偏概全 / 偏离例证重心",
@@ -1778,7 +1778,7 @@
             },
             {
               "key": "D",
-              "text": "are amazed at agricultural advances",
+              "text": "are amazed at agriculture advances.",
               "text_cn": "对农业进步感到惊叹",
               "is_correct": false,
               "trap_type": "无中生有 / 主观臆断",
@@ -2203,10 +2203,10 @@
         },
         {
           "pid": 2,
-          "text": "Financial needs aren’t the only culprit for the “unretirement” trend. Other reasons, according to the study, include personal fulfillment such as staying mentally fit, preventing boredom or avoiding depression.",
-          "translation": "财务需求并不是“不退休”趋势的唯一罪魁祸首。研究表明，其他原因还包括个人满足感，例如保持精神健康、防止无聊或避免抑郁。",
-          "slashed_text": "Financial needs aren’t the only culprit for the “unretirement” trend. / Other reasons , / according to the study , / include personal fulfillment such as staying mentally fit , / preventing boredom or avoiding depression.",
-          "chunk_translation": "经济需求并非导致“不退休”趋势的唯一诱因。 / 根据该项研究，其他原因 / 还包括自我实现， / 例如保持思维敏捷活跃、 / 排解无聊或者避免陷入抑郁。",
+          "text": "Financial needs aren’t the only culprit for the “unretirement” trend. Other reasons, according to the study, include personal fulfillment such as staying mentally fit, preventing boredom or avoiding depression. About 72% of “unretiree” respondents said that they would return to work once retired to keep mentally fit while 59% said it would be tied to making ends meet.",
+          "translation": "财务需求并不是“不退休”趋势的唯一罪魁祸首。研究表明，其他原因还包括个人满足感，例如保持精神健康、防止无聊或避免抑郁。约72%的“不退休族”受访者表示退休后重返工作是为了保持思维敏锐健康，而59%的人表示这与维持基本生计有关。",
+          "slashed_text": "Financial needs aren’t the only culprit for the “unretirement” trend. / Other reasons , / according to the study , / include personal fulfillment such as staying mentally fit , / preventing boredom or avoiding depression. / About 72% of “unretiree” respondents said / that they would return to work once retired / to keep mentally fit / while 59% said it would be tied to making ends meet.",
+          "chunk_translation": "经济需求并非导致“不退休”趋势的唯一诱因。 / 根据该项研究，其他原因 / 还包括自我实现， / 例如保持思维敏捷活跃、 / 排解无聊或者避免陷入抑郁。 / 约 72% 的“不退休族”受访者表示 / 自己在退休后愿意重返工作岗位 / 以保持头脑思维敏锐， / 而 59% 的人表示这与维持生计密切相关。",
           "vocabulary": [
             {
               "word": "trend",
@@ -2361,10 +2361,10 @@
         },
         {
           "pid": 4,
-          "text": "One reason for the change in retirement patterns: Americans are living longer. Older Americans are also the fastest-growing segment of the U.S. workforce. The percentage of retirement-age people in the labor force has doubled over the past three decades. About 20% of people 65 and older were in the workforce in February 2019, up from an all-time low of 10% in January 1985, according to money manager United Income.",
-          "translation": "退休模式发生变化的原因之一是：美国人的寿命更长。老年人同时也是美国劳动力队伍中增长最快的人群。过去三十年里，退休年龄人口在劳动力中的比例翻了一番。根据资金管理公司 United Income 的数据，2019 年 2 月，65 岁及以上的人中约有 20% 进入劳动力市场，高于 1985 年 1 月 10% 的历史最低水平。",
-          "slashed_text": "One reason for the change / in retirement patterns : / Americans are living longer. / Older Americans are also the fastest-growing segment of the U.S. / workforce. / The percentage of retirement-age people in the labor force has doubled over the past three decades. / About 20% of people 65 and older were in the workforce / in February 2019 , / up from an all-time low of 10% / in January 1985 , / according to money manager United Income.",
-          "chunk_translation": "退休模式发生改变的原因之一是： / 退休生活模式： / 美国人的预期寿命变得更长。 / 美国老年群体也是全美劳动力中 / 增长最快的一部分。 / 在过去三十年中，处于退休年龄却依然在职的人员比例翻了一番。 / 大约20%的65岁及以上老年人处于就业状态 / 在2019年2月， / 高于10%的历史最低点 / 在1985年1月， / 据资产管理机构联合收入公司的数据显示。",
+          "text": "One reason for the change in retirement patterns: Americans are living longer. The share of the population 65 and older was 16% in 2018, up 32% from the prior year, according to the U.S. Census Bureau. That’s also up 30.2% since 2010. Older Americans are also the fastest-growing segment of the U.S. workforce, and boomers are expected to live longer than previous generations. The percentage of retirement-age people in the labor force has doubled over the past three decades. About 20% of people 65 and older were in the workforce in February, up from an all-time low of 10% in January 1985, according to money manager United Income.",
+          "translation": "退休模式发生变化的原因之一是：美国人的寿命更长。美国人口普查局的数据显示，2018年65岁及以上人口占总人口的16%，较上一年增长了32%。自2010年以来，这一比例也增长了30.2%。美国老年群体也是美国劳动力中增长最快的部分，而且婴儿潮一代的预期寿命预计将比前几代人更长。过去三十年里，退休年龄人口在劳动力中的比例翻了一番。根据资金管理公司 United Income 的数据，2 月，65 岁及以上的人中约有 20% 进入劳动力市场，高于 1985 年 1 月 10% 的历史最低水平。",
+          "slashed_text": "One reason for the change / in retirement patterns : / Americans are living longer. / The share of the population 65 and older / was 16% in 2018 , / up 32% from the prior year , / according to the U.S. Census Bureau. / That’s also up 30.2% / since 2010. / Older Americans are also the fastest-growing segment of the U.S. workforce , / and boomers are expected to live longer than previous generations. / The percentage of retirement-age people in the labor force has doubled over the past three decades. / About 20% of people 65 and older were in the workforce / in February , / up from an all-time low of 10% / in January 1985 , / according to money manager United Income.",
+          "chunk_translation": "退休模式发生改变的原因之一是： / 退休生活模式： / 美国人的预期寿命变得更长。 / 65岁及以上人口所占比例 / 在 2018 年达到 16%， / 较前一年上升了 32%， / 据美国人口普查局统计。 / 这一比例也增长了 30.2% / 自 2010 年以来。 / 美国老年人同时也是美国劳动力中增长最快的群体， / 而且婴儿潮一代的预期寿命预计将超过前几代人。 / 在过去三十年中，处于退休年龄却依然在职的人员比例翻了一番。 / 大约20%的65岁及以上老年人处于就业状态 / 在2月， / 高于10%的历史最低点 / 在1985年1月， / 据资产管理机构联合收入公司的数据显示。",
           "vocabulary": [
             {
               "word": "retirement",
@@ -2465,10 +2465,10 @@
         },
         {
           "pid": 5,
-          "text": "Because of longer life spans, Americans are also boosting their savings to preserve their nest eggs, the TD Ameritrade study showed, which surveyed 2,000 adults between 40 to 79. Six in 10 “unretirees” are increasing their savings in anticipation of a longer life. Among the most popular ways they are doing this, the company said, is by reducing their overall expenses, securing life insurance or maximizing their contributions to retirement accounts.",
-          "translation": "德美利证券 (TD Ameritrade) 对 2000 名 40 至 79 岁成年人进行的调查显示，由于寿命更长，美国人也在增加储蓄以保存储蓄。十分之六的“未退休人员”正在增加储蓄，以期延长寿命。该公司表示，他们这样做最受欢迎的方式之一是减少总体开支、购买人寿保险或最大限度地增加对退休账户的缴款。",
-          "slashed_text": "Because of longer life spans , / Americans are also boosting their savings to preserve their nest eggs , / the TD Ameritrade study showed , / which surveyed 2 , / 000 adults between 40 to 79. / Six in 10 “unretirees” are increasing their savings / in anticipation of a longer life. / Among the most popular ways they are doing this , / the company said , / is / by reducing their overall expenses , / securing life insurance or maximizing their contributions to retirement accounts.",
-          "chunk_translation": "由于预期寿命延长， / 美国人也在增加储蓄以保全自己的养老金， / 德美利证券的这项研究所揭示， / 该研究调查了2 / 000名年龄在40至79岁之间的成年人。 / 十分之六的“不退休族”正在增加储蓄， / 以应对更加长寿的生活。 / 在他们采取的最普遍的做法中， / 该公司指出， / 主要包括： / 削减总体日常开支、 / 购买人寿保险或顶格缴纳个人退休账户供款。",
+          "text": "Because of longer life spans, Americans are also boosting their savings to preserve their nest eggs, the TD Ameritrade study showed, which surveyed 2000 adults between 40 and 79. Six in 10 “unretirees” are increasing their savings in anticipation of a longer life, according to the survey. Among the most popular ways they are doing this, the company said, is by reducing their overall expenses, securing life insurance or maximizing their contributions to retirement accounts.",
+          "translation": "德美利证券 (TD Ameritrade) 对 2000 名 40 至 79 岁成年人进行的调查显示，由于寿命更长，美国人也在增加储蓄以保存储蓄。该调查显示，十分之六的“不退休族”正因预期寿命延长而增加储蓄。该公司表示，他们这样做最受欢迎的方式之一是减少总体开支、购买人寿保险或最大限度地增加对退休账户的缴款。",
+          "slashed_text": "Because of longer life spans , / Americans are also boosting their savings to preserve their nest eggs , / the TD Ameritrade study showed , / which surveyed 2000 adults / between 40 and 79. / Six in 10 “unretirees” are increasing their savings / in anticipation of a longer life , / according to the survey. / Among the most popular ways they are doing this , / the company said , / is / by reducing their overall expenses , / securing life insurance or maximizing their contributions to retirement accounts.",
+          "chunk_translation": "由于预期寿命延长， / 美国人也在增加储蓄以保全自己的养老金， / 德美利证券的这项研究所揭示， / 该研究调查了 2000 名成年人 / 年龄在 40 至 79 岁之间。 / 十分之六的“不退休族”正在增加储蓄， / 为更加长寿的生活提前做准备， / 根据该项调查显示。 / 在他们采取的最普遍的做法中， / 该公司指出， / 主要包括： / 削减总体日常开支、 / 购买人寿保险或顶格缴纳个人退休账户供款。",
           "vocabulary": [
             {
               "word": "retirement",
@@ -2589,9 +2589,9 @@
         },
         {
           "pid": 6,
-          "text": "Unfortunately, many people who are opting to work in retirement are preparing to do so because they are worried about making ends meet in their later years, said Brent Weiss, a co-founder at Baltimore-based financial-planning firm Facet Wealth. He suggested that pre- retirees should speak with a financial adviser to set long-term financial goals.",
+          "text": "Unfortunately, many people who are opting to work in retirement are preparing to do so because they are worried about making ends meet in their later years, said Brent Weiss, a co-founder at Baltimore-based financial-planning firm Facet Wealth. He suggested that preretirees should speak with a financial adviser to set long-term financial goals.",
           "translation": "巴尔的摩财务规划公司 Facet Wealth 的联合创始人布伦特·韦斯 (Brent Weiss) 表示，不幸的是，许多选择退休后工作的人正准备这样做，因为他们担心晚年入不敷出。他建议退休前的人应该与财务顾问交谈以设定长期财务目标。",
-          "slashed_text": "Unfortunately , / many people / who are opting to work / in retirement are preparing to do so / because they are worried / about making ends meet / in their later years , / said Brent Weiss , / a co-founder / at Baltimore-based financial-planning firm Facet Wealth. / He suggested / that pre- retirees should speak with a financial adviser to set long-term financial goals.",
+          "slashed_text": "Unfortunately , / many people / who are opting to work / in retirement are preparing to do so / because they are worried / about making ends meet / in their later years , / said Brent Weiss , / a co-founder / at Baltimore-based financial-planning firm Facet Wealth. / He suggested / that preretirees should speak with a financial adviser to set long-term financial goals.",
           "chunk_translation": "不幸的是， / 许多人 / 选择继续工作 / 在退休后准备这样做， / 是因为他们担忧 / 难以维持收支平衡 / 在自己的晚年生活中， / 布伦特·韦斯指出， / 他是总部位于巴尔的摩的理财规划机构 / 辉盛财富的联合创始人。 / 他建议， / 准退休人员应当咨询专业财务顾问以确立长期财务规划目标。",
           "vocabulary": [
             {
@@ -2904,6 +2904,29 @@
         },
         {
           "sid": 5,
+          "pid": 2,
+          "sentence_index": 2,
+          "text": "About 72% of “unretiree” respondents said that they would return to work once retired to keep mentally fit while 59% said it would be tied to making ends meet.",
+          "translation": "约72%的“不退休族”受访者表示退休后重返工作是为了保持思维敏锐健康，而59%的人表示这与维持基本生计有关。",
+          "slashed_text": "About 72% of “unretiree” respondents said / that they would return to work once retired / to keep mentally fit / while 59% said it would be tied to making ends meet.",
+          "chunk_translation": "约 72% 的“不退休族”受访者表示 / 自己在退休后愿意重返工作岗位 / 以保持头脑思维敏锐， / 而 59% 的人表示这与维持生计密切相关。",
+          "syntax": {
+            "breakdown": [
+              {
+                "type": "主干剖析",
+                "content": "About 72% of “unretiree” respondents said that ... while 59% said ...",
+                "explanation": "while 引导对比并列分句，用详实问卷百分比对比心理追求与经济压力两大动机。"
+              },
+              {
+                "type": "目的状语",
+                "content": "to keep mentally fit",
+                "explanation": "不定式作目的状语，具体印证前句“自我实现、保持思维敏锐”。"
+              }
+            ]
+          }
+        },
+        {
+          "sid": 6,
           "pid": 3,
           "sentence_index": 0,
           "text": "“The concept of retirement is evolving,” said Christine Russell, senior manager of retirement at TD Ameritrade.",
@@ -2931,7 +2954,7 @@
           }
         },
         {
-          "sid": 6,
+          "sid": 7,
           "pid": 3,
           "sentence_index": 1,
           "text": "“It’s not just about finances.",
@@ -2954,7 +2977,7 @@
           }
         },
         {
-          "sid": 7,
+          "sid": 8,
           "pid": 3,
           "sentence_index": 2,
           "text": "The value of work is also driving folks to continue working past retirement.”",
@@ -2982,7 +3005,7 @@
           }
         },
         {
-          "sid": 8,
+          "sid": 9,
           "pid": 4,
           "sentence_index": 0,
           "text": "One reason for the change in retirement patterns: Americans are living longer.",
@@ -3005,13 +3028,59 @@
           }
         },
         {
-          "sid": 9,
+          "sid": 10,
           "pid": 4,
           "sentence_index": 1,
-          "text": "Older Americans are also the fastest-growing segment of the U.S.",
-          "translation": "老年人同时也是美国",
-          "slashed_text": "Older Americans are also the fastest-growing segment of the U.S.",
-          "chunk_translation": "美国老年群体也是全美劳动力中",
+          "text": "The share of the population 65 and older was 16% in 2018, up 32% from the prior year, according to the U.S. Census Bureau.",
+          "translation": "美国人口普查局的数据显示，2018年65岁及以上人口占总人口的16%，较上一年增长了32%。",
+          "slashed_text": "The share of the population 65 and older / was 16% in 2018 , / up 32% from the prior year , / according to the U.S. Census Bureau.",
+          "chunk_translation": "65岁及以上人口所占比例 / 在 2018 年达到 16%， / 较前一年上升了 32%， / 据美国人口普查局统计。",
+          "syntax": {
+            "breakdown": [
+              {
+                "type": "主干剖析",
+                "content": "The share of the population 65 and older was 16% in 2018",
+                "explanation": "65 and older 形容词短语后置修饰 population；the share of 意为“……的比例”。"
+              },
+              {
+                "type": "增幅状语",
+                "content": "up 32% from the prior year",
+                "explanation": "介词/副词短语补充说明较上一年的同比增速。"
+              }
+            ]
+          }
+        },
+        {
+          "sid": 11,
+          "pid": 4,
+          "sentence_index": 2,
+          "text": "That’s also up 30.2% since 2010.",
+          "translation": "自2010年以来，这一比例也增长了30.2%。",
+          "slashed_text": "That’s also up 30.2% / since 2010.",
+          "chunk_translation": "这一比例也增长了 30.2% / 自 2010 年以来。",
+          "syntax": {
+            "breakdown": [
+              {
+                "type": "主干剖析",
+                "content": "That’s also up 30.2%",
+                "explanation": "be up + 百分比 表示“上涨了……”，以纵向时间对照凸显老龄化提速。"
+              },
+              {
+                "type": "时间状语",
+                "content": "since 2010",
+                "explanation": "标明多年累计增长跨度。"
+              }
+            ]
+          }
+        },
+        {
+          "sid": 12,
+          "pid": 4,
+          "sentence_index": 3,
+          "text": "Older Americans are also the fastest-growing segment of the U.S. workforce, and boomers are expected to live longer than previous generations.",
+          "translation": "美国老年群体也是美国劳动力中增长最快的部分，而且婴儿潮一代的预期寿命预计将比前几代人更长。",
+          "slashed_text": "Older Americans are also the fastest-growing segment of the U.S. workforce , / and boomers are expected to live longer than previous generations.",
+          "chunk_translation": "美国老年人同时也是美国劳动力中增长最快的群体， / 而且婴儿潮一代的预期寿命预计将超过前几代人。",
           "syntax": {
             "breakdown": [
               {
@@ -3028,32 +3097,9 @@
           }
         },
         {
-          "sid": 10,
+          "sid": 13,
           "pid": 4,
-          "sentence_index": 2,
-          "text": "workforce.",
-          "translation": "劳动力队伍中增长最快的人群。",
-          "slashed_text": "workforce.",
-          "chunk_translation": "增长最快的一部分。",
-          "syntax": {
-            "breakdown": [
-              {
-                "type": "主干剖析",
-                "content": "[of the U.S.] workforce.",
-                "explanation": "句子由原始排版中因缩写“U.S.”引发的句末断词残存形成。语法功能上是第9句介词短语 of the U.S. 的中心名词（核心宾语），共同构成 the U.S. workforce（美国劳动力大军）。"
-              },
-              {
-                "type": "语篇逻辑与考点",
-                "content": "workforce.",
-                "explanation": "篇章意群收尾。与前句融为一体，完成对“全美劳动力大军”这一宏观统计维度的界定，引出下句对具体翻倍数据的详实列举。"
-              }
-            ]
-          }
-        },
-        {
-          "sid": 11,
-          "pid": 4,
-          "sentence_index": 3,
+          "sentence_index": 4,
           "text": "The percentage of retirement-age people in the labor force has doubled over the past three decades.",
           "translation": "过去三十年里，退休年龄人口在劳动力中的比例翻了一番。",
           "slashed_text": "The percentage of retirement-age people in the labor force has doubled over the past three decades.",
@@ -3074,13 +3120,13 @@
           }
         },
         {
-          "sid": 12,
+          "sid": 14,
           "pid": 4,
-          "sentence_index": 4,
-          "text": "About 20% of people 65 and older were in the workforce in February 2019, up from an all-time low of 10% in January 1985, according to money manager United Income.",
-          "translation": "根据资金管理公司 United Income 的数据，2019 年 2 月，65 岁及以上的人中约有 20% 进入劳动力市场，高于 1985 年 1 月 10% 的历史最低水平。",
-          "slashed_text": "About 20% of people 65 and older were in the workforce / in February 2019 , / up from an all-time low of 10% / in January 1985 , / according to money manager United Income.",
-          "chunk_translation": "大约20%的65岁及以上老年人处于就业状态 / 在2019年2月， / 高于10%的历史最低点 / 在1985年1月， / 据资产管理机构联合收入公司的数据显示。",
+          "sentence_index": 5,
+          "text": "About 20% of people 65 and older were in the workforce in February, up from an all-time low of 10% in January 1985, according to money manager United Income.",
+          "translation": "根据资金管理公司 United Income 的数据，2 月，65 岁及以上的人中约有 20% 进入劳动力市场，高于 1985 年 1 月 10% 的历史最低水平。",
+          "slashed_text": "About 20% of people 65 and older were in the workforce / in February , / up from an all-time low of 10% / in January 1985 , / according to money manager United Income.",
+          "chunk_translation": "大约20%的65岁及以上老年人处于就业状态 / 在2月， / 高于10%的历史最低点 / 在1985年1月， / 据资产管理机构联合收入公司的数据显示。",
           "syntax": {
             "breakdown": [
               {
@@ -3097,13 +3143,13 @@
           }
         },
         {
-          "sid": 13,
+          "sid": 15,
           "pid": 5,
           "sentence_index": 0,
-          "text": "Because of longer life spans, Americans are also boosting their savings to preserve their nest eggs, the TD Ameritrade study showed, which surveyed 2,000 adults between 40 to 79.",
+          "text": "Because of longer life spans, Americans are also boosting their savings to preserve their nest eggs, the TD Ameritrade study showed, which surveyed 2000 adults between 40 and 79.",
           "translation": "德美利证券 (TD Ameritrade) 对 2000 名 40 至 79 岁成年人进行的调查显示，由于寿命更长，美国人也在增加储蓄以保存储蓄。",
-          "slashed_text": "Because of longer life spans , / Americans are also boosting their savings to preserve their nest eggs , / the TD Ameritrade study showed , / which surveyed 2 , / 000 adults between 40 to 79.",
-          "chunk_translation": "由于预期寿命延长， / 美国人也在增加储蓄以保全自己的养老金， / 德美利证券的这项研究所揭示， / 该研究调查了2 / 000名年龄在40至79岁之间的成年人。",
+          "slashed_text": "Because of longer life spans , / Americans are also boosting their savings to preserve their nest eggs , / the TD Ameritrade study showed , / which surveyed 2000 adults / between 40 and 79.",
+          "chunk_translation": "由于预期寿命延长， / 美国人也在增加储蓄以保全自己的养老金， / 德美利证券的这项研究所揭示， / 该研究调查了 2000 名成年人 / 年龄在 40 至 79 岁之间。",
           "syntax": {
             "breakdown": [
               {
@@ -3125,13 +3171,13 @@
           }
         },
         {
-          "sid": 14,
+          "sid": 16,
           "pid": 5,
           "sentence_index": 1,
-          "text": "Six in 10 “unretirees” are increasing their savings in anticipation of a longer life.",
-          "translation": "十分之六的“未退休人员”正在增加储蓄，以期延长寿命。",
-          "slashed_text": "Six in 10 “unretirees” are increasing their savings / in anticipation of a longer life.",
-          "chunk_translation": "十分之六的“不退休族”正在增加储蓄， / 以应对更加长寿的生活。",
+          "text": "Six in 10 “unretirees” are increasing their savings in anticipation of a longer life, according to the survey.",
+          "translation": "该调查显示，十分之六的“不退休族”正因预期寿命延长而增加储蓄。",
+          "slashed_text": "Six in 10 “unretirees” are increasing their savings / in anticipation of a longer life , / according to the survey.",
+          "chunk_translation": "十分之六的“不退休族”正在增加储蓄， / 为更加长寿的生活提前做准备， / 根据该项调查显示。",
           "syntax": {
             "breakdown": [
               {
@@ -3148,7 +3194,7 @@
           }
         },
         {
-          "sid": 15,
+          "sid": 17,
           "pid": 5,
           "sentence_index": 2,
           "text": "Among the most popular ways they are doing this, the company said, is by reducing their overall expenses, securing life insurance or maximizing their contributions to retirement accounts.",
@@ -3176,7 +3222,7 @@
           }
         },
         {
-          "sid": 16,
+          "sid": 18,
           "pid": 6,
           "sentence_index": 0,
           "text": "Unfortunately, many people who are opting to work in retirement are preparing to do so because they are worried about making ends meet in their later years, said Brent Weiss, a co-founder at Baltimore-based financial-planning firm Facet Wealth.",
@@ -3204,12 +3250,12 @@
           }
         },
         {
-          "sid": 17,
+          "sid": 19,
           "pid": 6,
           "sentence_index": 1,
-          "text": "He suggested that pre- retirees should speak with a financial adviser to set long-term financial goals.",
+          "text": "He suggested that preretirees should speak with a financial adviser to set long-term financial goals.",
           "translation": "他建议退休前的人应该与财务顾问交谈以设定长期财务目标。",
-          "slashed_text": "He suggested / that pre- retirees should speak with a financial adviser to set long-term financial goals.",
+          "slashed_text": "He suggested / that preretirees should speak with a financial adviser to set long-term financial goals.",
           "chunk_translation": "他建议， / 准退休人员应当咨询专业财务顾问以确立长期财务规划目标。",
           "syntax": {
             "breakdown": [
@@ -3227,7 +3273,7 @@
           }
         },
         {
-          "sid": 18,
+          "sid": 20,
           "pid": 7,
           "sentence_index": 0,
           "text": "“The most challenging moments in life are getting married, starting a family and ultimately retiring,” Weiss said.",
@@ -3250,7 +3296,7 @@
           }
         },
         {
-          "sid": 19,
+          "sid": 21,
           "pid": 7,
           "sentence_index": 1,
           "text": "“It’s not just a financial decision, but an emotional one.",
@@ -3273,7 +3319,7 @@
           }
         },
         {
-          "sid": 20,
+          "sid": 22,
           "pid": 7,
           "sentence_index": 2,
           "text": "Many people believe they can’t retire.”",
@@ -3482,7 +3528,7 @@
           "options": [
             {
               "key": "A",
-              "text": "labor shortages",
+              "text": "labor shortage.",
               "text_cn": "劳动力短缺",
               "is_correct": false,
               "trap_type": "无中生有 / 主观臆断",
@@ -3564,7 +3610,7 @@
           "stem_cn": "许多“不退休者”正在通过______来增加他们的储蓄。",
           "type": "词义/例证题",
           "locate_pid": 5,
-          "locate_sentence": "Six in 10 “unretirees” are increasing their savings in anticipation of a longer life. Among the most popular ways they are doing this, the company said, is by reducing their overall expenses, securing life insurance or maximizing their contributions to retirement accounts.",
+          "locate_sentence": "Six in 10 “unretirees” are increasing their savings in anticipation of a longer life, according to the survey.",
           "locate_sentence_cn": "十分之六的“不退休者”正在增加储蓄，以应对更长的寿命。该公司表示，他们采取的最流行的方式包括减少总体开支、购买人寿保险或最大化其对退休账户的缴款。",
           "options": [
             {
@@ -4079,9 +4125,9 @@
         },
         {
           "pid": 1,
-          "text": "First coined in 2010 by user experience expert Harry Brignull, “dark patterns” is a catch- all term for practices that manipulate user interfaces to influence the decision-making ability of users. Brignull identifies 12 types of common dark patterns, ranging from misdirection and hidden costs to “roach motel,” where a user experience seems easy and intuitive at the start, but turns difficult when the user tries to get out.",
-          "translation": "“黑暗模式”由用户体验专家 Harry Brignull 于 2010 年首次提出，是一个包罗万象的术语，指的是操纵用户界面以影响用户决策能力的实践。 Brignull 识别了 12 种常见的暗模式，从误导和隐藏成本到“蟑螂汽车旅馆”，用户体验一开始似乎简单直观，但当用户试图离开时就会变得困难。",
-          "slashed_text": "First coined in 2010 / by user experience expert Harry Brignull , / “dark patterns” is a catch- all term / for practices / that manipulate user interfaces to influence the decision-making ability of users. / Brignull identifies 12 types of common dark patterns , / ranging / from misdirection and hidden costs to “roach motel , / ” / where a user experience seems easy and intuitive at the start , / but turns difficult / when the user tries to get out.",
+          "text": "First coined in 2010 by user experience expert Harry Brignull, “dark patterns” is a catch-all term for practices that manipulate user interfaces to influence the decision-making ability of users. Brignull identifies 12 types of common dark patterns, ranging from misdirection and hidden costs to “roach motel,” where a user experience seems easy and intuitive at the start, but turns difficult when the user tries to get out.",
+          "translation": "“黑暗模式”由用户体验专家 Harry Brignull 于 2010 年首次提出，是一个包罗万象的术语，指的是操纵用户界面以影响用户决策能力的实践。Brignull 识别了 12 种常见的暗模式，从误导和隐藏成本到“蟑螂汽车旅馆”，用户体验一开始似乎简单直观，但当用户试图离开时就会变得困难。",
+          "slashed_text": "First coined in 2010 / by user experience expert Harry Brignull , / “dark patterns” is a catch-all term / for practices / that manipulate user interfaces to influence the decision-making ability of users. / Brignull identifies 12 types of common dark patterns , / ranging / from misdirection and hidden costs to “roach motel , / ” / where a user experience seems easy and intuitive at the start , / but turns difficult / when the user tries to get out.",
           "chunk_translation": "于2010年由用户体验专家哈里·布里格努尔首次提出， / “黑暗模式”是一个统称术语， / 用以概括那些 / 通过操纵用户界面 / 来左右用户决策能力的做法。 / 布里格努尔归纳出了12种常见的黑暗模式类型， / 范围涵盖 / 从错误引导、隐藏费用到“蟑螂旅馆”模式， / 在这一模式中， / 用户体验在起初看似简单直观， / 但当用户试图抽身退出时 / 却变得困难重重。",
           "vocabulary": [
             {
@@ -4566,9 +4612,9 @@
         },
         {
           "pid": 4,
-          "text": "Lawmakers and regulators are slowly starting to address the ambiguity around dark patterns, most recently at the state level. In March, the California Attorney General announced the approval of additional regulations under the California Consumer Privacy Act (CCPA) that “ensure that consumers will not be confused or misled when seeking to exercise their data privacy rights.” The regulations aim to ban dark patterns—this means prohibiting companies from using “confusing language or unnecessary steps such as forcing them to click through multiple screens or listen to reasons why they shouldn’t opt out.”",
-          "translation": "立法者和监管机构正在慢慢开始解决黑暗模式的模糊性，最近是在州一级。 In March, the California Attorney General announced the approval of additional regulations under the California Consumer Privacy Act (CCPA) that “ensure that consumers will not be confused or misled when seeking to exercise their data privacy rights.” The regulations aim to ban dark patterns—this means prohibiting companies from using “confusing language or unnecessary steps such as forcing them to click through multiple screens or listen to reasons why they shouldn’t opt out.”",
-          "slashed_text": "Lawmakers and regulators are slowly starting to address the ambiguity around dark patterns , / most recently at the state level. / In March , / the California Attorney General announced the approval of additional regulations / under the California Consumer Privacy Act (CCPA) / that “ensure / that consumers will not be confused or misled / when seeking to exercise their data privacy rights .” / The regulations aim to ban dark patterns — / this means prohibiting companies / from using “confusing language or unnecessary steps / such as forcing them to click through multiple screens / or listen to reasons why they shouldn’t opt out .”",
+          "text": "Lawmakers and regulators are slowly starting to address the ambiguity around dark patterns, most recently at the state level. In March, the California Attorney General announced the approval of additional regulations under the California Consumer Privacy Act (CCPA) that “ensure that consumers will not be confused or misled when seeking to exercise their data privacy rights. The regulations aim to ban dark patterns—this means prohibiting companies from using confusing language or unnecessary steps such as forcing them to click through multiple screens or listen to reasons why they shouldn’t opt out.”",
+          "translation": "立法者和监管机构正在慢慢开始解决黑暗模式的模糊性，最近是在州一级。三月份，加州总检察长宣布批准了《加州消费者隐私法案》（CCPA）项下的补充规章，旨在“确保消费者在行使其数据隐私权利时不会受到困惑或误导。”这些规章旨在禁止黑暗模式——这意味着禁止企业使用“混淆性语言或不必要的步骤，例如强迫用户点击跳转多个界面，或听取他们不应选择退出的说辞。”",
+          "slashed_text": "Lawmakers and regulators are slowly starting to address the ambiguity around dark patterns , / most recently at the state level. / In March , / the California Attorney General announced the approval of additional regulations / under the California Consumer Privacy Act (CCPA) / that “ensure / that consumers will not be confused or misled / when seeking to exercise their data privacy rights .” / The regulations aim to ban dark patterns — / this means prohibiting companies / from using confusing language or unnecessary steps / such as forcing them to click through multiple screens / or listen to reasons why they shouldn’t opt out .”",
           "chunk_translation": "立法与监管机构正逐步着手解决围绕黑暗模式的模糊地带， / 最近的举措主要集中在州一级的层面。 / 在三月份， / 加州总检察长宣布批准了补充规章， / 依据《加州消费者隐私法案》（CCPA）， / 旨在“确保 / 消费者不会受到困惑或误导 / 在行使其数据隐私权利时。” / 这些规章旨在禁止黑暗模式—— / 这意味着禁止企业 / 使用“混淆性语言或不必要的步骤， / 例如强迫用户点击跳转多个界面， / 或听取他们不应选择退出的说辞。”",
           "vocabulary": [
             {
@@ -5030,9 +5076,9 @@
           "sid": 4,
           "pid": 1,
           "sentence_index": 0,
-          "text": "First coined in 2010 by user experience expert Harry Brignull, “dark patterns” is a catch- all term for practices that manipulate user interfaces to influence the decision-making ability of users.",
+          "text": "First coined in 2010 by user experience expert Harry Brignull, “dark patterns” is a catch-all term for practices that manipulate user interfaces to influence the decision-making ability of users.",
           "translation": "“黑暗模式”由用户体验专家 Harry Brignull 于 2010 年首次提出，是一个包罗万象的术语，指的是操纵用户界面以影响用户决策能力的实践。",
-          "slashed_text": "First coined in 2010 / by user experience expert Harry Brignull , / “dark patterns” is a catch- all term / for practices / that manipulate user interfaces to influence the decision-making ability of users.",
+          "slashed_text": "First coined in 2010 / by user experience expert Harry Brignull , / “dark patterns” is a catch-all term / for practices / that manipulate user interfaces to influence the decision-making ability of users.",
           "chunk_translation": "于2010年由用户体验专家哈里·布里格努尔首次提出， / “黑暗模式”是一个统称术语， / 用以概括那些 / 通过操纵用户界面 / 来左右用户决策能力的做法。",
           "syntax": {
             "breakdown": [
@@ -5262,9 +5308,9 @@
           "sid": 13,
           "pid": 4,
           "sentence_index": 1,
-          "text": "In March, the California Attorney General announced the approval of additional regulations under the California Consumer Privacy Act (CCPA) that “ensure that consumers will not be confused or misled when seeking to exercise their data privacy rights.” The regulations aim to ban dark patterns—this means prohibiting companies from using “confusing language or unnecessary steps such as forcing them to click through multiple screens or listen to reasons why they shouldn’t opt out.”",
+          "text": "In March, the California Attorney General announced the approval of additional regulations under the California Consumer Privacy Act (CCPA) that “ensure that consumers will not be confused or misled when seeking to exercise their data privacy rights. The regulations aim to ban dark patterns—this means prohibiting companies from using confusing language or unnecessary steps such as forcing them to click through multiple screens or listen to reasons why they shouldn’t opt out.”",
           "translation": "三月份，加州总检察长宣布批准了《加州消费者隐私法案》（CCPA）项下的补充规章，旨在“确保消费者在行使其数据隐私权利时不会受到困惑或误导。”这些规章旨在禁止黑暗模式——这意味着禁止企业使用“混淆性语言或不必要的步骤，例如强迫用户点击跳转多个界面，或听取他们不应选择退出的说辞。”",
-          "slashed_text": "In March , / the California Attorney General announced the approval of additional regulations / under the California Consumer Privacy Act (CCPA) / that “ensure / that consumers will not be confused or misled / when seeking to exercise their data privacy rights .” / The regulations aim to ban dark patterns — / this means prohibiting companies / from using “confusing language or unnecessary steps / such as forcing them to click through multiple screens / or listen to reasons why they shouldn’t opt out .”",
+          "slashed_text": "In March , / the California Attorney General announced the approval of additional regulations / under the California Consumer Privacy Act (CCPA) / that “ensure / that consumers will not be confused or misled / when seeking to exercise their data privacy rights .” / The regulations aim to ban dark patterns — / this means prohibiting companies / from using confusing language or unnecessary steps / such as forcing them to click through multiple screens / or listen to reasons why they shouldn’t opt out .”",
           "chunk_translation": "在三月份， / 加州总检察长宣布批准了补充规章， / 依据《加州消费者隐私法案》（CCPA）， / 旨在“确保 / 消费者不会受到困惑或误导 / 在行使其数据隐私权利时。” / 这些规章旨在禁止黑暗模式—— / 这意味着禁止企业 / 使用“混淆性语言或不必要的步骤， / 例如强迫用户点击跳转多个界面， / 或听取他们不应选择退出的说辞。”",
           "syntax": {
             "breakdown": [
@@ -5350,7 +5396,7 @@
           "stem_cn": "从前两段可以得知，暗黑模式______。",
           "type": "事实细节题",
           "locate_pid": 1,
-          "locate_sentence": "First coined in 2010 by user experience expert Harry Brignull, “dark patterns” is a catch- all term for practices that manipulate user interfaces to influence the decision-making ability of users. Brignull identifies 12 types of common dark patterns, ranging from misdirection and hidden costs to “roach motel,” where a user experience seems easy and intuitive at the start, but turns difficult when the user tries to get out.",
+          "locate_sentence": "First coined in 2010 by user experience expert Harry Brignull, “dark patterns” is a catch-all term for practices that manipulate user interfaces to influence the decision-making ability of users. Brignull identifies 12 types of common dark patterns, ranging from misdirection and hidden costs to “roach motel,” where a user experience seems easy and intuitive at the start, but turns difficult when the user tries to get out.",
           "locate_sentence_cn": "“暗黑模式”一词由用户体验专家哈里·布里格努尔于2010年首次创造，它是一个总称，指操纵用户界面以影响用户决策能力的各种做法。布里格努尔确定了12种常见的暗黑模式，从错误引导和隐藏费用到“蟑螂汽车旅馆”——即用户体验在开始时看似简单直观，但当用户试图退出时却变得困难重重。",
           "options": [
             {
@@ -5616,7 +5662,7 @@
           "stem_cn": "CCPA之下的补充法规旨在______。",
           "type": "词义/例证题",
           "locate_pid": 4,
-          "locate_sentence": "In March, the California Attorney General announced the approval of additional regulations under the California Consumer Privacy Act (CCPA) that “ensure that consumers will not be confused or misled when seeking to exercise their data privacy rights.” The regulations aim to ban dark patterns—this means prohibiting companies from using “confusing language or unnecessary steps such as forcing them to click through multiple screens or listen to reasons why they shouldn’t opt out.”",
+          "locate_sentence": "In March, the California Attorney General announced the approval of additional regulations under the California Consumer Privacy Act (CCPA) that “ensure that consumers will not be confused or misled when seeking to exercise their data privacy rights. The regulations aim to ban dark patterns—this means prohibiting companies from using confusing language or unnecessary steps such as forcing them to click through multiple screens or listen to reasons why they shouldn’t opt out.”",
           "locate_sentence_cn": "今年3月，加州总检察长宣布批准《加州消费者隐私法》（CCPA）下的补充法规，以“确保消费者在寻求行使其数据隐私权时不会感到困惑或被误导”。这些法规旨在禁止暗黑模式——这意味着禁止公司使用“令人混淆的语言或不必要的步骤，例如强迫他们点击多个屏幕或听取他们不应选择退出的理由”。",
           "options": [
             {

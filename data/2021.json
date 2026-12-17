@@ -9,9 +9,9 @@
       "paragraphs": [
         {
           "pid": 0,
-          "text": "“Reskilling” is something that sounds like a buzzword but is actually a requirement if we plan to have a future in which a lot of would-be workers do not get left behind. We know we are moving into a period where the jobs in demand will change rapidly, as will the requirements of the jobs that remain. Research by the World Economic Forum finds that on average 42 per cent of the “core skills” within job roles will change by 2022. That is a very short timeline.",
+          "text": "“Reskilling” is something that sounds like a buzzword but is actually a requirement if we plan to have a future where a lot of would-be workers do not get left behind. We know we are moving into a period where the jobs in demand will change rapidly, as will the requirements of the jobs that remain. Research by the World Economic Forum finds that on average 42 per cent of the “core skills” within job roles will change by 2022. That is a very short timeline.",
           "translation": "“再培训”听起来像是一个流行词，但如果我们计划拥有一个让许多未来的工人不被抛在后面的未来，那么它实际上是一个要求。我们知道，我们正在进入一个工作岗位需求将迅速变化的时期，剩下的工作岗位的要求也将迅速变化。世界经济论坛的研究发现，到 2022 年，工作角色中平均 42% 的“核心技能”将会发生变化。这是一个非常短的时间表。",
-          "slashed_text": "“Reskilling” is something / that sounds like a buzzword but is actually a requirement / if we plan to have a future in / which a lot of would-be workers do not get left behind. / We know we are moving into a period / where the jobs / in demand will change rapidly , / as will the requirements of the jobs / that remain. / Research by the World Economic Forum finds / that / on average 42 per cent of the “core skills” within job roles will change by 2022. / That is a very short timeline.",
+          "slashed_text": "“Reskilling” is something / that sounds like a buzzword but is actually a requirement / if we plan to have a future / where a lot of would-be workers do not get left behind. / We know we are moving into a period / where the jobs / in demand will change rapidly , / as will the requirements of the jobs / that remain. / Research by the World Economic Forum finds / that / on average 42 per cent of the “core skills” within job roles will change by 2022. / That is a very short timeline.",
           "chunk_translation": "“再培训”这件事 / 听起来像是一个流行词，但实际上却是一项必要要求， / 如果我们打算拥有这样一个未来： / 其中许多潜在的劳动者都不会被时代落下。 / 我们知道自己正在进入一个时期， / 在这个时期， / 需求旺盛的就业岗位将迅速发生变化， / 而那些保留下来的岗位的任职要求 / 也将同样如此。 / 世界经济论坛的研究发现， / 在工作岗位中， / 平均有42%的“核心技能”将在2022年前发生改变。 / 这是一个非常紧迫的时间表。",
           "vocabulary": [
             {
@@ -143,10 +143,10 @@
         },
         {
           "pid": 1,
-          "text": "The question of who should pay for reskilling is a thorny one. For individual companies, the temptation is always to let go of workers whose skills are no longer in demand and replace them with those whose skills are. That does not always happen. AT&T is often given as the gold standard of a company that decided to do a massive reskilling program rather than go with a fire-and-hire strategy. Other companies had also pledged to create their own plans. When the skills mismatch is in the broader economy, though, the focus usually turns to government to handle. Efforts in Canada and elsewhere have been arguably languid at best, and have given us a situation where we frequently hear of employers begging for workers, even at times and in regions where unemployment is high.",
-          "translation": "谁应该为再培训付费的问题是一个棘手的问题。对于个别公司来说，解雇那些不再需要技能的工人并用那些技能不再需要的工人来取代他们总是很有吸引力的。这种情况并不总是发生。 AT&T 通常被认为是一家公司的黄金标准，该公司决定进行大规模的再培训计划，而不是采用解雇和雇用策略。其他公司也承诺制定自己的计划。 然而，当技能不匹配出现在更广泛的经济领域时，焦点通常会转向政府来处理。加拿大和其他地方的努力充其量可以说是疲软，这给我们带来了这样一种情况：我们经常听到雇主乞求工人，即使在失业率很高的时候和地区也是如此。",
-          "slashed_text": "The question of / who should pay / for reskilling is a thorny one. / For individual companies , / the temptation is always to let go of workers / whose skills are no longer / in demand and replace them / with those / whose skills are. / That does not always happen. / AT&T is often given as the gold standard of a company / that decided to do a massive reskilling program rather than go with a fire-and-hire strategy. / Other companies had also pledged to create their own plans. / When the skills mismatch is in the broader economy , / though , / the focus usually turns to government to handle. / Efforts / in Canada and elsewhere have been arguably languid / at best , / and have given us a situation / where we frequently hear of employers begging / for workers , / even / at times and / in regions / where unemployment is high.",
-          "chunk_translation": "关于 / 谁应该为再培训买单的问题 / 是一个棘手的问题。 / 对单个公司而言， / 一直以来的诱惑都是解雇那些 / 其技能已不再 / 被需要的员工，并替换为 / 那些技能 / 符合需求的人。 / 但事实并非总是如此。 / AT&T常被树立为典范，作为一家 / 决定推行大规模再培训计划而非采取“先解雇再招聘”策略的公司。 / 其他公司也曾承诺制定自己的计划。 / 然而，当技能不匹配存在于更广泛的宏观经济中时， / 人们关注的焦点 / 通常会转向由政府来处理。 / 相关努力 / 在加拿大和其他地区可以说 / 充其量收效甚微， / 并造成了这样一种局面： / 我们经常听到雇主恳求 / 招募工人， / 甚至 / 在某些时期和 / 地区， / 那里的失业率居高不下。",
+          "text": "The question of who should pay for reskilling is a thorny one. For individual companies, the temptation is always to let go of workers whose skills are no longer in demand and replace them with those whose skills are. That does not always happen. AT&T is often given as the gold standard of a company that decided to do a massive reskilling program rather than go with a fire-and-hire strategy. Other companies, including Amazon and Disney, had also pledged to create their own plans. When the skills mismatch is in the broader economy, though, the focus usually turns to government to handle. Efforts in Canada and elsewhere have been arguably languid at best, and have given us a situation where we frequently hear of employers begging for workers, even at times and in regions where unemployment is high.",
+          "translation": "谁应该为再培训付费的问题是一个棘手的问题。对于个别公司来说，解雇那些不再需要技能的工人并用那些技能不再需要的工人来取代他们总是很有吸引力的。这种情况并不总是发生。AT&T 通常被认为是一家公司的黄金标准，该公司决定进行大规模的再培训计划，而不是采用解雇和雇用策略。包括亚马逊和迪士尼在内的其他公司也曾承诺制定自己的再培训计划。然而，当技能不匹配出现在更广泛的经济领域时，焦点通常会转向政府来处理。加拿大和其他地方的努力充其量可以说是疲软，这给我们带来了这样一种情况：我们经常听到雇主乞求工人，即使在失业率很高的时候和地区也是如此。",
+          "slashed_text": "The question of / who should pay / for reskilling is a thorny one. / For individual companies , / the temptation is always to let go of workers / whose skills are no longer / in demand and replace them / with those / whose skills are. / That does not always happen. / AT&T is often given as the gold standard of a company / that decided to do a massive reskilling program rather than go with a fire-and-hire strategy. / Other companies , / including Amazon and Disney , / had also pledged to create their own plans. / When the skills mismatch is in the broader economy , / though , / the focus usually turns to government to handle. / Efforts / in Canada and elsewhere have been arguably languid / at best , / and have given us a situation / where we frequently hear of employers begging / for workers , / even / at times and / in regions / where unemployment is high.",
+          "chunk_translation": "关于 / 谁应该为再培训买单的问题 / 是一个棘手的问题。 / 对单个公司而言， / 一直以来的诱惑都是解雇那些 / 其技能已不再 / 被需要的员工，并替换为 / 那些技能 / 符合需求的人。 / 但事实并非总是如此。 / AT&T常被树立为典范，作为一家 / 决定推行大规模再培训计划而非采取“先解雇再招聘”策略的公司。 / 其他公司， / 包括亚马逊和迪士尼在内， / 也曾承诺制定自己的计划。 / 然而，当技能不匹配存在于更广泛的宏观经济中时， / 人们关注的焦点 / 通常会转向由政府来处理。 / 相关努力 / 在加拿大和其他地区可以说 / 充其量收效甚微， / 并造成了这样一种局面： / 我们经常听到雇主恳求 / 招募工人， / 甚至 / 在某些时期和 / 地区， / 那里的失业率居高不下。",
           "vocabulary": [
             {
               "word": "an alternative to the fire-and-hire strategy",
@@ -358,7 +358,7 @@
         {
           "pid": 2,
           "text": "With the pandemic, unemployment is very high indeed. In February, at 3.5 per cent and 5.5 per cent respectively, unemployment rates in Canada and the United States were at generational lows and worker shortages were everywhere. As of May, those rates had spiked up to 13.3 per cent and 13.7 per cent, and although many worker shortages had disappeared, not all had done so. In the medical field, to take an obvious example, the pandemic meant that there were still clear shortages of doctors, nurses and other medical personnel.",
-          "translation": "受疫情影响，失业率确实很高。 2月份，加拿大和美国的失业率分别为3.5%和5.5%，处于世代低点，劳动力短缺现象随处可见。截至 5 月份，这一比例已飙升至 13.3% 和 13.7%，尽管许多工人短缺现象已经消失，但并非所有工人短缺现象都消失了。在医疗领域，举个明显的例子，疫情导致医生、护士等医务人员仍然明显短缺。",
+          "translation": "受疫情影响，失业率确实很高。2月份，加拿大和美国的失业率分别为3.5%和5.5%，处于世代低点，劳动力短缺现象随处可见。截至 5 月份，这一比例已飙升至 13.3% 和 13.7%，尽管许多工人短缺现象已经消失，但并非所有工人短缺现象都消失了。在医疗领域，举个明显的例子，疫情导致医生、护士等医务人员仍然明显短缺。",
           "slashed_text": "With the pandemic , / unemployment is very high indeed. / In February , / at 3.5 per cent and 5.5 per cent respectively , / unemployment rates / in Canada and the United States were / at generational lows and worker shortages were everywhere. / As of May , / those rates had spiked up to 13.3 per cent and 13.7 per cent , / and although many worker shortages had disappeared , / not all had done so. / In the medical field , / to take an obvious example , / the pandemic meant / that there were still clear shortages of doctors , / nurses and other medical personnel.",
           "chunk_translation": "伴随着疫情的蔓延， / 失业率确实非常高。 / 在二月份， / 分别为3.5%和5.5%， / 失业率 / 在加拿大和美国 / 处于几十年来的历史低点，劳动力短缺随处可见。 / 截至五月， / 这些失业率已飙升至13.3%和13.7%， / 而且尽管许多劳动力短缺现象已经消失， / 但并非所有短缺都已缓解。 / 以医疗领域 / 这一显而易见的例子来说， / 疫情意味着 / 医生、 / 护士和其他医务人员依然存在明显的短缺。",
           "vocabulary": [
@@ -501,10 +501,10 @@
         },
         {
           "pid": 3,
-          "text": "Of course, it is not like you can take an unemployed waiter and train him to be a doctor in a few weeks. But even if you cannot close that gap, maybe you can close others, and doing so would be to the benefit of all concerned. That seems to be the case in Sweden: When forced to furlough 90 per cent of their cabin staff, Scandinavian Airlines decided to start up a short retraining program that reskilled the laid-off workers to support hospital staff. The effort was a collective one and involved other companies as well as a Swedish university.",
-          "translation": "当然，你不可能在几周内将一个失业的服务员培养成一名医生。但即使你无法缩小这一差距，也许你可以缩小其他差距，这样做将使所有相关方受益。瑞典的情况似乎就是这样：当被迫让 90% 的机舱工作人员休假时，斯堪的纳维亚航空公司决定启动一项短期再培训计划，对下岗工人进行重新培训，以支持医院工作人员。这是一项集体努力，涉及其他公司以及一所瑞典大学。",
-          "slashed_text": "Of course , / it is not like you can take an unemployed waiter and train him to be a doctor in a few weeks. / But even / if you cannot close / that gap , / maybe you can close others , / and doing so would be to the benefit of all concerned. / That seems to be the case / in Sweden : / When forced to furlough 90 per cent of their cabin staff , / Scandinavian Airlines decided to start up a short retraining program / that reskilled the laid-off workers to support hospital staff. / The effort was a collective one and involved other companies as well as a Swedish university.",
-          "chunk_translation": "当然， / 你不可能直接找来一个失业的服务员，并在短短几周内把他培训成一名医生。 / 但即便 / 你无法填补 / 那个缺口， / 也许你可以填补其他领域的缺口， / 而这样做将使所有相关各方受益。 / 瑞典的情况似乎正是如此： / 在瑞典， / 当被迫让90%的机舱乘务人员停职休假时， / 斯堪的纳维亚航空公司决定启动一项短期再培训计划， / 对下岗员工进行再培训以支援医院工作人员。 / 这项努力是一次集体行动，参与方还包括其他公司以及一所瑞典大学。",
+          "text": "Of course, it is not like you can take an unemployed waiter and train him to be a doctor in a few weeks, no matter who pays for it. But even if you cannot close that gap, maybe you can close others, and doing so would be to the benefit of all concerned. That seems to be the case in Sweden: When forced to furlough 90 per cent of their cabin staff, Scandinavian Airlines decided to start up a short retraining program that reskilled the laid-off workers to support hospital staff. The effort was a collective one and involved other companies as well as a Swedish university.",
+          "translation": "当然，无论由谁来买单，你都不可能在短短几周内将一个失业的餐厅服务员培训成一名医生。但即使你无法缩小这一差距，也许你可以缩小其他差距，这样做将使所有相关方受益。瑞典的情况似乎就是这样：当被迫让 90% 的机舱工作人员休假时，斯堪的纳维亚航空公司决定启动一项短期再培训计划，对下岗工人进行重新培训，以支持医院工作人员。这是一项集体努力，涉及其他公司以及一所瑞典大学。",
+          "slashed_text": "Of course , / it is not like you can take an unemployed waiter and train him to be a doctor in a few weeks , / no matter who pays for it. / But even / if you cannot close / that gap , / maybe you can close others , / and doing so would be to the benefit of all concerned. / That seems to be the case / in Sweden : / When forced to furlough 90 per cent of their cabin staff , / Scandinavian Airlines decided to start up a short retraining program / that reskilled the laid-off workers to support hospital staff. / The effort was a collective one and involved other companies as well as a Swedish university.",
+          "chunk_translation": "当然， / 你不可能找来一个失业服务员并在几周内把他培训成医生， / 无论由谁为此买单。 / 但即便 / 你无法填补 / 那个缺口， / 也许你可以填补其他领域的缺口， / 而这样做将使所有相关各方受益。 / 瑞典的情况似乎正是如此： / 在瑞典， / 当被迫让90%的机舱乘务人员停职休假时， / 斯堪的纳维亚航空公司决定启动一项短期再培训计划， / 对下岗员工进行再培训以支援医院工作人员。 / 这项努力是一次集体行动，参与方还包括其他公司以及一所瑞典大学。",
           "vocabulary": [
             {
               "word": "prepare their laid-off workers for other jobs",
@@ -689,9 +689,9 @@
           "sid": 0,
           "pid": 0,
           "sentence_index": 0,
-          "text": "“Reskilling” is something that sounds like a buzzword but is actually a requirement if we plan to have a future in which a lot of would-be workers do not get left behind.",
+          "text": "“Reskilling” is something that sounds like a buzzword but is actually a requirement if we plan to have a future where a lot of would-be workers do not get left behind.",
           "translation": "“再培训”听起来像是一个流行词，但如果我们计划拥有一个让许多未来的工人不被抛在后面的未来，那么它实际上是一个要求。",
-          "slashed_text": "“Reskilling” is something / that sounds like a buzzword but is actually a requirement / if we plan to have a future in / which a lot of would-be workers do not get left behind.",
+          "slashed_text": "“Reskilling” is something / that sounds like a buzzword but is actually a requirement / if we plan to have a future / where a lot of would-be workers do not get left behind.",
           "chunk_translation": "“再培训”这件事 / 听起来像是一个流行词，但实际上却是一项必要要求， / 如果我们打算拥有这样一个未来： / 其中许多潜在的劳动者都不会被时代落下。",
           "syntax": {
             "breakdown": [
@@ -908,10 +908,10 @@
           "sid": 8,
           "pid": 1,
           "sentence_index": 4,
-          "text": "Other companies had also pledged to create their own plans.",
-          "translation": "其他公司也承诺制定自己的计划。",
-          "slashed_text": "Other companies had also pledged to create their own plans.",
-          "chunk_translation": "其他公司也曾承诺制定自己的计划。",
+          "text": "Other companies, including Amazon and Disney, had also pledged to create their own plans.",
+          "translation": "包括亚马逊和迪士尼在内的其他公司也曾承诺制定自己的再培训计划。",
+          "slashed_text": "Other companies , / including Amazon and Disney , / had also pledged to create their own plans.",
+          "chunk_translation": "其他公司， / 包括亚马逊和迪士尼在内， / 也曾承诺制定自己的计划。",
           "syntax": {
             "breakdown": [
               {
@@ -1089,10 +1089,10 @@
           "sid": 15,
           "pid": 3,
           "sentence_index": 0,
-          "text": "Of course, it is not like you can take an unemployed waiter and train him to be a doctor in a few weeks.",
-          "translation": "当然，你不可能在几周内将一个失业的服务员培养成一名医生。",
-          "slashed_text": "Of course , / it is not like you can take an unemployed waiter and train him to be a doctor in a few weeks.",
-          "chunk_translation": "当然， / 你不可能直接找来一个失业的服务员，并在短短几周内把他培训成一名医生。",
+          "text": "Of course, it is not like you can take an unemployed waiter and train him to be a doctor in a few weeks, no matter who pays for it.",
+          "translation": "当然，无论由谁来买单，你都不可能在短短几周内将一个失业的餐厅服务员培训成一名医生。",
+          "slashed_text": "Of course , / it is not like you can take an unemployed waiter and train him to be a doctor in a few weeks , / no matter who pays for it.",
+          "chunk_translation": "当然， / 你不可能找来一个失业服务员并在几周内把他培训成医生， / 无论由谁为此买单。",
           "syntax": {
             "breakdown": [
               {
@@ -2403,9 +2403,9 @@
         },
         {
           "pid": 5,
-          "text": "Just 23 per cent of the fruit and vegetables consumed in the UK are currently home- grown, so even with the most extreme measures we could meet only 30 per cent of our fresh produce needs. That is before we look for the space to grow the grains, sugars, seeds and oils that provide us with the vast bulk of our current calorie intake.",
+          "text": "Just 23 per cent of the fruit and vegetables consumed in the UK are currently home-grown, so even with the most extreme measures we could meet only 30 per cent of our fresh produce needs. That is before we look for the space to grow the grains, sugars, seeds and oils that provide us with the vast bulk of our current calorie intake.",
           "translation": "目前英国消费的水果和蔬菜中只有 23% 是本土种植的，因此即使采取最极端的措施，我们也只能满足 30% 的新鲜农产品需求。那是在我们寻找空间种植谷物、糖、种子和油之前，这些谷物、糖、种子和油为我们提供了当前卡路里摄入量的大部分。",
-          "slashed_text": "Just 23 per cent of the fruit and vegetables consumed in the UK are currently home- grown , / so even with the most extreme measures we could meet only 30 per cent of our fresh produce needs. / That is before we look for the space to grow the grains , / sugars , / seeds and oils / that provide us with the vast bulk of our current calorie intake.",
+          "slashed_text": "Just 23 per cent of the fruit and vegetables consumed in the UK are currently home-grown , / so even with the most extreme measures we could meet only 30 per cent of our fresh produce needs. / That is before we look for the space to grow the grains , / sugars , / seeds and oils / that provide us with the vast bulk of our current calorie intake.",
           "chunk_translation": "目前在英国消费的水果和蔬菜中，只有23%是本土种植的， / 因此即便采取最极端的措施，我们也只能满足30%的新鲜果蔬需求。 / 这还是在我们寻找土地来种植谷物、 / 糖料、 / 种子和油料之前的情况， / 而这些作物为我们目前的卡路里摄入提供了绝大部分来源。",
           "vocabulary": [
             {
@@ -2918,9 +2918,9 @@
           "sid": 14,
           "pid": 5,
           "sentence_index": 0,
-          "text": "Just 23 per cent of the fruit and vegetables consumed in the UK are currently home- grown, so even with the most extreme measures we could meet only 30 per cent of our fresh produce needs.",
+          "text": "Just 23 per cent of the fruit and vegetables consumed in the UK are currently home-grown, so even with the most extreme measures we could meet only 30 per cent of our fresh produce needs.",
           "translation": "目前英国消费的水果和蔬菜中只有 23% 是本土种植的，因此即使采取最极端的措施，我们也只能满足 30% 的新鲜农产品需求。",
-          "slashed_text": "Just 23 per cent of the fruit and vegetables consumed in the UK are currently home- grown , / so even with the most extreme measures we could meet only 30 per cent of our fresh produce needs.",
+          "slashed_text": "Just 23 per cent of the fruit and vegetables consumed in the UK are currently home-grown , / so even with the most extreme measures we could meet only 30 per cent of our fresh produce needs.",
           "chunk_translation": "目前在英国消费的水果和蔬菜中，只有23%是本土种植的， / 因此即便采取最极端的措施，我们也只能满足30%的新鲜果蔬需求。",
           "syntax": {
             "breakdown": [
@@ -3239,7 +3239,7 @@
           "stem_cn": "从最后一段可以得知，英国人______。",
           "type": "词义/例证题",
           "locate_pid": 5,
-          "locate_sentence": "Just 23 per cent of the fruit and vegetables consumed in the UK are currently home- grown, so even with the most extreme measures we could meet only 30 per cent of our fresh produce needs.",
+          "locate_sentence": "Just 23 per cent of the fruit and vegetables consumed in the UK are currently home-grown, so even with the most extreme measures we could meet only 30 per cent of our fresh produce needs.",
           "locate_sentence_cn": "英国消费的水果和蔬菜中，目前只有23%是本土种植的，因此即使采取最极端的措施，我们也只能满足30%的新鲜农产品需求。",
           "options": [
             {
@@ -3727,7 +3727,7 @@
         },
         {
           "pid": 1,
-          "text": "Both apps, however, were later scrapped after Microsoft said it had used their best features in its own products. Their teams of engineers stayed on, making them two of the many “acqui-hires” that the biggest companies have used to feed their great hunger for tech talent.",
+          "text": "Both apps, however, were later scrapped, after Microsoft said it had used their best features in its own products. Their teams of engineers stayed on, making them two of the many “acqui-hires” that the biggest companies have used to feed their great hunger for tech talent.",
           "translation": "然而，在微软表示已在自己的产品中使用了这两款应用程序的最佳功能后，这两款应用程序后来都被废弃了。他们的工程师团队留下来，使他们成为最大的公司用来满足对技术人才的巨大渴望的众多“收购员工”中的两个。",
           "slashed_text": "Both apps , / however , / were later scrapped / after Microsoft said it had used their best features in its own products. / Their teams of engineers stayed on , / making them two of the many “acqui-hires” / that the biggest companies have used to feed their great hunger / for tech talent.",
           "chunk_translation": "这两款应用， / 然而， / 后来都被废弃了， / 此前微软表示已经将其最佳功能融入到了自己的产品中。 / 它们的工程师团队留了下来， / 使其成为众多“人才收购”案例中的两起， / 大型科技巨头正是利用这种方式来满足其巨大渴求 / 对技术人才的渴望。",
@@ -3816,9 +3816,9 @@
         },
         {
           "pid": 2,
-          "text": "To Microsoft’s critics, the fates of Wunderlist and Sunrise are examples of a remorseless drive by Big Tech to chew up any innovative companies that lie in their path. “They bought the seedlings and closed them down,” complained Paul Arnold, a partner at San Francisco- based Switch Ventures, putting an end to businesses that might one day turn into competitors. Microsoft declined to comment.",
+          "text": "To Microsoft’s critics, the fates of Wunderlist and Sunrise are examples of a remorseless drive by Big Tech to chew up any innovative companies that lie in their path. “They bought the seedlings and closed them down,” complained Paul Arnold, a partner at San Francisco-based Switch Ventures, putting an end to businesses that might one day turn into competitors. Microsoft declined to comment.",
           "translation": "对于微软的批评者来说，Wunderlist 和 Sunrise 的命运是大型科技公司无情地蚕食任何挡在他们道路上的创新公司的例子。总部位于旧金山的 Switch Ventures 合伙人保罗·阿诺德 (Paul Arnold) 抱怨道：“他们买下了幼苗，然后将其关闭。”此举终结了那些有朝一日可能成为竞争对手的企业。微软拒绝置评。",
-          "slashed_text": "To Microsoft’s critics , / the fates of Wunderlist and Sunrise are examples of a remorseless drive / by Big Tech to chew up any innovative companies / that lie / in their path. / “They bought the seedlings and closed them down , / ” complained Paul Arnold , / a partner / at San Francisco- based Switch Ventures , / putting an end to businesses / that might one day turn / into competitors. / Microsoft declined to comment.",
+          "slashed_text": "To Microsoft’s critics , / the fates of Wunderlist and Sunrise are examples of a remorseless drive / by Big Tech to chew up any innovative companies / that lie / in their path. / “They bought the seedlings and closed them down , / ” complained Paul Arnold , / a partner / at San Francisco-based Switch Ventures , / putting an end to businesses / that might one day turn / into competitors. / Microsoft declined to comment.",
           "chunk_translation": "在微软的批评者看来， / Wunderlist和Sunrise的命运体现了大型科技公司无情推进的势头， / 它们企图吞噬任何创新型公司 / 阻挡 / 在它们道路上的。 / “他们买下幼苗并将其关闭，” / 保罗·阿诺德抱怨道， / 一名合伙人 / 在总部位于旧金山的Switch Ventures， / 该举措终结了这些企业 / 那些有朝一日可能成长为 / 竞争对手的企业。 / 微软对此拒绝置评。",
           "vocabulary": [
             {
@@ -3955,9 +3955,9 @@
         },
         {
           "pid": 3,
-          "text": "Like other start-up investors, Mr. Arnold’s own business often depends on selling start- ups to larger tech companies, though he admits to mixed feelings about the result: “I think these things are good for me, if I put my selfish hat on. But are they good for the American economy? I don’t know.”",
+          "text": "Like other start-up investors, Mr. Arnold’s own business often depends on selling start-ups to larger tech companies, though he admits to mixed feelings about the result: “I think these things are good for me, if I put my selfish hat on. But are they good for the American economy? I don’t know.”",
           "translation": "与其他初创企业投资者一样，阿诺德先生自己的业务往往依赖于把初创公司出售给更大的科技公司，尽管他承认对这种结果感受复杂：“如果站在自利的立场看，我认为这些事情对我有好处。”但它们对美国经济有好处吗？我不知道。”",
-          "slashed_text": "Like other start-up investors, Mr. Arnold’s own business often depends on selling start- ups to larger tech companies, though he admits to mixed feelings about the result: “I think these things are good for me, if I put my selfish hat on. / But are they good for the American economy? / I don’t know.”",
+          "slashed_text": "Like other start-up investors, Mr. Arnold’s own business often depends on selling start-ups to larger tech companies, though he admits to mixed feelings about the result: “I think these things are good for me, if I put my selfish hat on. / But are they good for the American economy? / I don’t know.”",
           "chunk_translation": "与其他初创企业投资者一样，阿诺德先生自己的业务往往依赖于把初创公司出售给更大的科技公司，尽管他承认对这种结果感受复杂：“如果站在自利的立场看，我认为这些事情对我有好处。” / 但它们对美国经济有好处吗？ / 我不知道。”",
           "vocabulary": [
             {
@@ -4426,7 +4426,7 @@
           "sid": 2,
           "pid": 1,
           "sentence_index": 0,
-          "text": "Both apps, however, were later scrapped after Microsoft said it had used their best features in its own products.",
+          "text": "Both apps, however, were later scrapped, after Microsoft said it had used their best features in its own products.",
           "translation": "然而，在微软表示已在自己的产品中使用了这两款应用程序的最佳功能后，这两款应用程序后来都被废弃了。",
           "slashed_text": "Both apps , / however , / were later scrapped / after Microsoft said it had used their best features in its own products.",
           "chunk_translation": "这两款应用， / 然而， / 后来都被废弃了， / 此前微软表示已经将其最佳功能融入到了自己的产品中。",
@@ -4510,9 +4510,9 @@
           "sid": 5,
           "pid": 2,
           "sentence_index": 1,
-          "text": "“They bought the seedlings and closed them down,” complained Paul Arnold, a partner at San Francisco- based Switch Ventures, putting an end to businesses that might one day turn into competitors.",
+          "text": "“They bought the seedlings and closed them down,” complained Paul Arnold, a partner at San Francisco-based Switch Ventures, putting an end to businesses that might one day turn into competitors.",
           "translation": "总部位于旧金山的 Switch Ventures 合伙人保罗·阿诺德 (Paul Arnold) 抱怨道：“他们买下了幼苗，然后将其关闭。”此举终结了那些有朝一日可能成为竞争对手的企业。",
-          "slashed_text": "“They bought the seedlings and closed them down , / ” complained Paul Arnold , / a partner / at San Francisco- based Switch Ventures , / putting an end to businesses / that might one day turn / into competitors.",
+          "slashed_text": "“They bought the seedlings and closed them down , / ” complained Paul Arnold , / a partner / at San Francisco-based Switch Ventures , / putting an end to businesses / that might one day turn / into competitors.",
           "chunk_translation": "“他们买下幼苗并将其关闭，” / 保罗·阿诺德抱怨道， / 一名合伙人 / 在总部位于旧金山的Switch Ventures， / 该举措终结了这些企业 / 那些有朝一日可能成长为 / 竞争对手的企业。",
           "syntax": {
             "breakdown": [
@@ -4561,9 +4561,9 @@
           "sid": 7,
           "pid": 3,
           "sentence_index": 0,
-          "text": "Like other start-up investors, Mr. Arnold’s own business often depends on selling start- ups to larger tech companies, though he admits to mixed feelings about the result: “I think these things are good for me, if I put my selfish hat on.",
+          "text": "Like other start-up investors, Mr. Arnold’s own business often depends on selling start-ups to larger tech companies, though he admits to mixed feelings about the result: “I think these things are good for me, if I put my selfish hat on.",
           "translation": "与其他初创企业投资者一样，阿诺德先生自己的业务往往依赖于把初创公司出售给更大的科技公司，尽管他承认对这种结果感受复杂：“如果站在自利的立场看，我认为这些事情对我有好处。”",
-          "slashed_text": "Like other start-up investors, Mr. Arnold’s own business often depends on selling start- ups to larger tech companies, though he admits to mixed feelings about the result: “I think these things are good for me, if I put my selfish hat on.",
+          "slashed_text": "Like other start-up investors, Mr. Arnold’s own business often depends on selling start-ups to larger tech companies, though he admits to mixed feelings about the result: “I think these things are good for me, if I put my selfish hat on.",
           "chunk_translation": "与其他初创企业投资者一样，阿诺德先生自己的业务往往依赖于把初创公司出售给更大的科技公司，尽管他承认对这种结果感受复杂：“如果站在自利的立场看，我认为这些事情对我有好处。”",
           "syntax": {
             "breakdown": [
@@ -4792,7 +4792,7 @@
           "stem_cn": "关于Wunderlist和Sunrise在被收购后的情况，下列哪项陈述是正确的？",
           "type": "事实细节题",
           "locate_pid": 1,
-          "locate_sentence": "Both apps, however, were later scrapped after Microsoft said it had used their best features in its own products. Their teams of engineers stayed on, making them two of the many “acqui-hires” that the biggest companies have used to feed their great hunger for tech talent.",
+          "locate_sentence": "Both apps, however, were later scrapped, after Microsoft said it had used their best features in its own products. Their teams of engineers stayed on, making them two of the many “acqui-hires” that the biggest companies have used to feed their great hunger for tech talent.",
           "locate_sentence_cn": "然而，在微软表示已在其自身产品中使用了它们最好的功能后，这两款应用程序随后都被废弃了。但它们的工程师团队留了下来，成为大公司用来满足对技术人才巨大渴求的众多“人才收购”中的两例。",
           "options": [
             {
@@ -4966,7 +4966,7 @@
           "stem_cn": "保罗·阿诺德担心小型收购可能会______。",
           "type": "段落推理题",
           "locate_pid": 3,
-          "locate_sentence": "Like other start-up investors, Mr. Arnold’s own business often depends on selling start- ups to larger tech companies, though he admits to mixed feelings about the result: “I think these things are good for me, if I put my selfish hat on. But are they good for the American economy? I don’t know.”",
+          "locate_sentence": "Like other start-up investors, Mr. Arnold’s own business often depends on selling start-ups to larger tech companies, though he admits to mixed feelings about the result: “I think these things are good for me, if I put my selfish hat on. But are they good for the American economy? I don’t know.”",
           "locate_sentence_cn": "与其他初创企业投资人一样，阿诺德先生自己的业务往往依赖于将初创公司出售给大型科技公司，尽管他承认对这种结果心情复杂：“如果从自私的角度考虑，我认为这些收购对我有利。但它们对美国经济有利吗？我不知道。”",
           "options": [
             {

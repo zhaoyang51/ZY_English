@@ -261,7 +261,7 @@ window.KAOYAN_MANIFEST = [
   },
   {
     "year": 2020,
-    "version": "96d9002ee983",
+    "version": "f97f7f62de65",
     "texts": [
       {
         "id": 1,
@@ -287,7 +287,7 @@ window.KAOYAN_MANIFEST = [
   },
   {
     "year": 2021,
-    "version": "4434614a8581",
+    "version": "28bc193b3f55",
     "texts": [
       {
         "id": 1,
@@ -313,7 +313,7 @@ window.KAOYAN_MANIFEST = [
   },
   {
     "year": 2022,
-    "version": "7ab534aab04f",
+    "version": "3bfa22cd6b0e",
     "texts": [
       {
         "id": 1,
@@ -339,7 +339,7 @@ window.KAOYAN_MANIFEST = [
   },
   {
     "year": 2023,
-    "version": "46ec7cdce9b6",
+    "version": "249c4377dd8b",
     "texts": [
       {
         "id": 1,
@@ -365,26 +365,26 @@ window.KAOYAN_MANIFEST = [
   },
   {
     "year": 2024,
-    "version": "e95254e95fa1",
+    "version": "3a5074aaa2ad",
     "texts": [
       {
         "id": 1,
-        "title": "2024 年考研英语（二）阅读理解 Text 1",
+        "title": "Text 1",
         "q_range": "21-25"
       },
       {
         "id": 2,
-        "title": "2024 年考研英语（二）阅读理解 Text 2",
+        "title": "Text 2",
         "q_range": "26-30"
       },
       {
         "id": 3,
-        "title": "2024 年考研英语（二）阅读理解 Text 3",
+        "title": "Text 3",
         "q_range": "31-35"
       },
       {
         "id": 4,
-        "title": "2024 年考研英语（二）阅读理解 Text 4",
+        "title": "Text 4",
         "q_range": "36-40"
       }
     ]

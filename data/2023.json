@@ -9,7 +9,7 @@
       "paragraphs": [
         {
           "pid": 0,
-          "text": "In the quest for the perfect lawn, homeowners across the country are taking a shortcut— and it is the environment that is paying the price. About eight million square metres of plastic grass is sold each year but opposition has now spread to the highest gardening circles. The Chelsea Flower Show has banned fake grass from this year’s event, declaring it to be not part of its ethos. The Royal Horticultural Society (RHS), which runs the annual show in west London, says it has introduced the ban because of the damage plastic grass does to the environment and biodiversity.",
+          "text": "In the quest for the perfect lawn, homeowners across the country are taking a shortcut—and it is the environment that is paying the price. About eight million square metres of plastic grass is sold each year but opposition has now spread to the highest gardening circles. The Chelsea Flower Show has banned fake grass from this year’s event, declaring it to be not part of its ethos. The Royal Horticultural Society (RHS), which runs the annual show in west London, says it has introduced the ban because of the damage plastic grass does to the environment and biodiversity.",
           "translation": "为了追求完美的草坪，全国各地的房主都在走捷径——而付出代价的是环境。塑料草每年售出约 800 万平方米，但反对声音现已蔓延至最高园艺界。切尔西花展已禁止在今年的活动中使用假草，并宣称这不是其精神的一部分。在伦敦西部举办年度展览的皇家园艺学会（RHS）表示，由于塑料草对环境和生物多样性造成损害，因此推出了这项禁令。",
           "slashed_text": "In the quest for the perfect lawn , / homeowners across the country are taking a shortcut — / and it is the environment / that is paying the price. / About eight million square metres of plastic grass is sold each year but opposition has now spread to the highest gardening circles. / The Chelsea Flower Show has banned fake grass / from this year’s event , / declaring it to be not part of its ethos. / The Royal Horticultural Society (RHS) , / which runs the annual show / in west London , / says it has introduced the ban / because of the damage plastic grass does to the environment and biodiversity.",
           "chunk_translation": "在追求完美草坪的过程中， / 全国各地的房主们正在走一条捷径—— / 然而正是自然生态环境 / 在为此付出沉重代价。 / 每年约有800万平方米的人造塑料草坪售出，但反对的呼声如今已蔓延至园艺界的最高层圈子。 / 切尔西花展已明令禁止人造假草 / 进入今年的展会， / 并宣称其与该展会的生态理念背道而驰。 / 英国皇家园艺学会（RHS）， / 该学会负责在西伦敦 / 举办这一年度盛会， / 表示出台这项禁令是 / 鉴于塑料草坪对自然环境和生物多样性所造成的破坏。",
@@ -549,9 +549,9 @@
         },
         {
           "pid": 5,
-          "text": "It added: “We prefer to help people and organizations make the right choice rather than legislating on such matters. However, the use of artificial grass must comply with the legal and policy safeguards in place to protect biodiversity and ensure sustainable drainage while measures such as the strengthened biodiversity duty should serve to encourage public authorities to consider sustainable alternatives.”",
+          "text": "It added: “We prefer to help people and organisations make the right choice rather than legislating on such matters. However, the use of artificial grass must comply with the legal and policy safeguards in place to protect biodiversity and ensure sustainable drainage, while measures such as the strengthened biodiversity duty should serve to encourage public authorities to consider sustainable alternatives.”",
           "translation": "它补充道：“我们更愿意帮助人们和组织做出正确的选择，而不是就此类问题立法。然而，人造草的使用必须符合现有的法律和政策保障措施，以保护生物多样性并确保可持续排水，而加强生物多样性义务等措施应有助于鼓励公共当局考虑可持续的替代方案。”",
-          "slashed_text": "It added : / “We prefer to help people and organizations make the right choice rather than legislating / on such matters. / However , / the use of artificial grass must comply with the legal and policy safeguards / in place to protect biodiversity and ensure sustainable drainage / while measures such as the strengthened biodiversity duty should serve to encourage public authorities to consider sustainable alternatives.”",
+          "slashed_text": "It added : / “We prefer to help people and organisations make the right choice rather than legislating / on such matters. / However , / the use of artificial grass must comply with the legal and policy safeguards / in place to protect biodiversity and ensure sustainable drainage, / while measures such as the strengthened biodiversity duty should serve to encourage public authorities to consider sustainable alternatives.”",
           "chunk_translation": "政府补充道： / “我们更倾向于引导个人与机构做出明智选择，而非直接就此类事项 / 立法规制。 / 然而， / 人造草坪的使用必须遵守现行的法律法规和政策保障措施， / 以保护生物多样性并确保可持续排水， / 同时强化生物多样性职责等举措也应鼓励公共部门积极考虑可持续的替代方案。”",
           "vocabulary": [
             {
@@ -687,7 +687,7 @@
           "sid": 0,
           "pid": 0,
           "sentence_index": 0,
-          "text": "In the quest for the perfect lawn, homeowners across the country are taking a shortcut— and it is the environment that is paying the price.",
+          "text": "In the quest for the perfect lawn, homeowners across the country are taking a shortcut—and it is the environment that is paying the price.",
           "translation": "为了追求完美的草坪，全国各地的房主都在走捷径——而付出代价的是环境。",
           "slashed_text": "In the quest for the perfect lawn , / homeowners across the country are taking a shortcut — / and it is the environment / that is paying the price.",
           "chunk_translation": "在追求完美草坪的过程中， / 全国各地的房主们正在走一条捷径—— / 然而正是自然生态环境 / 在为此付出沉重代价。",
@@ -1119,9 +1119,9 @@
           "sid": 14,
           "pid": 5,
           "sentence_index": 0,
-          "text": "It added: “We prefer to help people and organizations make the right choice rather than legislating on such matters.",
+          "text": "It added: “We prefer to help people and organisations make the right choice rather than legislating on such matters.",
           "translation": "它补充道：“我们更愿意帮助人们和组织做出正确的选择，而不是就此类问题立法。",
-          "slashed_text": "It added : / “We prefer to help people and organizations make the right choice rather than legislating / on such matters.",
+          "slashed_text": "It added : / “We prefer to help people and organisations make the right choice rather than legislating / on such matters.",
           "chunk_translation": "政府补充道： / “我们更倾向于引导个人与机构做出明智选择，而非直接就此类事项 / 立法规制。",
           "syntax": {
             "breakdown": [
@@ -1152,9 +1152,9 @@
           "sid": 15,
           "pid": 5,
           "sentence_index": 1,
-          "text": "However, the use of artificial grass must comply with the legal and policy safeguards in place to protect biodiversity and ensure sustainable drainage while measures such as the strengthened biodiversity duty should serve to encourage public authorities to consider sustainable alternatives.”",
+          "text": "However, the use of artificial grass must comply with the legal and policy safeguards in place to protect biodiversity and ensure sustainable drainage, while measures such as the strengthened biodiversity duty should serve to encourage public authorities to consider sustainable alternatives.”",
           "translation": "然而，人造草的使用必须符合现有的法律和政策保障措施，以保护生物多样性并确保可持续排水，而加强生物多样性义务等措施应有助于鼓励公共当局考虑可持续的替代方案。”",
-          "slashed_text": "However , / the use of artificial grass must comply with the legal and policy safeguards / in place to protect biodiversity and ensure sustainable drainage / while measures such as the strengthened biodiversity duty should serve to encourage public authorities to consider sustainable alternatives.”",
+          "slashed_text": "However , / the use of artificial grass must comply with the legal and policy safeguards / in place to protect biodiversity and ensure sustainable drainage, / while measures such as the strengthened biodiversity duty should serve to encourage public authorities to consider sustainable alternatives.”",
           "chunk_translation": "然而， / 人造草坪的使用必须遵守现行的法律法规和政策保障措施， / 以保护生物多样性并确保可持续排水， / 同时强化生物多样性职责等举措也应鼓励公共部门积极考虑可持续的替代方案。”",
           "syntax": {
             "breakdown": [
@@ -1286,7 +1286,7 @@
           "options": [
             {
               "key": "A",
-              "text": "disappointment with RHS",
+              "text": "disappointment with the RHS",
               "text_cn": "对英国皇家园艺学会的失望",
               "is_correct": false,
               "trap_type": "正反颠倒 / 逻辑倒错",
@@ -1461,11 +1461,11 @@
         },
         {
           "qid": 24,
-          "stem": "What should the government do with regard to artificial grass?",
+          "stem": "What would the government do with regard to artificial grass?",
           "stem_cn": "针对人造草坪，政府应该怎么做？",
           "type": "词义/例证题",
           "locate_pid": 3,
-          "locate_sentence": "In response to another petition last year about banning fake lawns, which gathered 30,000 signatures, the government responded that it has “no plans to ban the use of artificial grass”. It added: “We prefer to help people and organizations make the right choice rather than legislating on such matters. However, the use of artificial grass must comply with the legal and policy safeguards in place to protect biodiversity and ensure sustainable drainage...”",
+          "locate_sentence": "In response to another petition last year about banning fake lawns, which gathered 30,000 signatures, the government responded that it has “no plans to ban the use of artificial grass”. It added: “We prefer to help people and organisations make the right choice rather than legislating on such matters. However, the use of artificial grass must comply with the legal and policy safeguards in place to protect biodiversity and ensure sustainable drainage...”",
           "locate_sentence_cn": "针对去年另一份征集了3万个签名的关于禁止假草坪的请愿书，政府回应称其“没有禁止使用人造草坪的计划”。政府补充道：“我们倾向于帮助民众和组织做出正确的选择，而不是就此类问题进行立法。然而，使用人造草坪必须遵守现行保护生物多样性和确保可持续排水的法律与政策保障措施……”",
           "options": [
             {
@@ -1820,10 +1820,10 @@
       "paragraphs": [
         {
           "pid": 0,
-          "text": "It’s easy to dismiss as absurd the Trump administration’s ideas for plugging the chronic funding gap of our national parks. Can anyone really think it’s a good idea to allow Amazon deliveries to your tent in Yosemite or food trucks to line up under the redwood trees at Sequoia National Park?",
-          "translation": "特朗普政府填补国家公园长期资金缺口的想法很容易被认为是荒谬的。有人真的认为让亚马逊送货到你在优胜美地的帐篷或让食品卡车在红杉国家公园的红杉树下排队是个好主意吗？",
-          "slashed_text": "It’s easy to dismiss as absurd the Trump administration’s ideas / for plugging the chronic funding gap of our national parks. / Can anyone really think it’s a good idea to allow Amazon deliveries to your tent / in Yosemite or food trucks to line up under the redwood trees / at Sequoia National Park?",
-          "chunk_translation": "人们很容易将特朗普政府的设想斥为荒谬， / 那些旨在填补全美国家公园长期资金缺口的方案。 / 真有人会觉得允许亚马逊将快递直接送到优胜美地的帐篷里， / 或者让快餐餐车排在红杉国家公园的参天红杉树下 / 是个好主意吗？",
+          "text": "It’s easy to dismiss as absurd the federal government’s ideas for plugging the chronic funding gap of our national parks. Can anyone really think it’s a good idea to allow Amazon deliveries to your tent in Yosemite or food trucks to line up under the redwood trees at Sequoia National Park?",
+          "translation": "联邦政府填补国家公园长期资金缺口的想法很容易被认为是荒谬的。有人真的认为让亚马逊送货到你在优胜美地的帐篷或让食品卡车在红杉国家公园的红杉树下排队是个好主意吗？",
+          "slashed_text": "It’s easy to dismiss as absurd the federal government’s ideas / for plugging the chronic funding gap of our national parks. / Can anyone really think it’s a good idea to allow Amazon deliveries to your tent / in Yosemite or food trucks to line up under the redwood trees / at Sequoia National Park?",
+          "chunk_translation": "人们很容易将联邦政府的设想斥为荒谬， / 那些旨在填补全美国家公园长期资金缺口的方案。 / 真有人会觉得允许亚马逊将快递直接送到优胜美地的帐篷里， / 或者让快餐餐车排在红杉国家公园的参天红杉树下 / 是个好主意吗？",
           "vocabulary": [
             {
               "word": "administration",
@@ -1899,10 +1899,10 @@
         },
         {
           "pid": 1,
-          "text": "But the administration is right about one thing: U.S. national parks are in crisis. Collectively, they have a maintenance backlog of more than $12 billion. Roads, trails, restrooms, visitor centers and other infrastructure are crumbling.",
-          "translation": "但现任政府在一件事上确实说对了：全美国家公园正深陷危机之中。 他们总共有超过 120 亿美元的维护积压。道路、小径、卫生间、游客中心和其他基础设施都在崩溃。",
-          "slashed_text": "But the administration is right about one thing : / U.S. / national parks are / in crisis. / Collectively , / they have a maintenance backlog of more than $12 billion. / Roads , / trails , / restrooms , / visitor centers and other infrastructure are crumbling.",
-          "chunk_translation": "但政府在一件事上确实说对了： / 全美 / 国家公园正 / 深陷危机之中。 / 总计来看， / 它们积压的维修维护开支已超过120亿美元。 / 道路、 / 步道、 / 公共洗手间、 / 游客中心以及其他基础设施正破败不堪。",
+          "text": "But the government is right about one thing: U.S. national parks are in crisis. Collectively, they have a maintenance backlog of more than $12 billion. Roads, trails, restrooms, visitor centers and other infrastructure are crumbling.",
+          "translation": "但政府在一件事上确实说对了：美国国家公园正深陷危机之中。他们总共有超过 120 亿美元的维护积压。道路、小径、卫生间、游客中心和其他基础设施都在崩溃。",
+          "slashed_text": "But the government is right about one thing : / U.S. national parks are in crisis. / Collectively , / they have a maintenance backlog of more than $12 billion. / Roads , / trails , / restrooms , / visitor centers and other infrastructure are crumbling.",
+          "chunk_translation": "但政府在一件事上确实说对了： / 美国国家公园正深陷危机之中。 / 总计来看， / 它们积压的维修维护开支已超过120亿美元。 / 道路、 / 步道、 / 公共洗手间、 / 游客中心以及其他基础设施正破败不堪。",
           "vocabulary": [
             {
               "word": "Poorly maintained infrastructure.",
@@ -1988,10 +1988,10 @@
         },
         {
           "pid": 2,
-          "text": "But privatizing and commercializing the campgrounds would not be a cure-all. Campgrounds are a tiny portion of the overall infrastructure backlog, and concessionaires in the parks hand over, on average, only about 5% of their revenues to the National Park Service.",
-          "translation": "但将露营地私有化和商业化并不能解决所有问题。露营地在整个基础设施积压中所占比例极小，公园特许经营商平均仅将其收入的约5%上交给国家公园管理局。",
-          "slashed_text": "But privatizing and commercializing the campgrounds would not be a cure-all. / Campgrounds are a tiny portion of the overall infrastructure backlog , / and concessionaires in the parks hand over , / on average , / only about 5% of their revenues to the National Park Service.",
-          "chunk_translation": "但将露营地私有化和商业化绝非万灵良药。 / 露营地仅占整个基础设施积压工程中极小的一部分， / 而且公园内的特许经营商平均 / 而言， / 仅将其收入的约5%上缴给国家公园管理局。",
+          "text": "But privatizing and commercializing the campgrounds would not be a cure-all. Campgrounds are a tiny portion of the overall infrastructure backlog, and businesses in the parks hand over, on average, only about 5% of their revenues to the National Park Service.",
+          "translation": "但露营地私有化和商业化并不是万能药。露营地只占整体基础设施积压的一小部分，园内商业企业平均只将其收入的约 5% 上交给国家公园管理局。",
+          "slashed_text": "But privatizing and commercializing the campgrounds would not be a cure-all. / Campgrounds are a tiny portion of the overall infrastructure backlog , / and businesses in the parks hand over , / on average , / only about 5% of their revenues to the National Park Service.",
+          "chunk_translation": "但将露营地私有化和商业化绝非万灵良药。 / 露营地仅占整个基础设施积压工程中极小的一部分， / 而且公园内的商业企业平均 / 而言， / 仅将其收入的约5%上缴给国家公园管理局。",
           "vocabulary": [
             {
               "word": "commercializing",
@@ -1999,9 +1999,9 @@
               "definition": "商业化；商业化的"
             },
             {
-              "word": "concessionaires",
+              "word": "businesses",
               "pos": "n.",
-              "definition": "受让人；特许权获得者（concessionaire 的复数）"
+              "definition": "商业企业；商户（business 的复数）"
             },
             {
               "word": "infrastructure",
@@ -2073,7 +2073,7 @@
         {
           "pid": 3,
           "text": "Moreover, increased privatization would certainly undercut one of the major reasons why 300 million visitors come to the parks each year: to enjoy nature and get a break from the commercial drumbeat that overwhelms daily life.",
-          "translation": "此外，进一步的私有化肯定会削弱每年3亿游客来到公园的主要原因之一：享受大自然，摆脱充斥着日常生活的商业喧嚣。",
+          "translation": "此外，私有化程度的提高肯定会削弱每年 3 亿游客来到公园的主要原因之一：享受大自然并从压倒日常生活的商业喧嚣中得到休息。",
           "slashed_text": "Moreover , / increased privatization would certainly undercut one of the major reasons why 300 million visitors come to the parks each year : / to enjoy nature and get a break from the commercial drumbeat / that overwhelms daily life.",
           "chunk_translation": "此外， / 过度私有化无疑会削弱每年3亿游客造访国家公园的核心初衷之一： / 即亲近自然，逃离充斥在日常生活中的 / 喧嚣商业浪潮。",
           "vocabulary": [
@@ -2098,9 +2098,9 @@
               "definition": "【💡题项表达】 增加公园游客数量"
             },
             {
-              "word": "concessionaires",
+              "word": "businesses",
               "pos": "n.",
-              "definition": "受让人；特许权获得者（concessionaire 的复数）"
+              "definition": "商业企业；商户（business 的复数）"
             },
             {
               "word": "infrastructure",
@@ -2211,10 +2211,10 @@
         },
         {
           "pid": 4,
-          "text": "The real problem is that the parks have been chronically starved of funding. We conducted a comprehensive survey examining how U.S. residents view their national parks, and we found that Americans place a very high value on them—whether or not they actually visit them. The peer-reviewed economic survey of 700 U.S. taxpayers, conducted by mail and internet, also found that people would be willing to pay a significant amount of money to make sure the parks and their programs are kept intact. Some 81% of respondents said they would be willing to pay additional taxes for the next 10 years to avoid any cuts to the national parks.",
-          "translation": "真正的问题是公园长期缺乏资金。我们开展了一项综合调查，旨在探究美国居民如何看待自己的国家公园，结果发现无论是否实地游览过，美国人都给予国家公园极高的评价。这项经过同行评议、针对 700 名美国纳税人展开的经济调查（通过信件邮寄和互联网渠道开展）还发现，公众愿意支付相当数额的费用，以确保国家公园及其保护项目完好无损。约 81% 的受访者表示，他们愿意在未来 10 年内缴纳额外税款，以避免对国家公园的削减。",
-          "slashed_text": "The real problem is / that the parks have been chronically starved of funding. / We conducted a comprehensive survey examining how U.S. / residents view their national parks , / and we found / that Americans place a very high value / on them — / whether or not they actually visit them. / The peer-reviewed economic survey of 700 U.S. / taxpayers , / conducted / by mail and internet , / also found / that people would be willing to pay a significant amount of money to make sure the parks and their programs are kept intact. / Some 81% of respondents said they would be willing to pay additional taxes for the next 10 years to avoid any cuts to the national parks.",
-          "chunk_translation": "真正的根源在于， / 国家公园长期以来一直极度匮乏资金支持。 / 我们开展了一项全面的调查，旨在考察美国 / 居民如何看待自己的国家公园， / 并且我们发现 / 美国民众对国家公园赋予了极高的价值 / 在其身上—— / 无论他们是否真正去实地游览过。 / 这项经过同行评审、针对700名美国 / 纳税人的经济调查， / 通过 / 信件邮寄和互联网渠道开展， / 同样发现 / 公众愿意支付相当数额的资金，以确保国家公园及其保护项目完好无损。 / 约81%的受访者表示，他们愿意在未来10年中额外纳税，以避免对国家公园预算进行任何削减。",
+          "text": "The real problem is that the parks have been chronically starved of funding. An economic survey of 700 U.S. taxpayers found that people would be willing to pay a significant amount of money to make sure the parks and their programs are kept intact. Some 81% of respondents said they would be willing to pay additional taxes for the next 10 years to avoid any cuts to the national parks.",
+          "translation": "真正的问题是公园长期缺乏资金。一项针对700名美国纳税人的经济调查发现，人们愿意支付相当数额的资金来确保国家公园及其保护项目完好无损。约 81% 的受访者表示，他们愿意在未来 10 年内缴纳额外税款，以避免对国家公园的削减。",
+          "slashed_text": "The real problem is / that the parks have been chronically starved of funding. / An economic survey of 700 U.S. taxpayers found / that people would be willing to pay a significant amount of money / to make sure the parks and their programs are kept intact. / Some 81% of respondents said they would be willing to pay additional taxes for the next 10 years to avoid any cuts to the national parks.",
+          "chunk_translation": "真正的根源在于， / 国家公园长期以来一直极度匮乏资金支持。 / 一项针对700名美国纳税人的经济调查发现 / 人们愿意支付相当可观的一笔资金 / 以确保国家公园及其保护项目得以完好保留。 / 约81%的受访者表示，他们愿意在未来10年中额外纳税，以避免对国家公园预算进行任何削减。",
           "vocabulary": [
             {
               "word": "agree to pay extra for the national parks",
@@ -2360,10 +2360,10 @@
         },
         {
           "pid": 5,
-          "text": "The national parks provide great value to U.S. residents both as places to escape and as symbols of nature. On top of this, they produce value from their extensive educational programs, their positive impact on the climate through carbon sequestration, their contribution to our cultural and artistic life, and of course through tourism. The parks also help keep America’s past alive, working with thousands of local jurisdictions around the country to protect historical sites—including Ellis Island and Gettysburg—and to bring the stories of these places to life.",
-          "translation": "国家公园为广大美国居民提供了巨大价值——它们既是远离尘嚣的休闲胜地，也是大自然的永恒象征。除此之外，他们还通过广泛的教育计划、通过碳固存对气候的积极影响、对我们的文化和艺术生活的贡献，当然还有旅游业的贡献来创造价值。这些公园还与全国数千个地方管辖区合作，保护历史遗迹（包括埃利斯岛和葛底斯堡），并让这些地方的故事栩栩如生，从而帮助保留美国的过去。",
-          "slashed_text": "The national parks provide great value to U.S. / residents both as places to escape and as symbols of nature. / On top of this , / they produce value / from their extensive educational programs , / their positive impact on the climate / through carbon sequestration , / their contribution to our cultural and artistic life , / and of course / through tourism. / The parks also help keep America’s past alive , / working / with thousands of local jurisdictions around the country to protect historical sites — / including Ellis Island and Gettysburg — / and to bring the stories of these places to life.",
-          "chunk_translation": "国家公园为美国 / 居民提供了巨大的价值，它们既是心灵避难所，也是大自然的永恒象征。 / 除此之外， / 它们还创造了巨大价值， / 通过其广泛的科普教育项目、 / 其对气候产生的积极影响 / 通过碳汇储存作用、 / 对我们文化和艺术生活的滋养贡献， / 以及当然 / 来自旅游观光业的收益。 / 国家公园还有助于守护美国的鲜活历史记忆， / 通过携手 / 全美各地数以千计的地方管辖部门共同保护历史遗迹—— / 包括埃利斯岛和葛底斯堡—— / 并让这些遗迹背后的历史故事重现生机。",
+          "text": "The national parks provide great value to U.S. residents both as places to escape and as symbols of nature. On top of this, they produce value from their extensive educational programs, their positive impact on the climate through carbon sequestration, their contribution to our cultural and artistic life, and of course through tourism. The parks also help keep America’s past alive, working with thousands of local jurisdictions around the country to protect historical sites and to bring the stories of these places to life.",
+          "translation": "国家公园为美国居民提供了巨大价值——既是远离喧嚣的休憩胜地，也是大自然的象征。除此之外，他们还通过广泛的教育计划、通过碳固存对气候的积极影响、对我们的文化和艺术生活的贡献，当然还有旅游业的贡献来创造价值。这些公园还与全国数千个地方管辖区合作，保护历史遗迹并让这些地方的故事鲜活呈现，从而留住美国的过往记忆。",
+          "slashed_text": "The national parks provide great value to U.S. residents / both as places to escape and as symbols of nature. / On top of this , / they produce value / from their extensive educational programs , / their positive impact on the climate / through carbon sequestration , / their contribution to our cultural and artistic life , / and of course / through tourism. / The parks also help keep America’s past alive , / working with thousands of local jurisdictions around the country / to protect historical sites and to bring the stories of these places to life.",
+          "chunk_translation": "国家公园为美国居民提供了巨大的价值 / 既作为远离尘嚣的去处，也作为大自然的象征。 / 除此之外， / 它们还创造了巨大价值， / 通过其广泛的科普教育项目、 / 其对气候产生的积极影响 / 通过碳汇储存作用、 / 对我们文化和艺术生活的滋养贡献， / 以及当然 / 来自旅游观光业的收益。 / 公园还帮助让美国的历史鲜活延续下去， / 与全国各地数千个地方管辖部门携手合作， / 共同保护历史遗迹并令这些遗址的故事栩栩如生。",
           "vocabulary": [
             {
               "word": "have historical significance",
@@ -2554,10 +2554,10 @@
         },
         {
           "pid": 6,
-          "text": "The parks do all this on a shoestring. Congress allocates only $3 billion a year to the national park system—an amount that has been flat since 2001 (in inflation-adjusted dollars) with the exception of a onetime boost in 2009 as part of the Obama stimulus package. Meanwhile, the number of annual visitors has increased by more than 50% since 1980, and now stands at 330 million visitors per year.",
-          "translation": "公园在小本经营的情况下完成这一切。国会每年只向国家公园系统拨款 30 亿美元，这一数额自 2001 年以来一直持平（按通货膨胀调整后的美元计算），除了 2009 年作为奥巴马经济刺激计划的一部分而一次性增加的资金外。与此同时，自1980年以来，每年游客数量增长了50%以上，目前每年游客数量达到3.3亿人次。",
-          "slashed_text": "The parks do all this on a shoestring. / Congress allocates only $3 billion a year to the national park system — / an amount / that has been flat / since 2001 ( / in inflation-adjusted dollars) with the exception of a onetime boost in 2009 as part of the Obama stimulus package. / Meanwhile , / the number of annual visitors has increased / by more than 50% / since 1980 , / and now stands at 330 million visitors per year.",
-          "chunk_translation": "然而国家公园是在极其拮据的微薄预算下完成这一切的。 / 美国国会每年仅向国家公园系统拨款30亿美元—— / 这一数额 / 自2001年以来一直处于停滞状态 / （2001年以来的通胀调整后美元）， / 唯一的例外是2009年作为奥巴马经济刺激方案的一部分所获得的一次性资金注入。 / 与此同时， / 每年的游客接待量却增长了 / 超过50% / 自1980年以来， / 目前已达到每年3.3亿人次的高位。",
+          "text": "The parks do all this on a shoestring. Congress allocates only $3 billion a year to the national park system—an amount that has been flat since 2001 (in inflation-adjusted dollars) with the exception of a onetime boost in 2009. Meanwhile, the number of annual visitors has increased by more than 50% since 1980, and now stands at 330 million visitors per year.",
+          "translation": "公园在小本经营的情况下完成这一切。国会每年仅向国家公园系统拨款30亿美元——除2009年曾有过一次性的追加拨款外，这一数额自2001年以来一直持平（按通胀调整后的美元计算）。与此同时，自1980年以来，每年游客数量增长了50%以上，目前每年游客数量达到3.3亿人次。",
+          "slashed_text": "The parks do all this on a shoestring. / Congress allocates only $3 billion a year to the national park system / —an amount that has been flat since 2001 (in inflation-adjusted dollars) / with the exception of a onetime boost in 2009. / Meanwhile , / the number of annual visitors has increased / by more than 50% / since 1980 , / and now stands at 330 million visitors per year.",
+          "chunk_translation": "然而国家公园是在极其拮据的微薄预算下完成这一切的。 / 国会每年仅向国家公园系统拨款30亿美元 / ——这一数额自2001年以来一直停滞未涨（按经通胀调整后的美元计算） / 除了在2009年获得过一次性的拨款提升之外。 / 与此同时， / 每年的游客接待量却增长了 / 超过50% / 自1980年以来， / 目前已达到每年3.3亿人次的高位。",
           "vocabulary": [
             {
               "word": "is in need of a funding increase",
@@ -2682,10 +2682,10 @@
           "sid": 0,
           "pid": 0,
           "sentence_index": 0,
-          "text": "It’s easy to dismiss as absurd the Trump administration’s ideas for plugging the chronic funding gap of our national parks.",
-          "translation": "特朗普政府填补国家公园长期资金缺口的想法很容易被认为是荒谬的。",
-          "slashed_text": "It’s easy to dismiss as absurd the Trump administration’s ideas / for plugging the chronic funding gap of our national parks.",
-          "chunk_translation": "人们很容易将特朗普政府的设想斥为荒谬， / 那些旨在填补全美国家公园长期资金缺口的方案。",
+          "text": "It’s easy to dismiss as absurd the federal government’s ideas for plugging the chronic funding gap of our national parks.",
+          "translation": "联邦政府填补国家公园长期资金缺口的想法很容易被认为是荒谬的。",
+          "slashed_text": "It’s easy to dismiss as absurd the federal government’s ideas / for plugging the chronic funding gap of our national parks.",
+          "chunk_translation": "人们很容易将联邦政府的设想斥为荒谬， / 那些旨在填补全美国家公园长期资金缺口的方案。",
           "syntax": {
             "breakdown": [
               {
@@ -2738,10 +2738,10 @@
           "sid": 2,
           "pid": 1,
           "sentence_index": 0,
-          "text": "But the administration is right about one thing: U.S.",
-          "translation": "但现任政府在一件事上确实说对了：全美",
-          "slashed_text": "But the administration is right about one thing : / U.S.",
-          "chunk_translation": "但政府在一件事上确实说对了： / 全美",
+          "text": "But the government is right about one thing: U.S. national parks are in crisis.",
+          "translation": "但政府在一件事上确实说对了：美国国家公园正深陷危机之中。",
+          "slashed_text": "But the government is right about one thing : / U.S. national parks are in crisis.",
+          "chunk_translation": "但政府在一件事上确实说对了： / 美国国家公园正深陷危机之中。",
           "syntax": {
             "breakdown": [
               {
@@ -2766,34 +2766,6 @@
           "sid": 3,
           "pid": 1,
           "sentence_index": 1,
-          "text": "national parks are in crisis.",
-          "translation": "国家公园正深陷危机之中。",
-          "slashed_text": "national parks are / in crisis.",
-          "chunk_translation": "国家公园正 / 深陷危机之中。",
-          "syntax": {
-            "breakdown": [
-              {
-                "type": "主干剖析",
-                "content": "national parks are in crisis.",
-                "explanation": "本句为接续上句 U.S. 的主干核心陈述句。主语为复数名词 national parks（与上句 U.S. 连为整体：美国国家公园）；系动词 are；表语为介词短语 in crisis（深陷危机之中）。"
-              },
-              {
-                "type": "介词短语作表语",
-                "content": "are in crisis",
-                "explanation": "介词短语 in crisis 作系动词 are 的表语，言简意赅地下达定论，将全美国家公园面临的系统性困境上升至生死存亡的“危机”高度。"
-              },
-              {
-                "type": "语篇逻辑与考点",
-                "content": "national parks are in crisis",
-                "explanation": "段落核心主旨句（Paragraph Thesis）。用极其斩截有力的主系表短句宣布危机，直接引发下句关于百亿维护积压（maintenance backlog）的事实验证，是全文探讨国家公园基础设施崩溃与资金饥渴（Q26、Q30）的纲领性定调。"
-              }
-            ]
-          }
-        },
-        {
-          "sid": 4,
-          "pid": 1,
-          "sentence_index": 2,
           "text": "Collectively, they have a maintenance backlog of more than $12 billion.",
           "translation": "他们总共有超过 120 亿美元的维护积压。",
           "slashed_text": "Collectively , / they have a maintenance backlog of more than $12 billion.",
@@ -2819,9 +2791,9 @@
           }
         },
         {
-          "sid": 5,
+          "sid": 4,
           "pid": 1,
-          "sentence_index": 3,
+          "sentence_index": 2,
           "text": "Roads, trails, restrooms, visitor centers and other infrastructure are crumbling.",
           "translation": "道路、小径、卫生间、游客中心和其他基础设施都在崩溃。",
           "slashed_text": "Roads , / trails , / restrooms , / visitor centers and other infrastructure are crumbling.",
@@ -2847,7 +2819,7 @@
           }
         },
         {
-          "sid": 6,
+          "sid": 5,
           "pid": 2,
           "sentence_index": 0,
           "text": "But privatizing and commercializing the campgrounds would not be a cure-all.",
@@ -2875,13 +2847,13 @@
           }
         },
         {
-          "sid": 7,
+          "sid": 6,
           "pid": 2,
           "sentence_index": 1,
-          "text": "Campgrounds are a tiny portion of the overall infrastructure backlog, and concessionaires in the parks hand over, on average, only about 5% of their revenues to the National Park Service.",
-          "translation": "露营地只占整体基础设施积压的一小部分，公园特许经营商平均只将其收入的约 5% 上交给国家公园管理局。",
-          "slashed_text": "Campgrounds are a tiny portion of the overall infrastructure backlog , / and concessionaires in the parks hand over , / on average , / only about 5% of their revenues to the National Park Service.",
-          "chunk_translation": "露营地仅占整个基础设施积压工程中极小的一部分， / 而且公园内的特许经营商平均 / 而言， / 仅将其收入的约5%上缴给国家公园管理局。",
+          "text": "Campgrounds are a tiny portion of the overall infrastructure backlog, and businesses in the parks hand over, on average, only about 5% of their revenues to the National Park Service.",
+          "translation": "露营地只占整体基础设施积压的一小部分，园内商业企业平均只将其收入的约 5% 上交给国家公园管理局。",
+          "slashed_text": "Campgrounds are a tiny portion of the overall infrastructure backlog , / and businesses in the parks hand over , / on average , / only about 5% of their revenues to the National Park Service.",
+          "chunk_translation": "露营地仅占整个基础设施积压工程中极小的一部分， / 而且公园内的商业企业平均 / 而言， / 仅将其收入的约5%上缴给国家公园管理局。",
           "syntax": {
             "breakdown": [
               {
@@ -2903,7 +2875,7 @@
           }
         },
         {
-          "sid": 8,
+          "sid": 7,
           "pid": 3,
           "sentence_index": 0,
           "text": "Moreover, increased privatization would certainly undercut one of the major reasons why 300 million visitors come to the parks each year: to enjoy nature and get a break from the commercial drumbeat that overwhelms daily life.",
@@ -2936,7 +2908,7 @@
           }
         },
         {
-          "sid": 9,
+          "sid": 8,
           "pid": 4,
           "sentence_index": 0,
           "text": "The real problem is that the parks have been chronically starved of funding.",
@@ -2964,69 +2936,13 @@
           }
         },
         {
-          "sid": 10,
+          "sid": 9,
           "pid": 4,
           "sentence_index": 1,
-          "text": "We conducted a comprehensive survey examining how U.S.",
-          "translation": "我们开展了一项综合调查，旨在探究美国",
-          "slashed_text": "We conducted a comprehensive survey examining how U.S.",
-          "chunk_translation": "我们开展了一项全面的调查，旨在考察美国",
-          "syntax": {
-            "breakdown": [
-              {
-                "type": "主干剖析",
-                "content": "We conducted a comprehensive survey examining how U.S.",
-                "explanation": "本句为专有名词缩写点造成的断句片段（Sentence Fragment），充当下句研究结论的前半部分。主语代词 We（指代作者等学者研究团队）；谓语动词 conducted（实施/执行）；宾语 a comprehensive survey（一项综合调查）；现在分词短语 examining... 作 survey 的后置定语；how 引导宾语从句，U.S. 为下句主语 residents 的前置专有国家限定词。"
-              },
-              {
-                "type": "非谓语分词修饰与跨句从句",
-                "content": "a comprehensive survey examining how U.S. [residents view...]",
-                "explanation": "现在分词 examining 作后置定语修饰 survey；examining 后接 how 引导的宾语从句，由于 U.S. 后附句号导致算法断句，其实际主语 residents 及其谓语 view 完整承接在下句 SID 11 中。"
-              },
-              {
-                "type": "语篇逻辑与考点",
-                "content": "We conducted a comprehensive survey examining how U.S.",
-                "explanation": "研究实证引入（Empirical Evidence Hook）。作者亮出自身学者身份与同行评议调查，用第一手权威学术调研代替主观空谈，为后文展示全美公众愿意掏钱支持国家公园（Q28）构建科学信用基石。"
-              }
-            ]
-          }
-        },
-        {
-          "sid": 11,
-          "pid": 4,
-          "sentence_index": 2,
-          "text": "residents view their national parks, and we found that Americans place a very high value on them—whether or not they actually visit them.",
-          "translation": "居民如何看待自己的国家公园，结果发现无论是否实地游览过，美国人都给予国家公园极高的评价。",
-          "slashed_text": "residents view their national parks , / and we found / that Americans place a very high value / on them — / whether or not they actually visit them.",
-          "chunk_translation": "居民如何看待自己的国家公园， / 并且我们发现 / 美国民众对国家公园赋予了极高的价值 / 在其身上—— / 无论他们是否真正去实地游览过。",
-          "syntax": {
-            "breakdown": [
-              {
-                "type": "主干剖析",
-                "content": "residents view their national parks, and we found that Americans place a very high value on them—whether or not they actually visit them.",
-                "explanation": "本句承接上句构成宾语从句剩余部分并接续并列主句。前半句 [U.S.] residents view their national parks（居民如何看待国家公园）补全 examining 的宾语从句。并列连词 and 连接主句：主语 we；谓语动词 found；that 引导宾语从句。宾语从句主干为主谓宾介结构：主语 Americans，谓语短语 place a very high value on（高度评价/极度重视），宾语代词 them（国家公园）；破折号后接让步状语从句 whether or not they actually visit them。"
-              },
-              {
-                "type": "让步状语从句与固定短语",
-                "content": "place a very high value on them—whether or not they actually visit them",
-                "explanation": "① place a high value on 为经典固定短语，意为“高度重视/视为无价珍宝”；② whether or not 引导让步状语从句，意为“无论他们是否真正亲自造访”，突出美国公众对国家公园作为国家象征与精神图腾的超越性认同。"
-              },
-              {
-                "type": "语篇逻辑与考点",
-                "content": "Americans place a very high value on them—whether or not they actually visit them",
-                "explanation": "实证核心发现之一（Public Sentiment）。调查证明民众对公园的珍视并不局限于个人功利性的实地旅游消费，而是上升到全民共有遗产的高度，为下文公众甘愿多缴税以保全公园铺垫情感与价值观前提。"
-              }
-            ]
-          }
-        },
-        {
-          "sid": 12,
-          "pid": 4,
-          "sentence_index": 3,
-          "text": "The peer-reviewed economic survey of 700 U.S.",
-          "translation": "这项经过同行评议、针对 700 名美国",
-          "slashed_text": "The peer-reviewed economic survey of 700 U.S.",
-          "chunk_translation": "这项经过同行评审、针对700名美国",
+          "text": "An economic survey of 700 U.S. taxpayers found that people would be willing to pay a significant amount of money to make sure the parks and their programs are kept intact.",
+          "translation": "一项针对700名美国纳税人的经济调查发现，人们愿意支付相当数额的资金来确保国家公园及其保护项目完好无损。",
+          "slashed_text": "An economic survey of 700 U.S. taxpayers found / that people would be willing to pay a significant amount of money / to make sure the parks and their programs are kept intact.",
+          "chunk_translation": "一项针对700名美国纳税人的经济调查发现 / 人们愿意支付相当可观的一笔资金 / 以确保国家公园及其保护项目得以完好保留。",
           "syntax": {
             "breakdown": [
               {
@@ -3048,37 +2964,9 @@
           }
         },
         {
-          "sid": 13,
+          "sid": 10,
           "pid": 4,
-          "sentence_index": 4,
-          "text": "taxpayers, conducted by mail and internet, also found that people would be willing to pay a significant amount of money to make sure the parks and their programs are kept intact.",
-          "translation": "纳税人展开的经济调查（通过信件邮寄和互联网渠道开展）还发现，公众愿意支付相当数额的费用，以确保国家公园及其保护项目完好无损。",
-          "slashed_text": "taxpayers , / conducted / by mail and internet , / also found / that people would be willing to pay a significant amount of money to make sure the parks and their programs are kept intact.",
-          "chunk_translation": "纳税人的经济调查， / 通过 / 信件邮寄和互联网渠道开展， / 同样发现 / 公众愿意支付相当数额的资金，以确保国家公园及其保护项目完好无损。",
-          "syntax": {
-            "breakdown": [
-              {
-                "type": "主干剖析",
-                "content": "taxpayers, conducted by mail and internet, also found that people would be willing to pay a significant amount of money to make sure the parks and their programs are kept intact.",
-                "explanation": "本句承接上句补全主干。主语补全为 The peer-reviewed economic survey of 700 U.S. taxpayers；过去分词短语 conducted by mail and internet 作后置方式定语；副词 also 表递进；谓语动词 found；that 引导宾语从句。从句主干为主系表结构：主语 people；谓语 would be willing to pay（愿意支付）；宾语 a significant amount of money（一大笔钱）；不定式短语 to make sure... 作目的状语。"
-              },
-              {
-                "type": "过去分词后置定语与目的从句",
-                "content": "conducted by mail and internet ... to make sure the parks and their programs are kept intact",
-                "explanation": "① 过去分词短语 conducted by... 表被动，修饰主语 survey，交代调查执行渠道（邮寄与网络）；② 动词不定式 to make sure 后接省略 that 的宾语从句 the parks and their programs are kept intact（确保公园及其项目保持完好无损），其中 are kept intact 为被动语态搭配形容词补足语。"
-              },
-              {
-                "type": "语篇逻辑与考点",
-                "content": "people would be willing to pay a significant amount of money to make sure the parks ... are kept intact",
-                "explanation": "关键调研定论与 Q28 铺垫。明确指出民众不仅口头赞美，而且在经济行为上愿意自掏腰包（willing to pay a significant amount）来维护国家公园的完整性，直接为下一句抛出 81% 的惊人具体征税支持率做足事实铺垫。"
-              }
-            ]
-          }
-        },
-        {
-          "sid": 14,
-          "pid": 4,
-          "sentence_index": 5,
+          "sentence_index": 2,
           "text": "Some 81% of respondents said they would be willing to pay additional taxes for the next 10 years to avoid any cuts to the national parks.",
           "translation": "约 81% 的受访者表示，他们愿意在未来 10 年内缴纳额外税款，以避免对国家公园的削减。",
           "slashed_text": "Some 81% of respondents said they would be willing to pay additional taxes for the next 10 years to avoid any cuts to the national parks.",
@@ -3104,13 +2992,13 @@
           }
         },
         {
-          "sid": 15,
+          "sid": 11,
           "pid": 5,
           "sentence_index": 0,
-          "text": "The national parks provide great value to U.S.",
-          "translation": "国家公园为广大美国",
-          "slashed_text": "The national parks provide great value to U.S.",
-          "chunk_translation": "国家公园为美国",
+          "text": "The national parks provide great value to U.S. residents both as places to escape and as symbols of nature.",
+          "translation": "国家公园为美国居民提供了巨大价值——既是远离喧嚣的休憩胜地，也是大自然的象征。",
+          "slashed_text": "The national parks provide great value to U.S. residents / both as places to escape and as symbols of nature.",
+          "chunk_translation": "国家公园为美国居民提供了巨大的价值 / 既作为远离尘嚣的去处，也作为大自然的象征。",
           "syntax": {
             "breakdown": [
               {
@@ -3132,37 +3020,9 @@
           }
         },
         {
-          "sid": 16,
+          "sid": 12,
           "pid": 5,
           "sentence_index": 1,
-          "text": "residents both as places to escape and as symbols of nature.",
-          "translation": "居民提供了巨大价值——它们既是远离尘嚣的休闲胜地，也是大自然的永恒象征。",
-          "slashed_text": "residents both as places to escape and as symbols of nature.",
-          "chunk_translation": "居民提供了巨大的价值，它们既是心灵避难所，也是大自然的永恒象征。",
-          "syntax": {
-            "breakdown": [
-              {
-                "type": "主干剖析",
-                "content": "residents both as places to escape and as symbols of nature.",
-                "explanation": "本句接续上句补全介词短语与平行修饰。名词 residents 补全上句介词 to 的宾语；后接由 both ... and ... 连接的两个并列介词短语作补足语与身份修饰：both as places to escape（既作为逃离世俗喧嚣的去处）and as symbols of nature（又作为大自然的象征图腾）。"
-              },
-              {
-                "type": "平行结构与不定式后置定语",
-                "content": "both as places to escape and as symbols of nature",
-                "explanation": "both... and... 引导完美对称的介词短语；名词 places 后接不定式 to escape 作后置定语，精准表达国家公园在现代快节奏社会中所扮演的精神避风港与生态象征双重价值。"
-              },
-              {
-                "type": "语篇逻辑与考点",
-                "content": "places to escape and as symbols of nature",
-                "explanation": "核心价值凝练。与第3段中“get a break from the commercial drumbeat”形成遥相呼应，强调公园对于现代公众心灵抚慰与人与自然联结的不可替代性。"
-              }
-            ]
-          }
-        },
-        {
-          "sid": 17,
-          "pid": 5,
-          "sentence_index": 2,
           "text": "On top of this, they produce value from their extensive educational programs, their positive impact on the climate through carbon sequestration, their contribution to our cultural and artistic life, and of course through tourism.",
           "translation": "除此之外，他们还通过广泛的教育计划、通过碳固存对气候的积极影响、对我们的文化和艺术生活的贡献，当然还有旅游业的贡献来创造价值。",
           "slashed_text": "On top of this , / they produce value / from their extensive educational programs , / their positive impact on the climate / through carbon sequestration , / their contribution to our cultural and artistic life , / and of course / through tourism.",
@@ -3188,13 +3048,13 @@
           }
         },
         {
-          "sid": 18,
+          "sid": 13,
           "pid": 5,
-          "sentence_index": 3,
-          "text": "The parks also help keep America’s past alive, working with thousands of local jurisdictions around the country to protect historical sites—including Ellis Island and Gettysburg—and to bring the stories of these places to life.",
-          "translation": "这些公园还与全国数千个地方管辖区合作，保护历史遗迹（包括埃利斯岛和葛底斯堡），并让这些地方的故事栩栩如生，从而帮助保留美国的过去。",
-          "slashed_text": "The parks also help keep America’s past alive , / working / with thousands of local jurisdictions around the country to protect historical sites — / including Ellis Island and Gettysburg — / and to bring the stories of these places to life.",
-          "chunk_translation": "国家公园还有助于守护美国的鲜活历史记忆， / 通过携手 / 全美各地数以千计的地方管辖部门共同保护历史遗迹—— / 包括埃利斯岛和葛底斯堡—— / 并让这些遗迹背后的历史故事重现生机。",
+          "sentence_index": 2,
+          "text": "The parks also help keep America’s past alive, working with thousands of local jurisdictions around the country to protect historical sites and to bring the stories of these places to life.",
+          "translation": "这些公园还与全国数千个地方管辖区合作，保护历史遗迹并让这些地方的故事鲜活呈现，从而留住美国的过往记忆。",
+          "slashed_text": "The parks also help keep America’s past alive , / working with thousands of local jurisdictions around the country / to protect historical sites and to bring the stories of these places to life.",
+          "chunk_translation": "公园还帮助让美国的历史鲜活延续下去， / 与全国各地数千个地方管辖部门携手合作， / 共同保护历史遗迹并令这些遗址的故事栩栩如生。",
           "syntax": {
             "breakdown": [
               {
@@ -3221,7 +3081,7 @@
           }
         },
         {
-          "sid": 19,
+          "sid": 14,
           "pid": 6,
           "sentence_index": 0,
           "text": "The parks do all this on a shoestring.",
@@ -3249,13 +3109,13 @@
           }
         },
         {
-          "sid": 20,
+          "sid": 15,
           "pid": 6,
           "sentence_index": 1,
-          "text": "Congress allocates only $3 billion a year to the national park system—an amount that has been flat since 2001 (in inflation-adjusted dollars) with the exception of a onetime boost in 2009 as part of the Obama stimulus package.",
-          "translation": "国会每年只向国家公园系统拨款 30 亿美元，这一数额自 2001 年以来一直持平（按通货膨胀调整后的美元计算），除了 2009 年作为奥巴马经济刺激计划的一部分而一次性增加的资金外。",
-          "slashed_text": "Congress allocates only $3 billion a year to the national park system — / an amount / that has been flat / since 2001 ( / in inflation-adjusted dollars) with the exception of a onetime boost in 2009 as part of the Obama stimulus package.",
-          "chunk_translation": "美国国会每年仅向国家公园系统拨款30亿美元—— / 这一数额 / 自2001年以来一直处于停滞状态 / （2001年以来的通胀调整后美元）， / 唯一的例外是2009年作为奥巴马经济刺激方案的一部分所获得的一次性资金注入。",
+          "text": "Congress allocates only $3 billion a year to the national park system—an amount that has been flat since 2001 (in inflation-adjusted dollars) with the exception of a onetime boost in 2009.",
+          "translation": "国会每年仅向国家公园系统拨款30亿美元——除2009年曾有过一次性的追加拨款外，这一数额自2001年以来一直持平（按通胀调整后的美元计算）。",
+          "slashed_text": "Congress allocates only $3 billion a year to the national park system / —an amount that has been flat since 2001 (in inflation-adjusted dollars) / with the exception of a onetime boost in 2009.",
+          "chunk_translation": "国会每年仅向国家公园系统拨款30亿美元 / ——这一数额自2001年以来一直停滞未涨（按经通胀调整后的美元计算） / 除了在2009年获得过一次性的拨款提升之外。",
           "syntax": {
             "breakdown": [
               {
@@ -3277,7 +3137,7 @@
           }
         },
         {
-          "sid": 21,
+          "sid": 16,
           "pid": 6,
           "sentence_index": 2,
           "text": "Meanwhile, the number of annual visitors has increased by more than 50% since 1980, and now stands at 330 million visitors per year.",
@@ -3400,7 +3260,7 @@
         },
         {
           "qid": 27,
-          "stem": "Increased privatization of campgrounds may _____.",
+          "stem": "Increased privatization of the campgrounds may _____.",
           "stem_cn": "增加露营地的私有化可能会______。",
           "type": "因果推断题",
           "locate_pid": 3,
@@ -3460,7 +3320,7 @@
             },
             {
               "key": "D",
-              "text": "boost visitors to parks",
+              "text": "boost visits to parks",
               "text_cn": "增加前往公园的游客量",
               "is_correct": false,
               "trap_type": "正反颠倒 / 逻辑悖论",
@@ -3496,7 +3356,7 @@
           "stem_cn": "根据第5段，调查中的大多数受访者愿意______。",
           "type": "段落推理题",
           "locate_pid": 4,
-          "locate_sentence": "The peer-reviewed economic survey of 700 U.S. taxpayers, conducted by mail and internet, also found that people would be willing to pay a significant amount of money to make sure the parks and their programs are kept intact. Some 81% of respondents said they would be willing to pay additional taxes for the next 10 years to avoid any cuts to the national parks.",
+          "locate_sentence": "An economic survey of 700 U.S. taxpayers found that people would be willing to pay a significant amount of money to make sure the parks and their programs are kept intact.",
           "locate_sentence_cn": "这项通过邮件和网络对700名美国纳税人进行的同行评审经济调查还发现，人们愿意支付一大笔钱来确保公园及其项目保持完好无损。约81%的受访者表示，他们愿意在未来10年内缴纳额外税款，以避免国家公园遭到任何削减。",
           "options": [
             {
@@ -3588,7 +3448,7 @@
           "stem_cn": "国家公园之所以宝贵，是因为它们______。",
           "type": "词义/例证题",
           "locate_pid": 5,
-          "locate_sentence": "The parks also help keep America’s past alive, working with thousands of local jurisdictions around the country to protect historical sites—including Ellis Island and Gettysburg—and to bring the stories of these places to life.",
+          "locate_sentence": "The parks also help keep America’s past alive, working with thousands of local jurisdictions around the country to protect historical sites and to bring the stories of these places to life.",
           "locate_sentence_cn": "国家公园还有助于让美国过去的历史鲜活长存，与全国成千上万个地方管辖区合作保护历史遗迹——包括埃利斯岛和葛底斯堡——并让这些地方的故事重获新生。",
           "options": [
             {
@@ -3950,7 +3810,7 @@
         {
           "pid": 0,
           "text": "The Internet may be changing merely what we remember, not our capacity to do so, suggests Columbia University psychology professor Betsy Sparrow. In 2011, Sparrow led a study in which participants were asked to record 40 factoids in a computer (“an ostrich’s eye is bigger than its brain,” for example). Half of the participants were told the information would be erased, while the other half were told it would be saved. Guess what? The latter group made no effort to recall the information when quizzed on it later, because they knew they could find it on their computers. In the same study, a group was asked to remember both the information and the folders it was stored in. They didn’t remember the information, but they remembered how to find the folders. In other words, human memory is not deteriorating but “adapting to new communications technology,” Sparrow says.",
-          "translation": "哥伦比亚大学心理学教授贝特西·斯帕罗表示，互联网可能只是改变了我们的记忆，而不是我们这样做的能力。 2011 年，Sparrow 领导了一项研究，要求参与者在计算机中记录 40 个事实（例如，“鸵鸟的眼睛比大脑大”）。一半的参与者被告知信息将被删除，而另一半则被告知信息将被保存。你猜怎么着？后一组人在后来被询问时没有努力回忆这些信息，因为他们知道他们可以在计算机上找到它。在同一项研究中，一组人被要求记住信息和存储信息的文件夹。他们不记得信息，但记得如何找到文件夹。换句话说，人类的记忆力并没有恶化，而是“适应了新的通信技术”，斯帕罗说。",
+          "translation": "哥伦比亚大学心理学教授贝特西·斯帕罗表示，互联网可能只是改变了我们的记忆，而不是我们这样做的能力。2011 年，Sparrow 领导了一项研究，要求参与者在计算机中记录 40 个事实（例如，“鸵鸟的眼睛比大脑大”）。一半的参与者被告知信息将被删除，而另一半则被告知信息将被保存。你猜怎么着？后一组在后来被询问时没有努力回忆这些信息，因为他们知道他们可以在计算机上找到它。在同一项研究中，一组人被要求记住信息及其存储的文件夹。他们不记得这些信息，但他们记得如何找到文件夹。换句话说，人类的记忆力并没有恶化，而是“适应了新的通信技术”，斯帕罗说。",
           "slashed_text": "The Internet may be changing merely what we remember , / not our capacity to do so , / suggests Columbia University psychology professor Betsy Sparrow. / In 2011 , / Sparrow led a study in / which participants were asked to record 40 factoids in a computer (“an ostrich’s eye is bigger than its brain , / ” / for example). / Half of the participants were told the information would be erased , / while the other half were told it would be saved. / Guess what? / The latter group made no effort to recall the information / when quizzed on it later , / because they knew they could find it / on their computers. / In the same study , / a group was asked to remember both the information and the folders it was stored in. / They didn’t remember the information , / but they remembered how to find the folders. / In other words , / human memory is not deteriorating but “adapting to new communications technology , / ” Sparrow says.",
           "chunk_translation": "互联网或许只是改变了我们所记忆的具体内容， / 而非削弱了我们的记忆能力， / 哥伦比亚大学心理学教授贝齐·斯帕罗指出。 / 在2011年， / 斯帕罗主导了一项研究，在研究中 / 参与者被要求在电脑中记录40条冷知识（例如“鸵鸟的眼睛比它的脑子还大” / 这类 / 常识细节）。 / 一半的参与者被告知这些信息随后会被彻底删除， / 而另一半则被告知信息将被完整保存。 / 结果你猜怎么着？ / 后一组在随后接受相关测试时几乎毫不费力去回忆这些信息， / 在被提问时， / 因为他们清楚地知道自己随时可以在电脑中 / 重新找到它们。 / 在同一项研究中， / 一组参与者被要求既记住具体信息，又记住信息所存放的文件夹位置。 / 结果他们并未记住信息本身， / 却清楚地记住了如何找到对应的文件夹。 / 换句话说， / 人类的记忆力并非在退化，而是在“主动适应新的通信技术”， / 斯帕罗指出。",
           "vocabulary": [
@@ -4408,7 +4268,7 @@
         {
           "pid": 2,
           "text": "Still other experts say it’s too soon to understand how the Internet affects our brains. There is no experimental evidence showing that it interferes with  our ability to focus, for instance, wrote psychologists Christopher Chabris and Daniel J. Simons. And surfing the web exercised the brain more than reading did among computer-savvy older adults in a 2008 study involving 24 participants at the Semel Institute for Neuroscience and Human Behavior at the University of California, Los Angeles.",
-          "translation": "还有一些专家表示，现在了解互联网如何影响我们的大脑还为时过早。 There is no experimental evidence showing that it interferes with  our ability to focus, for instance, wrote psychologists Christopher Chabris and Daniel J. 西蒙斯. 2008 年，加州大学洛杉矶分校塞梅尔神经科学与人类行为研究所对 24 名参与者进行了一项研究，对精通电脑的老年人来说，上网比阅读更能锻炼大脑。",
+          "translation": "还有一些专家表示，现在了解互联网如何影响我们的大脑还为时过早。例如，心理学家克里斯托弗·查布里斯和丹尼尔·J·写道，目前尚无确凿的实验证据表明互联网干扰了我们的专注力。西蒙斯.2008 年，加州大学洛杉矶分校塞梅尔神经科学与人类行为研究所对 24 名参与者进行了一项研究，对精通电脑的老年人来说，上网比阅读更能锻炼大脑。",
           "slashed_text": "Still other experts say it’s too soon to understand how the Internet affects our brains. / There is no experimental evidence showing / that it interferes with  our ability to focus , / for instance , / wrote psychologists Christopher Chabris and Daniel J. / Simons. / And surfing the web exercised the brain more than reading did among computer-savvy older adults in a 2008 study involving 24 participants at the Semel Institute / for Neuroscience and Human Behavior at the University of California , / Los Angeles.",
           "chunk_translation": "不过，其他专家认为，现在就给互联网如何影响人类大脑下定论还为时过早。 / 目前尚无确凿的实验证据表明 / 互联网干扰了我们的专注力， / 举例来说， / 心理学家克里斯托弗·查布里斯和丹尼尔·J· / 西蒙斯写道。 / 在加州大学洛杉矶分校塞梅尔神经科学与人类行为研究所2008年开展的一项涉及24名受试者的研究中，对于精通电脑的老年人而言，网上冲浪比阅读书籍更能锻炼大脑活力， / 加利福尼亚大学， / 洛杉矶分校。",
           "vocabulary": [
@@ -4607,7 +4467,7 @@
         {
           "pid": 3,
           "text": "“There may be costs associated with our increased reliance on the Internet, but I’d have to imagine that overall the benefits are going to outweigh those costs,” observes psychology professor Benjamin Storm. “It seems pretty clear that memory is changing, but is it changing for the better? At this point, we don’t know.”",
-          "translation": "心理学教授本杰明·斯托姆 (Benjamin Storm) 表示：“我们对互联网的依赖程度增加可能会带来成本，但我可以想象，总体而言，收益将超过这些成本。” “记忆正在发生变化似乎很明显，但它是否会变得更好？目前我们还不知道。”",
+          "translation": "心理学教授本杰明·斯托姆 (Benjamin Storm) 表示：“我们对互联网的依赖程度增加可能会带来成本，但我可以想象，总体而言，收益将超过这些成本。”“记忆正在发生变化似乎很明显，但它会变得更好吗？目前，我们还不知道。”",
           "slashed_text": "“There may be costs associated with our increased reliance on the Internet , / but I’d have to imagine / that overall the benefits are going to outweigh those costs , / ” observes psychology professor Benjamin Storm. / “It seems pretty clear / that memory is changing , / but is it changing for the better? / At this point , / we don’t know.”",
           "chunk_translation": "“在我们日益加深的互联网依赖中可能确实存在代价， / 但我认为 / 总体而言其利处必将远远大于弊端，” / 心理学教授本杰明·斯托姆观察指出。 / “记忆模式正在发生改变似乎已显而易见， / 但这种转变是在向更好的方向发展吗？ / 还是相反？” / 在现阶段， / 我们尚且无法确知。”",
           "vocabulary": [
@@ -5891,9 +5751,9 @@
       "paragraphs": [
         {
           "pid": 0,
-          "text": "Teenagers are paradoxical. That’s a mild and detached way of saying something that parents often express with considerably stronger language. But the paradox is scientific as well as personal. In adolescence, helpless and dependent children who have relied on grown- ups for just about everything become independent people who can take care of themselves and help each other. At the  same time, once cheerful and compliant children become rebellious teenage risk-takers.",
-          "translation": "青少年是矛盾的。这是一种温和而超然的表达方式，父母经常用相当强烈的语言来表达。但这个悖论既是科学的，也是个人的。在青春期，几乎所有事情都依赖成年人的无助和依赖的孩子成为能够照顾自己和互相帮助的独立人。At the  same time, once cheerful and compliant children become rebellious teenage risk-takers.",
-          "slashed_text": "Teenagers are paradoxical. / That’s a mild and detached way of saying something / that parents often express / with considerably stronger language. / But the paradox is scientific as well as personal. / In adolescence , / helpless and dependent children / who have relied / on grown- ups / for just / about everything become independent people / who can take care of themselves and help each other. / At the  same time , / once cheerful and compliant children become rebellious teenage risk-takers.",
+          "text": "Teenagers are paradoxical. That’s a mild and detached way of saying something that parents often express with considerably stronger language. But the paradox is scientific as well as personal. In adolescence, helpless and dependent children who have relied on grown-ups for just about everything become independent people who can take care of themselves and help each other. At the  same time, once cheerful and compliant children become rebellious teenage risk-takers.",
+          "translation": "青少年是矛盾的。这是一种温和而超然的表达方式，父母经常用相当强烈的语言来表达。但这个悖论既是科学的，也是个人的。在青春期，几乎所有事情都依赖成年人的无助和依赖的孩子成为能够照顾自己和互相帮助的独立人。但与此同时，曾经温顺听话的孩童也蜕变为了桀骜不驯、热衷冒险的叛逆少年。",
+          "slashed_text": "Teenagers are paradoxical. / That’s a mild and detached way of saying something / that parents often express / with considerably stronger language. / But the paradox is scientific as well as personal. / In adolescence , / helpless and dependent children / who have relied / on grown-ups / for just / about everything become independent people / who can take care of themselves and help each other. / At the  same time , / once cheerful and compliant children become rebellious teenage risk-takers.",
           "chunk_translation": "青少年群体身上充满了矛盾色彩。 / 这是一种温和且客观的表述方式，用来概括 / 父母们在日常生活中 / 经常用更为激烈的言辞所宣泄的感受。 / 但这种矛盾性不仅存在于个人生活体验中，同样具有科学上的深刻内涵。 / 在青春发育期， / 曾经无助且依赖性强、 / 在几乎所有事情上 / 都全权仰仗成年人的 / 儿童， / 正在转变为能够独当一面的独立个体， / 他们不仅能够自食其力，还能互相扶持。 / 但与此同时， / 曾经温顺听话的孩童也蜕变为了桀骜不驯、热衷冒险的叛逆少年。",
           "vocabulary": [
             {
@@ -6244,7 +6104,7 @@
         {
           "pid": 3,
           "text": "Other studies have shown that rebellious behavior increases as you become a teenager and then fades away as you grow older. But the new study shows that, interestingly, the same pattern holds for prosocial behavior. Teenagers were  more likely than younger children or adults to report that they did things like unselfishly help a friend.",
-          "translation": "其他研究表明，叛逆行为会随着青少年的增长而增加，然后随着年龄的增长而消失。但有趣的是，新研究表明，亲社会行为也存在同样的模式。Teenagers were  more likely than younger children or adults to report that they did things like unselfishly help a friend.",
+          "translation": "其他研究表明，叛逆行为会随着青少年的增长而增加，然后随着年龄的增长而消失。但有趣的是，新研究表明，亲社会行为也存在同样的模式。相比年幼儿童或成年人，青少年更倾向于报告自己曾做出诸如无私帮助朋友等亲社会行为。",
           "slashed_text": "Other studies have shown / that rebellious behavior increases as you become a teenager and then fades away as you grow older. / But the new study shows / that , / interestingly , / the same pattern holds / for prosocial behavior. / Teenagers were  more likely than younger children or adults to report / that they did things like unselfishly help a friend.",
           "chunk_translation": "其他研究表明， / 叛逆行为在步入青少年时期时会显著增加，随后随着年龄增长而逐渐消退。 / 然而这项新研究表明， / 即便 / 令人饶有兴味的是， / 同样的规律 / 在亲社会行为上也完全适用。 / 相比年幼儿童或成年人，青少年更倾向于报告 / 自己曾做出诸如无私帮助朋友等亲社会行为。",
           "vocabulary": [
@@ -6722,9 +6582,9 @@
           "sid": 3,
           "pid": 0,
           "sentence_index": 3,
-          "text": "In adolescence, helpless and dependent children who have relied on grown- ups for just about everything become independent people who can take care of themselves and help each other.",
+          "text": "In adolescence, helpless and dependent children who have relied on grown-ups for just about everything become independent people who can take care of themselves and help each other.",
           "translation": "在青春期，几乎所有事情都依赖成年人的无助和依赖的孩子成为能够照顾自己和互相帮助的独立人。",
-          "slashed_text": "In adolescence , / helpless and dependent children / who have relied / on grown- ups / for just / about everything become independent people / who can take care of themselves and help each other.",
+          "slashed_text": "In adolescence , / helpless and dependent children / who have relied / on grown-ups / for just / about everything become independent people / who can take care of themselves and help each other.",
           "chunk_translation": "在青春发育期， / 曾经无助且依赖性强、 / 在几乎所有事情上 / 都全权仰仗成年人的 / 儿童， / 正在转变为能够独当一面的独立个体， / 他们不仅能够自食其力，还能互相扶持。",
           "syntax": {
             "breakdown": [
@@ -7286,7 +7146,7 @@
           "stem_cn": "根据第1段，步入青春期的孩子们往往会______。",
           "type": "事实细节题",
           "locate_pid": 0,
-          "locate_sentence": "Teenagers are paradoxical... In adolescence, helpless and dependent children who have relied on grown- ups for just about everything become independent people who can take care of themselves and help each other. At the same time, once cheerful and compliant children become rebellious teenage risk-takers.",
+          "locate_sentence": "Teenagers are paradoxical... In adolescence, helpless and dependent children who have relied on grown-ups for just about everything become independent people who can take care of themselves and help each other. At the same time, once cheerful and compliant children become rebellious teenage risk-takers.",
           "locate_sentence_cn": "青少年是充满自相矛盾的……在青春期，过去几乎事事依赖成年人的无助顺从的孩子，变成了能够照顾自己并相互帮助的独立个体。但与此同时，曾经快乐顺从的孩子却变成了叛逆、敢于冒险的少年。",
           "options": [
             {
@@ -7342,7 +7202,7 @@
             },
             {
               "key": "D",
-              "text": "show affection to their parents",
+              "text": "show affection for their parents",
               "text_cn": "向他们的父母表达关爱与依恋",
               "is_correct": false,
               "trap_type": "正反颠倒 / 违背生活与文本事实",

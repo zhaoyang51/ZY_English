@@ -9,9 +9,9 @@
       "paragraphs": [
         {
           "pid": 0,
-          "text": "Rats and other animals need to be highly attuned to social signals from others so they can identify friends to cooperate with and enemies to avoid. To find out if this extends to non- living beings, Laleh Quinn at the University of California, San Diego, and her colleagues tested whether rats can detect social signals from robotic rats.",
+          "text": "Rats and other animals need to be highly attuned to social signals from others so they can identify friends to cooperate with and enemies to avoid. To find out if this extends to non-living beings, Laleh Quinn at the University of California, San Diego, and her colleagues tested whether rats can detect social signals from robotic rats.",
           "translation": "老鼠和其他动物需要高度适应来自他人的社交信号，这样它们才能识别出要合作的朋友和要避开的敌人。为了查明这种现象是否也适用于非生物，加州大学圣地亚哥分校的拉勒·奎因 (Laleh Quinn) 和她的同事测试了老鼠是否能够检测到来自机器老鼠的社交信号。",
-          "slashed_text": "Rats and other animals need to be highly attuned to social signals / from others so they can identify friends to cooperate with and enemies to avoid. / To find out / if this extends to non- living beings , / Laleh Quinn at the University of California , / San Diego , / and her colleagues tested whether rats can detect social signals / from robotic rats.",
+          "slashed_text": "Rats and other animals need to be highly attuned to social signals / from others so they can identify friends to cooperate with and enemies to avoid. / To find out / if this extends to non-living beings , / Laleh Quinn at the University of California , / San Diego , / and her colleagues tested whether rats can detect social signals / from robotic rats.",
           "chunk_translation": "老鼠和其他动物需要对来自同类的社交信号保持高度敏感， / 以便它们能够识别出可以合作的朋友并避开敌人。 / 为了查明 / 这一现象是否延伸到非生物体， / 加利福尼亚大学 / 圣迭戈分校的拉莱·奎因 / 及其同事测试了老鼠能否检测到社交信号， / 这些信号来自机器鼠。",
           "vocabulary": [
             {
@@ -118,9 +118,9 @@
         },
         {
           "pid": 1,
-          "text": "They housed eight adult rats with two types of robotic rat—one social and one asocial— for four days. The robot rats were quite minimalist, resembling a chunkier version of a computer mouse with wheels to move around and colorful markings.",
+          "text": "They housed eight adult rats with two types of robotic rat—one social and one asocial—for four days. The robot rats were quite minimalist, resembling a chunkier version of a computer mouse with wheels to move around and colourful markings.",
           "translation": "他们将八只成年老鼠与两种类型的机器老鼠（一种是社交型的，一种是非社交型的）一起饲养了四天。机器鼠非常简约，类似于一个厚重版本的电脑鼠标，带有可以移动的轮子和彩色标记。",
-          "slashed_text": "They housed eight adult rats with two types of robotic rat — / one social and one asocial — / for four days. / The robot rats were quite minimalist , / resembling a chunkier version of a computer mouse / with wheels to move around and colorful markings.",
+          "slashed_text": "They housed eight adult rats with two types of robotic rat — / one social and one asocial — / for four days. / The robot rats were quite minimalist , / resembling a chunkier version of a computer mouse / with wheels to move around and colourful markings.",
           "chunk_translation": "他们将八只成年大鼠与两种类型的机器鼠—— / 一种具备社交功能，另一种不具备社交功能—— / 共同饲养了四天。 / 机器鼠的构造非常简约， / 看起来像是一个笨重版的电脑鼠标， / 配备了可以四处移动的轮子和彩色标记。",
           "vocabulary": [
             {
@@ -149,7 +149,7 @@
               "definition": "n. 计算机；电脑；电子计算机"
             },
             {
-              "word": "colorful",
+              "word": "colourful",
               "pos": "adj.",
               "definition": "adj. 富有色彩的；色彩鲜艳的；华美的"
             },
@@ -291,10 +291,10 @@
         },
         {
           "pid": 3,
-          "text": "Next, the researchers trapped the robots in cages and gave the rats the opportunity to release them by pressing a lever. Across 18 trials each, the living rats were 52 per cent more likely on average to set the social robot free than the asocial one. This suggests that the rats perceived the social robot as a genuine social being. They may have bonded more with the social robot because it displayed behaviours like communal exploring and playing. This could lead to the rats better remembering having freed it earlier, and wanting the robot to return the favour when they get trapped, says Quinn.",
-          "translation": "接下来，研究人员将机器人困在笼子里，让老鼠有机会通过按下杠杆来释放它们。在每项 18 项试验中，活体老鼠释放社交机器人的可能性平均比非社交老鼠高出 52%。这表明老鼠将社交机器人视为真正的社交存在。他们可能与社交机器人有更多的联系，因为它表现出公共探索和玩耍等行为。奎因说，这可能会让老鼠更好地记住早些时候释放了它，并希望机器人在它们被困时回报它。",
-          "slashed_text": "Next , / the researchers trapped the robots / in cages and gave the rats the opportunity to release them / by pressing a lever. / Across 18 trials each , / the living rats were 52 per cent more likely / on average to set the social robot free than the asocial one. / This suggests / that the rats perceived the social robot as a genuine social being. / They may have bonded more with the social robot / because it displayed behaviours like communal exploring and playing. / This could lead to the rats better remembering having freed it earlier , / and wanting the robot to return the favour / when they get trapped , / says Quinn.",
-          "chunk_translation": "接下来， / 研究人员将机器鼠困在 / 笼子里，并给予活体大鼠释放它们的机会， / 通过按压杠杆来实现。 / 在每组18次试验中， / 活体大鼠释放社交型机器人的概率高出52%， / 平均而言比释放非社交型机器人的概率更高。 / 这表明 / 大鼠将社交型机器鼠视为一个真正的社交同伴。 / 它们可能与社交型机器鼠建立了更深厚的情感联系， / 因为它表现出了共同探索和玩耍等互动行为。 / 这可能会使大鼠更清楚地记得先前曾解救过该机器鼠， / 并且希望机器人在自己被困时能予以回报， / 当它们自身陷入困境时， / 奎因说道。",
+          "text": "Next, the researchers trapped the robots in cages and gave the rats the opportunity to release them by pressing a lever. Across 18 trials each, the living rats were 52 percent more likely on average to set the social robot free than the asocial one. This suggests that the rats perceived the social robot as a genuine social being, says Quinn. The rats may have bonded more with the social robot because it displayed behaviors like communal exploring and playing. This could lead to the rats better remembering having freed it earlier, and wanting the robot to return the favour when they get trapped, she says.",
+          "translation": "接下来，研究人员将机器人困在笼子里，让老鼠有机会通过按下杠杆来释放它们。在每项18次试验中，活着的老鼠释放社交机器人的可能性比不社交机器人平均高52%。奎因表示，这表明大鼠将社交型机器鼠视为一个真正的社交存在。大鼠可能与社交型机器鼠建立了更深厚的情感联系，因为它表现出了共同探索和玩耍等行为。她说，这可能会使大鼠更清楚地记得先前曾解救过它，并希望机器人在自己被困时予以回报。",
+          "slashed_text": "Next , / the researchers trapped the robots / in cages and gave the rats the opportunity to release them / by pressing a lever. / Across 18 trials each , / the living rats were 52 percent more likely / on average to set the social robot free than the asocial one. / This suggests / that the rats perceived the social robot as a genuine social being , / says Quinn. / The rats may have bonded more with the social robot / because it displayed behaviors like communal exploring and playing. / This could lead to the rats better remembering having freed it earlier , / and wanting the robot to return the favour / when they get trapped , / she says.",
+          "chunk_translation": "接下来， / 研究人员将机器鼠困在 / 笼子里，并给予活体大鼠释放它们的机会， / 通过按压杠杆来实现。 / 在每组18次试验中， / 活体大鼠释放社交型机器人的概率高出52%， / 平均而言比释放非社交型机器人的概率更高。 / 这表明 / 大鼠将社交型机器鼠视为一个真正的社交存在， / 奎因说道。 / 大鼠可能与社交型机器鼠建立了更深厚的情感联系， / 因为它表现出了共同探索和玩耍等行为。 / 这可能会使大鼠更清楚地记得先前曾解救过它， / 并且希望机器人在自己被困时能予以回报， / 当它们自身陷入困境时， / 她说道。",
           "vocabulary": [
             {
               "word": "expected it to do the same in return",
@@ -362,7 +362,7 @@
               "definition": "v. remember 的现在分词：记得；忆起；记住"
             },
             {
-              "word": "behaviours",
+              "word": "behaviors",
               "pos": "n.",
               "definition": "n. 行为；举止；态度"
             },
@@ -460,7 +460,7 @@
         },
         {
           "pid": 4,
-          "text": "“Rats have been shown to engage in multiple forms of reciprocal help and cooperation, including what is referred to as direct reciprocity—where a rat will help another rat that has previously helped them,” says Quinn.",
+          "text": "“Rats have been shown to engage in multiple forms of reciprocal help and cooperation, including what is referred to as direct reciprocity where a rat will help another rat that has previously helped them,” says Quinn.",
           "translation": "奎因说：“研究表明，老鼠会参与多种形式的互惠帮助和合作，包括所谓的直接互惠——一只老鼠会帮助另一只曾经帮助过它们的老鼠。”",
           "slashed_text": "“Rats have been shown to engage / in multiple forms of reciprocal help and cooperation , / including what is referred to as direct reciprocity — / where a rat will help another rat / that has previously helped them , / ” says Quinn.",
           "chunk_translation": "“研究表明大鼠会参与 / 多种形式的互惠互助与合作， / 包括所谓的直接互惠—— / 即一只大鼠会主动帮助另一只大鼠， / 只要对方先前曾帮助过自己， / ”奎恩说道。",
@@ -535,7 +535,7 @@
         {
           "pid": 5,
           "text": "The readiness of the rats to befriend the social robot was surprising given its minimal design. The robot was the same size as a regular rat but resembled a simple plastic box on wheels. “We’d assumed we’d have to give it a moving head and tail, facial features, and put a scent on it to make it smell like a real rat, but that wasn’t necessary,” says Janet Wiles at the University of Queensland in Australia, who helped with the research.",
-          "translation": "考虑到社交机器人的简约设计，老鼠愿意与社交机器人成为朋友的意愿令人惊讶。该机器人与普通老鼠大小相同，但类似于一个带轮子的简单塑料盒子。帮助这项研究的澳大利亚昆士兰大学的珍妮特·威尔斯（Janet Wiles）说：“我们原以为必须给它一个会动的头和尾、面部特征，并在上面放上气味，让它闻起来像一只真正的老鼠，但那是没有必要的。”",
+          "translation": "考虑到社交机器人的简约设计，老鼠愿意与社交机器人成为朋友的意愿令人惊讶。这个机器人和普通老鼠一样大，但看起来像一个带轮子的简单塑料盒子。帮助这项研究的澳大利亚昆士兰大学的珍妮特·威尔斯（Janet Wiles）说：“我们原以为必须给它一个会动的头和尾、面部特征，并在上面喷上气味，让它闻起来像一只真正的老鼠，但那是没有必要的。”",
           "slashed_text": "The readiness of the rats to befriend the social robot was surprising given its minimal design. / The robot was the same size as a regular rat but resembled a simple plastic box / on wheels. / “We’d assumed we’d have to give it a moving head and tail , / facial features , / and put a scent on it to make it smell like a real rat , / but / that wasn’t necessary , / ” says Janet Wiles at the University of Queensland / in Australia , / who helped with the research.",
           "chunk_translation": "考虑到社交机器鼠的极简设计，大鼠愿意与其结交朋友的表现令人惊讶。 / 该机器鼠与普通大鼠体型相当，但外观上更像是一个装在轮子上的 / 简易塑料盒子。 / “我们原以为必须为其配备活动的头部和尾巴、 / 面部特征， / 并在其身上添加气味使其闻起来像一只真实的大鼠， / 但是 / 事实证明这完全没有必要， / ”澳大利亚昆士兰大学的珍妮特·怀尔斯表示， / 她在澳大利亚工作， / 协助参与了这项研究。",
           "vocabulary": [
@@ -669,7 +669,7 @@
         {
           "pid": 6,
           "text": "The finding shows how sensitive rats are to social cues, even when they come from basic robots. Similarly, children tend to treat robots as if they are fellow beings, even when they display only simple social signals. “We humans seem to be fascinated by robots, and it turns out other animals are too,” says Wiles.",
-          "translation": "这一发现表明，老鼠对社交线索非常敏感，即使这些线索来自基本的机器人。同样，孩子们倾向于将机器人视为同胞，即使它们只显示简单的社交信号。 “我们人类似乎对机器人着迷，事实证明其他动物也是如此，”怀尔斯说。",
+          "translation": "这一发现表明，老鼠对社交线索非常敏感，即使这些线索来自基本的机器人。同样，孩子们倾向于将机器人视为同胞，即使它们只显示简单的社交信号。“我们人类似乎对机器人着迷，事实证明其他动物也是如此，”怀尔斯说。",
           "slashed_text": "The finding shows how sensitive rats are to social cues , / even / when they come / from basic robots. / Similarly , / children tend to treat robots as / if they are fellow beings , / even / when they display only simple social signals. / “We humans seem to be fascinated / by robots , / and it turns out other animals are too , / ” says Wiles.",
           "chunk_translation": "这一发现表明大鼠对社交线索是何等敏感， / 哪怕 / 这些线索来自于 / 极为简易的机器人。 / 同样地， / 儿童也倾向于将机器人视作 / 自己的同伴， / 即便 / 它们仅仅展示出简单的社交信号。 / “我们人类似乎对机器人十分着迷， / 由机器人所吸引， / 事实证明其他动物同样如此， / ”怀尔斯说道。",
           "vocabulary": [
@@ -804,9 +804,9 @@
           "sid": 1,
           "pid": 0,
           "sentence_index": 1,
-          "text": "To find out if this extends to non- living beings, Laleh Quinn at the University of California, San Diego, and her colleagues tested whether rats can detect social signals from robotic rats.",
+          "text": "To find out if this extends to non-living beings, Laleh Quinn at the University of California, San Diego, and her colleagues tested whether rats can detect social signals from robotic rats.",
           "translation": "为了查明这种现象是否也适用于非生物，加州大学圣地亚哥分校的拉勒·奎因 (Laleh Quinn) 和她的同事测试了老鼠是否能够检测到来自机器老鼠的社交信号。",
-          "slashed_text": "To find out / if this extends to non- living beings , / Laleh Quinn at the University of California , / San Diego , / and her colleagues tested whether rats can detect social signals / from robotic rats.",
+          "slashed_text": "To find out / if this extends to non-living beings , / Laleh Quinn at the University of California , / San Diego , / and her colleagues tested whether rats can detect social signals / from robotic rats.",
           "chunk_translation": "为了查明 / 这一现象是否延伸到非生物体， / 加利福尼亚大学 / 圣迭戈分校的拉莱·奎因 / 及其同事测试了老鼠能否检测到社交信号， / 这些信号来自机器鼠。",
           "syntax": {
             "breakdown": [
@@ -832,7 +832,7 @@
           "sid": 2,
           "pid": 1,
           "sentence_index": 0,
-          "text": "They housed eight adult rats with two types of robotic rat—one social and one asocial— for four days.",
+          "text": "They housed eight adult rats with two types of robotic rat—one social and one asocial—for four days.",
           "translation": "他们将八只成年老鼠与两种类型的机器老鼠（一种是社交型的，一种是非社交型的）一起饲养了四天。",
           "slashed_text": "They housed eight adult rats with two types of robotic rat — / one social and one asocial — / for four days.",
           "chunk_translation": "他们将八只成年大鼠与两种类型的机器鼠—— / 一种具备社交功能，另一种不具备社交功能—— / 共同饲养了四天。",
@@ -860,9 +860,9 @@
           "sid": 3,
           "pid": 1,
           "sentence_index": 1,
-          "text": "The robot rats were quite minimalist, resembling a chunkier version of a computer mouse with wheels to move around and colorful markings.",
+          "text": "The robot rats were quite minimalist, resembling a chunkier version of a computer mouse with wheels to move around and colourful markings.",
           "translation": "机器鼠非常简约，类似于一个厚重版本的电脑鼠标，带有可以移动的轮子和彩色标记。",
-          "slashed_text": "The robot rats were quite minimalist , / resembling a chunkier version of a computer mouse / with wheels to move around and colorful markings.",
+          "slashed_text": "The robot rats were quite minimalist , / resembling a chunkier version of a computer mouse / with wheels to move around and colourful markings.",
           "chunk_translation": "机器鼠的构造非常简约， / 看起来像是一个笨重版的电脑鼠标， / 配备了可以四处移动的轮子和彩色标记。",
           "syntax": {
             "breakdown": [
@@ -967,9 +967,9 @@
           "sid": 7,
           "pid": 3,
           "sentence_index": 1,
-          "text": "Across 18 trials each, the living rats were 52 per cent more likely on average to set the social robot free than the asocial one.",
+          "text": "Across 18 trials each, the living rats were 52 percent more likely on average to set the social robot free than the asocial one.",
           "translation": "在每项18次试验中，活着的老鼠释放社交机器人的可能性比不社交机器人平均高52%。",
-          "slashed_text": "Across 18 trials each , / the living rats were 52 per cent more likely / on average to set the social robot free than the asocial one.",
+          "slashed_text": "Across 18 trials each , / the living rats were 52 percent more likely / on average to set the social robot free than the asocial one.",
           "chunk_translation": "在每组18次试验中， / 活体大鼠释放社交型机器人的概率高出52%， / 平均而言比释放非社交型机器人的概率更高。",
           "syntax": {
             "breakdown": [
@@ -995,10 +995,10 @@
           "sid": 8,
           "pid": 3,
           "sentence_index": 2,
-          "text": "This suggests that the rats perceived the social robot as a genuine social being.",
-          "translation": "这表明老鼠将社交机器人视为真正的社交存在。",
-          "slashed_text": "This suggests / that the rats perceived the social robot as a genuine social being.",
-          "chunk_translation": "这表明 / 大鼠将社交型机器鼠视为一个真正的社交同伴。",
+          "text": "This suggests that the rats perceived the social robot as a genuine social being, says Quinn.",
+          "translation": "奎因表示，这表明大鼠将社交型机器鼠视为一个真正的社交存在。",
+          "slashed_text": "This suggests / that the rats perceived the social robot as a genuine social being , / says Quinn.",
+          "chunk_translation": "这表明 / 大鼠将社交型机器鼠视为一个真正的社交存在， / 奎因说道。",
           "syntax": {
             "breakdown": [
               {
@@ -1023,10 +1023,10 @@
           "sid": 9,
           "pid": 3,
           "sentence_index": 3,
-          "text": "They may have bonded more with the social robot because it displayed behaviours like communal exploring and playing.",
-          "translation": "他们可能与社交机器人有更多的联系，因为它表现出公共探索和玩耍等行为。",
-          "slashed_text": "They may have bonded more with the social robot / because it displayed behaviours like communal exploring and playing.",
-          "chunk_translation": "它们可能与社交型机器鼠建立了更深厚的情感联系， / 因为它表现出了共同探索和玩耍等互动行为。",
+          "text": "The rats may have bonded more with the social robot because it displayed behaviors like communal exploring and playing.",
+          "translation": "大鼠可能与社交型机器鼠建立了更深厚的情感联系，因为它表现出了共同探索和玩耍等行为。",
+          "slashed_text": "The rats may have bonded more with the social robot / because it displayed behaviors like communal exploring and playing.",
+          "chunk_translation": "大鼠可能与社交型机器鼠建立了更深厚的情感联系， / 因为它表现出了共同探索和玩耍等行为。",
           "syntax": {
             "breakdown": [
               {
@@ -1051,10 +1051,10 @@
           "sid": 10,
           "pid": 3,
           "sentence_index": 4,
-          "text": "This could lead to the rats better remembering having freed it earlier, and wanting the robot to return the favour when they get trapped, says Quinn.",
-          "translation": "奎因说，这可能会让老鼠更好地记住早些时候释放了它，并希望机器人在它们被困时回报它。",
-          "slashed_text": "This could lead to the rats better remembering having freed it earlier , / and wanting the robot to return the favour / when they get trapped , / says Quinn.",
-          "chunk_translation": "这可能会使大鼠更清楚地记得先前曾解救过该机器鼠， / 并且希望机器人在自己被困时能予以回报， / 当它们自身陷入困境时， / 奎因说道。",
+          "text": "This could lead to the rats better remembering having freed it earlier, and wanting the robot to return the favour when they get trapped, she says.",
+          "translation": "她说，这可能会使大鼠更清楚地记得先前曾解救过它，并希望机器人在自己被困时予以回报。",
+          "slashed_text": "This could lead to the rats better remembering having freed it earlier , / and wanting the robot to return the favour / when they get trapped , / she says.",
+          "chunk_translation": "这可能会使大鼠更清楚地记得先前曾解救过它， / 并且希望机器人在自己被困时能予以回报， / 当它们自身陷入困境时， / 她说道。",
           "syntax": {
             "breakdown": [
               {
@@ -1079,7 +1079,7 @@
           "sid": 11,
           "pid": 4,
           "sentence_index": 0,
-          "text": "“Rats have been shown to engage in multiple forms of reciprocal help and cooperation, including what is referred to as direct reciprocity—where a rat will help another rat that has previously helped them,” says Quinn.",
+          "text": "“Rats have been shown to engage in multiple forms of reciprocal help and cooperation, including what is referred to as direct reciprocity where a rat will help another rat that has previously helped them,” says Quinn.",
           "translation": "奎因说：“研究表明，老鼠会参与多种形式的互惠帮助和合作，包括所谓的直接互惠——一只老鼠会帮助另一只曾经帮助过它们的老鼠。”",
           "slashed_text": "“Rats have been shown to engage / in multiple forms of reciprocal help and cooperation , / including what is referred to as direct reciprocity — / where a rat will help another rat / that has previously helped them , / ” says Quinn.",
           "chunk_translation": "“研究表明大鼠会参与 / 多种形式的互惠互助与合作， / 包括所谓的直接互惠—— / 即一只大鼠会主动帮助另一只大鼠， / 只要对方先前曾帮助过自己， / ”奎恩说道。",
@@ -1269,7 +1269,7 @@
           "stem_cn": "奎因和她的同事进行了一项测试，以探究大鼠是否能够______。",
           "type": "事实细节题",
           "locate_pid": 0,
-          "locate_sentence": "To find out if this extends to non- living beings, Laleh Quinn at the University of California, San Diego, and her colleagues tested whether rats can detect social signals from robotic rats.",
+          "locate_sentence": "To find out if this extends to non-living beings, Laleh Quinn at the University of California, San Diego, and her colleagues tested whether rats can detect social signals from robotic rats.",
           "locate_sentence_cn": "为了查明这种能力是否能延伸到非生命物体上，加利福尼亚大学圣迭戈分校的拉莱·奎因及其同事测试了大鼠是否能从机器鼠身上探测到社交信号。",
           "options": [
             {
@@ -1448,7 +1448,7 @@
           "stem_cn": "根据奎因的说法，大鼠释放了社交型机器鼠是因为它们______。",
           "type": "段落推理题",
           "locate_pid": 3,
-          "locate_sentence": "This could lead to the rats better remembering having freed it earlier, and wanting the robot to return the favour when they get trapped, says Quinn.",
+          "locate_sentence": "This could lead to the rats better remembering having freed it earlier, and wanting the robot to return the favour when they get trapped, she says.",
           "locate_sentence_cn": "奎因说，这可能使大鼠更好地记住之前释放过它，并希望在它们自己被困时机器鼠能予以回报。",
           "options": [
             {
@@ -1886,9 +1886,9 @@
       "paragraphs": [
         {
           "pid": 0,
-          "text": "It is true that CEO pay has gone up—top ones may make 300 times the pay of typical workers on average, and since the mid-1970s, CEO pay for large publicly traded American corporations has, by varying estimates, gone up by about 500 %. The typical CEO of a top American corporation now makes about $18.9 million a year.",
+          "text": "It is true that CEO pay has gone up—top ones may make 300 times the pay of typical workers on average, and since the mid-1970s, CEO pay for large publicly traded American corporations has, by varying estimates, gone up by about 500%. The typical CEO of a top American corporation now makes about $18.9 million a year.",
           "translation": "确实，CEO 的薪酬有所上涨——高层管理人员的平均薪酬可能是普通员工的 300 倍，而且自 20 世纪 70 年代中期以来，美国大型上市公司的 CEO 薪酬（根据不同的估计）上涨了约 500%。美国顶级公司首席执行官的典型年薪约为 1890 万美元。",
-          "slashed_text": "It is true / that CEO pay has gone up — / top ones may make 300 times the pay of typical workers / on average , / and / since the mid-1970s , / CEO pay / for large publicly traded American corporations has , / by varying estimates , / gone up / by about 500 %. / The typical CEO of a top American corporation now makes about $18.9 million a year.",
+          "slashed_text": "It is true / that CEO pay has gone up — / top ones may make 300 times the pay of typical workers / on average , / and / since the mid-1970s , / CEO pay / for large publicly traded American corporations has , / by varying estimates , / gone up / by about 500%. / The typical CEO of a top American corporation now makes about $18.9 million a year.",
           "chunk_translation": "确实如此， / 首席执行官的薪酬大幅攀升—— / 顶尖高管的薪酬可能是普通员工的300倍 / 平均而言， / 并且 / 自20世纪70年代中期以来， / 首席执行官的薪酬 / 在美国大型上市公司中， / 根据不同的测算， / 上涨了 / 大约500%。 / 美国顶尖公司的典型首席执行官目前年薪约为1890万美元。",
           "vocabulary": [
             {
@@ -1960,9 +1960,9 @@
         },
         {
           "pid": 1,
-          "text": "The best model for understanding the growth of CEO pay is that of limited CEO talent in a world where business opportunities for the top firms are growing rapidly. The efforts of America’s highest-earning 1 % have been one of the more dynamic elements of the global economy. It’s not popular to say, but one reason their pay has gone up so much is that CEOs really have upped their game relative to many other workers in the U.S. economy.",
-          "translation": "理解首席执行官薪酬增长的最佳模型是在顶级公司的商业机会快速增长的世界中有限的首席执行官人才。美国收入最高的 1% 人群的努力已成为全球经济中最具活力的因素之一。这种说法并不流行，但他们的薪酬上涨如此之多的原因之一是，相对于美国经济中的许多其他工人，首席执行官确实提高了自己的水平。",
-          "slashed_text": "The best model / for understanding the growth of CEO pay is / that of limited CEO talent in a world / where business opportunities for the top firms are growing rapidly. / The efforts of America’s highest-earning 1 % have been one of the more dynamic elements of the global economy. / It’s not popular to say , / but one reason their pay has gone up so much / is that CEOs really have upped their game relative to many other workers / in the U.S. economy.",
+          "text": "The best model for understanding the growth of CEO pay is that of limited CEO talent in a world where business opportunities for the top firms are growing rapidly. The efforts of America’s highest-earning 1% have been one of the more dynamic elements of the global economy. It’s not popular to say, but one reason their pay has gone up so much is that CEOs really have upped their game relative to many other workers in the U.S. economy.",
+          "translation": "理解首席执行官薪酬增长的最佳模型是在顶级公司的商业机会快速增长的世界中有限的首席执行官人才。美国收入最高的 1% 人群的努力已成为全球经济中最具活力的因素之一。说出来可能不讨喜，但他们薪酬上涨如此之多的一个原因是，相对于美国经济中的许多其他劳动者，CEO们确实提升了自身的能力水平。",
+          "slashed_text": "The best model / for understanding the growth of CEO pay is / that of limited CEO talent in a world / where business opportunities for the top firms are growing rapidly. / The efforts of America’s highest-earning 1% have been one of the more dynamic elements of the global economy. / It’s not popular to say , / but one reason their pay has gone up so much / is that CEOs really have upped their game relative to many other workers / in the U.S. economy.",
           "chunk_translation": "解释首席执行官薪酬增长的最佳理论模型 / 应该是首席执行官人才的稀缺性， / 在当今这个世界中，顶尖企业面临的商业机遇 / 正在迅猛增长。 / 美国收入最高的1%人群所付出的努力，一直是全球经济中更具活力的推动因素之一。 / 虽然说出来并不讨好 / 但他们的薪酬之所以大幅上涨，原因之一在于 / CEO们相比其他许多劳动者确实大幅提升了能力 / 在美国经济体系中。",
           "vocabulary": [
             {
@@ -2079,10 +2079,10 @@
         },
         {
           "pid": 2,
-          "text": "Today’s CEO, at least for major American firms, must have many more skills than simply being able to “run the company.” CEOs must have a good sense of financial markets and maybe even how the company should trade in them. They also need better public relations skills than their predecessors, as the costs of even a minor slipup can be significant. Then there’s the fact that large American companies are much more globalized than ever before, with supply chains spread across a larger number of countries. To lead in that system requires knowledge that is fairly mind-boggling. Plus, virtually all major American companies are becoming tech companies, often with their own research and development. And beyond this, major CEOs still have to do all the day-to-day work they have always done.",
-          "translation": "今天的首席执行官，至少对于美国大公司来说，必须拥有更多的技能，而不仅仅是能够“经营公司”。首席执行官必须对金融市场有良好的了解，甚至可能对公司应该如何在金融市场进行交易有很好的了解。他们还需要比前任更好的公共关系技能，因为即使是很小的失误也会造成巨大的损失。事实上，美国大公司比以往任何时候都更加全球化，供应链遍布更多国家。要领导这个系统，需要相当令人难以置信的知识。此外，几乎所有美国大公司都在成为科技公司，而且通常拥有自己的研发能力。除此之外，主要首席执行官仍然必须做他们一直在做的所有日常工作。",
-          "slashed_text": "Today’s CEO , / at least / for major American firms , / must have many more skills / than simply being able to “run the company .” / CEOs must have a good sense of financial markets / and maybe even how the company should trade / in them . / They also need better public relations skills than their predecessors , / as the costs of even a minor slipup can be significant. / Then there’s the fact / that large American companies are much more globalized than ever before , / with supply chains spread across a larger number of countries. / To lead in / that system requires knowledge / that is fairly mind-boggling. / Plus , / virtually all major American companies are becoming tech companies , / often / with their own research and development. / And beyond this , / major CEOs still have to do all the day-to-day work they have always done.",
-          "chunk_translation": "当今的首席执行官， / 至少 / 对于美国大企业而言， / 必须掌握更多的技能， / 远不止于仅仅能够“管理公司”。 / 首席执行官必须对金融市场有敏锐的洞察力， / 甚至还要精通公司应如何参与 / 金融市场的交易运作。 / 他们还需要比前任具备更出色的公关能力， / 因为哪怕是一个微小的疏忽失误，其代价都可能极其惨重。 / 此外还有一个客观事实， / 即美国大型企业的全球化程度远超以往任何时期， / 其供应链跨越分布于更多的国家。 / 要想在 / 这样的庞大体系中担任领军人物，所需要的知识储备 / 庞大到令人叹为观止。 / 此外， / 几乎所有美国主要企业都在向科技型企业转型， / 往往 / 拥有自主的研发部门。 / 除此之外， / 大型企业的首席执行官依然必须处理他们以往一直承担的所有日常管理工作。",
+          "text": "Today’s CEO, at least for major American firms, must have many more skills than simply being able to “run the company.” CEOs must have a good sense of financial markets and maybe even how the company should trade in them. They also need better public relations skills than their predecessors, as the costs of even a minor slipup can be significant. Then there’s the fact that large American companies are much more globalized than ever before, with supply chains spread across a larger number of countries. To lead in that system requires knowledge that is fairly mind-boggling. Plus, virtually all major American companies are becoming tech companies, one way or another. Beyond this, major CEOs still have to do all the day-to-day work they have always done.",
+          "translation": "今天的首席执行官，至少对于美国大公司来说，必须拥有更多的技能，而不仅仅是能够“经营公司”。首席执行官必须对金融市场有良好的了解，甚至可能对公司应该如何在金融市场进行交易有很好的了解。他们还需要比前任更好的公共关系技能，因为即使是很小的失误也会造成巨大的损失。事实上，美国大公司比以往任何时候都更加全球化，供应链遍布更多国家。要领导这个系统，需要相当令人难以置信的知识。此外，几乎所有美国大公司都在以这样或那样的方式成为科技公司。除此之外，大公司首席执行官们仍然必须完成他们历来要做的所有日常管理工作。",
+          "slashed_text": "Today’s CEO , / at least / for major American firms , / must have many more skills / than simply being able to “run the company .” / CEOs must have a good sense of financial markets / and maybe even how the company should trade / in them . / They also need better public relations skills than their predecessors , / as the costs of even a minor slipup can be significant. / Then there’s the fact / that large American companies are much more globalized than ever before , / with supply chains spread across a larger number of countries. / To lead in / that system requires knowledge / that is fairly mind-boggling. / Plus , / virtually all major American companies are becoming tech companies , / one way or another. / Beyond this , / major CEOs still have to do / all the day-to-day work they have always done.",
+          "chunk_translation": "当今的首席执行官， / 至少 / 对于美国大企业而言， / 必须掌握更多的技能， / 远不止于仅仅能够“管理公司”。 / 首席执行官必须对金融市场有敏锐的洞察力， / 甚至还要精通公司应如何参与 / 金融市场的交易运作。 / 他们还需要比前任具备更出色的公关能力， / 因为哪怕是一个微小的疏忽失误，其代价都可能极其惨重。 / 此外还有一个客观事实， / 即美国大型企业的全球化程度远超以往任何时期， / 其供应链跨越分布于更多的国家。 / 要想在 / 这样的庞大体系中担任领军人物，所需要的知识储备 / 庞大到令人叹为观止。 / 此外， / 几乎所有美国大公司都在成为科技公司， / 以这样或那样的方式。 / 除此之外， / 大公司首席执行官仍然必须完成 / 他们向来承担的所有日常事务。",
           "vocabulary": [
             {
               "word": "operate more globalized companies",
@@ -2515,9 +2515,9 @@
           "sid": 0,
           "pid": 0,
           "sentence_index": 0,
-          "text": "It is true that CEO pay has gone up—top ones may make 300 times the pay of typical workers on average, and since the mid-1970s, CEO pay for large publicly traded American corporations has, by varying estimates, gone up by about 500 %.",
+          "text": "It is true that CEO pay has gone up—top ones may make 300 times the pay of typical workers on average, and since the mid-1970s, CEO pay for large publicly traded American corporations has, by varying estimates, gone up by about 500%.",
           "translation": "确实，CEO 的薪酬有所上涨——高层管理人员的平均薪酬可能是普通员工的 300 倍，而且自 20 世纪 70 年代中期以来，美国大型上市公司的 CEO 薪酬（根据不同的估计）上涨了约 500%。",
-          "slashed_text": "It is true / that CEO pay has gone up — / top ones may make 300 times the pay of typical workers / on average , / and / since the mid-1970s , / CEO pay / for large publicly traded American corporations has , / by varying estimates , / gone up / by about 500 %.",
+          "slashed_text": "It is true / that CEO pay has gone up — / top ones may make 300 times the pay of typical workers / on average , / and / since the mid-1970s , / CEO pay / for large publicly traded American corporations has , / by varying estimates , / gone up / by about 500%.",
           "chunk_translation": "确实如此， / 首席执行官的薪酬大幅攀升—— / 顶尖高管的薪酬可能是普通员工的300倍 / 平均而言， / 并且 / 自20世纪70年代中期以来， / 首席执行官的薪酬 / 在美国大型上市公司中， / 根据不同的测算， / 上涨了 / 大约500%。",
           "syntax": {
             "breakdown": [
@@ -2594,9 +2594,9 @@
           "sid": 3,
           "pid": 1,
           "sentence_index": 1,
-          "text": "The efforts of America’s highest-earning 1 % have been one of the more dynamic elements of the global economy.",
+          "text": "The efforts of America’s highest-earning 1% have been one of the more dynamic elements of the global economy.",
           "translation": "美国收入最高的 1% 人群的努力已成为全球经济中最具活力的因素之一。",
-          "slashed_text": "The efforts of America’s highest-earning 1 % have been one of the more dynamic elements of the global economy.",
+          "slashed_text": "The efforts of America’s highest-earning 1% have been one of the more dynamic elements of the global economy.",
           "chunk_translation": "美国收入最高的1%人群所付出的努力，一直是全球经济中更具活力的推动因素之一。",
           "syntax": {
             "breakdown": [
@@ -2757,10 +2757,10 @@
           "sid": 9,
           "pid": 2,
           "sentence_index": 4,
-          "text": "Plus, virtually all major American companies are becoming tech companies, often with their own research and development.",
-          "translation": "此外，几乎所有美国大公司都在成为科技公司，而且通常拥有自己的研发能力。",
-          "slashed_text": "Plus , / virtually all major American companies are becoming tech companies , / often / with their own research and development.",
-          "chunk_translation": "此外， / 几乎所有美国主要企业都在向科技型企业转型， / 往往 / 拥有自主的研发部门。",
+          "text": "Plus, virtually all major American companies are becoming tech companies, one way or another.",
+          "translation": "此外，几乎所有美国大公司都在以这样或那样的方式成为科技公司。",
+          "slashed_text": "Plus , / virtually all major American companies are becoming tech companies , / one way or another.",
+          "chunk_translation": "此外， / 几乎所有美国大公司都在成为科技公司， / 以这样或那样的方式。",
           "syntax": {
             "breakdown": [
               {
@@ -2785,10 +2785,10 @@
           "sid": 10,
           "pid": 2,
           "sentence_index": 5,
-          "text": "And beyond this, major CEOs still have to do all the day-to-day work they have always done.",
-          "translation": "除此之外，主要首席执行官仍然必须做他们一直在做的所有日常工作。",
-          "slashed_text": "And beyond this , / major CEOs still have to do all the day-to-day work they have always done.",
-          "chunk_translation": "除此之外， / 大型企业的首席执行官依然必须处理他们以往一直承担的所有日常管理工作。",
+          "text": "Beyond this, major CEOs still have to do all the day-to-day work they have always done.",
+          "translation": "除此之外，大公司首席执行官们仍然必须完成他们历来要做的所有日常管理工作。",
+          "slashed_text": "Beyond this , / major CEOs still have to do / all the day-to-day work they have always done.",
+          "chunk_translation": "除此之外， / 大公司首席执行官仍然必须完成 / 他们向来承担的所有日常事务。",
           "syntax": {
             "breakdown": [
               {
@@ -2985,40 +2985,23 @@
           "options": [
             {
               "key": "A",
-              "text": "Close cooperation among leading economies.",
-              "text_cn": "主要经济体之间的紧密合作。",
+              "text": "The growth in the number of corporations.",
+              "text_cn": "企业数量的增长。",
               "is_correct": false,
-              "trap_type": "无中生有 / 主观臆测",
+              "trap_type": "偷换概念 / 细节曲解",
               "analysis": {
-                "practice_status": "考生容易将宏观经济全球化联想为国家经济体之间的官方合作。",
-                "option_nature": "无中生有项。第2段只提到顶尖企业面对更庞大的全球经济与商业机会，未提及主要经济体国家之间的'cooperation'（密切合作）。",
+                "practice_status": "考生看到'growth'一词，容易将商业机会的增长偷换为公司数量的增加。",
+                "option_nature": "偷换概念项。原文强调的是顶尖企业所面临的'business opportunities'（商业机会）迅速增长，并非市场上的'number of corporations'（公司数量）在变多。",
                 "source_sentence": "The best model for understanding the growth of CEO pay is that of limited CEO talent in a world where business opportunities for the top firms are growing rapidly.",
                 "source_translation": "理解CEO薪酬增长的最佳模型是：在这个顶尖企业的商业机会迅速增长的世界里，顶尖CEO人才却是有限的。",
-                "locator_comparison": "定位句明确强调的是市场机遇（'business opportunities'）和人才供给（'limited talent'），完全没有'cooperation among leading economies'这层含义。",
-                "writing_perspective": "作者从企业微观市场供求和商业竞争维度分析薪酬，未涉及国家间国际政治经济合作。",
-                "theme_validation": "与解释高管天价薪酬的商业动力学模型毫不相干。",
-                "verdict": "无中生有：文章讨论企业商业机会激增，未提主要经济体之间的合作。"
+                "locator_comparison": "原文是'opportunities'（机会）在增长，偷换成'number of corporations'（公司数量），改变了论述的核心对象。",
+                "writing_perspective": "如果只是公司数量变多，会导致竞争分散；作者强调的是头部企业（top firms）所能触及的全球市场体量空前膨胀。",
+                "theme_validation": "头部企业的规模效应与商业机遇才是天价高管薪酬的物质基础，与小企业数量激增无关。",
+                "verdict": "偷梁换柱：是顶尖企业的商业机会在增长，而非企业的总数量在增加。"
               }
             },
             {
               "key": "B",
-              "text": "Increased business opportunities for top firms.",
-              "text_cn": "顶尖企业商业机会的增加。",
-              "is_correct": true,
-              "trap_type": "正确项",
-              "analysis": {
-                "practice_status": "精准定位到第2段首句模型解释的考生，能够瞬间锁定这道送分题。",
-                "option_nature": "同义替换项。将'business opportunities for the top firms are growing rapidly'中的'growing rapidly'替换为'Increased'，主干词汇一字不差复现。",
-                "source_sentence": "The best model for understanding the growth of CEO pay is that of limited CEO talent in a world where business opportunities for the top firms are growing rapidly.",
-                "source_translation": "理解CEO薪酬增长的最佳模型是：在这个顶尖企业的商业机会迅速增长的世界里，顶尖CEO人才却是有限的。",
-                "locator_comparison": "选项'Increased business opportunities for top firms'与定位句'business opportunities for the top firms are growing rapidly'不仅语义完全一致，关键词高度重合。",
-                "writing_perspective": "作者开门见山提出经济学最经典的供求框架：蛋糕做大了（商业机会爆发），但掌舵者极其稀缺（人才有限），因而顶尖CEO能撬动更大的杠杆、索取更高的溢价。",
-                "theme_validation": "直接奠定了全文为CEO高薪辩护的理论基石——高薪来自商业扩张带来的价值创造。",
-                "verdict": "原词匹配：growing rapidly 同义替换为 Increased，其余词汇精准重现。"
-              }
-            },
-            {
-              "key": "C",
               "text": "The general pay rise with a better economy.",
               "text_cn": "经济向好带来的普遍涨薪。",
               "is_correct": false,
@@ -3035,20 +3018,37 @@
               }
             },
             {
-              "key": "D",
-              "text": "The growth in the number of corporations.",
-              "text_cn": "企业数量的增长。",
-              "is_correct": false,
-              "trap_type": "偷换概念 / 细节曲解",
+              "key": "C",
+              "text": "Increased business opportunities for top firms.",
+              "text_cn": "顶尖企业商业机会的增加。",
+              "is_correct": true,
+              "trap_type": "正确项",
               "analysis": {
-                "practice_status": "考生看到'growth'一词，容易将商业机会的增长偷换为公司数量的增加。",
-                "option_nature": "偷换概念项。原文强调的是顶尖企业所面临的'business opportunities'（商业机会）迅速增长，并非市场上的'number of corporations'（公司数量）在变多。",
+                "practice_status": "精准定位到第2段首句模型解释的考生，能够瞬间锁定这道送分题。",
+                "option_nature": "同义替换项。将'business opportunities for the top firms are growing rapidly'中的'growing rapidly'替换为'Increased'，主干词汇一字不差复现。",
                 "source_sentence": "The best model for understanding the growth of CEO pay is that of limited CEO talent in a world where business opportunities for the top firms are growing rapidly.",
                 "source_translation": "理解CEO薪酬增长的最佳模型是：在这个顶尖企业的商业机会迅速增长的世界里，顶尖CEO人才却是有限的。",
-                "locator_comparison": "原文是'opportunities'（机会）在增长，偷换成'number of corporations'（公司数量），改变了论述的核心对象。",
-                "writing_perspective": "如果只是公司数量变多，会导致竞争分散；作者强调的是头部企业（top firms）所能触及的全球市场体量空前膨胀。",
-                "theme_validation": "头部企业的规模效应与商业机遇才是天价高管薪酬的物质基础，与小企业数量激增无关。",
-                "verdict": "偷梁换柱：是顶尖企业的商业机会在增长，而非企业的总数量在增加。"
+                "locator_comparison": "选项'Increased business opportunities for top firms'与定位句'business opportunities for the top firms are growing rapidly'不仅语义完全一致，关键词高度重合。",
+                "writing_perspective": "作者开门见山提出经济学最经典的供求框架：蛋糕做大了（商业机会爆发），但掌舵者极其稀缺（人才有限），因而顶尖CEO能撬动更大的杠杆、索取更高的溢价。",
+                "theme_validation": "直接奠定了全文为CEO高薪辩护的理论基石——高薪来自商业扩张带来的价值创造。",
+                "verdict": "原词匹配：growing rapidly 同义替换为 Increased，其余词汇精准重现。"
+              }
+            },
+            {
+              "key": "D",
+              "text": "Close cooperation among leading economies.",
+              "text_cn": "主要经济体之间的紧密合作。",
+              "is_correct": false,
+              "trap_type": "无中生有 / 主观臆测",
+              "analysis": {
+                "practice_status": "考生容易将宏观经济全球化联想为国家经济体之间的官方合作。",
+                "option_nature": "无中生有项。第2段只提到顶尖企业面对更庞大的全球经济与商业机会，未提及主要经济体国家之间的'cooperation'（密切合作）。",
+                "source_sentence": "The best model for understanding the growth of CEO pay is that of limited CEO talent in a world where business opportunities for the top firms are growing rapidly.",
+                "source_translation": "理解CEO薪酬增长的最佳模型是：在这个顶尖企业的商业机会迅速增长的世界里，顶尖CEO人才却是有限的。",
+                "locator_comparison": "定位句明确强调的是市场机遇（'business opportunities'）和人才供给（'limited talent'），完全没有'cooperation among leading economies'这层含义。",
+                "writing_perspective": "作者从企业微观市场供求和商业竞争维度分析薪酬，未涉及国家间国际政治经济合作。",
+                "theme_validation": "与解释高管天价薪酬的商业动力学模型毫不相干。",
+                "verdict": "无中生有：文章讨论企业商业机会激增，未提主要经济体之间的合作。"
               }
             }
           ],
@@ -3059,7 +3059,8 @@
               "text_term": "business opportunities for the top firms are growing rapidly",
               "logic": "growing rapidly（快速增长）同义替换为 increased（增加的），其余主干完全对应"
             }
-          ]
+          ],
+          "answer": "C"
         },
         {
           "qid": 27,
@@ -3072,19 +3073,19 @@
           "options": [
             {
               "key": "A",
-              "text": "establish closer ties with tech companies",
-              "text_cn": "与科技公司建立更紧密的联系",
+              "text": "foster a stronger sense of teamwork",
+              "text_cn": "培养更强的团队合作意识",
               "is_correct": false,
-              "trap_type": "曲解文意 / 偷换概念",
+              "trap_type": "无中生有 / 主观臆测",
               "analysis": {
-                "practice_status": "考生看到第3段提到'tech companies'，容易把句子结构误读成与科技公司搞合作。",
-                "option_nature": "曲解文意项。原文是说几乎所有大型美国公司自己都正在变成科技公司（'are becoming tech companies'），拥有自己的研发团队，而不是去和外部科技公司建立联系（establish closer ties）。",
-                "source_sentence": "Plus, virtually all major American companies are becoming tech companies, often with their own research and development.",
-                "source_translation": "此外，几乎所有主要的美国公司都在转变为科技公司，往往拥有自己的研发部门。",
-                "locator_comparison": "原文是企业自身业务属性转型（'becoming tech companies'），选项偷换为主语去和外部机构结盟（'establish ties with'），关系完全错位。",
-                "writing_perspective": "作者强调CEO需要掌握跨界的技术管理技能，因为传统企业自身已数字化、科技化，而非靠外包建交。",
-                "theme_validation": "与企业自身向技术驱动转型的事实不符。",
-                "verdict": "曲解文意：是传统企业自身正在变成科技公司，并非去和外部科技公司搞关系。"
+                "practice_status": "考生容易将现代企业管理常识中的'团队合作精神'擅自代入本题。",
+                "option_nature": "无中生有项。第3段罗列了金融市场敏锐度、公关能力、全球化供应链领导力及科技素养，完全未提及'teamwork'（团队合作）。",
+                "source_sentence": "Today’s CEO, at least for major American firms, must have many more skills than simply being able to “run the company.” ... CEOs must have a good sense of financial markets... better public relations skills... globalized...",
+                "source_translation": "今天的CEO，至少对于大型美国公司而言，必须具备比单纯能够“管理公司”多得多的技能……必须对金融市场有良好的嗅觉……更好的公关能力……更全球化……",
+                "locator_comparison": "整段详细列举的新技能中没有出现任何与'teamwork'（团队协作）相关的字眼。",
+                "writing_perspective": "作者强调的是战略级综合决策素养（全球视野、公关风控、资本市场运作），而非团队内部协作。",
+                "theme_validation": "脱离文章具体论述语境的凭空发挥。",
+                "verdict": "凭空捏造：文章未提及培养团队合作精神的技能要求。"
               }
             },
             {
@@ -3106,6 +3107,23 @@
             },
             {
               "key": "C",
+              "text": "establish closer ties with tech companies",
+              "text_cn": "与科技公司建立更紧密的联系",
+              "is_correct": false,
+              "trap_type": "曲解文意 / 偷换概念",
+              "analysis": {
+                "practice_status": "考生看到第3段提到'tech companies'，容易把句子结构误读成与科技公司搞合作。",
+                "option_nature": "曲解文意项。原文是说几乎所有大型美国公司自己都正在变成科技公司（'are becoming tech companies'），拥有自己的研发团队，而不是去和外部科技公司建立联系（establish closer ties）。",
+                "source_sentence": "Plus, virtually all major American companies are becoming tech companies, often with their own research and development.",
+                "source_translation": "此外，几乎所有主要的美国公司都在转变为科技公司，往往拥有自己的研发部门。",
+                "locator_comparison": "原文是企业自身业务属性转型（'becoming tech companies'），选项偷换为主语去和外部机构结盟（'establish ties with'），关系完全错位。",
+                "writing_perspective": "作者强调CEO需要掌握跨界的技术管理技能，因为传统企业自身已数字化、科技化，而非靠外包建交。",
+                "theme_validation": "与企业自身向技术驱动转型的事实不符。",
+                "verdict": "曲解文意：是传统企业自身正在变成科技公司，并非去和外部科技公司搞关系。"
+              }
+            },
+            {
+              "key": "D",
               "text": "operate more globalized companies",
               "text_cn": "运营管理更加全球化的公司",
               "is_correct": true,
@@ -3120,23 +3138,6 @@
                 "theme_validation": "支撑核心论点：当今CEO的工作比以前艰难得多（increasingly tough jobs），理应拿到更高薪水。",
                 "verdict": "精准匹配：企业比以往任何时候都更加全球化，领导这种企业就是运营更全球化的公司。"
               }
-            },
-            {
-              "key": "D",
-              "text": "foster a stronger sense of teamwork",
-              "text_cn": "培养更强的团队合作意识",
-              "is_correct": false,
-              "trap_type": "无中生有 / 主观臆测",
-              "analysis": {
-                "practice_status": "考生容易将现代企业管理常识中的'团队合作精神'擅自代入本题。",
-                "option_nature": "无中生有项。第3段罗列了金融市场敏锐度、公关能力、全球化供应链领导力及科技素养，完全未提及'teamwork'（团队合作）。",
-                "source_sentence": "Today’s CEO, at least for major American firms, must have many more skills than simply being able to “run the company.” ... CEOs must have a good sense of financial markets... better public relations skills... globalized...",
-                "source_translation": "今天的CEO，至少对于大型美国公司而言，必须具备比单纯能够“管理公司”多得多的技能……必须对金融市场有良好的嗅觉……更好的公关能力……更全球化……",
-                "locator_comparison": "整段详细列举的新技能中没有出现任何与'teamwork'（团队协作）相关的字眼。",
-                "writing_perspective": "作者强调的是战略级综合决策素养（全球视野、公关风控、资本市场运作），而非团队内部协作。",
-                "theme_validation": "脱离文章具体论述语境的凭空发挥。",
-                "verdict": "凭空捏造：文章未提及培养团队合作精神的技能要求。"
-              }
             }
           ],
           "summary": "【题型与考点】事实细节题 / 对比识别题。考查对第3段关于当今CEO与前任相比面临全新技能要求的细节提炼。第3段列举了当今CEO面临的多项挑战：需要具备金融市场直觉、更好的公关能力（'better public relations skills than their predecessors'）、以及面对空前全球化的大公司（'much more globalized than ever before'，供应链横跨多国）进行卓越领导。'large American companies are much more globalized than ever before... To lead in that system'直接对应选项'operate more globalized companies'。",
@@ -3146,7 +3147,8 @@
               "text_term": "large American companies are much more globalized than ever before... To lead in that system",
               "logic": "lead in that system（在空前全球化的企业系统中领导掌舵）即管理运营更加全球化的公司（operate more globalized companies）"
             }
-          ]
+          ],
+          "answer": "D"
         },
         {
           "qid": 28,
@@ -3176,23 +3178,6 @@
             },
             {
               "key": "B",
-              "text": "conservative business strategies",
-              "text_cn": "保守的商业战略",
-              "is_correct": false,
-              "trap_type": "无中生有 / 偏离主线",
-              "analysis": {
-                "practice_status": "考生容易猜测是不是在保守战略下薪酬依然上涨。",
-                "option_nature": "无中生有项。第4段没有任何关于商业战略是激进还是保守（conservative）的表述，核心在于公司监管治理制度。",
-                "source_sentence": "By most measures, corporate governance has become a lot tighter and more rigorous since the 1970s. Yet it is principally during this period of stronger governance that CEO pay has been high and rising.",
-                "source_translation": "无论按什么标准衡量，自20世纪70年代以来，公司治理都变得严格和严密得多。然而，恰恰是在这种公司治理力度加大的时期，CEO的薪酬一直居高不下并持续上涨。",
-                "locator_comparison": "文中让步反转的前提是'stronger governance'，根本没有提及'business strategies'。",
-                "writing_perspective": "作者从制度监督角度驳斥高管自肥论，商业战略的激进与否与此论点无关。",
-                "theme_validation": "脱离原文治理维度的论证逻辑。",
-                "verdict": "凭空捏造：文章未探讨商业战略保守与否。"
-              }
-            },
-            {
-              "key": "C",
               "text": "strict corporate governance",
               "text_cn": "严格的公司治理",
               "is_correct": true,
@@ -3206,6 +3191,23 @@
                 "writing_perspective": "作者运用了极为精妙的归谬驳论：如果高管薪酬纯粹是靠掠夺和剥削（ripping people off），那么在70年代以来监管治理空前严密的环境下，高薪理应被有效遏制；然而薪酬却逆势上扬，反向证明了高薪是严密治理下符合企业长远利益的理性市场决策。",
                 "theme_validation": "极具说服力的核心论据，有力驳斥了高薪腐败论，支撑了CEO薪酬合理的中心主旨。",
                 "verdict": "精准对位：tighter and more rigorous corporate governance 就是严格的公司治理。"
+              }
+            },
+            {
+              "key": "C",
+              "text": "conservative business strategies",
+              "text_cn": "保守的商业战略",
+              "is_correct": false,
+              "trap_type": "无中生有 / 偏离主线",
+              "analysis": {
+                "practice_status": "考生容易猜测是不是在保守战略下薪酬依然上涨。",
+                "option_nature": "无中生有项。第4段没有任何关于商业战略是激进还是保守（conservative）的表述，核心在于公司监管治理制度。",
+                "source_sentence": "By most measures, corporate governance has become a lot tighter and more rigorous since the 1970s. Yet it is principally during this period of stronger governance that CEO pay has been high and rising.",
+                "source_translation": "无论按什么标准衡量，自20世纪70年代以来，公司治理都变得严格和严密得多。然而，恰恰是在这种公司治理力度加大的时期，CEO的薪酬一直居高不下并持续上涨。",
+                "locator_comparison": "文中让步反转的前提是'stronger governance'，根本没有提及'business strategies'。",
+                "writing_perspective": "作者从制度监督角度驳斥高管自肥论，商业战略的激进与否与此论点无关。",
+                "theme_validation": "脱离原文治理维度的论证逻辑。",
+                "verdict": "凭空捏造：文章未探讨商业战略保守与否。"
               }
             },
             {
@@ -3233,7 +3235,8 @@
               "text_term": "corporate governance has become a lot tighter and more rigorous / stronger governance",
               "logic": "tighter and more rigorous与stronger governance即严格严厉的公司治理（strict corporate governance）"
             }
-          ]
+          ],
+          "answer": "B"
         },
         {
           "qid": 29,
@@ -3246,23 +3249,6 @@
           "options": [
             {
               "key": "A",
-              "text": "increase corporate value",
-              "text_cn": "提升公司价值",
-              "is_correct": true,
-              "trap_type": "正确项",
-              "analysis": {
-                "practice_status": "读懂末段最后一句话'build up corporate value not just for the CEO'的考生能立刻做出正确判断。",
-                "option_nature": "同义替换项。将'build up corporate value not just for the CEO'中的动词短语'build up'替换为'increase'，宾语'corporate value'完全一致。",
-                "source_sentence": "And the stock market reacts positively when companies tie CEO pay to, say, stock prices, a sign that those practices build up corporate value not just for the CEO.",
-                "source_translation": "当公司将CEO薪酬与股价挂钩时，股市反应积极，这表明这些做法不仅为CEO谋利，而且为公司创造了价值。",
-                "locator_comparison": "选项'increase corporate value'完美复现定位句'build up corporate value'的核心主干，是高薪具备合理性（justified）的终极证据。",
-                "writing_perspective": "作者在文末祭出资本市场的强力背书：股市是极其逐利和理性的，如果给CEO发天价薪酬是在吸公司的血，股市必定暴跌；而股市反而积极上涨，正说明市场认定重金聘请强力CEO能做大公司盘子、带来更高的公司整体价值回报。",
-                "theme_validation": "与全文为CEO薪酬辩护的核心立场高度一致：高薪不是零和博弈的掠夺，而是双赢的价值创造。",
-                "verdict": "原意再现：build up corporate value 就是 increase corporate value。"
-              }
-            },
-            {
-              "key": "B",
               "text": "confirm the status of CEOs",
               "text_cn": "确立CEO的社会地位",
               "is_correct": false,
@@ -3276,6 +3262,23 @@
                 "writing_perspective": "作者强调客观的经济产出，而非主观的身份炫耀。",
                 "theme_validation": "将严肃的商业价值论证庸俗化为个人身份攀比，背离主旨。",
                 "verdict": "凭空捏造：文章讨论的是创造企业价值，未提及确立CEO的个人地位。"
+              }
+            },
+            {
+              "key": "B",
+              "text": "motivate inside candidates",
+              "text_cn": "激励内部候选人",
+              "is_correct": false,
+              "trap_type": "反向干扰 / 颠倒事实",
+              "analysis": {
+                "practice_status": "考生看到第5段首句提到'candidates'，容易断章取义误选。",
+                "option_nature": "反向干扰项。第5段首句明确指出：'the highest CEO salaries are paid to outside candidates, not to the cozy insider picks'，最高薪水是付给外部空降候选人的，而非内部候选人。",
+                "source_sentence": "Furthermore, the highest CEO salaries are paid to outside candidates, not to the cozy insider picks, another sign that high CEO pay is not some kind of depredation at the expense of the rest of the company.",
+                "source_translation": "此外，最高额的CEO薪水是支付给外部候选人的，而不是内部那些安逸的人选，这再次表明高额CEO薪酬并非以牺牲公司其他部分为代价的某种掠夺。",
+                "locator_comparison": "原文高薪打破了内部人抱团自肥（'not to cozy insider picks'），选项反向宣称为'motivate inside candidates'，直接违背文意。",
+                "writing_perspective": "作者列举外部招聘拿最高薪，意在说明企业完全是按激烈的外部市场行情为顶尖稀缺人才买单，而非内部利益输送。",
+                "theme_validation": "完全曲解了作者援引外部候选人数据以反驳内部腐败假说的论证逻辑。",
+                "verdict": "事实颠倒：最高薪水支付给外部候选人（outside candidates），而非内部人。"
               }
             },
             {
@@ -3297,19 +3300,19 @@
             },
             {
               "key": "D",
-              "text": "motivate inside candidates",
-              "text_cn": "激励内部候选人",
-              "is_correct": false,
-              "trap_type": "反向干扰 / 颠倒事实",
+              "text": "increase corporate value",
+              "text_cn": "提升公司价值",
+              "is_correct": true,
+              "trap_type": "正确项",
               "analysis": {
-                "practice_status": "考生看到第5段首句提到'candidates'，容易断章取义误选。",
-                "option_nature": "反向干扰项。第5段首句明确指出：'the highest CEO salaries are paid to outside candidates, not to the cozy insider picks'，最高薪水是付给外部空降候选人的，而非内部候选人。",
-                "source_sentence": "Furthermore, the highest CEO salaries are paid to outside candidates, not to the cozy insider picks, another sign that high CEO pay is not some kind of depredation at the expense of the rest of the company.",
-                "source_translation": "此外，最高额的CEO薪水是支付给外部候选人的，而不是内部那些安逸的人选，这再次表明高额CEO薪酬并非以牺牲公司其他部分为代价的某种掠夺。",
-                "locator_comparison": "原文高薪打破了内部人抱团自肥（'not to cozy insider picks'），选项反向宣称为'motivate inside candidates'，直接违背文意。",
-                "writing_perspective": "作者列举外部招聘拿最高薪，意在说明企业完全是按激烈的外部市场行情为顶尖稀缺人才买单，而非内部利益输送。",
-                "theme_validation": "完全曲解了作者援引外部候选人数据以反驳内部腐败假说的论证逻辑。",
-                "verdict": "事实颠倒：最高薪水支付给外部候选人（outside candidates），而非内部人。"
+                "practice_status": "读懂末段最后一句话'build up corporate value not just for the CEO'的考生能立刻做出正确判断。",
+                "option_nature": "同义替换项。将'build up corporate value not just for the CEO'中的动词短语'build up'替换为'increase'，宾语'corporate value'完全一致。",
+                "source_sentence": "And the stock market reacts positively when companies tie CEO pay to, say, stock prices, a sign that those practices build up corporate value not just for the CEO.",
+                "source_translation": "当公司将CEO薪酬与股价挂钩时，股市反应积极，这表明这些做法不仅为CEO谋利，而且为公司创造了价值。",
+                "locator_comparison": "选项'increase corporate value'完美复现定位句'build up corporate value'的核心主干，是高薪具备合理性（justified）的终极证据。",
+                "writing_perspective": "作者在文末祭出资本市场的强力背书：股市是极其逐利和理性的，如果给CEO发天价薪酬是在吸公司的血，股市必定暴跌；而股市反而积极上涨，正说明市场认定重金聘请强力CEO能做大公司盘子、带来更高的公司整体价值回报。",
+                "theme_validation": "与全文为CEO薪酬辩护的核心立场高度一致：高薪不是零和博弈的掠夺，而是双赢的价值创造。",
+                "verdict": "原意再现：build up corporate value 就是 increase corporate value。"
               }
             }
           ],
@@ -3320,7 +3323,8 @@
               "text_term": "build up corporate value not just for the CEO",
               "logic": "build up与increase同义替换，表示增加/创造企业价值"
             }
-          ]
+          ],
+          "answer": "D"
         },
         {
           "qid": 30,
@@ -3367,23 +3371,6 @@
             },
             {
               "key": "C",
-              "text": "CEO Traits: Not Easy to Define",
-              "text_cn": "CEO特质：难以界定",
-              "is_correct": false,
-              "trap_type": "无中生有 / 偏离核心",
-              "analysis": {
-                "practice_status": "考生容易将第3段各种复杂技能要求脑补成特质难以定义。",
-                "option_nature": "偏离核心项。文章讨论的是高管的薪酬（pay）为何如此之高，第3段明确清晰地界定了现代CEO所需的具体技能（金融、公关、全球化、科技），并未说特质'难以定义'（Not Easy to Define）。",
-                "source_sentence": "Today’s CEO, at least for major American firms, must have many more skills than simply being able to “run the company.”",
-                "source_translation": "今天的CEO，至少对于大型美国公司而言，必须具备比单纯能够“管理公司”多得多的技能。",
-                "locator_comparison": "原文清晰界定了CEO需要具备的具体能力素养，未表达其特质无法定义，且彻底偏离了'薪酬'这一核心议题。",
-                "writing_perspective": "作者列举技能是为了证明其工作难度激增以匹配高薪，并非探讨人才测评定义学。",
-                "theme_validation": "缺失了全文最关键的核心关键词'Pay'（薪酬）。",
-                "verdict": "偏离主题：文章探讨高额薪酬的合理性，而非界定CEO特质。"
-              }
-            },
-            {
-              "key": "D",
               "text": "CEOs’ Challenges of Today",
               "text_cn": "当今CEO面临的挑战",
               "is_correct": false,
@@ -3398,6 +3385,23 @@
                 "theme_validation": "以偏概全：挑战只是论证高薪合情合理的一个支撑性证据。",
                 "verdict": "以偏概全：当今面临的挑战仅是第3段的支撑细节，全文聚焦点始终是薪酬的合理性。"
               }
+            },
+            {
+              "key": "D",
+              "text": "CEO Traits: Not Easy to Define",
+              "text_cn": "CEO特质：难以界定",
+              "is_correct": false,
+              "trap_type": "无中生有 / 偏离核心",
+              "analysis": {
+                "practice_status": "考生容易将第3段各种复杂技能要求脑补成特质难以定义。",
+                "option_nature": "偏离核心项。文章讨论的是高管的薪酬（pay）为何如此之高，第3段明确清晰地界定了现代CEO所需的具体技能（金融、公关、全球化、科技），并未说特质'难以定义'（Not Easy to Define）。",
+                "source_sentence": "Today’s CEO, at least for major American firms, must have many more skills than simply being able to “run the company.”",
+                "source_translation": "今天的CEO，至少对于大型美国公司而言，必须具备比单纯能够“管理公司”多得多的技能。",
+                "locator_comparison": "原文清晰界定了CEO需要具备的具体能力素养，未表达其特质无法定义，且彻底偏离了'薪酬'这一核心议题。",
+                "writing_perspective": "作者列举技能是为了证明其工作难度激增以匹配高薪，并非探讨人才测评定义学。",
+                "theme_validation": "缺失了全文最关键的核心关键词'Pay'（薪酬）。",
+                "verdict": "偏离主题：文章探讨高额薪酬的合理性，而非界定CEO特质。"
+              }
             }
           ],
           "summary": "【题型与考点】主旨大意题 / 最佳标题题。考查对整篇议论文核心论点的高度统摄。文章开篇虽然承认CEO薪酬暴涨300倍是客观事实，但通篇的核心论述是在反驳大众普遍持有的'CEO薪酬过高是剥削掠夺（ripping people off）'的成见。作者从顶尖商业机会激增、管理空前全球化企业的卓越技能要求、70年代更严苛治理下薪酬依然上涨的反证、外部空降高薪以及股市挂钩创造企业价值等全方位论证：高管拿到天价薪酬完全符合市场价值与经济规律，因此并不存在'薪酬过高'的问题。'CEOs Are Not Overpaid'（CEO没有拿过高的薪水）最准确、鲜明地表达了作者的核心论调。",
@@ -3407,7 +3411,8 @@
               "text_term": "The common idea that high CEO pay is mainly about ripping people off doesn’t explain history very well / build up corporate value",
               "logic": "反驳高薪是掠夺剥削的成见，证明薪资匹配其创造的庞大企业价值，即高管并未拿到过高的薪酬"
             }
-          ]
+          ],
+          "answer": "A"
         }
       ],
       "macro_logic": {
@@ -3580,10 +3585,10 @@
       "paragraphs": [
         {
           "pid": 0,
-          "text": "Madrid was hailed as a public health guiding light last November when it rolled out ambitious restrictions on the most polluting cars. Seven months and one election day later, a new conservative city council suspended enforcement of the clean air zone, a first step toward its possible termination. Mayor José Luis Martínez-Almeida made opposition to the zone a centrepiece of his election campaign, despite its success in improving air quality. A judge has now overruled the city’s decision to stop levying fines, ordering them restored. But with legal battles ahead, the zone’s future looks uncertain at best.",
-          "translation": "去年11月，马德里对污染最严重的汽车实施了雄心勃勃的限制，被誉为公共卫生的指路明灯。七个月和一个选举日后，新的保守派市议会暂停了清洁空气区的执法，这是其可能终止的第一步。尽管该区域在改善空气质量方面取得了成功，但市长何塞·路易斯·马丁内斯-阿尔梅达仍将反对该区域作为其竞选活动的核心内容。一名法官现已驳回该市停止征收罚款的决定，并下令恢复罚款。但随着未来的法律斗争，该地区的未来充其量也是不确定的。",
-          "slashed_text": "Madrid was hailed as a public health guiding light last November / when it rolled out ambitious restrictions on the most polluting cars. / Seven months and one election day later , / a new conservative city council suspended enforcement of the clean air zone , / a first step toward its possible termination. / Mayor José Luis Martínez-Almeida made opposition to the zone a centrepiece of his election campaign , / despite its success / in improving air quality. / A judge has now overruled the city’s decision to stop levying fines , / ordering them restored. / But / with legal battles ahead , / the zone’s future looks uncertain / at best.",
-          "chunk_translation": "去年11月马德里被誉为公共卫生领域的典范指路明灯， / 当时该市对污染最严重的汽车推出了雄心勃勃的限行措施。 / 仅仅七个月并在经历一次市政选举后， / 新一届保守派市议会暂停了清洁空气区的执法行动， / 这迈出了可能彻底废止该区域的第一步。 / 市长何塞·路易斯·马丁内斯-阿尔梅达将反对设立该限行区作为其竞选活动的核心纲领， / 尽管该区域在改善 / 空气质量方面取得了显著成功。 / 一名法官日前推翻了市政府停止征收罚款的决定， / 并责令恢复执法罚款。 / 但 / 面对接踵而至的法律诉讼， / 该清洁空气区的前景充其量 / 依然充满变数。",
+          "text": "Madrid was hailed as a public health beacon last November when it rolled out ambitious restrictions on the most polluting cars. Seven months and one election day later, a new conservative city council suspended enforcement of the clean air zone, a first step toward its possible demise. Mayor José Luis Martinez-Almeida made opposition to the zone a centrepiece of his election campaign, despite its success in improving air quality. A judge has now overruled the city’s decision to stop levying fines, ordering them reinstated. But with legal battles ahead, the zone’s future looks uncertain at best.",
+          "translation": "去年11月，马德里对污染最严重的汽车实施了雄心勃勃的限制，被誉为公共卫生的风向标。七个月和一个选举日后，新的保守派市议会暂停了清洁空气区的执法，这是其可能终结的第一步。尽管该区域在改善空气质量方面取得了成功，但市长何塞·路易斯·马丁内斯-阿尔梅达仍将反对该区域作为其竞选活动的核心内容。一名法官现已驳回该市停止征收罚款的决定，并下令恢复罚款。但随着未来的法律斗争，该地区的未来充其量也是不确定的。",
+          "slashed_text": "Madrid was hailed as a public health beacon last November / when it rolled out ambitious restrictions on the most polluting cars. / Seven months and one election day later , / a new conservative city council suspended enforcement of the clean air zone , / a first step toward its possible demise. / Mayor José Luis Martinez-Almeida made opposition to the zone a centrepiece of his election campaign , / despite its success / in improving air quality. / A judge has now overruled the city’s decision to stop levying fines , / ordering them reinstated. / But / with legal battles ahead , / the zone’s future looks uncertain / at best.",
+          "chunk_translation": "去年11月马德里被誉为公共卫生领域的公共卫生风向标， / 当时该市对污染最严重的汽车推出了雄心勃勃的限行措施。 / 仅仅七个月并在经历一次市政选举后， / 新一届保守派市议会暂停了清洁空气区的执法行动， / 这迈出了可能彻底废止该区域的第一步。 / 市长何塞·路易斯·马丁内斯-阿尔梅达将反对设立该限行区作为其竞选活动的核心纲领， / 尽管该区域在改善 / 空气质量方面取得了显著成功。 / 一名法官日前推翻了市政府停止征收罚款的决定， / 并责令恢复执法罚款。 / 但 / 面对接踵而至的法律诉讼， / 该清洁空气区的前景充其量 / 依然充满变数。",
           "vocabulary": [
             {
               "word": "Its fate is yet to be decided",
@@ -3636,9 +3641,9 @@
               "definition": "adj. 保守的；保守派的；保守主义的（认为政府应该实行政治保守主义）"
             },
             {
-              "word": "termination",
+              "word": "demise",
               "pos": "n.",
-              "definition": "n. 终止妊娠；人工流产；结束"
+              "definition": "终结；消亡；停止"
             },
             {
               "word": "opposition",
@@ -4031,9 +4036,9 @@
         },
         {
           "pid": 4,
-          "text": "But mayors and councillors can only do so much about a problem that is far bigger than any one city or town. They are acting because national governments—Britain’s and others across Europe—have failed to do so.",
+          "text": "But mayors and councilors can only do so much about a problem that is far bigger than any one city or town. They are acting because national governments—Britain’s and others across Europe—have failed to do so.",
           "translation": "但市长和议员们对于这个比任何一个城市或城镇都严重得多的问题只能做这么多。他们之所以采取行动，是因为英国和欧洲其他国家政府未能这样做。",
-          "slashed_text": "But mayors and councillors can only do so much about a problem / that is far bigger than any one city or town. / They are acting / because national governments — / Britain’s and others across Europe — / have failed to do so.",
+          "slashed_text": "But mayors and councilors can only do so much about a problem / that is far bigger than any one city or town. / They are acting / because national governments — / Britain’s and others across Europe — / have failed to do so.",
           "chunk_translation": "但面对一个远超单一城镇范围的宏大问题，市长和市议员们 / 所能发挥的作用毕竟有限。 / 他们之所以被迫采取行动， / 是因为国家层面的政府—— / 包括英国及欧洲其他国家的中央政府—— / 未能切实承担起治理职责。",
           "vocabulary": [
             {
@@ -4076,7 +4081,7 @@
         {
           "pid": 5,
           "text": "Restrictions that keep highly polluting cars out of certain areas—city centres, “school streets”, even individual roads—are a response to the absence of a larger effort to properly enforce existing regulations and require auto companies to bring their vehicles into compliance. Wales has introduced special low speed limits to minimise pollution. We’re doing everything but insist that manufacturers clean up their cars.",
-          "translation": "限制高污染汽车进入某些区域（市中心、“学校街道”，甚至个别道路）的原因是缺乏更大努力来正确执行现有法规并要求汽车公司使其车辆符合规定。威尔士实行了特殊的低速限制，以尽量减少污染。我们正在尽一切努力，但坚持要求制造商清理他们的汽车。",
+          "translation": "限制高污染汽车进入某些区域——市中心、“学校街道”，甚至个别道路——是对缺乏更大力度正确执行现有法规并要求汽车公司使其车辆合规的回应。威尔士实行了特殊的低速限制，以尽量减少污染。我们正在尽一切努力，但坚持要求制造商清理他们的汽车。",
           "slashed_text": "Restrictions / that keep highly polluting cars out of certain areas — / city centres , / “school streets” , / even individual roads — / are a response to the absence of a larger effort to properly enforce existing regulations and require auto companies to bring their vehicles / into compliance. / Wales has introduced special low speed limits to minimise pollution. / We’re doing everything but insist / that manufacturers clean up their cars.",
           "chunk_translation": "各项限制措施 / 将高污染车辆拦截在特定区域之外—— / 市中心、 / “学校周边街道”、 / 甚至个别路段—— / 都是在更大范围的监管缺失下所做出的无奈回应，该监管本应严格执行现有法规并强制汽车制造商使其车辆 / 达到排放合规标准。 / 威尔士出台了专门的低速限速规定以最大限度减少污染。 / 我们穷尽了所有手段，唯独没有严令坚持 / 要求汽车制造商彻底治理其生产的汽车。",
           "vocabulary": [
@@ -4223,10 +4228,10 @@
           "sid": 0,
           "pid": 0,
           "sentence_index": 0,
-          "text": "Madrid was hailed as a public health guiding light last November when it rolled out ambitious restrictions on the most polluting cars.",
-          "translation": "去年11月，马德里对污染最严重的汽车实施了雄心勃勃的限制，被誉为公共卫生的指路明灯。",
-          "slashed_text": "Madrid was hailed as a public health guiding light last November / when it rolled out ambitious restrictions on the most polluting cars.",
-          "chunk_translation": "去年11月马德里被誉为公共卫生领域的典范指路明灯， / 当时该市对污染最严重的汽车推出了雄心勃勃的限行措施。",
+          "text": "Madrid was hailed as a public health beacon last November when it rolled out ambitious restrictions on the most polluting cars.",
+          "translation": "去年11月，马德里对污染最严重的汽车实施了雄心勃勃的限制，被誉为公共卫生的风向标。",
+          "slashed_text": "Madrid was hailed as a public health beacon last November / when it rolled out ambitious restrictions on the most polluting cars.",
+          "chunk_translation": "去年11月马德里被誉为公共卫生领域的公共卫生风向标， / 当时该市对污染最严重的汽车推出了雄心勃勃的限行措施。",
           "syntax": {
             "breakdown": [
               {
@@ -4251,9 +4256,9 @@
           "sid": 1,
           "pid": 0,
           "sentence_index": 1,
-          "text": "Seven months and one election day later, a new conservative city council suspended enforcement of the clean air zone, a first step toward its possible termination.",
-          "translation": "七个月和一个选举日后，新的保守派市议会暂停了清洁空气区的执法，这是其可能终止的第一步。",
-          "slashed_text": "Seven months and one election day later , / a new conservative city council suspended enforcement of the clean air zone , / a first step toward its possible termination.",
+          "text": "Seven months and one election day later, a new conservative city council suspended enforcement of the clean air zone, a first step toward its possible demise.",
+          "translation": "七个月和一个选举日后，新的保守派市议会暂停了清洁空气区的执法，这是其可能终结的第一步。",
+          "slashed_text": "Seven months and one election day later , / a new conservative city council suspended enforcement of the clean air zone , / a first step toward its possible demise.",
           "chunk_translation": "仅仅七个月并在经历一次市政选举后， / 新一届保守派市议会暂停了清洁空气区的执法行动， / 这迈出了可能彻底废止该区域的第一步。",
           "syntax": {
             "breakdown": [
@@ -4279,9 +4284,9 @@
           "sid": 2,
           "pid": 0,
           "sentence_index": 2,
-          "text": "Mayor José Luis Martínez-Almeida made opposition to the zone a centrepiece of his election campaign, despite its success in improving air quality.",
+          "text": "Mayor José Luis Martinez-Almeida made opposition to the zone a centrepiece of his election campaign, despite its success in improving air quality.",
           "translation": "尽管该区域在改善空气质量方面取得了成功，但市长何塞·路易斯·马丁内斯-阿尔梅达仍将反对该区域作为其竞选活动的核心内容。",
-          "slashed_text": "Mayor José Luis Martínez-Almeida made opposition to the zone a centrepiece of his election campaign , / despite its success / in improving air quality.",
+          "slashed_text": "Mayor José Luis Martinez-Almeida made opposition to the zone a centrepiece of his election campaign , / despite its success / in improving air quality.",
           "chunk_translation": "市长何塞·路易斯·马丁内斯-阿尔梅达将反对设立该限行区作为其竞选活动的核心纲领， / 尽管该区域在改善 / 空气质量方面取得了显著成功。",
           "syntax": {
             "breakdown": [
@@ -4307,9 +4312,9 @@
           "sid": 3,
           "pid": 0,
           "sentence_index": 3,
-          "text": "A judge has now overruled the city’s decision to stop levying fines, ordering them restored.",
+          "text": "A judge has now overruled the city’s decision to stop levying fines, ordering them reinstated.",
           "translation": "一名法官现已驳回该市停止征收罚款的决定，并下令恢复罚款。",
-          "slashed_text": "A judge has now overruled the city’s decision to stop levying fines , / ordering them restored.",
+          "slashed_text": "A judge has now overruled the city’s decision to stop levying fines , / ordering them reinstated.",
           "chunk_translation": "一名法官日前推翻了市政府停止征收罚款的决定， / 并责令恢复执法罚款。",
           "syntax": {
             "breakdown": [
@@ -4633,9 +4638,9 @@
           "sid": 15,
           "pid": 4,
           "sentence_index": 0,
-          "text": "But mayors and councillors can only do so much about a problem that is far bigger than any one city or town.",
+          "text": "But mayors and councilors can only do so much about a problem that is far bigger than any one city or town.",
           "translation": "但市长和议员们对于这个比任何一个城市或城镇都严重得多的问题只能做这么多。",
-          "slashed_text": "But mayors and councillors can only do so much about a problem / that is far bigger than any one city or town.",
+          "slashed_text": "But mayors and councilors can only do so much about a problem / that is far bigger than any one city or town.",
           "chunk_translation": "但面对一个远超单一城镇范围的宏大问题，市长和市议员们 / 所能发挥的作用毕竟有限。",
           "syntax": {
             "breakdown": [
@@ -4772,7 +4777,7 @@
           "stem_cn": "关于马德里的清洁空气区，下列哪项陈述是正确的？",
           "type": "事实细节题",
           "locate_pid": 0,
-          "locate_sentence": "A judge has now overruled the city’s decision to stop levying fines, ordering them restored. But with legal battles ahead, the zone’s future looks uncertain at best.",
+          "locate_sentence": "A judge has now overruled the city’s decision to stop levying fines, ordering them reinstated. But with legal battles ahead, the zone’s future looks uncertain at best.",
           "locate_sentence_cn": "一名法官现已推翻了该市停止征收罚款的决定，下令恢复罚款。但随着前方诉讼战的展开，该区域的前景充其量是充满不确定性的。",
           "options": [
             {
@@ -4855,7 +4860,7 @@
         },
         {
           "qid": 32,
-          "stem": "What is considered a weakness of the city-level measures to tackle dirty air?",
+          "stem": "Which is considered a weakness of the city-level measures to tackle dirty air?",
           "stem_cn": "城市层面治理脏空气的措施被认为存在什么弱点？",
           "type": "因果推断题",
           "locate_pid": 2,
@@ -4864,19 +4869,19 @@
           "options": [
             {
               "key": "A",
-              "text": "They put the burden on individual motorists.",
-              "text_cn": "它们把负担强加给了个体机动车驾驶员。",
-              "is_correct": true,
-              "trap_type": "正确项",
+              "text": "They are biased against car manufacturers.",
+              "text_cn": "它们对汽车制造商抱有偏见/对车企不利。",
+              "is_correct": false,
+              "trap_type": "反向干扰 / 颠倒受害者与加害者",
               "analysis": {
-                "practice_status": "读懂'put the costs... on to individual drivers'并理解其导致市民反弹逻辑的考生能秒杀此题。",
-                "option_nature": "同义替换项。将'put the costs of cleaning the air on to individual drivers'中的'costs'替换为'burden'，'drivers'替换为'motorists'。",
-                "source_sentence": "That’s because they inevitably put the costs of cleaning the air on to individual drivers—who must pay fees or buy better vehicles—rather than on to the car manufacturers whose cheating is the real cause of our toxic pollution.",
-                "source_translation": "这是因为它们不可避免地将清洁空气的成本转嫁给个体司机——他们必须支付费用或购买更好的车辆——而不是转嫁给那些其作弊行为才是我们有毒污染真正根源的汽车制造商。",
-                "locator_comparison": "选项'put the burden on individual motorists'与定位句'put the costs of cleaning the air on to individual drivers'语义完全一致。",
-                "writing_perspective": "作者在此揭示了城市限行政策引发巨大政治反弹的根本根源：真正的排污作弊罪魁祸首是车企，但账单却全部由普通司机来买单，这种权利与责任的严重错配导致政策极度脆弱。",
-                "theme_validation": "全文论述核心弱点：个体承担了所有成本，而源头车企却逃脱了责任。",
-                "verdict": "精准对位：将清洁成本加在司机身上就是将负担转嫁给个体驾驶员。"
+                "practice_status": "考生看到句中出现'car manufacturers'，容易草率将其与政策对立起来。",
+                "option_nature": "反向干扰项。原文明确批判这些措施把成本压在司机身上，'rather than on to the car manufacturers'（而不是压在汽车制造商身上），车企作弊导致污染却毫发无损，根本不存在对车企有偏见（biased against）的情况。",
+                "source_sentence": "That’s because they inevitably put the costs of cleaning the air on to individual drivers... rather than on to the car manufacturers whose cheating is the real cause of our toxic pollution.",
+                "source_translation": "这是因为它们不可避免地将清洁空气的成本转嫁给个体司机……而不是转嫁给那些其作弊行为才是我们有毒污染真正根源的汽车制造商。",
+                "locator_comparison": "原文指出车企逃避了应付的代价（'rather than on to manufacturers'），选项说措施偏向不利于车企，完全搞反了事实关系。",
+                "writing_perspective": "作者为普通司机鸣不平，怒斥制度放纵了真正的元凶（作弊车企），D项把被纵容者说成了受害者。",
+                "theme_validation": "全文最后一段反复强调'We’re doing everything but insist that manufacturers clean up their cars'，车企根本未被针对。",
+                "verdict": "彻底搞反：政策让车企逃脱了责任，完全没有对车企不利。"
               }
             },
             {
@@ -4898,7 +4903,7 @@
             },
             {
               "key": "C",
-              "text": "They are deemed too mild by politicians.",
+              "text": "They are deemed too mild for politicians.",
               "text_cn": "政客们认为这些措施过于温和。",
               "is_correct": false,
               "trap_type": "反向干扰 / 颠倒态度",
@@ -4915,19 +4920,19 @@
             },
             {
               "key": "D",
-              "text": "They are biased against car manufacturers.",
-              "text_cn": "它们对汽车制造商抱有偏见/对车企不利。",
-              "is_correct": false,
-              "trap_type": "反向干扰 / 颠倒受害者与加害者",
+              "text": "They put too much burden on individual motorists.",
+              "text_cn": "它们把负担强加给了个体机动车驾驶员。",
+              "is_correct": true,
+              "trap_type": "正确项",
               "analysis": {
-                "practice_status": "考生看到句中出现'car manufacturers'，容易草率将其与政策对立起来。",
-                "option_nature": "反向干扰项。原文明确批判这些措施把成本压在司机身上，'rather than on to the car manufacturers'（而不是压在汽车制造商身上），车企作弊导致污染却毫发无损，根本不存在对车企有偏见（biased against）的情况。",
-                "source_sentence": "That’s because they inevitably put the costs of cleaning the air on to individual drivers... rather than on to the car manufacturers whose cheating is the real cause of our toxic pollution.",
-                "source_translation": "这是因为它们不可避免地将清洁空气的成本转嫁给个体司机……而不是转嫁给那些其作弊行为才是我们有毒污染真正根源的汽车制造商。",
-                "locator_comparison": "原文指出车企逃避了应付的代价（'rather than on to manufacturers'），选项说措施偏向不利于车企，完全搞反了事实关系。",
-                "writing_perspective": "作者为普通司机鸣不平，怒斥制度放纵了真正的元凶（作弊车企），D项把被纵容者说成了受害者。",
-                "theme_validation": "全文最后一段反复强调'We’re doing everything but insist that manufacturers clean up their cars'，车企根本未被针对。",
-                "verdict": "彻底搞反：政策让车企逃脱了责任，完全没有对车企不利。"
+                "practice_status": "读懂'put the costs... on to individual drivers'并理解其导致市民反弹逻辑的考生能秒杀此题。",
+                "option_nature": "同义替换项。将'put the costs of cleaning the air on to individual drivers'中的'costs'替换为'burden'，'drivers'替换为'motorists'。",
+                "source_sentence": "That’s because they inevitably put the costs of cleaning the air on to individual drivers—who must pay fees or buy better vehicles—rather than on to the car manufacturers whose cheating is the real cause of our toxic pollution.",
+                "source_translation": "这是因为它们不可避免地将清洁空气的成本转嫁给个体司机——他们必须支付费用或购买更好的车辆——而不是转嫁给那些其作弊行为才是我们有毒污染真正根源的汽车制造商。",
+                "locator_comparison": "选项'put the burden on individual motorists'与定位句'put the costs of cleaning the air on to individual drivers'语义完全一致。",
+                "writing_perspective": "作者在此揭示了城市限行政策引发巨大政治反弹的根本根源：真正的排污作弊罪魁祸首是车企，但账单却全部由普通司机来买单，这种权利与责任的严重错配导致政策极度脆弱。",
+                "theme_validation": "全文论述核心弱点：个体承担了所有成本，而源头车企却逃脱了责任。",
+                "verdict": "精准对位：将清洁成本加在司机身上就是将负担转嫁给个体驾驶员。"
               }
             }
           ],
@@ -4938,7 +4943,8 @@
               "text_term": "put the costs of cleaning the air on to individual drivers",
               "logic": "put the costs on（将成本强加于）同义替换为 put the burden on（将负担加于），drivers与motorists（机动车驾驶员）完全同义"
             }
-          ]
+          ],
+          "answer": "D"
         },
         {
           "qid": 33,
@@ -4951,23 +4957,6 @@
           "options": [
             {
               "key": "A",
-              "text": "ensure Khan’s electoral success",
-              "text_cn": "确保萨迪克·汗的竞选连任成功",
-              "is_correct": false,
-              "trap_type": "因果倒置 / 条件混淆",
-              "analysis": {
-                "practice_status": "考生看到句中出现'Sadiq Khan wins'，容易误以为扩建能保证他胜选。",
-                "option_nature": "条件混淆项。原文写的是'if Sadiq Khan wins and extends it...'（如果汗获胜并扩建它），胜选是他推行扩建的前提假设，而且前文指出Ulez是选举争议焦点，可能引发政治反扑，扩建非但不能确保胜选，反而是政治包袱。",
-                "source_sentence": "The new ultra-low emission zone (Ulez) is likely to be a big issue in next year’s mayoral election. And if Sadiq Khan wins and extends it... it is sure to spark intense opposition...",
-                "source_translation": "新的超低排放区（Ulez）很可能成为明年市长选举的一个重大议题。如果萨迪克·汗获胜并按其设想将其扩大……那肯定会引发……司机的强烈反对。",
-                "locator_comparison": "原文是条件假设句（'if... wins'），选项篡改为结果保证（'ensure success'），因果逻辑与假设关系完全颠倒。",
-                "writing_perspective": "作者以马德里市长因反对环保区而胜选的先例，警示伦敦的汗市长也将面临巨大选情危险。",
-                "theme_validation": "环保限行政策在选民中充满争议，往往不利于连任选举。",
-                "verdict": "逻辑倒置：胜选是扩建的前提假定，扩建本身充满争议，无法确保胜选。"
-              }
-            },
-            {
-              "key": "B",
               "text": "arouse strong resistance",
               "text_cn": "引起强烈的抵触/反对",
               "is_correct": true,
@@ -4981,6 +4970,23 @@
                 "writing_perspective": "作者借此类比伦敦与马德里的相似困局：一旦扩区触及更多普通机动车主的切身钱包利益，必将点燃民意的火药桶。",
                 "theme_validation": "有力支撑了城市层面单打独斗治污'politically controversial, and therefore vulnerable'的论点。",
                 "verdict": "词汇完美对齐：spark intense opposition 就是 arouse strong resistance。"
+              }
+            },
+            {
+              "key": "B",
+              "text": "ensure Khan’s electoral success",
+              "text_cn": "确保萨迪克·汗的竞选连任成功",
+              "is_correct": false,
+              "trap_type": "因果倒置 / 条件混淆",
+              "analysis": {
+                "practice_status": "考生看到句中出现'Sadiq Khan wins'，容易误以为扩建能保证他胜选。",
+                "option_nature": "条件混淆项。原文写的是'if Sadiq Khan wins and extends it...'（如果汗获胜并扩建它），胜选是他推行扩建的前提假设，而且前文指出Ulez是选举争议焦点，可能引发政治反扑，扩建非但不能确保胜选，反而是政治包袱。",
+                "source_sentence": "The new ultra-low emission zone (Ulez) is likely to be a big issue in next year’s mayoral election. And if Sadiq Khan wins and extends it... it is sure to spark intense opposition...",
+                "source_translation": "新的超低排放区（Ulez）很可能成为明年市长选举的一个重大议题。如果萨迪克·汗获胜并按其设想将其扩大……那肯定会引发……司机的强烈反对。",
+                "locator_comparison": "原文是条件假设句（'if... wins'），选项篡改为结果保证（'ensure success'），因果逻辑与假设关系完全颠倒。",
+                "writing_perspective": "作者以马德里市长因反对环保区而胜选的先例，警示伦敦的汗市长也将面临巨大选情危险。",
+                "theme_validation": "环保限行政策在选民中充满争议，往往不利于连任选举。",
+                "verdict": "逻辑倒置：胜选是扩建的前提假定，扩建本身充满争议，无法确保胜选。"
               }
             },
             {
@@ -5025,7 +5031,8 @@
               "text_term": "spark intense opposition",
               "logic": "arouse与spark（激发/引起），strong与intense（强烈的），resistance与opposition（反对/抵触）构成完全一一对应的同义替换"
             }
-          ]
+          ],
+          "answer": "A"
         },
         {
           "qid": 34,
@@ -5055,24 +5062,24 @@
             },
             {
               "key": "B",
-              "text": "National governments.",
-              "text_cn": "国家政府。",
-              "is_correct": true,
-              "trap_type": "正确项",
+              "text": "Mayors.",
+              "text_cn": "市长们。",
+              "is_correct": false,
+              "trap_type": "张冠李戴 / 排除对象",
               "analysis": {
-                "practice_status": "看到第5段'national governments... have failed to do so'的考生能毫不犹豫地选出正确答案。",
-                "option_nature": "原词直接对应项。原文第5段明确指出市长之所以采取行动，是因为国家政府没有作为（'national governments... have failed to do so'），作者借此明确指出国家政府才应当是解决该问题的法定担当主体。",
-                "source_sentence": "They are acting because national governments—Britain’s and others across Europe—have failed to do so.",
-                "source_translation": "他们之所以采取行动，是因为国家政府——英国政府以及欧洲各地的其他国家政府——未能做到这一点。",
-                "locator_comparison": "题干的虚拟语气'should have addressed'精准对应原文'have failed to do so'（未能做到），主体'national governments'一字不差对齐。",
-                "writing_perspective": "作者从地方治理的局限性上升到国家权力的失职：地方官员是在替不作为的国家政府收拾烂摊子，唯有国家级立法与行政力量才能全面规管整个汽车工业。",
-                "theme_validation": "全文核心诉求：唯有国家政府出面强制车企达标，才能从根本上解决空气污染问题。",
-                "verdict": "精准对位：地方市长行动是因为国家政府失职（failed to do so），理应由国家政府出面解决。"
+                "practice_status": "考生容易把当前正在前线抗争的市长当成作者心目中的理想责任人。",
+                "option_nature": "张冠李戴项。市长虽然在积极行动，但作者明确指出市长们面对跨区域的工业污染同样'can only do so much'，属于无可奈何的代位行动者，而非本该承担根本责任的主体。",
+                "source_sentence": "But mayors and councillors can only do so much about a problem that is far bigger than any one city or town. They are acting because national governments... have failed to do so.",
+                "source_translation": "但是对于一个远比任何单个城市或城镇都要大得多的问题，市长和市议员们所能做的非常有限。他们之所以采取行动，是因为国家政府……未能做到这一点。",
+                "locator_comparison": "市长只是替补救场者（'They are acting because national governments... have failed'），作者认为真正该解决问题的是国家政府。",
+                "writing_perspective": "作者肯定了市长的初衷，但清醒指明市长级别根本撼动不了跨国车企。",
+                "theme_validation": "市长单打独斗的局限性正是全文反思的基点。",
+                "verdict": "混淆主体：市长是因国家政府失职被迫出手，其权力远不足以解决全局问题。"
               }
             },
             {
               "key": "C",
-              "text": "Councillors.",
+              "text": "Councilors.",
               "text_cn": "市议员。",
               "is_correct": false,
               "trap_type": "张冠李戴 / 排除对象",
@@ -5089,19 +5096,19 @@
             },
             {
               "key": "D",
-              "text": "Mayors.",
-              "text_cn": "市长们。",
-              "is_correct": false,
-              "trap_type": "张冠李戴 / 排除对象",
+              "text": "National governments.",
+              "text_cn": "国家政府。",
+              "is_correct": true,
+              "trap_type": "正确项",
               "analysis": {
-                "practice_status": "考生容易把当前正在前线抗争的市长当成作者心目中的理想责任人。",
-                "option_nature": "张冠李戴项。市长虽然在积极行动，但作者明确指出市长们面对跨区域的工业污染同样'can only do so much'，属于无可奈何的代位行动者，而非本该承担根本责任的主体。",
-                "source_sentence": "But mayors and councillors can only do so much about a problem that is far bigger than any one city or town. They are acting because national governments... have failed to do so.",
-                "source_translation": "但是对于一个远比任何单个城市或城镇都要大得多的问题，市长和市议员们所能做的非常有限。他们之所以采取行动，是因为国家政府……未能做到这一点。",
-                "locator_comparison": "市长只是替补救场者（'They are acting because national governments... have failed'），作者认为真正该解决问题的是国家政府。",
-                "writing_perspective": "作者肯定了市长的初衷，但清醒指明市长级别根本撼动不了跨国车企。",
-                "theme_validation": "市长单打独斗的局限性正是全文反思的基点。",
-                "verdict": "混淆主体：市长是因国家政府失职被迫出手，其权力远不足以解决全局问题。"
+                "practice_status": "看到第5段'national governments... have failed to do so'的考生能毫不犹豫地选出正确答案。",
+                "option_nature": "原词直接对应项。原文第5段明确指出市长之所以采取行动，是因为国家政府没有作为（'national governments... have failed to do so'），作者借此明确指出国家政府才应当是解决该问题的法定担当主体。",
+                "source_sentence": "They are acting because national governments—Britain’s and others across Europe—have failed to do so.",
+                "source_translation": "他们之所以采取行动，是因为国家政府——英国政府以及欧洲各地的其他国家政府——未能做到这一点。",
+                "locator_comparison": "题干的虚拟语气'should have addressed'精准对应原文'have failed to do so'（未能做到），主体'national governments'一字不差对齐。",
+                "writing_perspective": "作者从地方治理的局限性上升到国家权力的失职：地方官员是在替不作为的国家政府收拾烂摊子，唯有国家级立法与行政力量才能全面规管整个汽车工业。",
+                "theme_validation": "全文核心诉求：唯有国家政府出面强制车企达标，才能从根本上解决空气污染问题。",
+                "verdict": "精准对位：地方市长行动是因为国家政府失职（failed to do so），理应由国家政府出面解决。"
               }
             }
           ],
@@ -5112,11 +5119,12 @@
               "text_term": "national governments—Britain’s and others across Europe",
               "logic": "原词几乎完全一致，国家政府未能行动即作者认为本该由其解决"
             }
-          ]
+          ],
+          "answer": "D"
         },
         {
           "qid": 35,
-          "stem": "It can be learned from the last paragraph that auto companies _____.",
+          "stem": "It can be inferred from the last paragraph that auto companies _____.",
           "stem_cn": "从最后一段可以得知，汽车公司______。",
           "type": "全文主旨题",
           "locate_pid": 5,
@@ -5142,23 +5150,6 @@
             },
             {
               "key": "B",
-              "text": "will upgrade the design of their vehicles",
-              "text_cn": "将会升级其车辆的设计",
-              "is_correct": false,
-              "trap_type": "无中生有 / 主观臆断",
-              "analysis": {
-                "practice_status": "考生容易将要求车辆达标误读为车企将会自觉进行技术与外观升级。",
-                "option_nature": "无中生有项。文中呼吁的是车企必须停止作弊并达到法定尾气排放标准（clean up their cars / compliance），并未陈述或预测车企将主动升级设计（upgrade the design）。",
-                "source_sentence": "...require auto companies to bring their vehicles into compliance... We’re doing everything but insist that manufacturers clean up their cars.",
-                "source_translation": "……要求汽车公司使其车辆达标合规……我们做尽了一切，除了坚决要求制造商清洁他们的汽车。",
-                "locator_comparison": "原文是作者呼吁施加外力规范（'require... into compliance'），并非陈述车企的主动升级行为事实。",
-                "writing_perspective": "车企作弊是根本问题，作者要求的是达标减排，而非泛泛的车辆设计升级。",
-                "theme_validation": "脱离法律合规强制的严肃论述。",
-                "verdict": "无中生有：文末要求车企达标减排，未提及车企将升级设计。"
-              }
-            },
-            {
-              "key": "C",
               "text": "should be forced to follow regulations",
               "text_cn": "应该被强制遵守规章法规",
               "is_correct": true,
@@ -5172,6 +5163,23 @@
                 "writing_perspective": "作者在全篇结尾发出掷地有声的棒喝：城市限行是在舍本逐末，真正的治本之策在于国家司法与监管机构必须强硬起来，动用国家机器迫使（forced）作弊车企遵守排放法规。",
                 "theme_validation": "与全篇批判将负担转嫁给个体司机、呼吁源头治理车企的中心思想彻底贯通。",
                 "verdict": "主旨升华：严格执法并要求车企达标合规，就是必须强迫车企遵守法规。"
+              }
+            },
+            {
+              "key": "C",
+              "text": "will upgrade the design of their vehicles",
+              "text_cn": "将会升级其车辆的设计",
+              "is_correct": false,
+              "trap_type": "无中生有 / 主观臆断",
+              "analysis": {
+                "practice_status": "考生容易将要求车辆达标误读为车企将会自觉进行技术与外观升级。",
+                "option_nature": "无中生有项。文中呼吁的是车企必须停止作弊并达到法定尾气排放标准（clean up their cars / compliance），并未陈述或预测车企将主动升级设计（upgrade the design）。",
+                "source_sentence": "...require auto companies to bring their vehicles into compliance... We’re doing everything but insist that manufacturers clean up their cars.",
+                "source_translation": "……要求汽车公司使其车辆达标合规……我们做尽了一切，除了坚决要求制造商清洁他们的汽车。",
+                "locator_comparison": "原文是作者呼吁施加外力规范（'require... into compliance'），并非陈述车企的主动升级行为事实。",
+                "writing_perspective": "车企作弊是根本问题，作者要求的是达标减排，而非泛泛的车辆设计升级。",
+                "theme_validation": "脱离法律合规强制的严肃论述。",
+                "verdict": "无中生有：文末要求车企达标减排，未提及车企将升级设计。"
               }
             },
             {
@@ -5199,7 +5207,8 @@
               "text_term": "properly enforce existing regulations and require auto companies to bring their vehicles into compliance / insist that manufacturers clean up",
               "logic": "严格执行法规并强制要求车企合规（require... into compliance），即应该强迫其遵守法规（forced to follow regulations）"
             }
-          ]
+          ],
+          "answer": "B"
         }
       ],
       "macro_logic": {
@@ -5379,7 +5388,7 @@
         {
           "pid": 0,
           "text": "Now that members of Generation Z are graduating college this spring—the most commonly-accepted definition says this generation was born after 1995, give or take a year— the attention has been rising steadily in recent weeks. Gen Zs are about to hit the streets looking for work in a labor market that’s tighter than it’s been in decades. And employers are planning on hiring about 17 percent more new graduates for jobs in the U.S. this year than last, according to a survey conducted by the National Association of Colleges and Employers. Everybody wants to know how the people who will soon inhabit those empty office cubicles will differ from those who came before them.",
-          "translation": "现在，Z 世代的成员将于今年春天大学毕业——最普遍接受的定义是这一代人出生在 1995 年之后，大约一年左右——最近几周，人们的关注度一直在稳步上升。 Z 世代即将走上街头，在比几十年来更加紧张的劳动力市场中寻找工作。根据全国大学和雇主协会进行的一项调查，今年雇主计划在美国雇用的应届毕业生比去年增加约 17%。每个人都想知道即将入住这些空办公室隔间的人们与之前的人们有何不同。",
+          "translation": "现在，Z 世代的成员将于今年春天大学毕业——最普遍接受的定义是这一代人出生在 1995 年之后，大约一年左右——最近几周，人们的关注度一直在稳步上升。Z 世代即将走上街头，在比几十年来更加紧张的劳动力市场中寻找工作。根据美国大学和雇主协会进行的一项调查，雇主今年计划在美国为大学毕业生招聘的职位比去年增加约17%。每个人都想知道即将入住这些空办公室隔间的人们与之前的人们有何不同。",
           "slashed_text": "Now / that members of Generation Z are graduating college this spring — / the most commonly-accepted definition says this generation was born after 1995 , / give or take a year — / the attention has been rising steadily / in recent weeks. / Gen Zs are about to hit the streets looking / for work in a labor market / that’s tighter than it’s been / in decades. / And employers are planning on hiring about 17 percent more new graduates / for jobs in the U.S. this year than last , / according to a survey conducted by the National Association of Colleges and Employers. / Everybody wants to know how the people / who will soon inhabit those empty office cubicles will differ / from those / who came / before them.",
           "chunk_translation": "如今 / 随着Z世代的成员将于今年春季大学毕业—— / 最普遍接受的定义是指1995年之后出生的一代人， / 误差在一岁左右—— / 公众对他们的关注度一直在稳步上升 / 在最近几周里。 / Z世代即将走向社会，寻找 / 劳动力市场中的工作机会， / 这一市场的劳动力供求偏紧程度达到了 / 数十年来的最高峰。 / 雇主们正计划多招募大约17%的应届毕业生 / 在美国本土今年的岗位相比去年， / 根据美国大学和雇主协会开展的一项权威调查。 / 人人都想知道即将 / 坐进那些空置办公隔间的这批年轻人将如何有别 / 于那些 / 步入职场在 / 他们之前的上一代人。",
           "vocabulary": [
@@ -5568,7 +5577,7 @@
         {
           "pid": 1,
           "text": "If “entitled” is the most common adjective, fairly or not, applied to millennials (those born between 1981 and 1995), the catchwords for Generation Z are practical and cautious. According to the career counselors and experts who study them, Generation Zs are clear-eyed, economic pragmatists. Despite graduating into the best economy in the past 50 years, Gen Zs know what an economic train wreck looks like. They were impressionable kids during the crash of 2008, when many of their parents lost their jobs or their life savings or both. They aren’t interested in taking any chances. The booming economy seems to have done little to assuage this underlying generational sense of anxious urgency, especially for those who have college debt. College loan balances in the U.S. now stand at a record $1.5 trillion, according to the Federal Reserve.",
-          "translation": "如果“有资格”是最常见的形容词，无论公平与否，适用于千禧一代（1981 年至 1995 年出生的人），那么 Z 世代的口号就是务实和谨慎。根据职业顾问和研究他们的专家的说法，Z 一代是头脑清醒的经济实用主义者。尽管 Z 世代已经进入了过去 50 年来最好的经济体，但他们知道经济列车失事是什么样子。在 2008 年经济危机期间，他们是易受影响的孩子，当时他们的许多父母失去了工作或毕生积蓄，或两者兼而有之。他们没有兴趣冒险。蓬勃发展的经济似乎并没有缓解这一代人潜在的焦虑感，特别是对于那些背负大学债务的人来说。根据美联储的数据，美国的大学贷款余额目前达到创纪录的 1.5 万亿美元。",
+          "translation": "如果“有资格”是最常见的形容词，无论公平与否，适用于千禧一代（1981 年至 1995 年出生的人），那么 Z 世代的口号就是务实和谨慎。根据职业顾问和研究他们的专家的说法，Z 一代是头脑清醒的经济实用主义者。尽管 Z 世代已经进入了过去 50 年来最好的经济体，但他们知道经济列车失事是什么样子。在 2008 年经济危机期间，他们是易受影响的孩子，当时他们的许多父母失去了工作或毕生积蓄，或两者兼而有之。他们没有兴趣冒险。蓬勃发展的经济似乎并没有缓解这一代人潜在的焦虑感，特别是对于那些背负大学债务的人来说。根据美联储的数据，美国大学助学贷款余额目前达到创纪录的1.5万亿美元。",
           "slashed_text": "If “entitled” is the most common adjective , / fairly or not , / applied to millennials (those born between 1981 and 1995) , / the catchwords / for Generation Z are practical and cautious. / According to the career counselors and experts / who study them , / Generation Zs are clear-eyed , / economic pragmatists. / Despite graduating into the best economy in the past 50 years , / Gen Zs know what an economic train wreck looks like. / They were impressionable kids during the crash of 2008 , / when many of their parents lost their jobs or their life savings or both. / They aren’t interested / in taking any chances. / The booming economy seems to have done little to assuage this underlying generational sense of anxious urgency , / especially / for those / who have college debt. / College loan balances in the U.S. / now stand at a record $1.5 trillion , / according to the Federal Reserve.",
           "chunk_translation": "如果说“优越感强”是常被用来形容千禧一代的最常见形容词， / 无论是否公允， / 用于1981年至1995年出生的这一代人， / 那么形容Z世代的 / 标志性关键词则是务实与谨慎。 / 据专门研究他们的职业顾问和专家 / 所述， / Z世代是头脑清醒的 / 经济实用主义者。 / 尽管毕业时步入了近50年来最好的经济发展期， / Z世代却深知经济崩盘的惨烈景象。 / 在2008年金融危机爆发期间，他们还是易受影响的孩子， / 当时他们的许多父母失去了工作或毕生积蓄，乃至两者皆失。 / 他们毫无兴趣 / 去冒任何风险。 / 蓬勃发展的经济似乎并未能有效缓解这一代人内心深处的焦虑紧迫感， / 尤其是 / 对于那些 / 身负大学助学贷款的学生而言。 / 全美大学助学贷款的总余额 / 如今已达到创纪录的1.5万亿美元， / 根据美联储公布的数据。",
           "vocabulary": [
@@ -6010,9 +6019,9 @@
         },
         {
           "pid": 3,
-          "text": "That’s a big change from the previous generation. “Millennials wanted more flexibility in their lives,” notes Tanya Michelsen, Associate Director of YouthSight, a UK-based brand manager that conducts regular 60-day surveys of British youth, in findings that might just as well apply to American youth. “Generation Zs are looking for more certainty and stability, because of the rise of the gig economy. They have troubles seeing a financial future and they are quite risk averse.”",
-          "translation": "与上一代相比，这是一个很大的变化。英国品牌经理YouthSight对英国年轻人进行为期60天的定期调查，其副总监坦尼娅•米歇尔森指出：“千禧一代希望自己的生活更灵活。”她的调查结果可能同样适用于美国年轻人。“由于零工经济的兴起，z世代正在寻求更多的确定性和稳定性。他们很难预见未来的财务状况，而且相当厌恶风险。”",
-          "slashed_text": "That’s a big change from the previous generation. / “Millennials wanted more flexibility / in their lives , / ” notes Tanya Michelsen , / Associate Director of YouthSight , / a UK-based brand manager / that conducts regular 60-day surveys of British youth , / in findings / that might just as well apply to American youth. / “Generation Zs are looking / for more certainty and stability , / because of the rise of the gig economy. / They have troubles seeing a financial future and they are quite risk averse.”",
+          "text": "That’s a big change from the previous generation. “Millennials wanted more flexibility in their lives,” notes Tanya Michelsen, Associate Director of YouthSight, a UK-based brand manager that conducts regular 60-day surveys of British youth, in findings that might just as well apply to American youth. “Generation Zs are looking for more certainty and stability, because of the rise of the gig economy. They have trouble seeing a financial future and they are quite risk averse.”",
+          "translation": "与上一代相比，这是一个很大的变化。英国品牌经理YouthSight对英国年轻人进行为期60天的定期调查，其副总监坦尼娅•米歇尔森指出：“千禧一代希望自己的生活更灵活。”她的调查结果可能同样适用于美国年轻人。“由于零工经济的兴起，Z 一代正在寻求更多的确定性和稳定性。他们很难看到财务未来，而且非常厌恶风险。”",
+          "slashed_text": "That’s a big change from the previous generation. / “Millennials wanted more flexibility / in their lives , / ” notes Tanya Michelsen , / Associate Director of YouthSight , / a UK-based brand manager / that conducts regular 60-day surveys of British youth , / in findings / that might just as well apply to American youth. / “Generation Zs are looking / for more certainty and stability , / because of the rise of the gig economy. / They have trouble seeing a financial future and they are quite risk averse.”",
           "chunk_translation": "这与上一代人相比发生了巨大变化。 / “千禧一代希望拥有更多灵活性 / 在他们的生活中，” / 坦尼娅·米歇尔森指出， / 她是英国咨询机构YouthSight的副总监， / 该机构是一家英国品牌管理咨询公司， / 定期对英国青年开展每60天一次的追踪调查， / 其调查结果 / 可能同样适用于美国青年群体。 / “Z世代则在寻求 / 更多的确定性与稳定性， / 这是因为零工经济的兴起。 / 他们很难看清自己的财务前景，因而非常规避风险。”",
           "vocabulary": [
             {
@@ -6639,9 +6648,9 @@
           "sid": 17,
           "pid": 3,
           "sentence_index": 3,
-          "text": "They have troubles seeing a financial future and they are quite risk averse.”",
+          "text": "They have trouble seeing a financial future and they are quite risk averse.”",
           "translation": "他们很难看到财务未来，而且非常厌恶风险。”",
-          "slashed_text": "They have troubles seeing a financial future and they are quite risk averse.”",
+          "slashed_text": "They have trouble seeing a financial future and they are quite risk averse.”",
           "chunk_translation": "他们很难看清自己的财务前景，因而非常规避风险。”",
           "syntax": {
             "breakdown": [
@@ -7014,7 +7023,7 @@
           "stem_cn": "米切尔森认为，与千禧一代相比，Z世代______。",
           "type": "全文主旨题",
           "locate_pid": 3,
-          "locate_sentence": "“Millennials wanted more flexibility in their lives,” notes Tanya Michelsen... “Generation Zs are looking for more certainty and stability, because of the rise of the gig economy. They have troubles seeing a financial future and they are quite risk averse.”",
+          "locate_sentence": "“Millennials wanted more flexibility in their lives,” notes Tanya Michelsen... “Generation Zs are looking for more certainty and stability, because of the rise of the gig economy. They have trouble seeing a financial future and they are quite risk averse.”",
           "locate_sentence_cn": "“千禧一代在生活中追求更大的灵活性，”坦尼娅·米切尔森指出……“由于零工经济的兴起，Z世代正在寻求更多的确定性和稳定性。他们很难看清财务前景，而且他们相当规避风险。”",
           "options": [
             {
