@@ -110,6 +110,8 @@ test('2020-2026 En2 Key Dataset: exactly 350 curated words with per-sense Readin
   assert.strictEqual(list.length, 350, 'Wordbook must contain strictly 350 curated words');
 
   const seenWords = new Set();
+  const validPosRe = /^(adj|adv|v|n|prep|conj|pron|num|det|int)\.$/;
+  const junkRe = /(?:下面结构|永久性军事设施|幻灯片|透明正片|船的载重量|避孕|保护费|干扰选项)/;
   let qHitCount = 0;
   let polyCount = 0;
   for (const item of list) {
@@ -125,21 +127,42 @@ test('2020-2026 En2 Key Dataset: exactly 350 curated words with per-sense Readin
     assert.ok(Array.isArray(item.examUses) && item.examUses.length >= 1, `${item.word} must have examUses`);
 
     const seenMeaningHeaders = new Set();
+    const seenNormSents = new Set();
     for (const u of item.examUses) {
+      assert.ok(u.pos && validPosRe.test(u.pos), `${item.word} examUse must have clean single POS, got: ${u.pos}`);
       assert.ok(u.posMeaning && u.posMeaning.trim().length > 0, `${item.word} examUse missing posMeaning`);
+      assert.strictEqual(/^[a-z]+\./i.test(u.posMeaning), false, `${item.word} posMeaning must not leak leading POS: ${u.posMeaning}`);
+      assert.strictEqual(/\b(v|n|adj|adv)\.\s/.test(u.posMeaning), false, `${item.word} posMeaning must not embed POS: ${u.posMeaning}`);
+      assert.strictEqual(junkRe.test(u.posMeaning), false, `${item.word} posMeaning must not contain junk gloss: ${u.posMeaning}`);
+      assert.ok(u.posMeaning.length <= 28, `${item.word} posMeaning too bloated (${u.posMeaning.length}): ${u.posMeaning}`);
       const headerKey = `${u.pos || ''}::${u.posMeaning}`;
       assert.strictEqual(seenMeaningHeaders.has(headerKey), false, `${item.word} has duplicate sense header: ${headerKey}`);
       seenMeaningHeaders.add(headerKey);
       assert.ok(u.sentence && u.translation && /202[0-6]/.test(u.provenance), `${item.word} examUse must carry 2020-2026 sentence + translation`);
       assert.ok(/阅读|新题型/.test(u.provenance), `${item.word} provenance must come from Reading or Part B: ${u.provenance}`);
       assert.ok(Array.isArray(u.sentences) && u.sentences.length >= 1, `${item.word} examUse must include sentences[]`);
-      assert.ok(u.sentences.every(s => s.sentence && s.translation && /202[0-6]/.test(s.provenance)), `${item.word} all sub-sentences must carry 2020-2026 sentence + translation`);
+      for (const s of u.sentences) {
+        assert.ok(s.sentence && s.translation && /202[0-6]/.test(s.provenance), `${item.word} all sub-sentences must carry 2020-2026 sentence + translation`);
+        const norm = s.sentence.toLowerCase().replace(/[^a-z0-9]+/g, '').slice(0, 60);
+        assert.strictEqual(seenNormSents.has(norm), false, `${item.word} has duplicate identical sentence: ${s.provenance}`);
+        seenNormSents.add(norm);
+      }
     }
 
     assert.strictEqual(JSON.stringify(item).includes('整理中'), false, `${item.word} must not contain placeholder text`);
     if (item.examHits > 0) qHitCount++;
     if (item.examUses.length >= 2) polyCount++;
   }
+
+  // Spot-check corrected meanings
+  const byWord = new Map(list.map(x => [x.word, x]));
+  assert.ok(byWord.get('dismiss').meaning.includes('不予理会'), 'dismiss must carry dismiss-as meaning');
+  assert.ok(byWord.get('turn').meaning.includes('turn to'), 'turn must carry turn-to meaning');
+  assert.ok(byWord.get('stand').meaning.includes('stand out'), 'stand must carry stand-out meaning');
+  assert.strictEqual(byWord.get('boost').examUses.length, 1, 'boost duplicate senses must be deduplicated');
+  assert.strictEqual(byWord.get('threshold').examUses.length, 1, 'threshold duplicate senses must be deduplicated');
+  assert.strictEqual(byWord.get('transparency').meaning.includes('幻灯片'), false, 'transparency must not carry slide gloss');
+  assert.strictEqual(byWord.get('infrastructure').meaning.includes('下面结构'), false, 'infrastructure must not carry bad gloss');
 
   for (const y of ['2020', '2021', '2022', '2023', '2024', '2025', '2026']) {
     assert.ok(list.some(x => JSON.stringify(x).includes(`${y} ·`)), `Dataset must include authentic ${y} exam citations`);

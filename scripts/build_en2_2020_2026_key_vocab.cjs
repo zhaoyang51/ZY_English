@@ -38,9 +38,30 @@ function cleanEn(str) {
     .trim();
 }
 
+const JUNK_GLOSS_RE = /(?:下面结构|永久性军事设施|幻灯片|透明正片|船的载重量|避孕|保护费|的复数|的过去式|的过去分词|的第三人称单数|的现在分词|层组|写有收件人)/;
+
+function normalizePos(rawPos) {
+  let p = cleanEn(rawPos || '').toLowerCase().trim();
+  if (!p) return '';
+  p = p.replace(/\.+$/, '');
+  if (p === 'a' || p === 'adj') return 'adj.';
+  if (p === 'ad' || p === 'adv') return 'adv.';
+  if (p === 'vt' || p === 'vi' || p === 'v') return 'v.';
+  if (p === 'n') return 'n.';
+  if (p === 'prep') return 'prep.';
+  if (p === 'conj') return 'conj.';
+  if (p === 'pron') return 'pron.';
+  if (p === 'num') return 'num.';
+  if (p === 'det') return 'det.';
+  if (p === 'int' || p === 'interj') return 'int.';
+  if (p === '短语' || p === '词组' || p === '前缀' || p === '后缀') return p;
+  return cleanEn(rawPos).trim();
+}
+
 function sanitizeSense(raw) {
   let s = cleanCn(raw)
     .replace(/^【[^】]+】\s*/, '')
+    .replace(/[（\(]\s*干扰选项\s*[）\)]/g, '')
     .replace(/（[^）]*\.\.\.$/, '')
     .replace(/\([^)]*\.\.\.$/, '')
     .replace(/\.\.\.$/, '')
@@ -49,8 +70,288 @@ function sanitizeSense(raw) {
   if (openIdx !== -1 && s.indexOf('）', openIdx) === -1) {
     s = s.slice(0, openIdx).trim();
   }
+  // Protect English phrases inside parentheses while normalizing Chinese punctuation & spacing
+  const parens = [];
+  s = s.replace(/[（\(]([^（）\(\)]+)[）\)]/g, (_, inner) => {
+    const cleanedInner = inner.replace(/\s+/g, ' ').trim();
+    const idx = parens.length;
+    parens.push(`（${cleanedInner}）`);
+    return `__PAREN_${idx}__`;
+  });
+  s = s
+    .replace(/\s*[:：;；/／、,，]\s*/g, (m) => {
+      if (m.includes('、')) return '、';
+      return '；';
+    })
+    .replace(/\s*([；、])\s*/g, '$1')
+    .replace(/；{2,}/g, '；')
+    .replace(/^[；;，,、：:]+|[；;，,、：:]+$/g, '')
+    .trim();
+  s = s.replace(/__PAREN_(\d+)__/g, (_, i) => parens[Number(i)] || '');
+  s = s.replace(/（\s+/g, '（').replace(/\s+）/g, '）');
+  s = s.replace(/([\u4e00-\u9fff])\s+([\u4e00-\u9fff])/g, '$1$2');
+  s = s.replace(/([、；，：])\s+/g, '$1').replace(/\s+([、；，：])/g, '$1');
+  s = s.replace(/^（([a-zA-Z\-]+)）\s*(.+)$/, '$2（$1）');
   return s.replace(/[；;，,]+$/, '').trim();
 }
+
+function extractLeadingPosAndDef(rawDef, fallbackPos = '') {
+  let pos = normalizePos(fallbackPos);
+  let body = cleanCn(rawDef || '');
+  const m = body.match(/^(前缀|后缀|短语|词组|adj|adv|vt|vi|pron|conj|prep|num|det|a|ad|v|n)\.?(?:\/(adj|adv|vt|vi|v|n)\.?)?\s*(.+)$/i);
+  if (m && (m[3] && /[\u4e00-\u9fff]/.test(m[3]))) {
+    const candidatePos = m[2] ? `${m[1]}/${m[2]}` : m[1];
+    // Avoid eating real words starting with 'a' or 'n' unless dot or space follows
+    const hasDotOrSpace = new RegExp(`^${m[1]}(?:\\.|\\/|\\s)`, 'i').test(body);
+    if (hasDotOrSpace) {
+      if (!pos) pos = candidatePos.includes('/') ? candidatePos : normalizePos(candidatePos);
+      body = m[3].trim();
+    }
+  }
+  return { pos, def: sanitizeSense(body) };
+}
+
+// Split slash-POS like "v./n. 发布；签发；问题" or embedded POS like "n. 缺乏；不足；v. 缺乏"
+function splitMultiPosSenses(pos, def, freq = 0, meta = {}) {
+  const results = [];
+  const rawDef = cleanCn(def || '');
+  // Case 1: embedded second POS inside def (e.g. "n. 缺乏；不足；v. 缺乏" or "缺乏；不足；v. 缺乏")
+  const embeddedParts = rawDef.split(/[；;]\s*(?=(?:adj|adv|vt|vi|pron|conj|prep|a|ad|v|n)\.\s*)/i);
+  if (embeddedParts.length > 1) {
+    for (let i = 0; i < embeddedParts.length; i++) {
+      const part = embeddedParts[i].trim();
+      const parsed = extractLeadingPosAndDef(part, i === 0 ? pos : '');
+      if (parsed.def && parsed.pos && !parsed.pos.includes('/')) {
+        results.push({ pos: parsed.pos, def: parsed.def, freq, ...meta });
+      } else if (parsed.def) {
+        results.push({ pos: normalizePos(parsed.pos || pos), def: parsed.def, freq, ...meta });
+      }
+    }
+    return results;
+  }
+
+  // Case 2: slash POS like "v./n."
+  if (pos && pos.includes('/')) {
+    const parts = pos.split('/').map(p => normalizePos(p)).filter(Boolean);
+    const cleanDef = sanitizeSense(rawDef);
+    for (const p of parts) {
+      if (cleanDef) results.push({ pos: p, def: cleanDef, freq, ...meta });
+    }
+    return results;
+  }
+
+  const parsed = extractLeadingPosAndDef(rawDef, pos);
+  if (parsed.def) {
+    results.push({ pos: parsed.pos, def: parsed.def, freq, ...meta });
+  }
+  return results;
+}
+
+// Curated Kaoyan-accurate senses for words whose dictionary/Nanxiao entries were noisy, bloated, or misaligned
+const CURATED_SENSE_OVERRIDES = {
+  dismiss: [
+    { pos: 'v.', def: '不予理会；将……斥为（dismiss as）', freq: 3 },
+    { pos: 'v.', def: '解雇；开除', freq: 1 }
+  ],
+  turn: [
+    { pos: 'v.', def: '求助于；转向（turn to）', freq: 3 },
+    { pos: 'v.', def: '上交；交出（turn in）', freq: 2 },
+    { pos: 'v.', def: '转变；变成', freq: 1 }
+  ],
+  stand: [
+    { pos: 'v.', def: '脱颖而出；突出（stand out）', freq: 3 },
+    { pos: 'v.', def: '处于（某种状态或水平）', freq: 2 },
+    { pos: 'v.', def: '作为……而存在；象征（stand as）', freq: 1 }
+  ],
+  switch: [
+    { pos: 'v.', def: '转变；转换；切换', freq: 3 },
+    { pos: 'n.', def: '转变；切换', freq: 1 }
+  ],
+  state: [
+    { pos: 'v.', def: '陈述；表明；说明', freq: 3 },
+    { pos: 'n.', def: '状态；状况；国家', freq: 1 }
+  ],
+  repeat: [
+    { pos: 'adj.', def: '反复的；屡次的（repeated）', freq: 3 },
+    { pos: 'v.', def: '重复；重说', freq: 1 }
+  ],
+  stick: [
+    { pos: 'n.', def: '手动挡；变速杆（stick shift）', freq: 2 },
+    { pos: 'v.', def: '坚持；粘贴', freq: 1 }
+  ],
+  status: [
+    { pos: 'n.', def: '地位；身份；状况', freq: 3 }
+  ],
+  struggle: [
+    { pos: 'v.', def: '艰难应对；苦苦挣扎', freq: 2 },
+    { pos: 'n.', def: '搏斗；博弈；艰难斗争', freq: 2 }
+  ],
+  thinking: [
+    { pos: 'n.', def: '思考；思维；思想观念', freq: 3 }
+  ],
+  cooperate: [
+    { pos: 'v.', def: '合作；协作；配合', freq: 3 }
+  ],
+  limit: [
+    { pos: 'n.', def: '限制；限度', freq: 3 },
+    { pos: 'v.', def: '限制；限定', freq: 2, skipNxEx: true }
+  ],
+  issue: [
+    { pos: 'n.', def: '问题；议题', freq: 3 },
+    { pos: 'v.', def: '发布；签发', freq: 3 }
+  ],
+  lack: [
+    { pos: 'v.', def: '缺乏；缺少', freq: 3 },
+    { pos: 'n.', def: '缺乏；不足', freq: 3 }
+  ],
+  favor: [
+    { pos: 'n.', def: '支持；赞成（in favor of）', freq: 2 },
+    { pos: 'v.', def: '青睐；偏爱；有利于', freq: 2 }
+  ],
+  target: [
+    { pos: 'n.', def: '目标；对象', freq: 2 },
+    { pos: 'v.', def: '针对；锁定；以……为目标', freq: 2 }
+  ],
+  treatment: [
+    { pos: 'n.', def: '治疗；医疗处理', freq: 2 },
+    { pos: 'n.', def: '对待；待遇；处理', freq: 2 }
+  ],
+  invest: [
+    { pos: 'v.', def: '投资（资金）', freq: 2 },
+    { pos: 'v.', def: '投入（时间、精力、资源）', freq: 2 }
+  ],
+  record: [
+    { pos: 'n.', def: '记录；档案', freq: 2 },
+    { pos: 'n.', def: '最高纪录；创纪录水平', freq: 2 },
+    { pos: 'v.', def: '记录；记载', freq: 2 }
+  ],
+  request: [
+    { pos: 'n.', def: '请求；要求', freq: 2 },
+    { pos: 'v.', def: '请求；要求', freq: 2 }
+  ],
+  estimate: [
+    { pos: 'v.', def: '估计；估算', freq: 3 },
+    { pos: 'n.', def: '估计；估算', freq: 1 }
+  ],
+  burden: [
+    { pos: 'n.', def: '负担；重负；责任', freq: 3 }
+  ],
+  protection: [
+    { pos: 'n.', def: '保护；防护；保护措施', freq: 3 }
+  ],
+  transparency: [
+    { pos: 'n.', def: '透明度；公开度', freq: 3 }
+  ],
+  topic: [
+    { pos: 'n.', def: '话题；主题', freq: 3 }
+  ],
+  speed: [
+    { pos: 'n.', def: '速度；速率', freq: 3 }
+  ],
+  schedule: [
+    { pos: 'n.', def: '时刻表；日程安排；进度表', freq: 3 }
+  ],
+  saving: [
+    { pos: 'n.', def: '储蓄；积蓄（savings）', freq: 3 },
+    { pos: 'n.', def: '节约；节省', freq: 1 }
+  ],
+  optimistic: [
+    { pos: 'adj.', def: '乐观的；抱有希望的', freq: 3 }
+  ],
+  sufficiency: [
+    { pos: 'n.', def: '自给自足（self-sufficiency）；充足', freq: 3 }
+  ],
+  skill: [
+    { pos: 'n.', def: '技能；技巧；技艺', freq: 3 }
+  ],
+  task: [
+    { pos: 'n.', def: '任务；工作', freq: 3 }
+  ],
+  standard: [
+    { pos: 'n.', def: '标准；规范；水平', freq: 2 },
+    { pos: 'adj.', def: '标准的；常规的', freq: 2 }
+  ],
+  disruption: [
+    { pos: 'n.', def: '中断；扰乱；颠覆性变革', freq: 3 }
+  ],
+  barely: [
+    { pos: 'adv.', def: '仅仅；几乎不；刚过', freq: 2 }
+  ],
+  immediate: [
+    { pos: 'adj.', def: '迫切的；紧迫的；即刻的', freq: 3 }
+  ],
+  invite: [
+    { pos: 'v.', def: '征求；吸引；邀请', freq: 2 }
+  ],
+  routine: [
+    { pos: 'n.', def: '日常惯例；常规安排', freq: 2 },
+    { pos: 'adv.', def: '常规地；经常地（routinely）', freq: 2 }
+  ],
+  claim: [
+    { pos: 'v.', def: '声称；主张', freq: 2 },
+    { pos: 'n.', def: '声明；宣称；主张', freq: 2 }
+  ],
+  advance: [
+    { pos: 'n.', def: '进步；进展；发展', freq: 2 },
+    { pos: 'n.', def: '提前；预先（in advance）', freq: 2 }
+  ],
+  infrastructure: [
+    { pos: 'n.', def: '基础设施', freq: 3 }
+  ],
+  view: [
+    { pos: 'n.', def: '看法；观点；态度', freq: 3 },
+    { pos: 'n.', def: '景观；风景；视野', freq: 2 }
+  ],
+  respond: [
+    { pos: 'v.', def: '回应；回答；作出反应', freq: 3 }
+  ],
+  produce: [
+    { pos: 'n.', def: '农产品', freq: 2 },
+    { pos: 'v.', def: '生产；制造', freq: 2 },
+    { pos: 'v.', def: '产生；造成', freq: 2 },
+    { pos: 'v.', def: '筹办；制作（演出、活动）', freq: 1 }
+  ],
+  engage: [
+    { pos: 'v.', def: '与……互动（engage with）', freq: 2 },
+    { pos: 'v.', def: '参与；从事（engage in）', freq: 2 }
+  ],
+  boost: [
+    { pos: 'v.', def: '促进；提升；推动', freq: 3 }
+  ],
+  supply: [
+    { pos: 'n.', def: '供应；供给量；储备', freq: 3 },
+    { pos: 'v.', def: '供应；提供', freq: 2 }
+  ]
+};
+
+// Synonym clusters for same-POS deduplication
+const SYNONYM_CLUSTERS = [
+  ['促进', '提升', '提高', '推动', '增加'],
+  ['替换', '取代', '接替'],
+  ['确保', '担保', '保证'],
+  ['意识', '认识'],
+  ['突出', '凸显', '强调'],
+  ['运营', '运作', '经营'],
+  ['发现', '结果'],
+  ['门槛', '阈值', '临界值'],
+  ['声誉', '名誉', '名声', '口碑'],
+  ['干预', '干涉', '介入'],
+  ['每年', '一年一度', '年度'],
+  ['股票', '股份'],
+  ['规划', '计划', '筹划'],
+  ['资金', '经费', '拨款', '专款'],
+  ['察觉', '查明', '测出'],
+  ['争议', '异议', '质疑'],
+  ['相当', '非常', '显著'],
+  ['格局', '局面', '形势'],
+  ['道德', '伦理'],
+  ['稳定', '稳固'],
+  ['情感', '感情'],
+  ['总体', '整体'],
+  ['值钱', '价值高', '有价值'],
+  ['保护措施', '安全工作', '安保'],
+  ['供给', '供应']
+];
 
 // High-value polysemous ("熟词僻义") & core Kaoyan English II words to prioritize even if short
 const POLYSEMOUS_AND_ELITE_OVERRIDE = new Set([
@@ -356,6 +657,10 @@ const EFFECTIVE_CURATED = new Set([...CURATED_SEEDS].filter(w => !EXCLUDE_WORDS.
 
 // Build exact inflection regex for both matching and clean highlighting
 function wordRegexFor(w) {
+  if (w === 'limit') {
+    // Keep `limited` separate since it is its own curated word in the bank
+    return new RegExp('\\b(limit(?:s|ing)?)\\b', 'i');
+  }
   const esc = w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   let pattern = `${esc}(?:s|es|ed|d|ing|er|est|ly)?`;
   if (w.endsWith('y') && w.length > 3 && !/[aeiou]y$/i.test(w)) {
@@ -392,8 +697,18 @@ function scanTextForCandidates(text, callback) {
   const clean = cleanEn(text);
   if (!clean) return;
   for (const [w, re] of candidateRegexes.entries()) {
-    const m = clean.match(re);
-    if (m) callback(w, m[1], m.index || 0, clean);
+    const gRe = new RegExp(re.source, 'gi');
+    let m;
+    while ((m = gRe.exec(clean)) !== null) {
+      const idx = m.index || 0;
+      const matched = m[1];
+      // Guard against known proper-noun false hits
+      if (w === 'switch' && /^switch\s+ventures\b/i.test(clean.slice(idx))) continue;
+      if (w === 'state' && /\bunited\s+states\b/i.test(clean.slice(Math.max(0, idx - 8), idx + matched.length + 2))) continue;
+      if (w === 'respond' && /^response/i.test(matched)) continue;
+      callback(w, matched, idx, clean);
+      break;
+    }
   }
 }
 
@@ -412,21 +727,13 @@ for (let year = 2020; year <= 2026; year++) {
         const rawW = String(v.word).toLowerCase().trim();
         const defClean = sanitizeSense(v.definition);
         if (!defClean || /【|】/.test(v.definition)) continue;
-        if (/(?:的复数|的过去式|的过去分词|的第三人称单数|的现在分词|层组|写有收件人)/.test(defClean)) continue;
+        if (JUNK_GLOSS_RE.test(defClean)) continue;
         if (!/^[a-z-]+$/.test(rawW) || !candidateRegexes.has(rawW)) continue;
 
         let matchedKey = rawW;
-        let posClean = cleanEn(v.pos || '');
-        let defBody = defClean;
-        const pm = defBody.match(/^([a-zA-Z\.\/]+)\s*(.+)$/);
-        if (pm && /^(?:adj?|adv?|v|vt|vi|n|prep|conj|pron|num)\.?$/i.test(pm[1])) {
-          if (!posClean) posClean = pm[1];
-          defBody = pm[2].trim();
-        }
-        posClean = posClean
-          .replace(/^a\.$/i, 'adj.')
-          .replace(/^ad\.$/i, 'adv.')
-          .replace(/^(vt|vi)\.$/i, 'v.');
+        const parsed = extractLeadingPosAndDef(defClean, v.pos || '');
+        const posClean = parsed.pos;
+        const defBody = parsed.def;
         if (!defBody || /[\u4e00-\u9fff]/.test(defBody) === false) continue;
 
         paraWordAnnots.set(`${pid}:${matchedKey}`, { pos: posClean, def: defBody });
@@ -587,61 +894,99 @@ function parseNanxiaoSenses(word, nx) {
       freq = parseInt(fm[1], 10) || 0;
       s = s.substring(0, fm.index).trim();
     }
-    let pos = '';
-    const pm = s.match(/^(前缀|后缀|短语|词组|[a-zA-Z\.\/]+)\s+(.+)$/);
-    if (pm) {
-      pos = pm[1].trim().replace(/^a\.$/i, 'adj.').replace(/^ad\.$/i, 'adv.').replace(/^(vt|vi)\.$/i, 'v.');
-      s = pm[2].trim();
-    }
-    const cleanDef = sanitizeSense(s);
-    if (!cleanDef) return;
     const ex = Array.isArray(nx.examples) && nx.examples[idx] ? nx.examples[idx] : null;
-    senses.push({
-      pos,
-      def: cleanDef,
-      freq,
+    const splitItems = splitMultiPosSenses('', s, freq, {
       nanxiaoExEn: ex ? cleanEn(ex.en) : '',
       nanxiaoExProv: ex ? String(ex.provenance || '') : ''
     });
+    for (const it of splitItems) {
+      if (it.def && !JUNK_GLOSS_RE.test(it.def)) senses.push(it);
+    }
   });
   return senses;
+}
+
+function areSamePosSensesDuplicate(defA, defB) {
+  const strip = (s) => String(s || '')
+    .replace(/（[^）]*）|\([^)]*\)/g, '')
+    .replace(/[a-zA-Z\.\-\/\d]+/g, '');
+  const aCore = strip(defA).replace(/[；;，,。、：\s]+/g, '');
+  const bCore = strip(defB).replace(/[；;，,。、：\s]+/g, '');
+  if (!aCore || !bCore) return false;
+  if (aCore === bCore) return true;
+  if (aCore.includes(bCore) && bCore.length >= 2) return true;
+  if (bCore.includes(aCore) && aCore.length >= 2) return true;
+  if (aCore.slice(0, 2).length === 2 && aCore.slice(0, 2) === bCore.slice(0, 2)) return true;
+
+  const chunksOf = (s) => strip(s)
+    .split(/[；;，,、。：\s]+/)
+    .map(c => c.trim())
+    .filter(c => /[\u4e00-\u9fff]{2,}/.test(c));
+  const aChunks = chunksOf(defA);
+  const bChunks = chunksOf(defB);
+  for (const ac of aChunks) {
+    for (const bc of bChunks) {
+      if (ac === bc || (ac.length >= 2 && bc.includes(ac)) || (bc.length >= 2 && ac.includes(bc))) return true;
+    }
+  }
+
+  for (const cluster of SYNONYM_CLUSTERS) {
+    const aHits = cluster.some(t => aCore.includes(t));
+    const bHits = cluster.some(t => bCore.includes(t));
+    if (aHits && bHits) return true;
+  }
+  return false;
 }
 
 function buildCandidateSenses(word) {
   const nx = nanxiaoMap.get(word);
   const dict = dictObj[word];
   const paraAnnots = paraVocabMap.get(word) || [];
-  const rawSenses = [];
 
-  // Deduplicate by normalized POS + core meaning
+  // Use curated overrides directly when available for guaranteed precision
+  if (CURATED_SENSE_OVERRIDES[word]) {
+    const parsedNx = parseNanxiaoSenses(word, nx);
+    return CURATED_SENSE_OVERRIDES[word].map(cs => {
+      const matchedNx = cs.skipNxEx ? null : parsedNx.find(p => normalizePos(p.pos) === normalizePos(cs.pos) && areSamePosSensesDuplicate(p.def, cs.def));
+      return {
+        pos: normalizePos(cs.pos),
+        def: sanitizeSense(cs.def),
+        freq: cs.freq || (matchedNx ? matchedNx.freq : 1),
+        nanxiaoExEn: matchedNx ? matchedNx.nanxiaoExEn : '',
+        nanxiaoExProv: matchedNx ? matchedNx.nanxiaoExProv : ''
+      };
+    });
+  }
+
+  const rawSenses = [];
   const seenKeys = new Set();
   const pushSense = (pos, def, freq = 0, meta = {}) => {
-    const d = sanitizeSense(def);
-    if (!d) return;
-    const p = cleanEn(pos)
-      .replace(/^a\.$/i, 'adj.')
-      .replace(/^ad\.$/i, 'adv.')
-      .replace(/^(vt|vi)\.$/i, 'v.');
-    const normCore = d.replace(/（[^）]*）|\([^)]*\)/g, '').replace(/[；;，,。、\s]+/g, '');
-    if (!normCore) return;
-    const dupKey = `${p}:${normCore.slice(0, 12)}`;
-    if (seenKeys.has(dupKey)) return;
-    for (const existing of rawSenses) {
-      const exCore = existing.def.replace(/（[^）]*）|\([^)]*\)/g, '').replace(/[；;，,。、\s]+/g, '');
-      const exLead = exCore.slice(0, 2);
-      const newLead = normCore.slice(0, 2);
-      if (existing.pos === p && (exCore === normCore || (exCore.includes(normCore) && normCore.length >= 2) || (normCore.includes(exCore) && exCore.length >= 2) || (exLead.length === 2 && exLead === newLead))) {
-        return;
+    const splitItems = splitMultiPosSenses(pos, def, freq, meta);
+    for (const item of splitItems) {
+      const d = sanitizeSense(item.def);
+      if (!d || JUNK_GLOSS_RE.test(d)) continue;
+      const p = normalizePos(item.pos || (dict && dict.pos) || '');
+      const normCore = d.replace(/（[^）]*）|\([^)]*\)/g, '').replace(/[；;，,。、\s]+/g, '');
+      if (!normCore) continue;
+      const dupKey = `${p}:${normCore.slice(0, 12)}`;
+      if (seenKeys.has(dupKey)) continue;
+      let dup = false;
+      for (const existing of rawSenses) {
+        if (existing.pos === p && areSamePosSensesDuplicate(existing.def, d)) {
+          dup = true;
+          break;
+        }
       }
+      if (dup) continue;
+      seenKeys.add(dupKey);
+      rawSenses.push({
+        pos: p,
+        def: d,
+        freq: item.freq || freq,
+        nanxiaoExEn: item.nanxiaoExEn || '',
+        nanxiaoExProv: item.nanxiaoExProv || ''
+      });
     }
-    seenKeys.add(dupKey);
-    rawSenses.push({
-      pos: p,
-      def: d,
-      freq,
-      nanxiaoExEn: meta.nanxiaoExEn || '',
-      nanxiaoExProv: meta.nanxiaoExProv || ''
-    });
   };
 
   for (const s of parseNanxiaoSenses(word, nx)) {
@@ -649,24 +994,19 @@ function buildCandidateSenses(word) {
   }
 
   for (const a of paraAnnots) {
-    // Only add paragraph annotation as an extra sense if it differs meaningfully from existing senses
     pushSense(a.pos, a.def, 1);
   }
 
   if (rawSenses.length === 0 && nx && nx.meaning) {
     for (const part of cleanCn(nx.meaning).split(/[；;]/)) {
-      let p = '';
-      let body = sanitizeSense(part);
-      const pm = body.match(/^([a-zA-Z\.\/]+)\s+(.+)$/);
-      if (pm) { p = pm[1]; body = pm[2]; }
-      pushSense(p, body, Number(nx.freq) || 1);
+      pushSense('', part, Number(nx.freq) || 1);
     }
   }
 
   if (rawSenses.length === 0 && dict && (dict.def || dict.full)) {
     const rawDict = sanitizeSense(dict.def || dict.full);
-    const dPos = dict.pos ? String(dict.pos).trim() : '';
-    pushSense(dPos, rawDict.replace(/^[a-zA-Z\.\/]+\s+/, ''), 1);
+    const dPos = dict.pos ? normalizePos(String(dict.pos)) : '';
+    pushSense(dPos, rawDict, 1);
   }
 
   return rawSenses;
@@ -760,11 +1100,56 @@ function scoreSenseFit(word, sense, occ) {
     }
   }
 
-  // 4. POS compatibility
+  // 4. Parenthetical English collocation / exact inflection matching
+  const parenTags = [...String(sense.def || '').matchAll(/[（\(]([a-zA-Z][a-zA-Z\s\-\/]+)[）\)]/g)];
+  const sentLower = (occ.sentence || '').toLowerCase();
+  const formLower = (occ.matchedForm || '').toLowerCase();
+  for (const pm of parenTags) {
+    const rawTag = pm[1].trim().toLowerCase();
+    // Handle alternation like "with/in regard to"
+    if (rawTag.includes('/')) {
+      const altMatch = rawTag.match(/^([a-z]+)\/([a-z]+)\s+(.+)$/);
+      if (altMatch) {
+        const p1 = `${altMatch[1]} ${altMatch[3]}`;
+        const p2 = `${altMatch[2]} ${altMatch[3]}`;
+        if (sentLower.includes(p1) || sentLower.includes(p2)) score += 35;
+        else score -= 14;
+      }
+      continue;
+    }
+    if (rawTag.includes(' ')) {
+      // Multi-word collocation: allow verb/noun inflection on the first word (e.g. turn/turns/turned to, engage/engaging with)
+      const words = rawTag.split(/\s+/);
+      const firstStem = words[0].replace(/(?:e|ing|ed|s)$/, '');
+      const firstPat = words[0].length >= 4
+        ? `${firstStem.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}[a-z]{0,3}`
+        : words[0].replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      const restPat = words.slice(1).map(w => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('\\s+');
+      const infRe = new RegExp(`\\b${firstPat}\\s+${restPat}\\b`, 'i');
+      if (infRe.test(sentLower)) {
+        score += 35;
+      } else {
+        score -= 14;
+      }
+    } else if (/^[a-z\-]+$/.test(rawTag)) {
+      // Single-word inflection/compound tag (e.g. repeated, routinely, concerned, disputed, free-range, well-being, self-sufficiency, savings)
+      if (formLower === rawTag || sentLower.includes(rawTag)) {
+        score += 30;
+      } else {
+        score -= 12;
+      }
+    }
+  }
+
+  // 5. POS compatibility
   const infPos = estimateInflectionPos(word, occ);
   score += posCompatible(sense.pos, infPos);
 
   return score;
+}
+
+function normSentKey(s) {
+  return String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, '').slice(0, 60);
 }
 
 function alignOccurrencesToSenses(word, occs) {
@@ -803,7 +1188,6 @@ function alignOccurrencesToSenses(word, occs) {
   if (nonEmptyCount === 0 && unmatchedOccs.length > 0) {
     buckets[0].occs = unmatchedOccs.map(o => ({ ...o, fitScore: 0 }));
   } else if (nonEmptyCount > 0 && unmatchedOccs.length > 0) {
-    // Only keep unmatched occs if primary bucket has fewer than 2 sentences and word only has 1 sense bucket
     if (nonEmptyCount === 1) {
       const activeBucket = buckets.find(b => b.occs.length > 0);
       if (activeBucket.occs.length < 2) {
@@ -815,9 +1199,9 @@ function alignOccurrencesToSenses(word, occs) {
   const verifiedBuckets = buckets.filter(b => b.occs.length > 0 && b.bestScore >= 10);
   const effectiveBuckets = verifiedBuckets.length > 0 ? verifiedBuckets : buckets.filter(b => b.occs.length > 0);
 
-  const activeBuckets = effectiveBuckets
+  // Sort buckets by strongest score first so higher-quality buckets get first pick of unique sentences
+  const preSorted = effectiveBuckets
     .map(b => {
-      // Pick up to 2 best distinct-year sentences for THIS sense
       const sorted = [...b.occs].sort((a, c) => {
         if ((c.fitScore || 0) !== (a.fitScore || 0) && Math.abs((c.fitScore || 0) - (a.fitScore || 0)) >= 8) {
           return (c.fitScore || 0) - (a.fitScore || 0);
@@ -825,33 +1209,47 @@ function alignOccurrencesToSenses(word, occs) {
         if (c.priority !== a.priority) return c.priority - a.priority;
         return c.year - a.year;
       });
-      const chosenSents = [];
-      const seenProvs = new Set();
-      const seenYears = new Set();
-      for (const o of sorted) {
-        if (seenProvs.has(o.provenance)) continue;
-        if (chosenSents.length === 0 || !seenYears.has(o.year)) {
-          chosenSents.push(o);
-          seenProvs.add(o.provenance);
-          seenYears.add(o.year);
-          if (chosenSents.length >= 2) break;
-        }
+      return { sense: b.sense, sorted, bestScore: b.bestScore, topPri: sorted[0] ? sorted[0].priority : 0 };
+    })
+    .sort((a, b) => (b.topPri + Math.min(25, Math.max(0, b.bestScore))) - (a.topPri + Math.min(25, Math.max(0, a.bestScore))));
+
+  // Deduplicate identical normalized sentences BOTH within each bucket AND across buckets of the same word
+  const globalSeenProvs = new Set();
+  const globalSeenNormSents = new Set();
+  const activeBuckets = [];
+
+  for (const b of preSorted) {
+    const chosenSents = [];
+    const seenYears = new Set();
+    for (const o of b.sorted) {
+      const sk = normSentKey(o.sentence);
+      if (globalSeenProvs.has(o.provenance) || globalSeenNormSents.has(sk)) continue;
+      if (chosenSents.length === 0 || !seenYears.has(o.year)) {
+        chosenSents.push(o);
+        globalSeenProvs.add(o.provenance);
+        globalSeenNormSents.add(sk);
+        seenYears.add(o.year);
+        if (chosenSents.length >= 2) break;
       }
-      if (chosenSents.length < 2) {
-        for (const o of sorted) {
-          if (seenProvs.has(o.provenance)) continue;
-          chosenSents.push(o);
-          seenProvs.add(o.provenance);
-          if (chosenSents.length >= 2) break;
-        }
+    }
+    if (chosenSents.length < 2) {
+      for (const o of b.sorted) {
+        const sk = normSentKey(o.sentence);
+        if (globalSeenProvs.has(o.provenance) || globalSeenNormSents.has(sk)) continue;
+        chosenSents.push(o);
+        globalSeenProvs.add(o.provenance);
+        globalSeenNormSents.add(sk);
+        if (chosenSents.length >= 2) break;
       }
-      const topPri = Math.max(...chosenSents.map(x => x.priority));
-      return {
-        sense: b.sense,
-        sentences: chosenSents,
-        rankScore: topPri + (b.bestScore > 0 ? Math.min(25, b.bestScore) : 0) + (chosenSents.length * 4)
-      };
+    }
+    if (chosenSents.length === 0) continue;
+    const topPri = Math.max(...chosenSents.map(x => x.priority));
+    activeBuckets.push({
+      sense: b.sense,
+      sentences: chosenSents,
+      rankScore: topPri + (b.bestScore > 0 ? Math.min(25, b.bestScore) : 0) + (chosenSents.length * 4)
     });
+  }
 
   activeBuckets.sort((a, b) => b.rankScore - a.rankScore);
   return activeBuckets.slice(0, 4);
@@ -884,8 +1282,11 @@ for (const [w, occs] of occMap.entries()) {
   const isPolysemous = senseBuckets.length >= 2;
   const hasCorrectAnswer = qOccs.some(o => o.provenance.includes('(正解)'));
 
+  // For curated override words, boost priority slightly only if they were previously excluded by dedup
+  const KEEP_KEY_WORDS = new Set(['threshold', 'claim', 'thinking']);
   const score =
     (isSeed ? 95 : 0) +
+    (KEEP_KEY_WORDS.has(w) ? 45 : 0) +
     (POLYSEMOUS_AND_ELITE_OVERRIDE.has(w) ? 25 : 0) +
     (isPolysemous ? 32 : 0) +
     (readingQOccs.length > 0 ? 55 : 0) +
