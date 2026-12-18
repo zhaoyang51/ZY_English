@@ -2392,8 +2392,8 @@
         return [
           { value: '阅读题干选项高频词', label: '阅读题干选项', count: 169 },
           { value: '同义替换与解题词', label: '同义替换解题', count: 104 },
-          { value: '新题型与多义考点词', label: '新题型/多义词', count: 63 },
-          { value: '阅读文章核心考纲词', label: '阅读原文考纲词', count: 14 }
+          { value: '新题型与多义考点词', label: '新题型/多义词', count: 62 },
+          { value: '阅读文章核心考纲词', label: '阅读原文考纲词', count: 15 }
         ];
       }
       if (source === 'en2_cet6') {
@@ -2532,8 +2532,8 @@
             <option value="all">全部精选 (350词)</option>
             <option value="阅读题干选项高频词">阅读题干选项高频词 (169词)</option>
             <option value="同义替换与解题词">同义替换与解题词 (104词)</option>
-            <option value="新题型与多义考点词">新题型与多义考点词 (63词)</option>
-            <option value="阅读文章核心考纲词">阅读文章核心考纲词 (14词)</option>
+            <option value="新题型与多义考点词">新题型与多义考点词 (62词)</option>
+            <option value="阅读文章核心考纲词">阅读文章核心考纲词 (15词)</option>
           `;
         }
       } else if (source === 'en2_cet6') {

@@ -39,12 +39,12 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "pos": "n.",
         "posMeaning": "支持；支援",
         "freq": 14,
-        "sentence": "While books are, and should always be, at the heart of any library, a multitude of other services are offered: employment advice, language classes or digital access and support.",
+        "sentence": "…a multitude of other services are offered: employment advice, language classes or digital access and support.",
         "translation": "虽然书籍始终是且应当永远是任何图书馆的核心，但这里还提供着林林总总的其他服务：就业指导、语言课程或是数字接入与技术支持。",
         "provenance": "2026 · 阅读 Text 1 · 第22题 原文定位句",
         "sentences": [
           {
-            "sentence": "While books are, and should always be, at the heart of any library, a multitude of other services are offered: employment advice, language classes or digital access and support.",
+            "sentence": "…a multitude of other services are offered: employment advice, language classes or digital access and support.",
             "translation": "虽然书籍始终是且应当永远是任何图书馆的核心，但这里还提供着林林总总的其他服务：就业指导、语言课程或是数字接入与技术支持。",
             "provenance": "2026 · 阅读 Text 1 · 第22题 原文定位句"
           }
@@ -66,7 +66,7 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "provenance": "2026 · 阅读 Text 2 · 第26题 选项[B] (正解)"
       },
       {
-        "en": "While books are, and should always be, at the heart of any library, a multitude of other services are offered: employment advice, language classes or digital access and support.",
+        "en": "…a multitude of other services are offered: employment advice, language classes or digital access and support.",
         "zh": "虽然书籍始终是且应当永远是任何图书馆的核心，但这里还提供着林林总总的其他服务：就业指导、语言课程或是数字接入与技术支持。",
         "provenance": "2026 · 阅读 Text 1 · 第22题 原文定位句"
       }
@@ -78,7 +78,7 @@ window.EN2_2020_2026_KEY_VOCAB = [
     "freq": 43,
     "examHits": 5,
     "category": "新题型与多义考点词",
-    "subbook": "2026真题",
+    "subbook": "2024真题",
     "morphology": "",
     "meaning": "v. 分享；共享；传播；n. 份额；所占比例；v. 分担、共同承担",
     "examUses": [
@@ -134,8 +134,8 @@ window.EN2_2020_2026_KEY_VOCAB = [
             "provenance": "2021 · 新题型 Part B · 选项[F]"
           },
           {
-            "sentence": "Navigating beyond the organised pavements and parks of our urban spaces, desire paths are the unofficial footprints of a community, revealing the unspoken preferences, shared shortcuts and collective choices of humans.",
-            "translation": "蜿蜒穿行在城市空间整齐规划的人行道与公园之外，“意愿路径”（踩出来的小路）是一个社区留下的非官方足迹，揭示出人们未曾明言的偏好、共同的捷径以及集体选择。",
+            "sentence": "…revealing the unspoken preferences, shared shortcuts and collective choices of humans.",
+            "translation": "……“意愿路径”（踩出来的小路）是一个社区留下的非官方足迹，揭示出人们未曾明言的偏好、共同的捷径以及集体选择。",
             "provenance": "2025 · 阅读 Text 4 · 第1段原文"
           }
         ]
@@ -166,8 +166,8 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "provenance": "2021 · 新题型 Part B · 选项[F]"
       },
       {
-        "en": "Navigating beyond the organised pavements and parks of our urban spaces, desire paths are the unofficial footprints of a community, revealing the unspoken preferences, shared shortcuts and collective choices of humans.",
-        "zh": "蜿蜒穿行在城市空间整齐规划的人行道与公园之外，“意愿路径”（踩出来的小路）是一个社区留下的非官方足迹，揭示出人们未曾明言的偏好、共同的捷径以及集体选择。",
+        "en": "…revealing the unspoken preferences, shared shortcuts and collective choices of humans.",
+        "zh": "……“意愿路径”（踩出来的小路）是一个社区留下的非官方足迹，揭示出人们未曾明言的偏好、共同的捷径以及集体选择。",
         "provenance": "2025 · 阅读 Text 4 · 第1段原文"
       }
     ]
@@ -197,8 +197,8 @@ window.EN2_2020_2026_KEY_VOCAB = [
             "provenance": "2024 · 阅读 Text 2 · 第29题 题干"
           },
           {
-            "sentence": "Then there’s the fact that large American companies are much more globalized than ever before, with supply chains spread across a larger number of countries. To lead in that system requires knowledge that is fairly mind-boggling.",
-            "translation": "此外，大型美国公司比以往任何时候都更加全球化，供应链分布在更多的国家。在这样的系统中进行领导需要掌握令人难以置信的丰富知识。",
+            "sentence": "…with supply chains spread across a larger number of countries.",
+            "translation": "事实上，美国大公司比以往任何时候都更加全球化，供应链遍布更多国家。",
             "provenance": "2020 · 阅读 Text 2 · 第27题 原文定位句"
           }
         ]
@@ -208,17 +208,17 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "pos": "v.",
         "posMeaning": "供应；提供",
         "freq": 2,
-        "sentence": "That supplies 80 per cent of what is consumed, so even covering the whole country in livestock farms wouldn’t allow us to cover all our meat and dairy needs.",
+        "sentence": "That supplies 80 per cent of what is consumed…",
         "translation": "这供应了 80% 的消费量，因此即使畜牧场覆盖整个国家也无法满足我们所有的肉类和奶制品需求。",
         "provenance": "2021 · 阅读 Text 2 · 第3段原文",
         "sentences": [
           {
-            "sentence": "That supplies 80 per cent of what is consumed, so even covering the whole country in livestock farms wouldn’t allow us to cover all our meat and dairy needs.",
+            "sentence": "That supplies 80 per cent of what is consumed…",
             "translation": "这供应了 80% 的消费量，因此即使畜牧场覆盖整个国家也无法满足我们所有的肉类和奶制品需求。",
             "provenance": "2021 · 阅读 Text 2 · 第3段原文"
           },
           {
-            "sentence": "The forestry and wood trade body has called for urgent action to reduce the country's reliance on timber imports and provide a stable supply of wood for future generations.",
+            "sentence": "…action to reduce the country's reliance on timber imports and provide a stable supply of wood for future generations.",
             "translation": "该林业与木材贸易机构呼吁立即采取紧急行动，减少英国对木材进口的依赖，并为子孙后代提供稳定的木材供应。",
             "provenance": "2024 · 阅读 Text 2 · 第26题 原文定位句"
           }
@@ -235,17 +235,17 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "provenance": "2024 · 阅读 Text 2 · 第29题 题干"
       },
       {
-        "en": "Then there’s the fact that large American companies are much more globalized than ever before, with supply chains spread across a larger number of countries. To lead in that system requires knowledge that is fairly mind-boggling.",
-        "zh": "此外，大型美国公司比以往任何时候都更加全球化，供应链分布在更多的国家。在这样的系统中进行领导需要掌握令人难以置信的丰富知识。",
+        "en": "…with supply chains spread across a larger number of countries.",
+        "zh": "事实上，美国大公司比以往任何时候都更加全球化，供应链遍布更多国家。",
         "provenance": "2020 · 阅读 Text 2 · 第27题 原文定位句"
       },
       {
-        "en": "That supplies 80 per cent of what is consumed, so even covering the whole country in livestock farms wouldn’t allow us to cover all our meat and dairy needs.",
+        "en": "That supplies 80 per cent of what is consumed…",
         "zh": "这供应了 80% 的消费量，因此即使畜牧场覆盖整个国家也无法满足我们所有的肉类和奶制品需求。",
         "provenance": "2021 · 阅读 Text 2 · 第3段原文"
       },
       {
-        "en": "The forestry and wood trade body has called for urgent action to reduce the country's reliance on timber imports and provide a stable supply of wood for future generations.",
+        "en": "…action to reduce the country's reliance on timber imports and provide a stable supply of wood for future generations.",
         "zh": "该林业与木材贸易机构呼吁立即采取紧急行动，减少英国对木材进口的依赖，并为子孙后代提供稳定的木材供应。",
         "provenance": "2024 · 阅读 Text 2 · 第26题 原文定位句"
       }
@@ -257,7 +257,7 @@ window.EN2_2020_2026_KEY_VOCAB = [
     "freq": 22,
     "examHits": 6,
     "category": "同义替换与解题词",
-    "subbook": "2025真题",
+    "subbook": "2022真题",
     "morphology": "meas（测量） +ure（名词或动词结尾）",
     "meaning": "v. 测量、衡量、评估；n. 措施；办法；n. 衡量标准、指标或测量值",
     "examUses": [
@@ -308,13 +308,13 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "pos": "n.",
         "posMeaning": "衡量标准、指标或测量值",
         "freq": 1,
-        "sentence": "By most measures, corporate governance has become a lot tighter and more rigorous since the 1970s. Yet it is principally during this period of stronger governance that CEO pay has been high and rising.",
-        "translation": "无论按什么标准衡量，自20世纪70年代以来，公司治理都变得严格和严密得多。然而，恰恰是在这种公司治理力度加大的时期，CEO的薪酬一直居高不下并持续上涨。",
+        "sentence": "By most measures, corporate governance has become a lot tighter and more rigorous since the 1970s.",
+        "translation": "从大多数标准来看，自 20 世纪 70 年代以来，公司治理变得更加严格和严格。",
         "provenance": "2020 · 阅读 Text 2 · 第28题 原文定位句",
         "sentences": [
           {
-            "sentence": "By most measures, corporate governance has become a lot tighter and more rigorous since the 1970s. Yet it is principally during this period of stronger governance that CEO pay has been high and rising.",
-            "translation": "无论按什么标准衡量，自20世纪70年代以来，公司治理都变得严格和严密得多。然而，恰恰是在这种公司治理力度加大的时期，CEO的薪酬一直居高不下并持续上涨。",
+            "sentence": "By most measures, corporate governance has become a lot tighter and more rigorous since the 1970s.",
+            "translation": "从大多数标准来看，自 20 世纪 70 年代以来，公司治理变得更加严格和严格。",
             "provenance": "2020 · 阅读 Text 2 · 第28题 原文定位句"
           }
         ]
@@ -345,8 +345,8 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "provenance": "2025 · 阅读 Text 3 · 第31题 题干"
       },
       {
-        "en": "By most measures, corporate governance has become a lot tighter and more rigorous since the 1970s. Yet it is principally during this period of stronger governance that CEO pay has been high and rising.",
-        "zh": "无论按什么标准衡量，自20世纪70年代以来，公司治理都变得严格和严密得多。然而，恰恰是在这种公司治理力度加大的时期，CEO的薪酬一直居高不下并持续上涨。",
+        "en": "By most measures, corporate governance has become a lot tighter and more rigorous since the 1970s.",
+        "zh": "从大多数标准来看，自 20 世纪 70 年代以来，公司治理变得更加严格和严格。",
         "provenance": "2020 · 阅读 Text 2 · 第28题 原文定位句"
       }
     ]
@@ -376,7 +376,7 @@ window.EN2_2020_2026_KEY_VOCAB = [
             "provenance": "2021 · 阅读 Text 2 · 第29题 选项[A] (正解)"
           },
           {
-            "sentence": "Just 23 per cent of the fruit and vegetables consumed in the UK are currently home-grown, so even with the most extreme measures we could meet only 30 per cent of our fresh produce needs.",
+            "sentence": "…so even with the most extreme measures we could meet only 30 per cent of our fresh produce needs.",
             "translation": "英国消费的水果和蔬菜中，目前只有23%是本土种植的，因此即使采取最极端的措施，我们也只能满足30%的新鲜农产品需求。",
             "provenance": "2021 · 阅读 Text 2 · 第29题 原文定位句"
           }
@@ -408,12 +408,12 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "pos": "v.",
         "posMeaning": "产生；造成",
         "freq": 2,
-        "sentence": "Passing vision tests also produced a similar decline in fatal crashes for those drivers, although there appeared to be no benefit from combining the two.",
+        "sentence": "Passing vision tests also produced a similar decline in fatal crashes for those drivers…",
         "translation": "通过视力测试也能使这一群体的致命车祸出现类似幅度的下降，不过将两者结合起来似乎并没有产生叠加收益。",
         "provenance": "2024 · 阅读 Text 3 · 第4段原文",
         "sentences": [
           {
-            "sentence": "Passing vision tests also produced a similar decline in fatal crashes for those drivers, although there appeared to be no benefit from combining the two.",
+            "sentence": "Passing vision tests also produced a similar decline in fatal crashes for those drivers…",
             "translation": "通过视力测试也能使这一群体的致命车祸出现类似幅度的下降，不过将两者结合起来似乎并没有产生叠加收益。",
             "provenance": "2024 · 阅读 Text 3 · 第4段原文"
           }
@@ -424,12 +424,12 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "pos": "v.",
         "posMeaning": "筹办；制作（演出、活动）",
         "freq": 1,
-        "sentence": "There's also a knowledge gap that needs to be addressed — 40% of individuals surveyed are unsure about who retains ownership over the content produced by AI.",
+        "sentence": "…40% of individuals surveyed are unsure about who retains ownership over the content produced by AI.",
         "translation": "此外还有一个亟待填补的认知盲区——40%的受访者不确定谁对人工智能生成的内容保留所有权。",
         "provenance": "2026 · 阅读 Text 2 · 第3段原文",
         "sentences": [
           {
-            "sentence": "There's also a knowledge gap that needs to be addressed — 40% of individuals surveyed are unsure about who retains ownership over the content produced by AI.",
+            "sentence": "…40% of individuals surveyed are unsure about who retains ownership over the content produced by AI.",
             "translation": "此外还有一个亟待填补的认知盲区——40%的受访者不确定谁对人工智能生成的内容保留所有权。",
             "provenance": "2026 · 阅读 Text 2 · 第3段原文"
           }
@@ -446,7 +446,7 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "provenance": "2021 · 阅读 Text 2 · 第29题 选项[A] (正解)"
       },
       {
-        "en": "Just 23 per cent of the fruit and vegetables consumed in the UK are currently home-grown, so even with the most extreme measures we could meet only 30 per cent of our fresh produce needs.",
+        "en": "…so even with the most extreme measures we could meet only 30 per cent of our fresh produce needs.",
         "zh": "英国消费的水果和蔬菜中，目前只有23%是本土种植的，因此即使采取最极端的措施，我们也只能满足30%的新鲜农产品需求。",
         "provenance": "2021 · 阅读 Text 2 · 第29题 原文定位句"
       },
@@ -461,12 +461,12 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "provenance": "2022 · 阅读 Text 1 · 第21题 题干"
       },
       {
-        "en": "Passing vision tests also produced a similar decline in fatal crashes for those drivers, although there appeared to be no benefit from combining the two.",
+        "en": "Passing vision tests also produced a similar decline in fatal crashes for those drivers…",
         "zh": "通过视力测试也能使这一群体的致命车祸出现类似幅度的下降，不过将两者结合起来似乎并没有产生叠加收益。",
         "provenance": "2024 · 阅读 Text 3 · 第4段原文"
       },
       {
-        "en": "There's also a knowledge gap that needs to be addressed — 40% of individuals surveyed are unsure about who retains ownership over the content produced by AI.",
+        "en": "…40% of individuals surveyed are unsure about who retains ownership over the content produced by AI.",
         "zh": "此外还有一个亟待填补的认知盲区——40%的受访者不确定谁对人工智能生成的内容保留所有权。",
         "provenance": "2026 · 阅读 Text 2 · 第3段原文"
       }
@@ -478,7 +478,7 @@ window.EN2_2020_2026_KEY_VOCAB = [
     "freq": 30,
     "examHits": 6,
     "category": "新题型与多义考点词",
-    "subbook": "2026真题",
+    "subbook": "2023真题",
     "morphology": "",
     "meaning": "n. 规则；规定；v. 排除（rule out）；n. 规律；常例",
     "examUses": [
@@ -508,19 +508,14 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "pos": "v.",
         "posMeaning": "排除（rule out）",
         "freq": 2,
-        "sentence": "“That’s actually a pretty large effect for a pretty small intervention,” Schwitzgebel says. Psychologist Nina Strohminger at the University of Pennsylvania, who was not involved in the study, says she wants the effect to be real but cannot rule out some unknown confounding variable. And if real, she notes, it might be reversible by another nudge: “Easy come, easy go.”",
-        "translation": "“对于如此微小的干预来说，这实际上是一个相当大的效果，”施维茨格贝尔说。宾夕法尼亚大学未参与此项研究的心理学家尼娜·斯特罗明格表示，她希望这种效果是真实的，但无法排除某些未知的混杂变量。她指出，如果效果属实，它也可能很容易被另一次轻推所逆转：“来得容易，去得也快。”",
+        "sentence": "…says she wants the effect to be real but cannot rule out some unknown confounding variable.",
+        "translation": "……她说她希望这种效果是真实的，但不能排除一些未知的混杂变量。",
         "provenance": "2022 · 阅读 Text 4 · 第39题 原文定位句",
         "sentences": [
           {
-            "sentence": "“That’s actually a pretty large effect for a pretty small intervention,” Schwitzgebel says. Psychologist Nina Strohminger at the University of Pennsylvania, who was not involved in the study, says she wants the effect to be real but cannot rule out some unknown confounding variable. And if real, she notes, it might be reversible by another nudge: “Easy come, easy go.”",
-            "translation": "“对于如此微小的干预来说，这实际上是一个相当大的效果，”施维茨格贝尔说。宾夕法尼亚大学未参与此项研究的心理学家尼娜·斯特罗明格表示，她希望这种效果是真实的，但无法排除某些未知的混杂变量。她指出，如果效果属实，它也可能很容易被另一次轻推所逆转：“来得容易，去得也快。”",
+            "sentence": "…says she wants the effect to be real but cannot rule out some unknown confounding variable.",
+            "translation": "……她说她希望这种效果是真实的，但不能排除一些未知的混杂变量。",
             "provenance": "2022 · 阅读 Text 4 · 第39题 原文定位句"
-          },
-          {
-            "sentence": "Psychologist Nina Strohminger at the University of Pennsylvania, who was not involved in the study, says she wants the effect to be real but cannot rule out some unknown confounding variable.",
-            "translation": "宾夕法尼亚大学的心理学家尼娜·斯特罗明格（Nina Strohminger）没有参与这项研究，她说她希望这种效果是真实的，但不能排除一些未知的混杂变量。",
-            "provenance": "2022 · 阅读 Text 4 · 第4段原文"
           }
         ]
       },
@@ -529,13 +524,13 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "pos": "n.",
         "posMeaning": "规律；常例",
         "freq": 2,
-        "sentence": "In one study, participants completed a battery of eight tasks, including four that tapped reflective thinking (discerning rules, comprehending vocabulary) and four that tapped intuition and creativity (generating new products or figures of speech).",
-        "translation": "在一项研究中，参与者完成了一系列八项任务，其中四项利用反思性思维（辨别规则、理解词汇），四项利用直觉和创造力（生成新产品或修辞手法）。",
+        "sentence": "…participants completed a battery of eight tasks, including four that tapped reflective thinking (discerning rules…",
+        "translation": "……参与者完成了一系列八项任务，其中四项利用反思性思维（辨别规则、理解词汇）……",
         "provenance": "2021 · 阅读 Text 4 · 第5段原文",
         "sentences": [
           {
-            "sentence": "In one study, participants completed a battery of eight tasks, including four that tapped reflective thinking (discerning rules, comprehending vocabulary) and four that tapped intuition and creativity (generating new products or figures of speech).",
-            "translation": "在一项研究中，参与者完成了一系列八项任务，其中四项利用反思性思维（辨别规则、理解词汇），四项利用直觉和创造力（生成新产品或修辞手法）。",
+            "sentence": "…participants completed a battery of eight tasks, including four that tapped reflective thinking (discerning rules…",
+            "translation": "……参与者完成了一系列八项任务，其中四项利用反思性思维（辨别规则、理解词汇）……",
             "provenance": "2021 · 阅读 Text 4 · 第5段原文"
           }
         ]
@@ -556,18 +551,13 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "provenance": "2026 · 阅读 Text 2 · 第28题 题干"
       },
       {
-        "en": "“That’s actually a pretty large effect for a pretty small intervention,” Schwitzgebel says. Psychologist Nina Strohminger at the University of Pennsylvania, who was not involved in the study, says she wants the effect to be real but cannot rule out some unknown confounding variable. And if real, she notes, it might be reversible by another nudge: “Easy come, easy go.”",
-        "zh": "“对于如此微小的干预来说，这实际上是一个相当大的效果，”施维茨格贝尔说。宾夕法尼亚大学未参与此项研究的心理学家尼娜·斯特罗明格表示，她希望这种效果是真实的，但无法排除某些未知的混杂变量。她指出，如果效果属实，它也可能很容易被另一次轻推所逆转：“来得容易，去得也快。”",
+        "en": "…says she wants the effect to be real but cannot rule out some unknown confounding variable.",
+        "zh": "……她说她希望这种效果是真实的，但不能排除一些未知的混杂变量。",
         "provenance": "2022 · 阅读 Text 4 · 第39题 原文定位句"
       },
       {
-        "en": "Psychologist Nina Strohminger at the University of Pennsylvania, who was not involved in the study, says she wants the effect to be real but cannot rule out some unknown confounding variable.",
-        "zh": "宾夕法尼亚大学的心理学家尼娜·斯特罗明格（Nina Strohminger）没有参与这项研究，她说她希望这种效果是真实的，但不能排除一些未知的混杂变量。",
-        "provenance": "2022 · 阅读 Text 4 · 第4段原文"
-      },
-      {
-        "en": "In one study, participants completed a battery of eight tasks, including four that tapped reflective thinking (discerning rules, comprehending vocabulary) and four that tapped intuition and creativity (generating new products or figures of speech).",
-        "zh": "在一项研究中，参与者完成了一系列八项任务，其中四项利用反思性思维（辨别规则、理解词汇），四项利用直觉和创造力（生成新产品或修辞手法）。",
+        "en": "…participants completed a battery of eight tasks, including four that tapped reflective thinking (discerning rules…",
+        "zh": "……参与者完成了一系列八项任务，其中四项利用反思性思维（辨别规则、理解词汇）……",
         "provenance": "2021 · 阅读 Text 4 · 第5段原文"
       }
     ]
@@ -578,7 +568,7 @@ window.EN2_2020_2026_KEY_VOCAB = [
     "freq": 26,
     "examHits": 4,
     "category": "同义替换与解题词",
-    "subbook": "2023真题",
+    "subbook": "2022真题",
     "morphology": "val（价值、效力） +ue（词形结尾）",
     "meaning": "n. 价值",
     "examUses": [
@@ -597,8 +587,8 @@ window.EN2_2020_2026_KEY_VOCAB = [
             "provenance": "2022 · 阅读 Text 2 · 第4段原文"
           },
           {
-            "sentence": "Some worry that this is having a destructive effect on society, but Sparrow sees an upside. Perhaps, she suggests, the trend will change our approach to learning from a focus on individual facts and memorization to an emphasis on more conceptual thinking— something that is not available on the Internet. “I personally have never seen all that much intellectual value in memorizing things,” Sparrow says, adding that we haven’t lost our ability to do it.",
-            "translation": "有人担心这正在对社会产生破坏性影响，但斯帕罗看到了积极的一面。她提出，也许这种趋势将改变我们的学习方法，从专注于单个事实和死记硬背，转向强调更多的概念性思维——而这是在互联网上找不到的。斯帕罗说：“我个人从未觉得死记硬背有什么智力价值，”她补充说我们并没有失去死记硬背的能力。",
+            "sentence": "“I personally have never seen all that much intellectual value in memorizing things,” Sparrow says…",
+            "translation": "斯帕罗说：“我个人从未见过记忆事物有如此大的智力价值。”他补充说，我们并没有失去记忆的能力。",
             "provenance": "2023 · 阅读 Text 3 · 第33题 原文定位句"
           }
         ]
@@ -614,8 +604,8 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "provenance": "2022 · 阅读 Text 2 · 第4段原文"
       },
       {
-        "en": "Some worry that this is having a destructive effect on society, but Sparrow sees an upside. Perhaps, she suggests, the trend will change our approach to learning from a focus on individual facts and memorization to an emphasis on more conceptual thinking— something that is not available on the Internet. “I personally have never seen all that much intellectual value in memorizing things,” Sparrow says, adding that we haven’t lost our ability to do it.",
-        "zh": "有人担心这正在对社会产生破坏性影响，但斯帕罗看到了积极的一面。她提出，也许这种趋势将改变我们的学习方法，从专注于单个事实和死记硬背，转向强调更多的概念性思维——而这是在互联网上找不到的。斯帕罗说：“我个人从未觉得死记硬背有什么智力价值，”她补充说我们并没有失去死记硬背的能力。",
+        "en": "“I personally have never seen all that much intellectual value in memorizing things,” Sparrow says…",
+        "zh": "斯帕罗说：“我个人从未见过记忆事物有如此大的智力价值。”他补充说，我们并没有失去记忆的能力。",
         "provenance": "2023 · 阅读 Text 3 · 第33题 原文定位句"
       }
     ]
@@ -626,7 +616,7 @@ window.EN2_2020_2026_KEY_VOCAB = [
     "freq": 18,
     "examHits": 5,
     "category": "同义替换与解题词",
-    "subbook": "2025真题",
+    "subbook": "2021真题",
     "morphology": "",
     "meaning": "v. 促进；提升；推动",
     "examUses": [
@@ -635,14 +625,14 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "pos": "v.",
         "posMeaning": "促进；提升；推动",
         "freq": 3,
-        "sentence": "A move back to self-sufficiency, the argument goes, would boost the farming industry, political sovereignty and even the nation’s health. Sounds great—but how feasible is this vision?",
-        "translation": "有人主张，重返自给自足将促进农业发展、提升政治主权，甚至增进国民健康。听起来很棒——但这个愿景的可行性有多大呢？",
-        "provenance": "2021 · 阅读 Text 2 · 第26题 原文定位句",
+        "sentence": "What can we learn from the last paragraph? → [D] Objective thinking may boost inventiveness.",
+        "translation": "从最后一段我们可以得知什么？ → [D] 客观思维可能会促进创造力。",
+        "provenance": "2021 · 阅读 Text 4 · 第40题 选项[D]",
         "sentences": [
           {
-            "sentence": "A move back to self-sufficiency, the argument goes, would boost the farming industry, political sovereignty and even the nation’s health. Sounds great—but how feasible is this vision?",
-            "translation": "有人主张，重返自给自足将促进农业发展、提升政治主权，甚至增进国民健康。听起来很棒——但这个愿景的可行性有多大呢？",
-            "provenance": "2021 · 阅读 Text 2 · 第26题 原文定位句"
+            "sentence": "What can we learn from the last paragraph? → [D] Objective thinking may boost inventiveness.",
+            "translation": "从最后一段我们可以得知什么？ → [D] 客观思维可能会促进创造力。",
+            "provenance": "2021 · 阅读 Text 4 · 第40题 选项[D]"
           },
           {
             "sentence": "One answer to the crisis in health and care is to [A] boost the efficiency of hospitals.",
@@ -652,14 +642,14 @@ window.EN2_2020_2026_KEY_VOCAB = [
         ]
       }
     ],
-    "sentence": "A move back to self-sufficiency, the argument goes, would boost the farming industry, political sovereignty and even the nation’s health. Sounds great—but how feasible is this vision?",
-    "sentenceZh": "有人主张，重返自给自足将促进农业发展、提升政治主权，甚至增进国民健康。听起来很棒——但这个愿景的可行性有多大呢？",
-    "provenance": "2021 · 阅读 Text 2 · 第26题 原文定位句",
+    "sentence": "What can we learn from the last paragraph? → [D] Objective thinking may boost inventiveness.",
+    "sentenceZh": "从最后一段我们可以得知什么？ → [D] 客观思维可能会促进创造力。",
+    "provenance": "2021 · 阅读 Text 4 · 第40题 选项[D]",
     "examples": [
       {
-        "en": "A move back to self-sufficiency, the argument goes, would boost the farming industry, political sovereignty and even the nation’s health. Sounds great—but how feasible is this vision?",
-        "zh": "有人主张，重返自给自足将促进农业发展、提升政治主权，甚至增进国民健康。听起来很棒——但这个愿景的可行性有多大呢？",
-        "provenance": "2021 · 阅读 Text 2 · 第26题 原文定位句"
+        "en": "What can we learn from the last paragraph? → [D] Objective thinking may boost inventiveness.",
+        "zh": "从最后一段我们可以得知什么？ → [D] 客观思维可能会促进创造力。",
+        "provenance": "2021 · 阅读 Text 4 · 第40题 选项[D]"
       },
       {
         "en": "One answer to the crisis in health and care is to [A] boost the efficiency of hospitals.",
@@ -753,7 +743,7 @@ window.EN2_2020_2026_KEY_VOCAB = [
     "freq": 16,
     "examHits": 4,
     "category": "新题型与多义考点词",
-    "subbook": "2022真题",
+    "subbook": "2020真题",
     "morphology": "",
     "meaning": "adj. 艰难的；难对付的",
     "examUses": [
@@ -772,8 +762,8 @@ window.EN2_2020_2026_KEY_VOCAB = [
             "provenance": "2020 · 阅读 Text 4 · 第37题 选项[C] (正解)"
           },
           {
-            "sentence": "Regenerative products could be a hard sell, because the concept is tough to define quickly, says Julie Stanton, associate professor of agricultural economics... The industry is betting that the same consumers paying more for premium attributes... will embrace sustainability... Young adults “really care about the planet,” says John Brunnquell... “They are absolutely altering the food chain...”",
-            "translation": "宾夕法尼亚州立大学布兰迪万分校农业经济学副教授朱莉·斯坦顿表示，再生产品可能很难推销，因为这个概念很难迅速定义清晰……该产业押注，那些愿意为高端属性支付更高费用的消费者也会拥抱可持续性……创新蛋业总裁约翰·布伦奎尔说，年轻人“真的关心地球……他们绝对正在改变食物链……”",
+            "sentence": "…because the concept is tough to define quickly, says Julie Stanton, associate professor of agricultural economics...",
+            "translation": "宾夕法尼亚州立大学布兰迪万分校农业经济学副教授朱莉·斯坦顿表示，再生产品可能很难推销，因为这个概念很难快速定义。",
             "provenance": "2022 · 阅读 Text 1 · 第25题 原文定位句"
           }
         ]
@@ -789,8 +779,8 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "provenance": "2020 · 阅读 Text 4 · 第37题 选项[C] (正解)"
       },
       {
-        "en": "Regenerative products could be a hard sell, because the concept is tough to define quickly, says Julie Stanton, associate professor of agricultural economics... The industry is betting that the same consumers paying more for premium attributes... will embrace sustainability... Young adults “really care about the planet,” says John Brunnquell... “They are absolutely altering the food chain...”",
-        "zh": "宾夕法尼亚州立大学布兰迪万分校农业经济学副教授朱莉·斯坦顿表示，再生产品可能很难推销，因为这个概念很难迅速定义清晰……该产业押注，那些愿意为高端属性支付更高费用的消费者也会拥抱可持续性……创新蛋业总裁约翰·布伦奎尔说，年轻人“真的关心地球……他们绝对正在改变食物链……”",
+        "en": "…because the concept is tough to define quickly, says Julie Stanton, associate professor of agricultural economics...",
+        "zh": "宾夕法尼亚州立大学布兰迪万分校农业经济学副教授朱莉·斯坦顿表示，再生产品可能很难推销，因为这个概念很难快速定义。",
         "provenance": "2022 · 阅读 Text 1 · 第25题 原文定位句"
       }
     ]
@@ -849,7 +839,7 @@ window.EN2_2020_2026_KEY_VOCAB = [
     "freq": 31,
     "examHits": 4,
     "category": "同义替换与解题词",
-    "subbook": "2026真题",
+    "subbook": "2024真题",
     "morphology": "re-（再次、反复） +quir（寻求）+e （词形结尾）",
     "meaning": "v. 需要；v. 要求；规定",
     "examUses": [
@@ -937,12 +927,12 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "pos": "v.",
         "posMeaning": "提高；增加",
         "freq": 7,
-        "sentence": "So, to increase employee wages without raising prices, more employers are succumbing to the temptations of tip creep and tipflation.",
+        "sentence": "So, to increase employee wages without raising prices…",
         "translation": "因此，为了在不提高标价的情况下增加员工工资，越来越多的雇主屈服于“小费蔓延”和“小费通胀”的诱惑。",
         "provenance": "2025 · 阅读 Text 1 · 第7段原文",
         "sentences": [
           {
-            "sentence": "So, to increase employee wages without raising prices, more employers are succumbing to the temptations of tip creep and tipflation.",
+            "sentence": "So, to increase employee wages without raising prices…",
             "translation": "因此，为了在不提高标价的情况下增加员工工资，越来越多的雇主屈服于“小费蔓延”和“小费通胀”的诱惑。",
             "provenance": "2025 · 阅读 Text 1 · 第7段原文"
           },
@@ -974,24 +964,24 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "pos": "v.",
         "posMeaning": "饲养",
         "freq": 2,
-        "sentence": "The industry is betting that the same consumers paying more for premium attributes such as free-range, non-GMO, and pasture-raised eggs will embrace sustainability.",
+        "sentence": "…non-GMO, and pasture-raised eggs will embrace sustainability.",
         "translation": "该行业押注，为自由放养、非转基因和牧场饲养鸡蛋等优质产品支付更多费用的消费者将接受可持续发展。",
         "provenance": "2022 · 阅读 Text 1 · 第6段原文",
         "sentences": [
           {
-            "sentence": "The industry is betting that the same consumers paying more for premium attributes such as free-range, non-GMO, and pasture-raised eggs will embrace sustainability.",
+            "sentence": "…non-GMO, and pasture-raised eggs will embrace sustainability.",
             "translation": "该行业押注，为自由放养、非转基因和牧场饲养鸡蛋等优质产品支付更多费用的消费者将接受可持续发展。",
             "provenance": "2022 · 阅读 Text 1 · 第6段原文"
           }
         ]
       }
     ],
-    "sentence": "So, to increase employee wages without raising prices, more employers are succumbing to the temptations of tip creep and tipflation.",
+    "sentence": "So, to increase employee wages without raising prices…",
     "sentenceZh": "因此，为了在不提高标价的情况下增加员工工资，越来越多的雇主屈服于“小费蔓延”和“小费通胀”的诱惑。",
     "provenance": "2025 · 阅读 Text 1 · 第7段原文",
     "examples": [
       {
-        "en": "So, to increase employee wages without raising prices, more employers are succumbing to the temptations of tip creep and tipflation.",
+        "en": "So, to increase employee wages without raising prices…",
         "zh": "因此，为了在不提高标价的情况下增加员工工资，越来越多的雇主屈服于“小费蔓延”和“小费通胀”的诱惑。",
         "provenance": "2025 · 阅读 Text 1 · 第7段原文"
       },
@@ -1006,7 +996,7 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "provenance": "2024 · 阅读 Text 1 · 第25题 选项[A]"
       },
       {
-        "en": "The industry is betting that the same consumers paying more for premium attributes such as free-range, non-GMO, and pasture-raised eggs will embrace sustainability.",
+        "en": "…non-GMO, and pasture-raised eggs will embrace sustainability.",
         "zh": "该行业押注，为自由放养、非转基因和牧场饲养鸡蛋等优质产品支付更多费用的消费者将接受可持续发展。",
         "provenance": "2022 · 阅读 Text 1 · 第6段原文"
       }
@@ -1018,7 +1008,7 @@ window.EN2_2020_2026_KEY_VOCAB = [
     "freq": 20,
     "examHits": 2,
     "category": "新题型与多义考点词",
-    "subbook": "2026真题",
+    "subbook": "2024真题",
     "morphology": "",
     "meaning": "v. 解释；说明（account for）；n. 账户；账号",
     "examUses": [
@@ -1027,18 +1017,18 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "pos": "v.",
         "posMeaning": "解释；说明（account for）",
         "freq": 3,
-        "sentence": "New AI technologies are particularly concentrated: Brookings's Mark Muro and Sifan Liu estimate that just 15 cities account for two-thirds of the AI assets and capabilities in the United States.",
-        "translation": "新一代人工智能技术集中度尤甚：布鲁金斯学会的马克·穆罗和刘思凡估算，美国仅15座城市就囊括了全国三分之二的人工智能资产与研发实力。",
+        "sentence": "…Brookings's Mark Muro and Sifan Liu estimate that just 15 cities account for two-thirds of the AI assets and capabilities in the United States.",
+        "translation": "……布鲁金斯学会的马克·穆罗和刘思凡估算，美国仅15座城市就囊括了全国三分之二的人工智能资产与研发实力。",
         "provenance": "2024 · 阅读 Text 1 · 第24题 原文定位句",
         "sentences": [
           {
-            "sentence": "New AI technologies are particularly concentrated: Brookings's Mark Muro and Sifan Liu estimate that just 15 cities account for two-thirds of the AI assets and capabilities in the United States.",
-            "translation": "新一代人工智能技术集中度尤甚：布鲁金斯学会的马克·穆罗和刘思凡估算，美国仅15座城市就囊括了全国三分之二的人工智能资产与研发实力。",
+            "sentence": "…Brookings's Mark Muro and Sifan Liu estimate that just 15 cities account for two-thirds of the AI assets and capabilities in the United States.",
+            "translation": "……布鲁金斯学会的马克·穆罗和刘思凡估算，美国仅15座城市就囊括了全国三分之二的人工智能资产与研发实力。",
             "provenance": "2024 · 阅读 Text 1 · 第24题 原文定位句"
           },
           {
-            "sentence": "This is why the recent severe delays caused by numerous maintenance works have thrown the rail industry into chaos at a time when most people head on holiday, which matters for business in a country where tourism accounts for 10 percent of GDP.",
-            "translation": "正因如此，在大多数人外出度假之际，众多维护施工引发的近期严重延误令铁路行业陷入混乱，而这在一个旅游业占国内生产总值10%的国家里对商业运作干系重大。",
+            "sentence": "…which matters for business in a country where tourism accounts for 10 percent of GDP.",
+            "translation": "……众多维护施工引发的近期严重延误令铁路行业陷入混乱，而这在一个旅游业占国内生产总值10%的国家里对商业运作干系重大。",
             "provenance": "2026 · 阅读 Text 3 · 第2段原文"
           }
         ]
@@ -1048,44 +1038,44 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "pos": "n.",
         "posMeaning": "账户；账号",
         "freq": 5,
-        "sentence": "A Twitter account, which claims to “cut through the greenwash” of artificial grass, already has more than 20,000 followers. It is trying to encourage people to sign two petitions, one calling for a ban on the sale of plastic grass and another calling for an “ecological damage” tax on such lawns. They have gathered 7,276 and 11,282 signatures.",
-        "translation": "一个声称要“识破人造草坪的环保粉饰”的推特账号已经拥有超过2万名粉丝。它正试图鼓励人们签署两份请愿书，一份呼吁禁止销售塑料草坪，另一份则呼吁对这种草坪征收“生态破坏税”。它们已分别收集了7276和11282个签名。",
+        "sentence": "A Twitter account, which claims to “cut through the greenwash” of artificial grass, already has more than 20,000 followers.",
+        "translation": "一个声称要“打破人造草绿化”的 Twitter 账户已经拥有超过 20,000 名粉丝。",
         "provenance": "2023 · 阅读 Text 1 · 第22题 原文定位句",
         "sentences": [
           {
-            "sentence": "A Twitter account, which claims to “cut through the greenwash” of artificial grass, already has more than 20,000 followers. It is trying to encourage people to sign two petitions, one calling for a ban on the sale of plastic grass and another calling for an “ecological damage” tax on such lawns. They have gathered 7,276 and 11,282 signatures.",
-            "translation": "一个声称要“识破人造草坪的环保粉饰”的推特账号已经拥有超过2万名粉丝。它正试图鼓励人们签署两份请愿书，一份呼吁禁止销售塑料草坪，另一份则呼吁对这种草坪征收“生态破坏税”。它们已分别收集了7276和11282个签名。",
+            "sentence": "A Twitter account, which claims to “cut through the greenwash” of artificial grass, already has more than 20,000 followers.",
+            "translation": "一个声称要“打破人造草绿化”的 Twitter 账户已经拥有超过 20,000 名粉丝。",
             "provenance": "2023 · 阅读 Text 1 · 第22题 原文定位句"
           },
           {
-            "sentence": "Among the most popular ways they are doing this, the company said, is by reducing their overall expenses, securing life insurance or maximizing their contributions to retirement accounts.",
+            "sentence": "…securing life insurance or maximizing their contributions to retirement accounts.",
             "translation": "该公司表示，他们这样做最受欢迎的方式之一是减少总体开支、购买人寿保险或最大限度地增加对退休账户的缴款。",
             "provenance": "2022 · 阅读 Text 2 · 第6段原文"
           }
         ]
       }
     ],
-    "sentence": "New AI technologies are particularly concentrated: Brookings's Mark Muro and Sifan Liu estimate that just 15 cities account for two-thirds of the AI assets and capabilities in the United States.",
-    "sentenceZh": "新一代人工智能技术集中度尤甚：布鲁金斯学会的马克·穆罗和刘思凡估算，美国仅15座城市就囊括了全国三分之二的人工智能资产与研发实力。",
+    "sentence": "…Brookings's Mark Muro and Sifan Liu estimate that just 15 cities account for two-thirds of the AI assets and capabilities in the United States.",
+    "sentenceZh": "……布鲁金斯学会的马克·穆罗和刘思凡估算，美国仅15座城市就囊括了全国三分之二的人工智能资产与研发实力。",
     "provenance": "2024 · 阅读 Text 1 · 第24题 原文定位句",
     "examples": [
       {
-        "en": "New AI technologies are particularly concentrated: Brookings's Mark Muro and Sifan Liu estimate that just 15 cities account for two-thirds of the AI assets and capabilities in the United States.",
-        "zh": "新一代人工智能技术集中度尤甚：布鲁金斯学会的马克·穆罗和刘思凡估算，美国仅15座城市就囊括了全国三分之二的人工智能资产与研发实力。",
+        "en": "…Brookings's Mark Muro and Sifan Liu estimate that just 15 cities account for two-thirds of the AI assets and capabilities in the United States.",
+        "zh": "……布鲁金斯学会的马克·穆罗和刘思凡估算，美国仅15座城市就囊括了全国三分之二的人工智能资产与研发实力。",
         "provenance": "2024 · 阅读 Text 1 · 第24题 原文定位句"
       },
       {
-        "en": "This is why the recent severe delays caused by numerous maintenance works have thrown the rail industry into chaos at a time when most people head on holiday, which matters for business in a country where tourism accounts for 10 percent of GDP.",
-        "zh": "正因如此，在大多数人外出度假之际，众多维护施工引发的近期严重延误令铁路行业陷入混乱，而这在一个旅游业占国内生产总值10%的国家里对商业运作干系重大。",
+        "en": "…which matters for business in a country where tourism accounts for 10 percent of GDP.",
+        "zh": "……众多维护施工引发的近期严重延误令铁路行业陷入混乱，而这在一个旅游业占国内生产总值10%的国家里对商业运作干系重大。",
         "provenance": "2026 · 阅读 Text 3 · 第2段原文"
       },
       {
-        "en": "A Twitter account, which claims to “cut through the greenwash” of artificial grass, already has more than 20,000 followers. It is trying to encourage people to sign two petitions, one calling for a ban on the sale of plastic grass and another calling for an “ecological damage” tax on such lawns. They have gathered 7,276 and 11,282 signatures.",
-        "zh": "一个声称要“识破人造草坪的环保粉饰”的推特账号已经拥有超过2万名粉丝。它正试图鼓励人们签署两份请愿书，一份呼吁禁止销售塑料草坪，另一份则呼吁对这种草坪征收“生态破坏税”。它们已分别收集了7276和11282个签名。",
+        "en": "A Twitter account, which claims to “cut through the greenwash” of artificial grass, already has more than 20,000 followers.",
+        "zh": "一个声称要“打破人造草绿化”的 Twitter 账户已经拥有超过 20,000 名粉丝。",
         "provenance": "2023 · 阅读 Text 1 · 第22题 原文定位句"
       },
       {
-        "en": "Among the most popular ways they are doing this, the company said, is by reducing their overall expenses, securing life insurance or maximizing their contributions to retirement accounts.",
+        "en": "…securing life insurance or maximizing their contributions to retirement accounts.",
         "zh": "该公司表示，他们这样做最受欢迎的方式之一是减少总体开支、购买人寿保险或最大限度地增加对退休账户的缴款。",
         "provenance": "2022 · 阅读 Text 2 · 第6段原文"
       }
@@ -1097,7 +1087,7 @@ window.EN2_2020_2026_KEY_VOCAB = [
     "freq": 16,
     "examHits": 5,
     "category": "同义替换与解题词",
-    "subbook": "2026真题",
+    "subbook": "2024真题",
     "morphology": "con-（共同、一起）+tribute（分出一份，交给相应对象）",
     "meaning": "v. 有助于；v. 提供；贡献（内容、经验等）",
     "examUses": [
@@ -1127,13 +1117,13 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "pos": "v.",
         "posMeaning": "提供；贡献（内容、经验等）",
         "freq": 3,
-        "sentence": "Goodall added: \"While food production and biodiversity health are clearly of critical importance, we need our land to also provide secure supplies of wood for construction, manufacturing and contribute to net zero.\"",
-        "translation": "古道尔补充道：“尽管粮食生产与生物多样性健康显然至关重要，但我们也需要让土地为建筑和制造业提供可靠的木材供应，并为净零排放目标作出贡献。”",
+        "sentence": "…we need our land to also provide secure supplies of wood for construction, manufacturing and contribute to net zero.\"",
+        "translation": "……但我们也需要让土地为建筑和制造业提供可靠的木材供应，并为净零排放目标作出贡献。",
         "provenance": "2024 · 阅读 Text 2 · 第30题 原文定位句",
         "sentences": [
           {
-            "sentence": "Goodall added: \"While food production and biodiversity health are clearly of critical importance, we need our land to also provide secure supplies of wood for construction, manufacturing and contribute to net zero.\"",
-            "translation": "古道尔补充道：“尽管粮食生产与生物多样性健康显然至关重要，但我们也需要让土地为建筑和制造业提供可靠的木材供应，并为净零排放目标作出贡献。”",
+            "sentence": "…we need our land to also provide secure supplies of wood for construction, manufacturing and contribute to net zero.\"",
+            "translation": "……但我们也需要让土地为建筑和制造业提供可靠的木材供应，并为净零排放目标作出贡献。",
             "provenance": "2024 · 阅读 Text 2 · 第30题 原文定位句"
           },
           {
@@ -1159,8 +1149,8 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "provenance": "2021 · 阅读 Text 2 · 第26题 选项[B] (正解)"
       },
       {
-        "en": "Goodall added: \"While food production and biodiversity health are clearly of critical importance, we need our land to also provide secure supplies of wood for construction, manufacturing and contribute to net zero.\"",
-        "zh": "古道尔补充道：“尽管粮食生产与生物多样性健康显然至关重要，但我们也需要让土地为建筑和制造业提供可靠的木材供应，并为净零排放目标作出贡献。”",
+        "en": "…we need our land to also provide secure supplies of wood for construction, manufacturing and contribute to net zero.\"",
+        "zh": "……但我们也需要让土地为建筑和制造业提供可靠的木材供应，并为净零排放目标作出贡献。",
         "provenance": "2024 · 阅读 Text 2 · 第30题 原文定位句"
       },
       {
@@ -1185,18 +1175,18 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "pos": "v.",
         "posMeaning": "服务于；有助于",
         "freq": 9,
-        "sentence": "When it was established, the National Health Service (NHS) was visionary: offering high-quality, timely care to meet the dominant needs of the population it served.",
+        "sentence": "…offering high-quality, timely care to meet the dominant needs of the population it served.",
         "translation": "英国国家医疗服务体系（NHS）创立之初极具远见：提供优质、及时的医疗照护，以满足其所服务民众最主要的需求。",
         "provenance": "2025 · 阅读 Text 2 · 第1段原文",
         "sentences": [
           {
-            "sentence": "When it was established, the National Health Service (NHS) was visionary: offering high-quality, timely care to meet the dominant needs of the population it served.",
+            "sentence": "…offering high-quality, timely care to meet the dominant needs of the population it served.",
             "translation": "英国国家医疗服务体系（NHS）创立之初极具远见：提供优质、及时的医疗照护，以满足其所服务民众最主要的需求。",
             "provenance": "2025 · 阅读 Text 2 · 第1段原文"
           },
           {
-            "sentence": "However, the use of artificial grass must comply with the legal and policy safeguards in place to protect biodiversity and ensure sustainable drainage, while measures such as the strengthened biodiversity duty should serve to encourage public authorities to consider sustainable alternatives.”",
-            "translation": "然而，人造草的使用必须符合现有的法律和政策保障措施，以保护生物多样性并确保可持续排水，而加强生物多样性义务等措施应有助于鼓励公共当局考虑可持续的替代方案。”",
+            "sentence": "…while measures such as the strengthened biodiversity duty should serve to encourage public authorities to consider sustainable alternatives.”",
+            "translation": "……而加强生物多样性义务等措施应有助于鼓励公共当局考虑可持续的替代方案。”",
             "provenance": "2023 · 阅读 Text 1 · 第6段原文"
           }
         ]
@@ -1223,18 +1213,18 @@ window.EN2_2020_2026_KEY_VOCAB = [
         ]
       }
     ],
-    "sentence": "When it was established, the National Health Service (NHS) was visionary: offering high-quality, timely care to meet the dominant needs of the population it served.",
+    "sentence": "…offering high-quality, timely care to meet the dominant needs of the population it served.",
     "sentenceZh": "英国国家医疗服务体系（NHS）创立之初极具远见：提供优质、及时的医疗照护，以满足其所服务民众最主要的需求。",
     "provenance": "2025 · 阅读 Text 2 · 第1段原文",
     "examples": [
       {
-        "en": "When it was established, the National Health Service (NHS) was visionary: offering high-quality, timely care to meet the dominant needs of the population it served.",
+        "en": "…offering high-quality, timely care to meet the dominant needs of the population it served.",
         "zh": "英国国家医疗服务体系（NHS）创立之初极具远见：提供优质、及时的医疗照护，以满足其所服务民众最主要的需求。",
         "provenance": "2025 · 阅读 Text 2 · 第1段原文"
       },
       {
-        "en": "However, the use of artificial grass must comply with the legal and policy safeguards in place to protect biodiversity and ensure sustainable drainage, while measures such as the strengthened biodiversity duty should serve to encourage public authorities to consider sustainable alternatives.”",
-        "zh": "然而，人造草的使用必须符合现有的法律和政策保障措施，以保护生物多样性并确保可持续排水，而加强生物多样性义务等措施应有助于鼓励公共当局考虑可持续的替代方案。”",
+        "en": "…while measures such as the strengthened biodiversity duty should serve to encourage public authorities to consider sustainable alternatives.”",
+        "zh": "……而加强生物多样性义务等措施应有助于鼓励公共当局考虑可持续的替代方案。”",
         "provenance": "2023 · 阅读 Text 1 · 第6段原文"
       },
       {
@@ -1374,8 +1364,8 @@ window.EN2_2020_2026_KEY_VOCAB = [
             "provenance": "2026 · 阅读 Text 4 · 第38题 选项[B]"
           },
           {
-            "sentence": "The fact is, unlike those large, city-produced music festivals, your neighborhood street festivals receive no city funding and rely on a combination of sponsorships, vendor fees and gate donations to cover their costs.",
-            "translation": "事实是，与那些由市政府主办的大型音乐节不同，大家家门口的社区街头节日得不到任何市政府拨款，只能依靠商业赞助、摊位费以及入口捐款的组合来勉强维持开销。",
+            "sentence": "…your neighborhood street festivals receive no city funding and rely on a combination of sponsorships…",
+            "translation": "……大家家门口的社区街头节日得不到任何市政府拨款，只能依靠商业赞助、摊位费以及入口捐款的组合来勉强维持开销。",
             "provenance": "2026 · 阅读 Text 4 · 第4段原文"
           }
         ]
@@ -1401,8 +1391,8 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "provenance": "2026 · 阅读 Text 4 · 第38题 选项[B]"
       },
       {
-        "en": "The fact is, unlike those large, city-produced music festivals, your neighborhood street festivals receive no city funding and rely on a combination of sponsorships, vendor fees and gate donations to cover their costs.",
-        "zh": "事实是，与那些由市政府主办的大型音乐节不同，大家家门口的社区街头节日得不到任何市政府拨款，只能依靠商业赞助、摊位费以及入口捐款的组合来勉强维持开销。",
+        "en": "…your neighborhood street festivals receive no city funding and rely on a combination of sponsorships…",
+        "zh": "……大家家门口的社区街头节日得不到任何市政府拨款，只能依靠商业赞助、摊位费以及入口捐款的组合来勉强维持开销。",
         "provenance": "2026 · 阅读 Text 4 · 第4段原文"
       }
     ]
@@ -1453,8 +1443,8 @@ window.EN2_2020_2026_KEY_VOCAB = [
             "provenance": "2021 · 阅读 Text 1 · 第4段原文"
           },
           {
-            "sentence": "Surveys show that younger generations are more concerned about climate change, and some of the success of plant-based meat can be chalked up to shoppers wanting to signal their desire to protect the environment. Young adults “really care about the planet,” says John Brunnquell, president of Egg Innovations. “They are absolutely altering the food chain beyond what I think even they understand what they’re doing.”",
-            "translation": "调查显示，年轻一代更关心气候变化，人造肉的部分成功可以归因于购物者希望表达他们保护环境的愿望。创新蛋业总裁约翰·布伦奎尔说，年轻人“真的关心地球。他们绝对正在改变食物链，其深远程度我认为甚至超出了他们对自己所作所为的理解。”",
+            "sentence": "Surveys show that younger generations are more concerned about climate change…",
+            "translation": "调查显示，年轻一代更关心气候变化，植物性肉类的成功部分可以归因于购物者希望表达他们保护环境的愿望。",
             "provenance": "2022 · 阅读 Text 1 · 第24题 原文定位句"
           }
         ]
@@ -1464,12 +1454,12 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "pos": "v.",
         "posMeaning": "涉及；与……有关",
         "freq": 1,
-        "sentence": "Yet, reluctance persists among other planners to integrate desire paths into formal plans, citing concerns about safety, environmental impact, or primarily, aesthetics.",
+        "sentence": "…citing concerns about safety, environmental impact, or primarily, aesthetics.",
         "translation": "然而，在其他规划师当中，将意愿路径纳入正式规划仍面临诸多抵触，理由涉及安全、环境影响，但最主要的还是美观问题。",
         "provenance": "2025 · 阅读 Text 4 · 第3段原文",
         "sentences": [
           {
-            "sentence": "Yet, reluctance persists among other planners to integrate desire paths into formal plans, citing concerns about safety, environmental impact, or primarily, aesthetics.",
+            "sentence": "…citing concerns about safety, environmental impact, or primarily, aesthetics.",
             "translation": "然而，在其他规划师当中，将意愿路径纳入正式规划仍面临诸多抵触，理由涉及安全、环境影响，但最主要的还是美观问题。",
             "provenance": "2025 · 阅读 Text 4 · 第3段原文"
           }
@@ -1496,12 +1486,12 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "provenance": "2021 · 阅读 Text 1 · 第4段原文"
       },
       {
-        "en": "Surveys show that younger generations are more concerned about climate change, and some of the success of plant-based meat can be chalked up to shoppers wanting to signal their desire to protect the environment. Young adults “really care about the planet,” says John Brunnquell, president of Egg Innovations. “They are absolutely altering the food chain beyond what I think even they understand what they’re doing.”",
-        "zh": "调查显示，年轻一代更关心气候变化，人造肉的部分成功可以归因于购物者希望表达他们保护环境的愿望。创新蛋业总裁约翰·布伦奎尔说，年轻人“真的关心地球。他们绝对正在改变食物链，其深远程度我认为甚至超出了他们对自己所作所为的理解。”",
+        "en": "Surveys show that younger generations are more concerned about climate change…",
+        "zh": "调查显示，年轻一代更关心气候变化，植物性肉类的成功部分可以归因于购物者希望表达他们保护环境的愿望。",
         "provenance": "2022 · 阅读 Text 1 · 第24题 原文定位句"
       },
       {
-        "en": "Yet, reluctance persists among other planners to integrate desire paths into formal plans, citing concerns about safety, environmental impact, or primarily, aesthetics.",
+        "en": "…citing concerns about safety, environmental impact, or primarily, aesthetics.",
         "zh": "然而，在其他规划师当中，将意愿路径纳入正式规划仍面临诸多抵触，理由涉及安全、环境影响，但最主要的还是美观问题。",
         "provenance": "2025 · 阅读 Text 4 · 第3段原文"
       }
@@ -1522,18 +1512,18 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "pos": "n.",
         "posMeaning": "调查",
         "freq": 23,
-        "sentence": "One survey from Accenture found that 88 percent of graduating seniors this year chose their major with a job in mind. In a 2019 survey of University of Georgia students, meanwhile, the career office found the most desirable trait in a future employer was the ability to offer secure employment...",
-        "translation": "埃森哲的一项调查发现，今年88%的应届大学毕业生在选择专业时都考虑了未来的工作。与此同时，在佐治亚大学学生2019年的一项调查中，职业办公室发现未来雇主最令人向往的特质是提供稳定就业的能力……",
+        "sentence": "One survey from Accenture found that 88 percent of graduating seniors this year chose their major with a job in mind.",
+        "translation": "埃森哲的一项调查发现，今年 88% 的应届毕业生在选择专业时就考虑到了工作。",
         "provenance": "2020 · 阅读 Text 4 · 第39题 原文定位句",
         "sentences": [
           {
-            "sentence": "One survey from Accenture found that 88 percent of graduating seniors this year chose their major with a job in mind. In a 2019 survey of University of Georgia students, meanwhile, the career office found the most desirable trait in a future employer was the ability to offer secure employment...",
-            "translation": "埃森哲的一项调查发现，今年88%的应届大学毕业生在选择专业时都考虑了未来的工作。与此同时，在佐治亚大学学生2019年的一项调查中，职业办公室发现未来雇主最令人向往的特质是提供稳定就业的能力……",
+            "sentence": "One survey from Accenture found that 88 percent of graduating seniors this year chose their major with a job in mind.",
+            "translation": "埃森哲的一项调查发现，今年 88% 的应届毕业生在选择专业时就考虑到了工作。",
             "provenance": "2020 · 阅读 Text 4 · 第39题 原文定位句"
           },
           {
-            "sentence": "An annual survey by the Chartered Institute of Public Finance and Accountancy puts it at nearly 800 across the UK; official statistics held by the Arts Council record 230 in England.",
-            "translation": "英国特许公共财务与会计协会的一项年度调查估计，全英关闭的图书馆接近800家；而英国艺术委员会掌握的官方统计数据记录英格兰地区关闭了230家。",
+            "sentence": "An annual survey by the Chartered Institute of Public Finance and Accountancy puts it at nearly 800 across the UK…",
+            "translation": "英国特许公共财务与会计协会的一项年度调查估计，全英关闭的图书馆接近800家……",
             "provenance": "2026 · 阅读 Text 1 · 第24题 原文定位句"
           }
         ]
@@ -1543,45 +1533,45 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "pos": "v.",
         "posMeaning": "调查",
         "freq": 2,
-        "sentence": "There's also a knowledge gap that needs to be addressed — 40% of individuals surveyed are unsure about who retains ownership over the content produced by AI.",
+        "sentence": "…40% of individuals surveyed are unsure about who retains ownership over the content produced by AI.",
         "translation": "此外还有一个亟待填补的认知盲区——40%的受访者不确定谁对人工智能生成的内容保留所有权。",
         "provenance": "2026 · 阅读 Text 2 · 第3段原文",
         "sentences": [
           {
-            "sentence": "There's also a knowledge gap that needs to be addressed — 40% of individuals surveyed are unsure about who retains ownership over the content produced by AI.",
+            "sentence": "…40% of individuals surveyed are unsure about who retains ownership over the content produced by AI.",
             "translation": "此外还有一个亟待填补的认知盲区——40%的受访者不确定谁对人工智能生成的内容保留所有权。",
             "provenance": "2026 · 阅读 Text 2 · 第3段原文"
           },
           {
-            "sentence": "Because of longer life spans, Americans are also boosting their savings to preserve their nest eggs, the TD Ameritrade study showed, which surveyed 2000 adults between 40 and 79.",
-            "translation": "德美利证券 (TD Ameritrade) 对 2000 名 40 至 79 岁成年人进行的调查显示，由于寿命更长，美国人也在增加储蓄以保存储蓄。",
+            "sentence": "…the TD Ameritrade study showed, which surveyed 2000 adults between 40 and 79.",
+            "translation": "德美利证券 (TD Ameritrade) 对 2000 名 40 至 79 岁成年人进行的调查显示，由于寿命更长……",
             "provenance": "2022 · 阅读 Text 2 · 第6段原文"
           }
         ]
       }
     ],
-    "sentence": "One survey from Accenture found that 88 percent of graduating seniors this year chose their major with a job in mind. In a 2019 survey of University of Georgia students, meanwhile, the career office found the most desirable trait in a future employer was the ability to offer secure employment...",
-    "sentenceZh": "埃森哲的一项调查发现，今年88%的应届大学毕业生在选择专业时都考虑了未来的工作。与此同时，在佐治亚大学学生2019年的一项调查中，职业办公室发现未来雇主最令人向往的特质是提供稳定就业的能力……",
+    "sentence": "One survey from Accenture found that 88 percent of graduating seniors this year chose their major with a job in mind.",
+    "sentenceZh": "埃森哲的一项调查发现，今年 88% 的应届毕业生在选择专业时就考虑到了工作。",
     "provenance": "2020 · 阅读 Text 4 · 第39题 原文定位句",
     "examples": [
       {
-        "en": "One survey from Accenture found that 88 percent of graduating seniors this year chose their major with a job in mind. In a 2019 survey of University of Georgia students, meanwhile, the career office found the most desirable trait in a future employer was the ability to offer secure employment...",
-        "zh": "埃森哲的一项调查发现，今年88%的应届大学毕业生在选择专业时都考虑了未来的工作。与此同时，在佐治亚大学学生2019年的一项调查中，职业办公室发现未来雇主最令人向往的特质是提供稳定就业的能力……",
+        "en": "One survey from Accenture found that 88 percent of graduating seniors this year chose their major with a job in mind.",
+        "zh": "埃森哲的一项调查发现，今年 88% 的应届毕业生在选择专业时就考虑到了工作。",
         "provenance": "2020 · 阅读 Text 4 · 第39题 原文定位句"
       },
       {
-        "en": "An annual survey by the Chartered Institute of Public Finance and Accountancy puts it at nearly 800 across the UK; official statistics held by the Arts Council record 230 in England.",
-        "zh": "英国特许公共财务与会计协会的一项年度调查估计，全英关闭的图书馆接近800家；而英国艺术委员会掌握的官方统计数据记录英格兰地区关闭了230家。",
+        "en": "An annual survey by the Chartered Institute of Public Finance and Accountancy puts it at nearly 800 across the UK…",
+        "zh": "英国特许公共财务与会计协会的一项年度调查估计，全英关闭的图书馆接近800家……",
         "provenance": "2026 · 阅读 Text 1 · 第24题 原文定位句"
       },
       {
-        "en": "There's also a knowledge gap that needs to be addressed — 40% of individuals surveyed are unsure about who retains ownership over the content produced by AI.",
+        "en": "…40% of individuals surveyed are unsure about who retains ownership over the content produced by AI.",
         "zh": "此外还有一个亟待填补的认知盲区——40%的受访者不确定谁对人工智能生成的内容保留所有权。",
         "provenance": "2026 · 阅读 Text 2 · 第3段原文"
       },
       {
-        "en": "Because of longer life spans, Americans are also boosting their savings to preserve their nest eggs, the TD Ameritrade study showed, which surveyed 2000 adults between 40 and 79.",
-        "zh": "德美利证券 (TD Ameritrade) 对 2000 名 40 至 79 岁成年人进行的调查显示，由于寿命更长，美国人也在增加储蓄以保存储蓄。",
+        "en": "…the TD Ameritrade study showed, which surveyed 2000 adults between 40 and 79.",
+        "zh": "德美利证券 (TD Ameritrade) 对 2000 名 40 至 79 岁成年人进行的调查显示，由于寿命更长……",
         "provenance": "2022 · 阅读 Text 2 · 第6段原文"
       }
     ]
@@ -1601,12 +1591,12 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "pos": "n.",
         "posMeaning": "下降；衰退",
         "freq": 13,
-        "sentence": "Passing vision tests also produced a similar decline in fatal crashes for those drivers, although there appeared to be no benefit from combining the two.",
+        "sentence": "Passing vision tests also produced a similar decline in fatal crashes for those drivers…",
         "translation": "通过视力测试也能使这一群体的致命车祸出现类似幅度的下降，不过将两者结合起来似乎并没有产生叠加收益。",
         "provenance": "2024 · 阅读 Text 3 · 第4段原文",
         "sentences": [
           {
-            "sentence": "Passing vision tests also produced a similar decline in fatal crashes for those drivers, although there appeared to be no benefit from combining the two.",
+            "sentence": "Passing vision tests also produced a similar decline in fatal crashes for those drivers…",
             "translation": "通过视力测试也能使这一群体的致命车祸出现类似幅度的下降，不过将两者结合起来似乎并没有产生叠加收益。",
             "provenance": "2024 · 阅读 Text 3 · 第4段原文"
           },
@@ -1634,12 +1624,12 @@ window.EN2_2020_2026_KEY_VOCAB = [
         ]
       }
     ],
-    "sentence": "Passing vision tests also produced a similar decline in fatal crashes for those drivers, although there appeared to be no benefit from combining the two.",
+    "sentence": "Passing vision tests also produced a similar decline in fatal crashes for those drivers…",
     "sentenceZh": "通过视力测试也能使这一群体的致命车祸出现类似幅度的下降，不过将两者结合起来似乎并没有产生叠加收益。",
     "provenance": "2024 · 阅读 Text 3 · 第4段原文",
     "examples": [
       {
-        "en": "Passing vision tests also produced a similar decline in fatal crashes for those drivers, although there appeared to be no benefit from combining the two.",
+        "en": "Passing vision tests also produced a similar decline in fatal crashes for those drivers…",
         "zh": "通过视力测试也能使这一群体的致命车祸出现类似幅度的下降，不过将两者结合起来似乎并没有产生叠加收益。",
         "provenance": "2024 · 阅读 Text 3 · 第4段原文"
       },
@@ -1670,12 +1660,12 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "pos": "n.",
         "posMeaning": "政府",
         "freq": 59,
-        "sentence": "In response to another petition last year about banning fake lawns, which gathered 30,000 signatures, the government responded that it has “no plans to ban the use of artificial grass”.",
+        "sentence": "…the government responded that it has “no plans to ban the use of artificial grass”.",
         "translation": "去年，另一份关于禁止假草坪的请愿书收集了 30,000 个签名，在回应时，政府回应称“没有计划禁止使用人造草坪”。",
         "provenance": "2023 · 阅读 Text 1 · 第5段原文",
         "sentences": [
           {
-            "sentence": "In response to another petition last year about banning fake lawns, which gathered 30,000 signatures, the government responded that it has “no plans to ban the use of artificial grass”.",
+            "sentence": "…the government responded that it has “no plans to ban the use of artificial grass”.",
             "translation": "去年，另一份关于禁止假草坪的请愿书收集了 30,000 个签名，在回应时，政府回应称“没有计划禁止使用人造草坪”。",
             "provenance": "2023 · 阅读 Text 1 · 第5段原文"
           },
@@ -1687,12 +1677,12 @@ window.EN2_2020_2026_KEY_VOCAB = [
         ]
       }
     ],
-    "sentence": "In response to another petition last year about banning fake lawns, which gathered 30,000 signatures, the government responded that it has “no plans to ban the use of artificial grass”.",
+    "sentence": "…the government responded that it has “no plans to ban the use of artificial grass”.",
     "sentenceZh": "去年，另一份关于禁止假草坪的请愿书收集了 30,000 个签名，在回应时，政府回应称“没有计划禁止使用人造草坪”。",
     "provenance": "2023 · 阅读 Text 1 · 第5段原文",
     "examples": [
       {
-        "en": "In response to another petition last year about banning fake lawns, which gathered 30,000 signatures, the government responded that it has “no plans to ban the use of artificial grass”.",
+        "en": "…the government responded that it has “no plans to ban the use of artificial grass”.",
         "zh": "去年，另一份关于禁止假草坪的请愿书收集了 30,000 个签名，在回应时，政府回应称“没有计划禁止使用人造草坪”。",
         "provenance": "2023 · 阅读 Text 1 · 第5段原文"
       },
@@ -1718,35 +1708,35 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "pos": "n.",
         "posMeaning": "政策；方针；规定",
         "freq": 34,
-        "sentence": "A new study published in the journal Child Development, by Eveline Crone of the University of Leiden and colleagues, suggests that the positive and negative sides of teenagers go hand in hand. The study is part of a new wave of thinking about adolescence. For a long time, scientists and policy makers concentrated on the idea that teenagers were a problem that needed to be solved. The new work emphasizes that adolescence is a time of opportunity as well as risk.",
-        "translation": "莱顿大学埃夫琳·克罗内及其同事发表在《儿童发展》期刊上的一项新研究表明，青少年的积极面和消极面是相辅相成的。这项研究是关于青春期新思潮的一部分。长期以来，科学家和政策制定者一直专注于“青少年是一个需要解决的问题”这一观念。这项新工作则强调，青春期既是一个充满风险的时期，也是一个充满机遇的时期。",
+        "sentence": "…scientists and policy makers concentrated on the idea that teenagers were a problem that needed to be solved.",
+        "translation": "长期以来，科学家和政策制定者都认为青少年是一个需要解决的问题。",
         "provenance": "2023 · 阅读 Text 4 · 第37题 原文定位句",
         "sentences": [
           {
-            "sentence": "A new study published in the journal Child Development, by Eveline Crone of the University of Leiden and colleagues, suggests that the positive and negative sides of teenagers go hand in hand. The study is part of a new wave of thinking about adolescence. For a long time, scientists and policy makers concentrated on the idea that teenagers were a problem that needed to be solved. The new work emphasizes that adolescence is a time of opportunity as well as risk.",
-            "translation": "莱顿大学埃夫琳·克罗内及其同事发表在《儿童发展》期刊上的一项新研究表明，青少年的积极面和消极面是相辅相成的。这项研究是关于青春期新思潮的一部分。长期以来，科学家和政策制定者一直专注于“青少年是一个需要解决的问题”这一观念。这项新工作则强调，青春期既是一个充满风险的时期，也是一个充满机遇的时期。",
+            "sentence": "…scientists and policy makers concentrated on the idea that teenagers were a problem that needed to be solved.",
+            "translation": "长期以来，科学家和政策制定者都认为青少年是一个需要解决的问题。",
             "provenance": "2023 · 阅读 Text 4 · 第37题 原文定位句"
           },
           {
-            "sentence": "Businesses should engage in conversations with IT, compliance, risk, and legal teams to review their privacy policy, and include in the discussion the customer/user experience designers and coders responsible for the company’s user interface, as well as the marketers and advertisers responsible for sign-ups, checkout baskets, pricing, and promotions. Any or all these teams can play a role in creating or avoiding “digital deception.”",
-            "translation": "企业应与IT、合规、风险和法务团队展开对话以审查其隐私政策，并将负责公司用户界面的客户/用户体验设计师和程序员，以及负责注册、购物车结账、定价和促销的营销和广告人员纳入讨论。所有这些团队都可以在制造或避免“数字欺骗”方面发挥作用。",
+            "sentence": "…compliance, risk, and legal teams to review their privacy policy…",
+            "translation": "……以审查其隐私政策，并让负责公司用户界面的客户/用户体验设计师和编码人员……",
             "provenance": "2022 · 阅读 Text 3 · 第33题 原文定位句"
           }
         ]
       }
     ],
-    "sentence": "A new study published in the journal Child Development, by Eveline Crone of the University of Leiden and colleagues, suggests that the positive and negative sides of teenagers go hand in hand. The study is part of a new wave of thinking about adolescence. For a long time, scientists and policy makers concentrated on the idea that teenagers were a problem that needed to be solved. The new work emphasizes that adolescence is a time of opportunity as well as risk.",
-    "sentenceZh": "莱顿大学埃夫琳·克罗内及其同事发表在《儿童发展》期刊上的一项新研究表明，青少年的积极面和消极面是相辅相成的。这项研究是关于青春期新思潮的一部分。长期以来，科学家和政策制定者一直专注于“青少年是一个需要解决的问题”这一观念。这项新工作则强调，青春期既是一个充满风险的时期，也是一个充满机遇的时期。",
+    "sentence": "…scientists and policy makers concentrated on the idea that teenagers were a problem that needed to be solved.",
+    "sentenceZh": "长期以来，科学家和政策制定者都认为青少年是一个需要解决的问题。",
     "provenance": "2023 · 阅读 Text 4 · 第37题 原文定位句",
     "examples": [
       {
-        "en": "A new study published in the journal Child Development, by Eveline Crone of the University of Leiden and colleagues, suggests that the positive and negative sides of teenagers go hand in hand. The study is part of a new wave of thinking about adolescence. For a long time, scientists and policy makers concentrated on the idea that teenagers were a problem that needed to be solved. The new work emphasizes that adolescence is a time of opportunity as well as risk.",
-        "zh": "莱顿大学埃夫琳·克罗内及其同事发表在《儿童发展》期刊上的一项新研究表明，青少年的积极面和消极面是相辅相成的。这项研究是关于青春期新思潮的一部分。长期以来，科学家和政策制定者一直专注于“青少年是一个需要解决的问题”这一观念。这项新工作则强调，青春期既是一个充满风险的时期，也是一个充满机遇的时期。",
+        "en": "…scientists and policy makers concentrated on the idea that teenagers were a problem that needed to be solved.",
+        "zh": "长期以来，科学家和政策制定者都认为青少年是一个需要解决的问题。",
         "provenance": "2023 · 阅读 Text 4 · 第37题 原文定位句"
       },
       {
-        "en": "Businesses should engage in conversations with IT, compliance, risk, and legal teams to review their privacy policy, and include in the discussion the customer/user experience designers and coders responsible for the company’s user interface, as well as the marketers and advertisers responsible for sign-ups, checkout baskets, pricing, and promotions. Any or all these teams can play a role in creating or avoiding “digital deception.”",
-        "zh": "企业应与IT、合规、风险和法务团队展开对话以审查其隐私政策，并将负责公司用户界面的客户/用户体验设计师和程序员，以及负责注册、购物车结账、定价和促销的营销和广告人员纳入讨论。所有这些团队都可以在制造或避免“数字欺骗”方面发挥作用。",
+        "en": "…compliance, risk, and legal teams to review their privacy policy…",
+        "zh": "……以审查其隐私政策，并让负责公司用户界面的客户/用户体验设计师和编码人员……",
         "provenance": "2022 · 阅读 Text 3 · 第33题 原文定位句"
       }
     ]
@@ -1757,7 +1747,7 @@ window.EN2_2020_2026_KEY_VOCAB = [
     "freq": 21,
     "examHits": 3,
     "category": "新题型与多义考点词",
-    "subbook": "2025真题",
+    "subbook": "2021真题",
     "morphology": "pro-（向前） +ject（投掷、投射）",
     "meaning": "n. 项目；计划",
     "examUses": [
@@ -1766,12 +1756,12 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "pos": "n.",
         "posMeaning": "项目；计划",
         "freq": 21,
-        "sentence": "Although only a research project at this stage, the request has raised the prospect of regulators wading into early-stage tech markets that until now have been beyond their reach.",
+        "sentence": "Although only a research project at this stage…",
         "translation": "尽管现阶段只是一个研究项目，但该请求提高了监管机构涉足早期科技市场的前景，而迄今为止，这些市场仍是他们无法触及的。",
         "provenance": "2021 · 阅读 Text 3 · 第5段原文",
         "sentences": [
           {
-            "sentence": "Although only a research project at this stage, the request has raised the prospect of regulators wading into early-stage tech markets that until now have been beyond their reach.",
+            "sentence": "Although only a research project at this stage…",
             "translation": "尽管现阶段只是一个研究项目，但该请求提高了监管机构涉足早期科技市场的前景，而迄今为止，这些市场仍是他们无法触及的。",
             "provenance": "2021 · 阅读 Text 3 · 第5段原文"
           },
@@ -1783,12 +1773,12 @@ window.EN2_2020_2026_KEY_VOCAB = [
         ]
       }
     ],
-    "sentence": "Although only a research project at this stage, the request has raised the prospect of regulators wading into early-stage tech markets that until now have been beyond their reach.",
+    "sentence": "Although only a research project at this stage…",
     "sentenceZh": "尽管现阶段只是一个研究项目，但该请求提高了监管机构涉足早期科技市场的前景，而迄今为止，这些市场仍是他们无法触及的。",
     "provenance": "2021 · 阅读 Text 3 · 第5段原文",
     "examples": [
       {
-        "en": "Although only a research project at this stage, the request has raised the prospect of regulators wading into early-stage tech markets that until now have been beyond their reach.",
+        "en": "Although only a research project at this stage…",
         "zh": "尽管现阶段只是一个研究项目，但该请求提高了监管机构涉足早期科技市场的前景，而迄今为止，这些市场仍是他们无法触及的。",
         "provenance": "2021 · 阅读 Text 3 · 第5段原文"
       },
@@ -1835,18 +1825,18 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "pos": "n.",
         "posMeaning": "应对；响应措施",
         "freq": 7,
-        "sentence": "HAPs shouldn't just include short-term emergency responses, researchers say, but also recommend medium- to long-term measures that could make communities cooler.",
+        "sentence": "HAPs shouldn't just include short-term emergency responses, researchers say…",
         "translation": "研究人员指出，高温行动计划不应只包含短期应急响应，还应提出能使社区变得更凉爽的中长期措施。",
         "provenance": "2025 · 阅读 Text 3 · 第35题 原文定位句",
         "sentences": [
           {
-            "sentence": "HAPs shouldn't just include short-term emergency responses, researchers say, but also recommend medium- to long-term measures that could make communities cooler.",
+            "sentence": "HAPs shouldn't just include short-term emergency responses, researchers say…",
             "translation": "研究人员指出，高温行动计划不应只包含短期应急响应，还应提出能使社区变得更凉爽的中长期措施。",
             "provenance": "2025 · 阅读 Text 3 · 第35题 原文定位句"
           },
           {
-            "sentence": "A more immediate response is to broaden our digital imaginations to conceive of AI technologies that don't simply replace jobs but expand opportunities in the sectors that different parts of the country care most about, like health care, education, and manufacturing.",
-            "translation": "更为迫切的应对之策是拓宽我们的数字想象力，去构想那些不只是替代工作岗位、还能在全国各地最关切的领域（如医疗、教育和制造业）拓展机遇的人工智能技术。",
+            "sentence": "A more immediate response is to broaden our digital imaginations to conceive of AI technologies that don't simply…",
+            "translation": "更为迫切的应对之策是拓宽我们的数字想象力……",
             "provenance": "2024 · 阅读 Text 1 · 第25题 原文定位句"
           }
         ]
@@ -1856,18 +1846,18 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "pos": "n.",
         "posMeaning": "回答；答复",
         "freq": 2,
-        "sentence": "In response to another petition last year about banning fake lawns, which gathered 30,000 signatures, the government responded that it has “no plans to ban the use of artificial grass”. It added: “We prefer to help people and organisations make the right choice rather than legislating on such matters. However, the use of artificial grass must comply with the legal and policy safeguards in place to protect biodiversity and ensure sustainable drainage...”",
-        "translation": "针对去年另一份征集了3万个签名的关于禁止假草坪的请愿书，政府回应称其“没有禁止使用人造草坪的计划”。政府补充道：“我们倾向于帮助民众和组织做出正确的选择，而不是就此类问题进行立法。然而，使用人造草坪必须遵守现行保护生物多样性和确保可持续排水的法律与政策保障措施……”",
+        "sentence": "In response to another petition last year about banning fake lawns, which gathered 30,000 signatures…",
+        "translation": "去年，另一份关于禁止假草坪的请愿书收集了 30,000 个签名，在回应时，政府回应称“没有计划禁止使用人造草坪”。",
         "provenance": "2023 · 阅读 Text 1 · 第24题 原文定位句",
         "sentences": [
           {
-            "sentence": "In response to another petition last year about banning fake lawns, which gathered 30,000 signatures, the government responded that it has “no plans to ban the use of artificial grass”. It added: “We prefer to help people and organisations make the right choice rather than legislating on such matters. However, the use of artificial grass must comply with the legal and policy safeguards in place to protect biodiversity and ensure sustainable drainage...”",
-            "translation": "针对去年另一份征集了3万个签名的关于禁止假草坪的请愿书，政府回应称其“没有禁止使用人造草坪的计划”。政府补充道：“我们倾向于帮助民众和组织做出正确的选择，而不是就此类问题进行立法。然而，使用人造草坪必须遵守现行保护生物多样性和确保可持续排水的法律与政策保障措施……”",
+            "sentence": "In response to another petition last year about banning fake lawns, which gathered 30,000 signatures…",
+            "translation": "去年，另一份关于禁止假草坪的请愿书收集了 30,000 个签名，在回应时，政府回应称“没有计划禁止使用人造草坪”。",
             "provenance": "2023 · 阅读 Text 1 · 第24题 原文定位句"
           },
           {
-            "sentence": "About eight million square metres of plastic grass is sold each year but opposition has now spread to the highest gardening circles... In response to another petition last year about banning fake lawns... the government responded that it has “no plans to ban the use of artificial grass”.",
-            "translation": "每年售出约800万平方米的塑料草坪，但反对之声如今已蔓延至最高层级的园艺圈……针对去年另一份关于禁止假草坪的请愿书……政府回应称其“没有禁止使用人造草坪的计划”。",
+            "sentence": "In response to another petition last year about banning fake lawns... the government responded that it has “no plans…",
+            "translation": "去年，另一份关于禁止假草坪的请愿书收集了 30,000 个签名，在回应时，政府回应称“没有计划禁止使用人造草坪”。",
             "provenance": "2023 · 阅读 Text 1 · 第25题 原文定位句"
           }
         ]
@@ -1888,23 +1878,23 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "provenance": "2025 · 阅读 Text 3 · 第32题 选项[C]"
       },
       {
-        "en": "HAPs shouldn't just include short-term emergency responses, researchers say, but also recommend medium- to long-term measures that could make communities cooler.",
+        "en": "HAPs shouldn't just include short-term emergency responses, researchers say…",
         "zh": "研究人员指出，高温行动计划不应只包含短期应急响应，还应提出能使社区变得更凉爽的中长期措施。",
         "provenance": "2025 · 阅读 Text 3 · 第35题 原文定位句"
       },
       {
-        "en": "A more immediate response is to broaden our digital imaginations to conceive of AI technologies that don't simply replace jobs but expand opportunities in the sectors that different parts of the country care most about, like health care, education, and manufacturing.",
-        "zh": "更为迫切的应对之策是拓宽我们的数字想象力，去构想那些不只是替代工作岗位、还能在全国各地最关切的领域（如医疗、教育和制造业）拓展机遇的人工智能技术。",
+        "en": "A more immediate response is to broaden our digital imaginations to conceive of AI technologies that don't simply…",
+        "zh": "更为迫切的应对之策是拓宽我们的数字想象力……",
         "provenance": "2024 · 阅读 Text 1 · 第25题 原文定位句"
       },
       {
-        "en": "In response to another petition last year about banning fake lawns, which gathered 30,000 signatures, the government responded that it has “no plans to ban the use of artificial grass”. It added: “We prefer to help people and organisations make the right choice rather than legislating on such matters. However, the use of artificial grass must comply with the legal and policy safeguards in place to protect biodiversity and ensure sustainable drainage...”",
-        "zh": "针对去年另一份征集了3万个签名的关于禁止假草坪的请愿书，政府回应称其“没有禁止使用人造草坪的计划”。政府补充道：“我们倾向于帮助民众和组织做出正确的选择，而不是就此类问题进行立法。然而，使用人造草坪必须遵守现行保护生物多样性和确保可持续排水的法律与政策保障措施……”",
+        "en": "In response to another petition last year about banning fake lawns, which gathered 30,000 signatures…",
+        "zh": "去年，另一份关于禁止假草坪的请愿书收集了 30,000 个签名，在回应时，政府回应称“没有计划禁止使用人造草坪”。",
         "provenance": "2023 · 阅读 Text 1 · 第24题 原文定位句"
       },
       {
-        "en": "About eight million square metres of plastic grass is sold each year but opposition has now spread to the highest gardening circles... In response to another petition last year about banning fake lawns... the government responded that it has “no plans to ban the use of artificial grass”.",
-        "zh": "每年售出约800万平方米的塑料草坪，但反对之声如今已蔓延至最高层级的园艺圈……针对去年另一份关于禁止假草坪的请愿书……政府回应称其“没有禁止使用人造草坪的计划”。",
+        "en": "In response to another petition last year about banning fake lawns... the government responded that it has “no plans…",
+        "zh": "去年，另一份关于禁止假草坪的请愿书收集了 30,000 个签名，在回应时，政府回应称“没有计划禁止使用人造草坪”。",
         "provenance": "2023 · 阅读 Text 1 · 第25题 原文定位句"
       }
     ]
@@ -1963,7 +1953,7 @@ window.EN2_2020_2026_KEY_VOCAB = [
     "freq": 4,
     "examHits": 3,
     "category": "同义替换与解题词",
-    "subbook": "2026真题",
+    "subbook": "2025真题",
     "morphology": "",
     "meaning": "n. 缺乏；不足；v. 缺乏；缺少",
     "examUses": [
@@ -2051,13 +2041,13 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "pos": "n.",
         "posMeaning": "潜力；可能性",
         "freq": 5,
-        "sentence": "With AI's potential to simplify our professional lives, do the admin and enhance the work experience, it's up to us to navigate its usage cautiously so it supports us without compromising our privacy.",
-        "translation": "人工智能具备简化职场生活、处理日常行政事务和提升工作体验的巨大潜力，因此需要由我们自己审慎驾驭其用法，使其在不损害我们隐私的前提下为我们提供助力。",
+        "sentence": "With AI's potential to simplify our professional lives, do the admin and enhance the work experience…",
+        "translation": "人工智能具备简化职场生活、处理日常行政事务和提升工作体验的巨大潜力，因此需要由我们自己审慎驾驭其用法……",
         "provenance": "2026 · 阅读 Text 2 · 第4段原文",
         "sentences": [
           {
-            "sentence": "With AI's potential to simplify our professional lives, do the admin and enhance the work experience, it's up to us to navigate its usage cautiously so it supports us without compromising our privacy.",
-            "translation": "人工智能具备简化职场生活、处理日常行政事务和提升工作体验的巨大潜力，因此需要由我们自己审慎驾驭其用法，使其在不损害我们隐私的前提下为我们提供助力。",
+            "sentence": "With AI's potential to simplify our professional lives, do the admin and enhance the work experience…",
+            "translation": "人工智能具备简化职场生活、处理日常行政事务和提升工作体验的巨大潜力，因此需要由我们自己审慎驾驭其用法……",
             "provenance": "2026 · 阅读 Text 2 · 第4段原文"
           },
           {
@@ -2072,13 +2062,13 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "pos": "adj.",
         "posMeaning": "潜在的；可能的",
         "freq": 7,
-        "sentence": "However, critics say the big companies use such deals to buy their most threatening potential competitors before their businesses have a chance to gain momentum, in some cases as part of a “buy and kill” tactic to simply close them down.",
-        "translation": "然而，批评者表示，大公司利用此类交易，在其业务有机会获得发展势头之前收购最具威胁性的潜在竞争对手，在某些情况下，这是“买杀”策略的一部分，目的是简单地关闭它们。",
+        "sentence": "…use such deals to buy their most threatening potential competitors before their businesses have a chance to gain…",
+        "translation": "……在其业务有机会获得发展势头之前收购最具威胁性的潜在竞争对手，在某些情况下……",
         "provenance": "2021 · 阅读 Text 3 · 第7段原文",
         "sentences": [
           {
-            "sentence": "However, critics say the big companies use such deals to buy their most threatening potential competitors before their businesses have a chance to gain momentum, in some cases as part of a “buy and kill” tactic to simply close them down.",
-            "translation": "然而，批评者表示，大公司利用此类交易，在其业务有机会获得发展势头之前收购最具威胁性的潜在竞争对手，在某些情况下，这是“买杀”策略的一部分，目的是简单地关闭它们。",
+            "sentence": "…use such deals to buy their most threatening potential competitors before their businesses have a chance to gain…",
+            "translation": "……在其业务有机会获得发展势头之前收购最具威胁性的潜在竞争对手，在某些情况下……",
             "provenance": "2021 · 阅读 Text 3 · 第7段原文"
           },
           {
@@ -2089,13 +2079,13 @@ window.EN2_2020_2026_KEY_VOCAB = [
         ]
       }
     ],
-    "sentence": "With AI's potential to simplify our professional lives, do the admin and enhance the work experience, it's up to us to navigate its usage cautiously so it supports us without compromising our privacy.",
-    "sentenceZh": "人工智能具备简化职场生活、处理日常行政事务和提升工作体验的巨大潜力，因此需要由我们自己审慎驾驭其用法，使其在不损害我们隐私的前提下为我们提供助力。",
+    "sentence": "With AI's potential to simplify our professional lives, do the admin and enhance the work experience…",
+    "sentenceZh": "人工智能具备简化职场生活、处理日常行政事务和提升工作体验的巨大潜力，因此需要由我们自己审慎驾驭其用法……",
     "provenance": "2026 · 阅读 Text 2 · 第4段原文",
     "examples": [
       {
-        "en": "With AI's potential to simplify our professional lives, do the admin and enhance the work experience, it's up to us to navigate its usage cautiously so it supports us without compromising our privacy.",
-        "zh": "人工智能具备简化职场生活、处理日常行政事务和提升工作体验的巨大潜力，因此需要由我们自己审慎驾驭其用法，使其在不损害我们隐私的前提下为我们提供助力。",
+        "en": "With AI's potential to simplify our professional lives, do the admin and enhance the work experience…",
+        "zh": "人工智能具备简化职场生活、处理日常行政事务和提升工作体验的巨大潜力，因此需要由我们自己审慎驾驭其用法……",
         "provenance": "2026 · 阅读 Text 2 · 第4段原文"
       },
       {
@@ -2104,8 +2094,8 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "provenance": "2022 · 阅读 Text 1 · 第23题 选项[C] (正解)"
       },
       {
-        "en": "However, critics say the big companies use such deals to buy their most threatening potential competitors before their businesses have a chance to gain momentum, in some cases as part of a “buy and kill” tactic to simply close them down.",
-        "zh": "然而，批评者表示，大公司利用此类交易，在其业务有机会获得发展势头之前收购最具威胁性的潜在竞争对手，在某些情况下，这是“买杀”策略的一部分，目的是简单地关闭它们。",
+        "en": "…use such deals to buy their most threatening potential competitors before their businesses have a chance to gain…",
+        "zh": "……在其业务有机会获得发展势头之前收购最具威胁性的潜在竞争对手，在某些情况下……",
         "provenance": "2021 · 阅读 Text 3 · 第7段原文"
       },
       {
@@ -2121,7 +2111,7 @@ window.EN2_2020_2026_KEY_VOCAB = [
     "freq": 12,
     "examHits": 4,
     "category": "同义替换与解题词",
-    "subbook": "2026真题",
+    "subbook": "2023真题",
     "morphology": "main（手，历史词形）+tain（保持）",
     "meaning": "v. 维护；保养；v. 维持；保持",
     "examUses": [
@@ -2199,25 +2189,25 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "pos": "v.",
         "posMeaning": "处理；应对",
         "freq": 13,
-        "sentence": "Part of the problem in keeping older drivers safe is that the difficulties are addressed piecemeal by different professions with different focuses, including gerontologists, highway administration officials, automotive engineers and others, said gerontologist Elizabeth Dugan.",
-        "translation": "老年学家伊丽莎白·杜根指出，维护高龄驾驶者安全之所以难题重重，部分原因在于这些困难一直由关注点各异的不同专业人员零敲碎打地各自应对，其中包括老年学家、公路管理官员、汽车工程师等。",
+        "sentence": "…older drivers safe is that the difficulties are addressed piecemeal by different professions with different focuses…",
+        "translation": "……部分原因在于这些困难一直由关注点各异的不同专业人员零敲碎打地各自应对，其中包括老年学家、公路管理官员、汽车工程师等。",
         "provenance": "2024 · 阅读 Text 3 · 第33题 原文定位句",
         "sentences": [
           {
-            "sentence": "Part of the problem in keeping older drivers safe is that the difficulties are addressed piecemeal by different professions with different focuses, including gerontologists, highway administration officials, automotive engineers and others, said gerontologist Elizabeth Dugan.",
-            "translation": "老年学家伊丽莎白·杜根指出，维护高龄驾驶者安全之所以难题重重，部分原因在于这些困难一直由关注点各异的不同专业人员零敲碎打地各自应对，其中包括老年学家、公路管理官员、汽车工程师等。",
+            "sentence": "…older drivers safe is that the difficulties are addressed piecemeal by different professions with different focuses…",
+            "translation": "……部分原因在于这些困难一直由关注点各异的不同专业人员零敲碎打地各自应对，其中包括老年学家、公路管理官员、汽车工程师等。",
             "provenance": "2024 · 阅读 Text 3 · 第33题 原文定位句"
           }
         ]
       }
     ],
-    "sentence": "Part of the problem in keeping older drivers safe is that the difficulties are addressed piecemeal by different professions with different focuses, including gerontologists, highway administration officials, automotive engineers and others, said gerontologist Elizabeth Dugan.",
-    "sentenceZh": "老年学家伊丽莎白·杜根指出，维护高龄驾驶者安全之所以难题重重，部分原因在于这些困难一直由关注点各异的不同专业人员零敲碎打地各自应对，其中包括老年学家、公路管理官员、汽车工程师等。",
+    "sentence": "…older drivers safe is that the difficulties are addressed piecemeal by different professions with different focuses…",
+    "sentenceZh": "……部分原因在于这些困难一直由关注点各异的不同专业人员零敲碎打地各自应对，其中包括老年学家、公路管理官员、汽车工程师等。",
     "provenance": "2024 · 阅读 Text 3 · 第33题 原文定位句",
     "examples": [
       {
-        "en": "Part of the problem in keeping older drivers safe is that the difficulties are addressed piecemeal by different professions with different focuses, including gerontologists, highway administration officials, automotive engineers and others, said gerontologist Elizabeth Dugan.",
-        "zh": "老年学家伊丽莎白·杜根指出，维护高龄驾驶者安全之所以难题重重，部分原因在于这些困难一直由关注点各异的不同专业人员零敲碎打地各自应对，其中包括老年学家、公路管理官员、汽车工程师等。",
+        "en": "…older drivers safe is that the difficulties are addressed piecemeal by different professions with different focuses…",
+        "zh": "……部分原因在于这些困难一直由关注点各异的不同专业人员零敲碎打地各自应对，其中包括老年学家、公路管理官员、汽车工程师等。",
         "provenance": "2024 · 阅读 Text 3 · 第33题 原文定位句"
       }
     ]
@@ -2306,13 +2296,13 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "pos": "n.",
         "posMeaning": "速度；速率",
         "freq": 2,
-        "sentence": "While the FTC is doing what it can to ensure apps are keeping their promises to consumers around the handling of their sensitive health information, the rate at which these health apps are hitting the market demonstrates just how immense of a challenge this is.",
-        "translation": "尽管联邦贸易委员会正竭尽所能确保应用程序履行其在处理敏感健康信息方面向消费者作出的承诺，但这些健康应用涌入市场的速度足以证明这是一项何等艰巨的挑战。",
+        "sentence": "…the rate at which these health apps are hitting the market demonstrates just how immense of a challenge this is.",
+        "translation": "……但这些健康应用涌入市场的速度足以证明这是一项何等艰巨的挑战。",
         "provenance": "2024 · 阅读 Text 4 · 第39题 原文定位句",
         "sentences": [
           {
-            "sentence": "While the FTC is doing what it can to ensure apps are keeping their promises to consumers around the handling of their sensitive health information, the rate at which these health apps are hitting the market demonstrates just how immense of a challenge this is.",
-            "translation": "尽管联邦贸易委员会正竭尽所能确保应用程序履行其在处理敏感健康信息方面向消费者作出的承诺，但这些健康应用涌入市场的速度足以证明这是一项何等艰巨的挑战。",
+            "sentence": "…the rate at which these health apps are hitting the market demonstrates just how immense of a challenge this is.",
+            "translation": "……但这些健康应用涌入市场的速度足以证明这是一项何等艰巨的挑战。",
             "provenance": "2024 · 阅读 Text 4 · 第39题 原文定位句"
           }
         ]
@@ -2333,8 +2323,8 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "provenance": "2021 · 阅读 Text 4 · 第37题 题干"
       },
       {
-        "en": "While the FTC is doing what it can to ensure apps are keeping their promises to consumers around the handling of their sensitive health information, the rate at which these health apps are hitting the market demonstrates just how immense of a challenge this is.",
-        "zh": "尽管联邦贸易委员会正竭尽所能确保应用程序履行其在处理敏感健康信息方面向消费者作出的承诺，但这些健康应用涌入市场的速度足以证明这是一项何等艰巨的挑战。",
+        "en": "…the rate at which these health apps are hitting the market demonstrates just how immense of a challenge this is.",
+        "zh": "……但这些健康应用涌入市场的速度足以证明这是一项何等艰巨的挑战。",
         "provenance": "2024 · 阅读 Text 4 · 第39题 原文定位句"
       }
     ]
@@ -2364,8 +2354,8 @@ window.EN2_2020_2026_KEY_VOCAB = [
             "provenance": "2025 · 阅读 Text 4 · 第37题 选项[D] (正解)"
           },
           {
-            "sentence": "Ed Horne, of the RHS, said: “We launched our sustainability strategy last year and fake grass is just not in line with our ethos and views on plastic.",
-            "translation": "英国皇家园艺学会的埃德·霍恩（Ed Horne）表示：“我们去年推出了可持续发展战略，而假草不符合我们对塑料的精神和观点。",
+            "sentence": "…“We launched our sustainability strategy last year and fake grass is just not in line with our ethos and views on plastic.",
+            "translation": "……“我们去年推出了可持续发展战略，而假草不符合我们对塑料的精神和观点。",
             "provenance": "2023 · 阅读 Text 1 · 第2段原文"
           }
         ]
@@ -2397,8 +2387,8 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "provenance": "2025 · 阅读 Text 4 · 第37题 选项[D] (正解)"
       },
       {
-        "en": "Ed Horne, of the RHS, said: “We launched our sustainability strategy last year and fake grass is just not in line with our ethos and views on plastic.",
-        "zh": "英国皇家园艺学会的埃德·霍恩（Ed Horne）表示：“我们去年推出了可持续发展战略，而假草不符合我们对塑料的精神和观点。",
+        "en": "…“We launched our sustainability strategy last year and fake grass is just not in line with our ethos and views on plastic.",
+        "zh": "……“我们去年推出了可持续发展战略，而假草不符合我们对塑料的精神和观点。",
         "provenance": "2023 · 阅读 Text 1 · 第2段原文"
       },
       {
@@ -2423,13 +2413,13 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "pos": "v.",
         "posMeaning": "影响",
         "freq": 4,
-        "sentence": "On top of this, they produce value from their extensive educational programs, their positive impact on the climate through carbon sequestration, their contribution to our cultural and artistic life, and of course through tourism.",
-        "translation": "除此之外，他们还通过广泛的教育计划、通过碳固存对气候的积极影响、对我们的文化和艺术生活的贡献，当然还有旅游业的贡献来创造价值。",
+        "sentence": "…their positive impact on the climate through carbon sequestration, their contribution to our cultural and artistic life…",
+        "translation": "……他们还通过广泛的教育计划、通过碳固存对气候的积极影响、对我们的文化和艺术生活的贡献，当然还有旅游业的贡献来创造价值。",
         "provenance": "2023 · 阅读 Text 2 · 第6段原文",
         "sentences": [
           {
-            "sentence": "On top of this, they produce value from their extensive educational programs, their positive impact on the climate through carbon sequestration, their contribution to our cultural and artistic life, and of course through tourism.",
-            "translation": "除此之外，他们还通过广泛的教育计划、通过碳固存对气候的积极影响、对我们的文化和艺术生活的贡献，当然还有旅游业的贡献来创造价值。",
+            "sentence": "…their positive impact on the climate through carbon sequestration, their contribution to our cultural and artistic life…",
+            "translation": "……他们还通过广泛的教育计划、通过碳固存对气候的积极影响、对我们的文化和艺术生活的贡献，当然还有旅游业的贡献来创造价值。",
             "provenance": "2023 · 阅读 Text 2 · 第6段原文"
           },
           {
@@ -2444,30 +2434,30 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "pos": "n.",
         "posMeaning": "影响；影响力",
         "freq": 21,
-        "sentence": "Schwitzgebel suspects the greatest impact came from social influence—classmates or teaching assistants leading the discussions may have shared their own vegetarianism, showing it as achievable or more common. Second, the video may have had an emotional impact. Least rousing, he thinks, was rational argument, although his co-authors say reason might play a bigger role.",
-        "translation": "施维茨格贝尔推测，最显著的影响来自社会社交影响——主持讨论的同学或助教可能分享了自己的素食经历，表明吃素是完全可行的，或者更为普遍。其次，视频可能带来了情绪上的震撼冲击。他认为最不起作用的反而是理性论证，尽管他的合著者认为理性可能扮演了更大角色。",
-        "provenance": "2022 · 阅读 Text 4 · 第40题 原文定位句",
+        "sentence": "Second, the video may have had an emotional impact.",
+        "translation": "其次，该视频可能产生了情感影响。",
+        "provenance": "2022 · 阅读 Text 4 · 第5段原文",
         "sentences": [
           {
-            "sentence": "Schwitzgebel suspects the greatest impact came from social influence—classmates or teaching assistants leading the discussions may have shared their own vegetarianism, showing it as achievable or more common. Second, the video may have had an emotional impact. Least rousing, he thinks, was rational argument, although his co-authors say reason might play a bigger role.",
-            "translation": "施维茨格贝尔推测，最显著的影响来自社会社交影响——主持讨论的同学或助教可能分享了自己的素食经历，表明吃素是完全可行的，或者更为普遍。其次，视频可能带来了情绪上的震撼冲击。他认为最不起作用的反而是理性论证，尽管他的合著者认为理性可能扮演了更大角色。",
-            "provenance": "2022 · 阅读 Text 4 · 第40题 原文定位句"
+            "sentence": "Second, the video may have had an emotional impact.",
+            "translation": "其次，该视频可能产生了情感影响。",
+            "provenance": "2022 · 阅读 Text 4 · 第5段原文"
           },
           {
-            "sentence": "However, supporters of fake grass point out that there is also an environmental impact with natural lawns, which need mowing and therefore usually consume electricity or petrol. The industry also points out that real grass requires considerable amounts of water, weed killer or other treatments...",
-            "translation": "然而，假草的支持者指出，天然草坪同样对环境有影响，天然草坪需要修剪，因此通常会消耗电力或汽油。该行业还指出，真草需要大量的水、除草剂或其他养护处理……",
+            "sentence": "…supporters of fake grass point out that there is also an environmental impact with natural lawns…",
+            "translation": "然而，假草的支持者指出，天然草坪也会对环境造成影响，因为天然草坪需要修剪，因此通常会消耗电力或汽油。",
             "provenance": "2023 · 阅读 Text 1 · 第23题 原文定位句"
           }
         ]
       }
     ],
-    "sentence": "On top of this, they produce value from their extensive educational programs, their positive impact on the climate through carbon sequestration, their contribution to our cultural and artistic life, and of course through tourism.",
-    "sentenceZh": "除此之外，他们还通过广泛的教育计划、通过碳固存对气候的积极影响、对我们的文化和艺术生活的贡献，当然还有旅游业的贡献来创造价值。",
+    "sentence": "…their positive impact on the climate through carbon sequestration, their contribution to our cultural and artistic life…",
+    "sentenceZh": "……他们还通过广泛的教育计划、通过碳固存对气候的积极影响、对我们的文化和艺术生活的贡献，当然还有旅游业的贡献来创造价值。",
     "provenance": "2023 · 阅读 Text 2 · 第6段原文",
     "examples": [
       {
-        "en": "On top of this, they produce value from their extensive educational programs, their positive impact on the climate through carbon sequestration, their contribution to our cultural and artistic life, and of course through tourism.",
-        "zh": "除此之外，他们还通过广泛的教育计划、通过碳固存对气候的积极影响、对我们的文化和艺术生活的贡献，当然还有旅游业的贡献来创造价值。",
+        "en": "…their positive impact on the climate through carbon sequestration, their contribution to our cultural and artistic life…",
+        "zh": "……他们还通过广泛的教育计划、通过碳固存对气候的积极影响、对我们的文化和艺术生活的贡献，当然还有旅游业的贡献来创造价值。",
         "provenance": "2023 · 阅读 Text 2 · 第6段原文"
       },
       {
@@ -2476,13 +2466,13 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "provenance": "2023 · 阅读 Text 3 · 第33题 选项[B]"
       },
       {
-        "en": "Schwitzgebel suspects the greatest impact came from social influence—classmates or teaching assistants leading the discussions may have shared their own vegetarianism, showing it as achievable or more common. Second, the video may have had an emotional impact. Least rousing, he thinks, was rational argument, although his co-authors say reason might play a bigger role.",
-        "zh": "施维茨格贝尔推测，最显著的影响来自社会社交影响——主持讨论的同学或助教可能分享了自己的素食经历，表明吃素是完全可行的，或者更为普遍。其次，视频可能带来了情绪上的震撼冲击。他认为最不起作用的反而是理性论证，尽管他的合著者认为理性可能扮演了更大角色。",
-        "provenance": "2022 · 阅读 Text 4 · 第40题 原文定位句"
+        "en": "Second, the video may have had an emotional impact.",
+        "zh": "其次，该视频可能产生了情感影响。",
+        "provenance": "2022 · 阅读 Text 4 · 第5段原文"
       },
       {
-        "en": "However, supporters of fake grass point out that there is also an environmental impact with natural lawns, which need mowing and therefore usually consume electricity or petrol. The industry also points out that real grass requires considerable amounts of water, weed killer or other treatments...",
-        "zh": "然而，假草的支持者指出，天然草坪同样对环境有影响，天然草坪需要修剪，因此通常会消耗电力或汽油。该行业还指出，真草需要大量的水、除草剂或其他养护处理……",
+        "en": "…supporters of fake grass point out that there is also an environmental impact with natural lawns…",
+        "zh": "然而，假草的支持者指出，天然草坪也会对环境造成影响，因为天然草坪需要修剪，因此通常会消耗电力或汽油。",
         "provenance": "2023 · 阅读 Text 1 · 第23题 原文定位句"
       }
     ]
@@ -2512,8 +2502,8 @@ window.EN2_2020_2026_KEY_VOCAB = [
             "provenance": "2023 · 阅读 Text 3 · 第33题 选项[A] (正解)"
           },
           {
-            "sentence": "Some worry that this is having a destructive effect on society, but Sparrow sees an upside. Perhaps, she suggests, the trend will change our approach to learning from a focus on individual facts and memorization to an emphasis on more conceptual thinking— something that is not available on the Internet. “I personally have never seen all that much intellectual value in memorizing things,” Sparrow says, adding that we haven’t lost our ability to do it.",
-            "translation": "有人担心这正在对社会产生破坏性影响，但斯帕罗看到了积极的一面。她提出，也许这种趋势将改变我们的学习方法，从专注于单个事实和死记硬背，转向强调更多的概念性思维——而这是在互联网上找不到的。斯帕罗说：“我个人从未觉得死记硬背有什么智力价值，”她补充说我们并没有失去死记硬背的能力。",
+            "sentence": "…the trend will change our approach to learning from a focus on individual facts and memorization to an emphasis on more conceptual thinking…",
+            "translation": "她认为，也许这一趋势将改变我们的学习方法，从关注个人事实和记忆转向强调更多概念性思维——这是互联网上无法提供的。",
             "provenance": "2023 · 阅读 Text 3 · 第33题 原文定位句"
           }
         ]
@@ -2545,8 +2535,8 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "provenance": "2023 · 阅读 Text 3 · 第33题 选项[A] (正解)"
       },
       {
-        "en": "Some worry that this is having a destructive effect on society, but Sparrow sees an upside. Perhaps, she suggests, the trend will change our approach to learning from a focus on individual facts and memorization to an emphasis on more conceptual thinking— something that is not available on the Internet. “I personally have never seen all that much intellectual value in memorizing things,” Sparrow says, adding that we haven’t lost our ability to do it.",
-        "zh": "有人担心这正在对社会产生破坏性影响，但斯帕罗看到了积极的一面。她提出，也许这种趋势将改变我们的学习方法，从专注于单个事实和死记硬背，转向强调更多的概念性思维——而这是在互联网上找不到的。斯帕罗说：“我个人从未觉得死记硬背有什么智力价值，”她补充说我们并没有失去死记硬背的能力。",
+        "en": "…the trend will change our approach to learning from a focus on individual facts and memorization to an emphasis on more conceptual thinking…",
+        "zh": "她认为，也许这一趋势将改变我们的学习方法，从关注个人事实和记忆转向强调更多概念性思维——这是互联网上无法提供的。",
         "provenance": "2023 · 阅读 Text 3 · 第33题 原文定位句"
       },
       {
@@ -2562,7 +2552,7 @@ window.EN2_2020_2026_KEY_VOCAB = [
     "freq": 12,
     "examHits": 3,
     "category": "同义替换与解题词",
-    "subbook": "2023真题",
+    "subbook": "2020真题",
     "morphology": "sensit（感觉） +-ive（具有…… 性质的）",
     "meaning": "adj. 敏感的；反应灵敏的",
     "examUses": [
@@ -2640,13 +2630,13 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "pos": "v.",
         "posMeaning": "力求；试图（seek to）",
         "freq": 1,
-        "sentence": "In March, the California Attorney General announced the approval of additional regulations under the California Consumer Privacy Act (CCPA) that “ensure that consumers will not be confused or misled when seeking to exercise their data privacy rights. The regulations aim to ban dark patterns—this means prohibiting companies from using confusing language or unnecessary steps such as forcing them to click through multiple screens or listen to reasons why they shouldn’t opt out.”",
-        "translation": "今年3月，加州总检察长宣布批准《加州消费者隐私法》（CCPA）下的补充法规，以“确保消费者在寻求行使其数据隐私权时不会感到困惑或被误导”。这些法规旨在禁止暗黑模式——这意味着禁止公司使用“令人混淆的语言或不必要的步骤，例如强迫他们点击多个屏幕或听取他们不应选择退出的理由”。",
+        "sentence": "…(CCPA) that “ensure that consumers will not be confused or misled when seeking to exercise their data privacy rights.",
+        "translation": "……例如强迫用户点击跳转多个界面，或听取他们不应选择退出的说辞。",
         "provenance": "2022 · 阅读 Text 3 · 第34题 原文定位句",
         "sentences": [
           {
-            "sentence": "In March, the California Attorney General announced the approval of additional regulations under the California Consumer Privacy Act (CCPA) that “ensure that consumers will not be confused or misled when seeking to exercise their data privacy rights. The regulations aim to ban dark patterns—this means prohibiting companies from using confusing language or unnecessary steps such as forcing them to click through multiple screens or listen to reasons why they shouldn’t opt out.”",
-            "translation": "今年3月，加州总检察长宣布批准《加州消费者隐私法》（CCPA）下的补充法规，以“确保消费者在寻求行使其数据隐私权时不会感到困惑或被误导”。这些法规旨在禁止暗黑模式——这意味着禁止公司使用“令人混淆的语言或不必要的步骤，例如强迫他们点击多个屏幕或听取他们不应选择退出的理由”。",
+            "sentence": "…(CCPA) that “ensure that consumers will not be confused or misled when seeking to exercise their data privacy rights.",
+            "translation": "……例如强迫用户点击跳转多个界面，或听取他们不应选择退出的说辞。",
             "provenance": "2022 · 阅读 Text 3 · 第34题 原文定位句"
           }
         ]
@@ -2667,8 +2657,8 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "provenance": "2024 · 阅读 Text 4 · 第38题 选项[A]"
       },
       {
-        "en": "In March, the California Attorney General announced the approval of additional regulations under the California Consumer Privacy Act (CCPA) that “ensure that consumers will not be confused or misled when seeking to exercise their data privacy rights. The regulations aim to ban dark patterns—this means prohibiting companies from using confusing language or unnecessary steps such as forcing them to click through multiple screens or listen to reasons why they shouldn’t opt out.”",
-        "zh": "今年3月，加州总检察长宣布批准《加州消费者隐私法》（CCPA）下的补充法规，以“确保消费者在寻求行使其数据隐私权时不会感到困惑或被误导”。这些法规旨在禁止暗黑模式——这意味着禁止公司使用“令人混淆的语言或不必要的步骤，例如强迫他们点击多个屏幕或听取他们不应选择退出的理由”。",
+        "en": "…(CCPA) that “ensure that consumers will not be confused or misled when seeking to exercise their data privacy rights.",
+        "zh": "……例如强迫用户点击跳转多个界面，或听取他们不应选择退出的说辞。",
         "provenance": "2022 · 阅读 Text 3 · 第34题 原文定位句"
       }
     ]
@@ -2698,8 +2688,8 @@ window.EN2_2020_2026_KEY_VOCAB = [
             "provenance": "2022 · 阅读 Text 2 · 第5段原文"
           },
           {
-            "sentence": "One in three Americans who are at least 40 have, or plan to have a job in retirement to prepare for a longer life, according to a survey conducted by Harris Poll for TD Ameritrade. Even more surprising is that more than half of “unretirees”... said they would be employed in their later years even if they had enough money to settle down, the survey showed.",
-            "translation": "根据哈里斯民调为德美利证券开展的一项调查，在40岁及以上的美国人中，有三分之一的人在退休后已经有工作，或者计划在退休后找一份工作，以为更长的寿命做准备。调查显示，更令人惊讶的是，超过一半的“不退休者”……表示，即使他们有足够的钱安度晚年，他们也会在晚年继续工作。",
+            "sentence": "One in three Americans who are at least 40 have, or plan to have a job in retirement to prepare for a longer life…",
+            "translation": "……三分之一 40 岁以上的美国人已经或计划在退休后找到一份工作，为更长的生活做好准备。",
             "provenance": "2022 · 阅读 Text 2 · 第26题 原文定位句"
           }
         ]
@@ -2715,8 +2705,8 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "provenance": "2022 · 阅读 Text 2 · 第5段原文"
       },
       {
-        "en": "One in three Americans who are at least 40 have, or plan to have a job in retirement to prepare for a longer life, according to a survey conducted by Harris Poll for TD Ameritrade. Even more surprising is that more than half of “unretirees”... said they would be employed in their later years even if they had enough money to settle down, the survey showed.",
-        "zh": "根据哈里斯民调为德美利证券开展的一项调查，在40岁及以上的美国人中，有三分之一的人在退休后已经有工作，或者计划在退休后找一份工作，以为更长的寿命做准备。调查显示，更令人惊讶的是，超过一半的“不退休者”……表示，即使他们有足够的钱安度晚年，他们也会在晚年继续工作。",
+        "en": "One in three Americans who are at least 40 have, or plan to have a job in retirement to prepare for a longer life…",
+        "zh": "……三分之一 40 岁以上的美国人已经或计划在退休后找到一份工作，为更长的生活做好准备。",
         "provenance": "2022 · 阅读 Text 2 · 第26题 原文定位句"
       }
     ]
@@ -2757,12 +2747,12 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "pos": "n.",
         "posMeaning": "升级；改进；提升",
         "freq": 4,
-        "sentence": "One of the most important changes the upgrades will bring is the segregation of the high-speed line from the regular one in certain urban centres through the construction of underground rail links.",
+        "sentence": "One of the most important changes the upgrades will bring is the segregation of the high-speed line from the regular…",
         "translation": "此次升级改造将带来的最重大变化之一，就是通过修建地下铁路连接线，在某些城市中心实现高铁线路与普通线路的分离运行。",
         "provenance": "2026 · 阅读 Text 3 · 第6段原文",
         "sentences": [
           {
-            "sentence": "One of the most important changes the upgrades will bring is the segregation of the high-speed line from the regular one in certain urban centres through the construction of underground rail links.",
+            "sentence": "One of the most important changes the upgrades will bring is the segregation of the high-speed line from the regular…",
             "translation": "此次升级改造将带来的最重大变化之一，就是通过修建地下铁路连接线，在某些城市中心实现高铁线路与普通线路的分离运行。",
             "provenance": "2026 · 阅读 Text 3 · 第6段原文"
           }
@@ -2784,7 +2774,7 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "provenance": "2025 · 阅读 Text 4 · 第38题 选项[B]"
       },
       {
-        "en": "One of the most important changes the upgrades will bring is the segregation of the high-speed line from the regular one in certain urban centres through the construction of underground rail links.",
+        "en": "One of the most important changes the upgrades will bring is the segregation of the high-speed line from the regular…",
         "zh": "此次升级改造将带来的最重大变化之一，就是通过修建地下铁路连接线，在某些城市中心实现高铁线路与普通线路的分离运行。",
         "provenance": "2026 · 阅读 Text 3 · 第6段原文"
       }
@@ -2815,8 +2805,8 @@ window.EN2_2020_2026_KEY_VOCAB = [
             "provenance": "2022 · 阅读 Text 2 · 第29题 选项[A]"
           },
           {
-            "sentence": "\"For decades we have not taken responsibility for investing in our domestic wood supply, leaving us exposed to fluctuating prices and fighting for future supplies of wood as global demand rises and our own supplies fall.\"",
-            "translation": "“几十年来，我们一直没有切实担起投资本土木材供应的责任，导致随着全球需求上升而本国供应萎缩，我们不得不暴露在价格剧烈波动的风险之中，并为争夺未来木材货源而苦苦挣扎。”",
+            "sentence": "\"For decades we have not taken responsibility for investing in our domestic wood supply…",
+            "translation": "……我们一直没有切实担起投资本土木材供应的责任，导致随着全球需求上升而本国供应萎缩……",
             "provenance": "2024 · 阅读 Text 2 · 第28题 原文定位句"
           }
         ]
@@ -2848,8 +2838,8 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "provenance": "2022 · 阅读 Text 2 · 第29题 选项[A]"
       },
       {
-        "en": "\"For decades we have not taken responsibility for investing in our domestic wood supply, leaving us exposed to fluctuating prices and fighting for future supplies of wood as global demand rises and our own supplies fall.\"",
-        "zh": "“几十年来，我们一直没有切实担起投资本土木材供应的责任，导致随着全球需求上升而本国供应萎缩，我们不得不暴露在价格剧烈波动的风险之中，并为争夺未来木材货源而苦苦挣扎。”",
+        "en": "\"For decades we have not taken responsibility for investing in our domestic wood supply…",
+        "zh": "……我们一直没有切实担起投资本土木材供应的责任，导致随着全球需求上升而本国供应萎缩……",
         "provenance": "2024 · 阅读 Text 2 · 第28题 原文定位句"
       },
       {
@@ -2991,12 +2981,12 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "pos": "adj.",
         "posMeaning": "具体的、特定的",
         "freq": 10,
-        "sentence": "Now the researchers are probing the specific effects of teaching style, teaching assistants’ eating habits and students’ video exposure.",
+        "sentence": "Now the researchers are probing the specific effects of teaching style…",
         "translation": "现在研究人员正在探讨教学风格、助教的饮食习惯和学生视频曝光的具体影响。",
         "provenance": "2022 · 阅读 Text 4 · 第5段原文",
         "sentences": [
           {
-            "sentence": "Now the researchers are probing the specific effects of teaching style, teaching assistants’ eating habits and students’ video exposure.",
+            "sentence": "Now the researchers are probing the specific effects of teaching style…",
             "translation": "现在研究人员正在探讨教学风格、助教的饮食习惯和学生视频曝光的具体影响。",
             "provenance": "2022 · 阅读 Text 4 · 第5段原文"
           },
@@ -3008,12 +2998,12 @@ window.EN2_2020_2026_KEY_VOCAB = [
         ]
       }
     ],
-    "sentence": "Now the researchers are probing the specific effects of teaching style, teaching assistants’ eating habits and students’ video exposure.",
+    "sentence": "Now the researchers are probing the specific effects of teaching style…",
     "sentenceZh": "现在研究人员正在探讨教学风格、助教的饮食习惯和学生视频曝光的具体影响。",
     "provenance": "2022 · 阅读 Text 4 · 第5段原文",
     "examples": [
       {
-        "en": "Now the researchers are probing the specific effects of teaching style, teaching assistants’ eating habits and students’ video exposure.",
+        "en": "Now the researchers are probing the specific effects of teaching style…",
         "zh": "现在研究人员正在探讨教学风格、助教的饮食习惯和学生视频曝光的具体影响。",
         "provenance": "2022 · 阅读 Text 4 · 第5段原文"
       },
@@ -3055,13 +3045,13 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "pos": "n.",
         "posMeaning": "能力",
         "freq": 6,
-        "sentence": "The Internet may be changing merely what we remember, not our capacity to do so, suggests Columbia University psychology professor Betsy Sparrow... human memory is not deteriorating but “adapting to new communications technology,” Sparrow says.",
-        "translation": "哥伦比亚大学心理学教授贝齐·斯帕罗指出，互联网可能只是在改变我们所记忆的内容，而不是改变我们的记忆能力……斯帕罗表示，人类的记忆并没有退化，而是在“适应新的通信技术”。",
+        "sentence": "The Internet may be changing merely what we remember, not our capacity to do so…",
+        "translation": "……而不是改变我们的记忆能力……斯帕罗表示，人类的记忆并没有退化……",
         "provenance": "2023 · 阅读 Text 3 · 第31题 原文定位句",
         "sentences": [
           {
-            "sentence": "The Internet may be changing merely what we remember, not our capacity to do so, suggests Columbia University psychology professor Betsy Sparrow... human memory is not deteriorating but “adapting to new communications technology,” Sparrow says.",
-            "translation": "哥伦比亚大学心理学教授贝齐·斯帕罗指出，互联网可能只是在改变我们所记忆的内容，而不是改变我们的记忆能力……斯帕罗表示，人类的记忆并没有退化，而是在“适应新的通信技术”。",
+            "sentence": "The Internet may be changing merely what we remember, not our capacity to do so…",
+            "translation": "……而不是改变我们的记忆能力……斯帕罗表示，人类的记忆并没有退化……",
             "provenance": "2023 · 阅读 Text 3 · 第31题 原文定位句"
           },
           {
@@ -3082,8 +3072,8 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "provenance": "2026 · 阅读 Text 3 · 第33题 选项[C] (正解)"
       },
       {
-        "en": "The Internet may be changing merely what we remember, not our capacity to do so, suggests Columbia University psychology professor Betsy Sparrow... human memory is not deteriorating but “adapting to new communications technology,” Sparrow says.",
-        "zh": "哥伦比亚大学心理学教授贝齐·斯帕罗指出，互联网可能只是在改变我们所记忆的内容，而不是改变我们的记忆能力……斯帕罗表示，人类的记忆并没有退化，而是在“适应新的通信技术”。",
+        "en": "The Internet may be changing merely what we remember, not our capacity to do so…",
+        "zh": "……而不是改变我们的记忆能力……斯帕罗表示，人类的记忆并没有退化……",
         "provenance": "2023 · 阅读 Text 3 · 第31题 原文定位句"
       },
       {
@@ -3099,7 +3089,7 @@ window.EN2_2020_2026_KEY_VOCAB = [
     "freq": 17,
     "examHits": 3,
     "category": "同义替换与解题词",
-    "subbook": "2024真题",
+    "subbook": "2021真题",
     "morphology": "strat（军队） +eg（引领）+-y （方法、活动）",
     "meaning": "n. 策略；战略",
     "examUses": [
@@ -3194,12 +3184,12 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "pos": "n.",
         "posMeaning": "感觉；意识",
         "freq": 10,
-        "sentence": "Job security or stability was the second most important career goal (work-life balance was number one), followed by a sense of being dedicated to a cause or to feel good about serving the greater good.",
+        "sentence": "…followed by a sense of being dedicated to a cause or to feel good about serving the greater good.",
         "translation": "工作保障或稳定是第二重要的职业目标（工作与生活的平衡是第一位的），其次是致力于一项事业的感觉或为更大的利益服务的感觉。",
         "provenance": "2020 · 阅读 Text 4 · 第3段原文",
         "sentences": [
           {
-            "sentence": "Job security or stability was the second most important career goal (work-life balance was number one), followed by a sense of being dedicated to a cause or to feel good about serving the greater good.",
+            "sentence": "…followed by a sense of being dedicated to a cause or to feel good about serving the greater good.",
             "translation": "工作保障或稳定是第二重要的职业目标（工作与生活的平衡是第一位的），其次是致力于一项事业的感觉或为更大的利益服务的感觉。",
             "provenance": "2020 · 阅读 Text 4 · 第3段原文"
           },
@@ -3215,24 +3205,24 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "pos": "n.",
         "posMeaning": "了解；理解",
         "freq": 3,
-        "sentence": "Today’s CEO, at least for major American firms, must have many more skills than simply being able to “run the company.” CEOs must have a good sense of financial markets and maybe even how the company should trade in them.",
-        "translation": "今天的首席执行官，至少对于美国大公司来说，必须拥有更多的技能，而不仅仅是能够“经营公司”。首席执行官必须对金融市场有良好的了解，甚至可能对公司应该如何在金融市场进行交易有很好的了解。",
+        "sentence": "CEOs must have a good sense of financial markets and maybe even how the company should trade in them.",
+        "translation": "首席执行官必须对金融市场有良好的了解，甚至可能对公司应该如何在金融市场进行交易有很好的了解。",
         "provenance": "2020 · 阅读 Text 2 · 第3段原文",
         "sentences": [
           {
-            "sentence": "Today’s CEO, at least for major American firms, must have many more skills than simply being able to “run the company.” CEOs must have a good sense of financial markets and maybe even how the company should trade in them.",
-            "translation": "今天的首席执行官，至少对于美国大公司来说，必须拥有更多的技能，而不仅仅是能够“经营公司”。首席执行官必须对金融市场有良好的了解，甚至可能对公司应该如何在金融市场进行交易有很好的了解。",
+            "sentence": "CEOs must have a good sense of financial markets and maybe even how the company should trade in them.",
+            "translation": "首席执行官必须对金融市场有良好的了解，甚至可能对公司应该如何在金融市场进行交易有很好的了解。",
             "provenance": "2020 · 阅读 Text 2 · 第3段原文"
           }
         ]
       }
     ],
-    "sentence": "Job security or stability was the second most important career goal (work-life balance was number one), followed by a sense of being dedicated to a cause or to feel good about serving the greater good.",
+    "sentence": "…followed by a sense of being dedicated to a cause or to feel good about serving the greater good.",
     "sentenceZh": "工作保障或稳定是第二重要的职业目标（工作与生活的平衡是第一位的），其次是致力于一项事业的感觉或为更大的利益服务的感觉。",
     "provenance": "2020 · 阅读 Text 4 · 第3段原文",
     "examples": [
       {
-        "en": "Job security or stability was the second most important career goal (work-life balance was number one), followed by a sense of being dedicated to a cause or to feel good about serving the greater good.",
+        "en": "…followed by a sense of being dedicated to a cause or to feel good about serving the greater good.",
         "zh": "工作保障或稳定是第二重要的职业目标（工作与生活的平衡是第一位的），其次是致力于一项事业的感觉或为更大的利益服务的感觉。",
         "provenance": "2020 · 阅读 Text 4 · 第3段原文"
       },
@@ -3242,8 +3232,8 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "provenance": "2020 · 阅读 Text 2 · 第27题 选项[A]"
       },
       {
-        "en": "Today’s CEO, at least for major American firms, must have many more skills than simply being able to “run the company.” CEOs must have a good sense of financial markets and maybe even how the company should trade in them.",
-        "zh": "今天的首席执行官，至少对于美国大公司来说，必须拥有更多的技能，而不仅仅是能够“经营公司”。首席执行官必须对金融市场有良好的了解，甚至可能对公司应该如何在金融市场进行交易有很好的了解。",
+        "en": "CEOs must have a good sense of financial markets and maybe even how the company should trade in them.",
+        "zh": "首席执行官必须对金融市场有良好的了解，甚至可能对公司应该如何在金融市场进行交易有很好的了解。",
         "provenance": "2020 · 阅读 Text 2 · 第3段原文"
       }
     ]
@@ -3284,17 +3274,17 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "pos": "v.",
         "posMeaning": "推广；宣传",
         "freq": 6,
-        "sentence": "Coming at a time of fresh incentives from the UK government for landowners to grow more trees, the trade body says these don't go far enough and fail to promote the benefits of planting them to boost timber supplies.",
-        "translation": "在英国政府近期推出激励土地所有者多种树的新举措之际，该贸易协会指出，这些激励力度远远不够，也未能宣传通过种树来增加木材供应的益处。",
+        "sentence": "…the trade body says these don't go far enough and fail to promote the benefits of planting them to boost timber supplies.",
+        "translation": "……这些激励力度远远不够，也未能宣传通过种树来增加木材供应的益处。",
         "provenance": "2024 · 阅读 Text 2 · 第27题 原文定位句",
         "sentences": [
           {
-            "sentence": "Coming at a time of fresh incentives from the UK government for landowners to grow more trees, the trade body says these don't go far enough and fail to promote the benefits of planting them to boost timber supplies.",
-            "translation": "在英国政府近期推出激励土地所有者多种树的新举措之际，该贸易协会指出，这些激励力度远远不够，也未能宣传通过种树来增加木材供应的益处。",
+            "sentence": "…the trade body says these don't go far enough and fail to promote the benefits of planting them to boost timber supplies.",
+            "translation": "……这些激励力度远远不够，也未能宣传通过种树来增加木材供应的益处。",
             "provenance": "2024 · 阅读 Text 2 · 第27题 原文定位句"
           },
           {
-            "sentence": "There are so many products out there, being promoted with huge advertising and marketing budgets, that it's easy to fall victim.",
+            "sentence": "…being promoted with huge advertising and marketing budgets, that it's easy to fall victim.",
             "translation": "市面上的此类产品层出不穷，它们背靠巨额广告和营销预算大肆推广，让人极易在不知不觉中沦为受害者。",
             "provenance": "2026 · 阅读 Text 2 · 第4段原文"
           }
@@ -3316,12 +3306,12 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "provenance": "2025 · 阅读 Text 1 · 第24题 选项[A]"
       },
       {
-        "en": "Coming at a time of fresh incentives from the UK government for landowners to grow more trees, the trade body says these don't go far enough and fail to promote the benefits of planting them to boost timber supplies.",
-        "zh": "在英国政府近期推出激励土地所有者多种树的新举措之际，该贸易协会指出，这些激励力度远远不够，也未能宣传通过种树来增加木材供应的益处。",
+        "en": "…the trade body says these don't go far enough and fail to promote the benefits of planting them to boost timber supplies.",
+        "zh": "……这些激励力度远远不够，也未能宣传通过种树来增加木材供应的益处。",
         "provenance": "2024 · 阅读 Text 2 · 第27题 原文定位句"
       },
       {
-        "en": "There are so many products out there, being promoted with huge advertising and marketing budgets, that it's easy to fall victim.",
+        "en": "…being promoted with huge advertising and marketing budgets, that it's easy to fall victim.",
         "zh": "市面上的此类产品层出不穷，它们背靠巨额广告和营销预算大肆推广，让人极易在不知不觉中沦为受害者。",
         "provenance": "2026 · 阅读 Text 2 · 第4段原文"
       }
@@ -3333,7 +3323,7 @@ window.EN2_2020_2026_KEY_VOCAB = [
     "freq": 16,
     "examHits": 4,
     "category": "同义替换与解题词",
-    "subbook": "2026真题",
+    "subbook": "2024真题",
     "morphology": "effici（做成） +-ency（名词后缀；性质或状态）",
     "meaning": "n. 效率、效能",
     "examUses": [
@@ -3381,7 +3371,7 @@ window.EN2_2020_2026_KEY_VOCAB = [
     "freq": 4,
     "examHits": 3,
     "category": "同义替换与解题词",
-    "subbook": "2026真题",
+    "subbook": "2020真题",
     "morphology": "",
     "meaning": "v. 处理；应对",
     "examUses": [
@@ -3448,7 +3438,7 @@ window.EN2_2020_2026_KEY_VOCAB = [
             "provenance": "2026 · 阅读 Text 1 · 第22题 选项[B]"
           },
           {
-            "sentence": "Existing health privacy law, such as the Health Insurance Portability and Accountability Act, is primarily focused on the way hospitals, doctors' offices, clinics and insurance companies store health records online.",
+            "sentence": "…doctors' offices, clinics and insurance companies store health records online.",
             "translation": "现有的健康隐私法律（例如《健康保险流通与责任法案》）主要关注医院、诊所、医疗机构以及保险公司在网上存储健康记录的方式。",
             "provenance": "2024 · 阅读 Text 4 · 第2段原文"
           }
@@ -3480,12 +3470,12 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "pos": "v.",
         "posMeaning": "记录；记载",
         "freq": 2,
-        "sentence": "In 2011, Sparrow led a study in which participants were asked to record 40 factoids in a computer (“an ostrich’s eye is bigger than its brain,” for example).",
+        "sentence": "…led a study in which participants were asked to record 40 factoids in a computer (“an ostrich’s eye is bigger than…",
         "translation": "2011 年，Sparrow 领导了一项研究，要求参与者在计算机中记录 40 个事实（例如，“鸵鸟的眼睛比大脑大”）。",
         "provenance": "2023 · 阅读 Text 3 · 第1段原文",
         "sentences": [
           {
-            "sentence": "In 2011, Sparrow led a study in which participants were asked to record 40 factoids in a computer (“an ostrich’s eye is bigger than its brain,” for example).",
+            "sentence": "…led a study in which participants were asked to record 40 factoids in a computer (“an ostrich’s eye is bigger than…",
             "translation": "2011 年，Sparrow 领导了一项研究，要求参与者在计算机中记录 40 个事实（例如，“鸵鸟的眼睛比大脑大”）。",
             "provenance": "2023 · 阅读 Text 3 · 第1段原文"
           }
@@ -3502,7 +3492,7 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "provenance": "2026 · 阅读 Text 1 · 第22题 选项[B]"
       },
       {
-        "en": "Existing health privacy law, such as the Health Insurance Portability and Accountability Act, is primarily focused on the way hospitals, doctors' offices, clinics and insurance companies store health records online.",
+        "en": "…doctors' offices, clinics and insurance companies store health records online.",
         "zh": "现有的健康隐私法律（例如《健康保险流通与责任法案》）主要关注医院、诊所、医疗机构以及保险公司在网上存储健康记录的方式。",
         "provenance": "2024 · 阅读 Text 4 · 第2段原文"
       },
@@ -3517,7 +3507,7 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "provenance": "2020 · 阅读 Text 4 · 第2段原文"
       },
       {
-        "en": "In 2011, Sparrow led a study in which participants were asked to record 40 factoids in a computer (“an ostrich’s eye is bigger than its brain,” for example).",
+        "en": "…led a study in which participants were asked to record 40 factoids in a computer (“an ostrich’s eye is bigger than…",
         "zh": "2011 年，Sparrow 领导了一项研究，要求参与者在计算机中记录 40 个事实（例如，“鸵鸟的眼睛比大脑大”）。",
         "provenance": "2023 · 阅读 Text 3 · 第1段原文"
       }
@@ -3577,7 +3567,7 @@ window.EN2_2020_2026_KEY_VOCAB = [
     "freq": 11,
     "examHits": 2,
     "category": "新题型与多义考点词",
-    "subbook": "2023真题",
+    "subbook": "2020真题",
     "morphology": "ident（同一、相同）+-ify（使之确定）",
     "meaning": "v. 识别；确定；辨认",
     "examUses": [
@@ -3586,12 +3576,12 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "pos": "v.",
         "posMeaning": "识别；确定；辨认",
         "freq": 9,
-        "sentence": "Rats and other animals need to be highly attuned to social signals from others so they can identify friends to cooperate with and enemies to avoid.",
+        "sentence": "…be highly attuned to social signals from others so they can identify friends to cooperate with and enemies to avoid.",
         "translation": "老鼠和其他动物需要高度适应来自他人的社交信号，这样它们才能识别出要合作的朋友和要避开的敌人。",
         "provenance": "2020 · 阅读 Text 1 · 第1段原文",
         "sentences": [
           {
-            "sentence": "Rats and other animals need to be highly attuned to social signals from others so they can identify friends to cooperate with and enemies to avoid.",
+            "sentence": "…be highly attuned to social signals from others so they can identify friends to cooperate with and enemies to avoid.",
             "translation": "老鼠和其他动物需要高度适应来自他人的社交信号，这样它们才能识别出要合作的朋友和要避开的敌人。",
             "provenance": "2020 · 阅读 Text 1 · 第1段原文"
           },
@@ -3603,12 +3593,12 @@ window.EN2_2020_2026_KEY_VOCAB = [
         ]
       }
     ],
-    "sentence": "Rats and other animals need to be highly attuned to social signals from others so they can identify friends to cooperate with and enemies to avoid.",
+    "sentence": "…be highly attuned to social signals from others so they can identify friends to cooperate with and enemies to avoid.",
     "sentenceZh": "老鼠和其他动物需要高度适应来自他人的社交信号，这样它们才能识别出要合作的朋友和要避开的敌人。",
     "provenance": "2020 · 阅读 Text 1 · 第1段原文",
     "examples": [
       {
-        "en": "Rats and other animals need to be highly attuned to social signals from others so they can identify friends to cooperate with and enemies to avoid.",
+        "en": "…be highly attuned to social signals from others so they can identify friends to cooperate with and enemies to avoid.",
         "zh": "老鼠和其他动物需要高度适应来自他人的社交信号，这样它们才能识别出要合作的朋友和要避开的敌人。",
         "provenance": "2020 · 阅读 Text 1 · 第1段原文"
       },
@@ -3634,18 +3624,18 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "pos": "v.",
         "posMeaning": "参与；使参与",
         "freq": 12,
-        "sentence": "“That’s actually a pretty large effect for a pretty small intervention,” Schwitzgebel says. Psychologist Nina Strohminger at the University of Pennsylvania, who was not involved in the study, says she wants the effect to be real but cannot rule out some unknown confounding variable. And if real, she notes, it might be reversible by another nudge: “Easy come, easy go.”",
-        "translation": "“对于如此微小的干预来说，这实际上是一个相当大的效果，”施维茨格贝尔说。宾夕法尼亚大学未参与此项研究的心理学家尼娜·斯特罗明格表示，她希望这种效果是真实的，但无法排除某些未知的混杂变量。她指出，如果效果属实，它也可能很容易被另一次轻推所逆转：“来得容易，去得也快。”",
+        "sentence": "Psychologist Nina Strohminger at the University of Pennsylvania, who was not involved in the study…",
+        "translation": "宾夕法尼亚大学的心理学家尼娜·斯特罗明格（Nina Strohminger）没有参与这项研究……",
         "provenance": "2022 · 阅读 Text 4 · 第39题 原文定位句",
         "sentences": [
           {
-            "sentence": "“That’s actually a pretty large effect for a pretty small intervention,” Schwitzgebel says. Psychologist Nina Strohminger at the University of Pennsylvania, who was not involved in the study, says she wants the effect to be real but cannot rule out some unknown confounding variable. And if real, she notes, it might be reversible by another nudge: “Easy come, easy go.”",
-            "translation": "“对于如此微小的干预来说，这实际上是一个相当大的效果，”施维茨格贝尔说。宾夕法尼亚大学未参与此项研究的心理学家尼娜·斯特罗明格表示，她希望这种效果是真实的，但无法排除某些未知的混杂变量。她指出，如果效果属实，它也可能很容易被另一次轻推所逆转：“来得容易，去得也快。”",
+            "sentence": "Psychologist Nina Strohminger at the University of Pennsylvania, who was not involved in the study…",
+            "translation": "宾夕法尼亚大学的心理学家尼娜·斯特罗明格（Nina Strohminger）没有参与这项研究……",
             "provenance": "2022 · 阅读 Text 4 · 第39题 原文定位句"
           },
           {
-            "sentence": "And surfing the web exercised the brain more than reading did among computer-savvy older adults in a 2008 study involving 24 participants at the Semel Institute for Neuroscience and Human Behavior at the University of California, Los Angeles.",
-            "translation": "2008 年，加州大学洛杉矶分校塞梅尔神经科学与人类行为研究所对 24 名参与者进行了一项研究，对精通电脑的老年人来说，上网比阅读更能锻炼大脑。",
+            "sentence": "…computer-savvy older adults in a 2008 study involving 24 participants at the Semel Institute for Neuroscience and…",
+            "translation": "……加州大学洛杉矶分校塞梅尔神经科学与人类行为研究所对 24 名参与者进行了一项研究，对精通电脑的老年人来说……",
             "provenance": "2023 · 阅读 Text 3 · 第3段原文"
           }
         ]
@@ -3655,45 +3645,45 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "pos": "v.",
         "posMeaning": "涉及；包含",
         "freq": 16,
-        "sentence": "One idea is that teenage behavior is related to what researchers call “reward sensitivity.” Decision-making always involves balancing rewards and risks, benefits and costs.",
-        "translation": "一种观点是，青少年的行为与研究人员所说的“奖励敏感性”有关。决策总是涉及平衡回报与风险、收益与成本。",
+        "sentence": "Decision-making always involves balancing rewards and risks, benefits and costs.",
+        "translation": "决策总是涉及平衡回报与风险、收益与成本。",
         "provenance": "2023 · 阅读 Text 4 · 第6段原文",
         "sentences": [
           {
-            "sentence": "One idea is that teenage behavior is related to what researchers call “reward sensitivity.” Decision-making always involves balancing rewards and risks, benefits and costs.",
-            "translation": "一种观点是，青少年的行为与研究人员所说的“奖励敏感性”有关。决策总是涉及平衡回报与风险、收益与成本。",
+            "sentence": "Decision-making always involves balancing rewards and risks, benefits and costs.",
+            "translation": "决策总是涉及平衡回报与风险、收益与成本。",
             "provenance": "2023 · 阅读 Text 4 · 第6段原文"
           },
           {
-            "sentence": "Even if we converted all the suitable land to fields of fruit and veg—which would involve taking out all the nature reserves and removing thousands of people from their homes—we would achieve only a 30 per cent boost in crop production.",
-            "translation": "即使我们将所有合适的土地改造成果蔬田（这将涉及清除所有自然保护区并让数千人离开家园），我们也只能实现农作物产量提高 30%。",
+            "sentence": "…which would involve taking out all the nature reserves and removing thousands of people from their homes…",
+            "translation": "即使我们将所有合适的土地改造成果蔬田（这将涉及清除所有自然保护区并让数千人离开家园）……",
             "provenance": "2021 · 阅读 Text 2 · 第5段原文"
           }
         ]
       }
     ],
-    "sentence": "“That’s actually a pretty large effect for a pretty small intervention,” Schwitzgebel says. Psychologist Nina Strohminger at the University of Pennsylvania, who was not involved in the study, says she wants the effect to be real but cannot rule out some unknown confounding variable. And if real, she notes, it might be reversible by another nudge: “Easy come, easy go.”",
-    "sentenceZh": "“对于如此微小的干预来说，这实际上是一个相当大的效果，”施维茨格贝尔说。宾夕法尼亚大学未参与此项研究的心理学家尼娜·斯特罗明格表示，她希望这种效果是真实的，但无法排除某些未知的混杂变量。她指出，如果效果属实，它也可能很容易被另一次轻推所逆转：“来得容易，去得也快。”",
+    "sentence": "Psychologist Nina Strohminger at the University of Pennsylvania, who was not involved in the study…",
+    "sentenceZh": "宾夕法尼亚大学的心理学家尼娜·斯特罗明格（Nina Strohminger）没有参与这项研究……",
     "provenance": "2022 · 阅读 Text 4 · 第39题 原文定位句",
     "examples": [
       {
-        "en": "“That’s actually a pretty large effect for a pretty small intervention,” Schwitzgebel says. Psychologist Nina Strohminger at the University of Pennsylvania, who was not involved in the study, says she wants the effect to be real but cannot rule out some unknown confounding variable. And if real, she notes, it might be reversible by another nudge: “Easy come, easy go.”",
-        "zh": "“对于如此微小的干预来说，这实际上是一个相当大的效果，”施维茨格贝尔说。宾夕法尼亚大学未参与此项研究的心理学家尼娜·斯特罗明格表示，她希望这种效果是真实的，但无法排除某些未知的混杂变量。她指出，如果效果属实，它也可能很容易被另一次轻推所逆转：“来得容易，去得也快。”",
+        "en": "Psychologist Nina Strohminger at the University of Pennsylvania, who was not involved in the study…",
+        "zh": "宾夕法尼亚大学的心理学家尼娜·斯特罗明格（Nina Strohminger）没有参与这项研究……",
         "provenance": "2022 · 阅读 Text 4 · 第39题 原文定位句"
       },
       {
-        "en": "And surfing the web exercised the brain more than reading did among computer-savvy older adults in a 2008 study involving 24 participants at the Semel Institute for Neuroscience and Human Behavior at the University of California, Los Angeles.",
-        "zh": "2008 年，加州大学洛杉矶分校塞梅尔神经科学与人类行为研究所对 24 名参与者进行了一项研究，对精通电脑的老年人来说，上网比阅读更能锻炼大脑。",
+        "en": "…computer-savvy older adults in a 2008 study involving 24 participants at the Semel Institute for Neuroscience and…",
+        "zh": "……加州大学洛杉矶分校塞梅尔神经科学与人类行为研究所对 24 名参与者进行了一项研究，对精通电脑的老年人来说……",
         "provenance": "2023 · 阅读 Text 3 · 第3段原文"
       },
       {
-        "en": "One idea is that teenage behavior is related to what researchers call “reward sensitivity.” Decision-making always involves balancing rewards and risks, benefits and costs.",
-        "zh": "一种观点是，青少年的行为与研究人员所说的“奖励敏感性”有关。决策总是涉及平衡回报与风险、收益与成本。",
+        "en": "Decision-making always involves balancing rewards and risks, benefits and costs.",
+        "zh": "决策总是涉及平衡回报与风险、收益与成本。",
         "provenance": "2023 · 阅读 Text 4 · 第6段原文"
       },
       {
-        "en": "Even if we converted all the suitable land to fields of fruit and veg—which would involve taking out all the nature reserves and removing thousands of people from their homes—we would achieve only a 30 per cent boost in crop production.",
-        "zh": "即使我们将所有合适的土地改造成果蔬田（这将涉及清除所有自然保护区并让数千人离开家园），我们也只能实现农作物产量提高 30%。",
+        "en": "…which would involve taking out all the nature reserves and removing thousands of people from their homes…",
+        "zh": "即使我们将所有合适的土地改造成果蔬田（这将涉及清除所有自然保护区并让数千人离开家园）……",
         "provenance": "2021 · 阅读 Text 2 · 第5段原文"
       }
     ]
@@ -3771,8 +3761,8 @@ window.EN2_2020_2026_KEY_VOCAB = [
             "provenance": "2025 · 阅读 Text 1 · 第1段原文"
           },
           {
-            "sentence": "And people made car-buying decisions that were both objectively better and more personally satisfying when asked to focus on their feelings rather than on details, but only if the decision was complex—when they had a lot of information to process.",
-            "translation": "而且，当被要求关注自身感觉而不是细节时，人们做出的购车决策客观上更优、个人也更满意，但前提是该决策是复杂的——即当他们有大量信息需要处理时。",
+            "sentence": "…but only if the decision was complex— when they had a lot of information to process.",
+            "translation": "……但前提是该决策是复杂的——即当他们有大量信息需要处理时。",
             "provenance": "2021 · 阅读 Text 4 · 第39题 原文定位句"
           }
         ]
@@ -3788,8 +3778,8 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "provenance": "2025 · 阅读 Text 1 · 第1段原文"
       },
       {
-        "en": "And people made car-buying decisions that were both objectively better and more personally satisfying when asked to focus on their feelings rather than on details, but only if the decision was complex—when they had a lot of information to process.",
-        "zh": "而且，当被要求关注自身感觉而不是细节时，人们做出的购车决策客观上更优、个人也更满意，但前提是该决策是复杂的——即当他们有大量信息需要处理时。",
+        "en": "…but only if the decision was complex— when they had a lot of information to process.",
+        "zh": "……但前提是该决策是复杂的——即当他们有大量信息需要处理时。",
         "provenance": "2021 · 阅读 Text 4 · 第39题 原文定位句"
       }
     ]
@@ -3848,7 +3838,7 @@ window.EN2_2020_2026_KEY_VOCAB = [
     "freq": 5,
     "examHits": 5,
     "category": "同义替换与解题词",
-    "subbook": "2026真题",
+    "subbook": "2023真题",
     "morphology": "",
     "meaning": "n. 速度；速率",
     "examUses": [
@@ -3944,7 +3934,7 @@ window.EN2_2020_2026_KEY_VOCAB = [
     "freq": 9,
     "examHits": 3,
     "category": "新题型与多义考点词",
-    "subbook": "2025真题",
+    "subbook": "2023真题",
     "morphology": "re-（除去）+veal （帷幕；遮盖， 历史词干）",
     "meaning": "v. 揭示；显露；透露",
     "examUses": [
@@ -4011,8 +4001,8 @@ window.EN2_2020_2026_KEY_VOCAB = [
             "provenance": "2020 · 阅读 Text 1 · 第21题 选项[A] (正解)"
           },
           {
-            "sentence": "Critically, another group was asked to spend a minute writing down reasons for their judgment, before giving the rating. Accuracy dropped dramatically. Ambady suspected that deliberation focused them on vivid but misleading cues, such as certain gestures or utterances, rather than letting the complex interplay of subtle signals form a holistic impression.",
-            "translation": "关键在于，另一组参与者被要求在给出评分之前，花一分钟写下他们做出判断的理由。准确率急剧下降。安巴迪推测，深思熟虑使他们聚焦于生动但具有误导性的线索上，例如某些特定的手势或话语，而不是让微妙信号的复杂相互作用形成一个整体印象。",
+            "sentence": "…rather than letting the complex interplay of subtle signals form a holistic impression.",
+            "translation": "……例如某些手势或话语，而不是让微妙信号的复杂相互作用形成整体印象。",
             "provenance": "2021 · 阅读 Text 4 · 第37题 原文定位句"
           }
         ]
@@ -4022,13 +4012,13 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "pos": "v.",
         "posMeaning": "发出信号；表示；示意",
         "freq": 2,
-        "sentence": "Surveys show that younger generations are more concerned about climate change, and some of the success of plant-based meat can be chalked up to shoppers wanting to signal their desire to protect the environment. Young adults “really care about the planet,” says John Brunnquell, president of Egg Innovations. “They are absolutely altering the food chain beyond what I think even they understand what they’re doing.”",
-        "translation": "调查显示，年轻一代更关心气候变化，人造肉的部分成功可以归因于购物者希望表达他们保护环境的愿望。创新蛋业总裁约翰·布伦奎尔说，年轻人“真的关心地球。他们绝对正在改变食物链，其深远程度我认为甚至超出了他们对自己所作所为的理解。”",
+        "sentence": "…and some of the success of plant-based meat can be chalked up to shoppers wanting to signal their desire to protect the environment.",
+        "translation": "调查显示，年轻一代更关心气候变化，植物性肉类的成功部分可以归因于购物者希望表达他们保护环境的愿望。",
         "provenance": "2022 · 阅读 Text 1 · 第24题 原文定位句",
         "sentences": [
           {
-            "sentence": "Surveys show that younger generations are more concerned about climate change, and some of the success of plant-based meat can be chalked up to shoppers wanting to signal their desire to protect the environment. Young adults “really care about the planet,” says John Brunnquell, president of Egg Innovations. “They are absolutely altering the food chain beyond what I think even they understand what they’re doing.”",
-            "translation": "调查显示，年轻一代更关心气候变化，人造肉的部分成功可以归因于购物者希望表达他们保护环境的愿望。创新蛋业总裁约翰·布伦奎尔说，年轻人“真的关心地球。他们绝对正在改变食物链，其深远程度我认为甚至超出了他们对自己所作所为的理解。”",
+            "sentence": "…and some of the success of plant-based meat can be chalked up to shoppers wanting to signal their desire to protect the environment.",
+            "translation": "调查显示，年轻一代更关心气候变化，植物性肉类的成功部分可以归因于购物者希望表达他们保护环境的愿望。",
             "provenance": "2022 · 阅读 Text 1 · 第24题 原文定位句"
           }
         ]
@@ -4044,13 +4034,13 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "provenance": "2020 · 阅读 Text 1 · 第21题 选项[A] (正解)"
       },
       {
-        "en": "Critically, another group was asked to spend a minute writing down reasons for their judgment, before giving the rating. Accuracy dropped dramatically. Ambady suspected that deliberation focused them on vivid but misleading cues, such as certain gestures or utterances, rather than letting the complex interplay of subtle signals form a holistic impression.",
-        "zh": "关键在于，另一组参与者被要求在给出评分之前，花一分钟写下他们做出判断的理由。准确率急剧下降。安巴迪推测，深思熟虑使他们聚焦于生动但具有误导性的线索上，例如某些特定的手势或话语，而不是让微妙信号的复杂相互作用形成一个整体印象。",
+        "en": "…rather than letting the complex interplay of subtle signals form a holistic impression.",
+        "zh": "……例如某些手势或话语，而不是让微妙信号的复杂相互作用形成整体印象。",
         "provenance": "2021 · 阅读 Text 4 · 第37题 原文定位句"
       },
       {
-        "en": "Surveys show that younger generations are more concerned about climate change, and some of the success of plant-based meat can be chalked up to shoppers wanting to signal their desire to protect the environment. Young adults “really care about the planet,” says John Brunnquell, president of Egg Innovations. “They are absolutely altering the food chain beyond what I think even they understand what they’re doing.”",
-        "zh": "调查显示，年轻一代更关心气候变化，人造肉的部分成功可以归因于购物者希望表达他们保护环境的愿望。创新蛋业总裁约翰·布伦奎尔说，年轻人“真的关心地球。他们绝对正在改变食物链，其深远程度我认为甚至超出了他们对自己所作所为的理解。”",
+        "en": "…and some of the success of plant-based meat can be chalked up to shoppers wanting to signal their desire to protect the environment.",
+        "zh": "调查显示，年轻一代更关心气候变化，植物性肉类的成功部分可以归因于购物者希望表达他们保护环境的愿望。",
         "provenance": "2022 · 阅读 Text 1 · 第24题 原文定位句"
       }
     ]
@@ -4061,7 +4051,7 @@ window.EN2_2020_2026_KEY_VOCAB = [
     "freq": 16,
     "examHits": 2,
     "category": "同义替换与解题词",
-    "subbook": "2025真题",
+    "subbook": "2023真题",
     "morphology": "en-（使处于） +sure（确定、安全）",
     "meaning": "v. 确保；保证（某事发生或某种情况存在）",
     "examUses": [
@@ -4070,13 +4060,13 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "pos": "v.",
         "posMeaning": "确保；保证（某事发生或某种情况存在）",
         "freq": 16,
-        "sentence": "However, the use of artificial grass must comply with the legal and policy safeguards in place to protect biodiversity and ensure sustainable drainage, while measures such as the strengthened biodiversity duty should serve to encourage public authorities to consider sustainable alternatives.”",
-        "translation": "然而，人造草的使用必须符合现有的法律和政策保障措施，以保护生物多样性并确保可持续排水，而加强生物多样性义务等措施应有助于鼓励公共当局考虑可持续的替代方案。”",
+        "sentence": "…the use of artificial grass must comply with the legal and policy safeguards in place to protect biodiversity and ensure sustainable drainage…",
+        "translation": "……以保护生物多样性并确保可持续排水，而加强生物多样性义务等措施应有助于鼓励公共当局考虑可持续的替代方案。",
         "provenance": "2023 · 阅读 Text 1 · 第6段原文",
         "sentences": [
           {
-            "sentence": "However, the use of artificial grass must comply with the legal and policy safeguards in place to protect biodiversity and ensure sustainable drainage, while measures such as the strengthened biodiversity duty should serve to encourage public authorities to consider sustainable alternatives.”",
-            "translation": "然而，人造草的使用必须符合现有的法律和政策保障措施，以保护生物多样性并确保可持续排水，而加强生物多样性义务等措施应有助于鼓励公共当局考虑可持续的替代方案。”",
+            "sentence": "…the use of artificial grass must comply with the legal and policy safeguards in place to protect biodiversity and ensure sustainable drainage…",
+            "translation": "……以保护生物多样性并确保可持续排水，而加强生物多样性义务等措施应有助于鼓励公共当局考虑可持续的替代方案。",
             "provenance": "2023 · 阅读 Text 1 · 第6段原文"
           },
           {
@@ -4087,13 +4077,13 @@ window.EN2_2020_2026_KEY_VOCAB = [
         ]
       }
     ],
-    "sentence": "However, the use of artificial grass must comply with the legal and policy safeguards in place to protect biodiversity and ensure sustainable drainage, while measures such as the strengthened biodiversity duty should serve to encourage public authorities to consider sustainable alternatives.”",
-    "sentenceZh": "然而，人造草的使用必须符合现有的法律和政策保障措施，以保护生物多样性并确保可持续排水，而加强生物多样性义务等措施应有助于鼓励公共当局考虑可持续的替代方案。”",
+    "sentence": "…the use of artificial grass must comply with the legal and policy safeguards in place to protect biodiversity and ensure sustainable drainage…",
+    "sentenceZh": "……以保护生物多样性并确保可持续排水，而加强生物多样性义务等措施应有助于鼓励公共当局考虑可持续的替代方案。",
     "provenance": "2023 · 阅读 Text 1 · 第6段原文",
     "examples": [
       {
-        "en": "However, the use of artificial grass must comply with the legal and policy safeguards in place to protect biodiversity and ensure sustainable drainage, while measures such as the strengthened biodiversity duty should serve to encourage public authorities to consider sustainable alternatives.”",
-        "zh": "然而，人造草的使用必须符合现有的法律和政策保障措施，以保护生物多样性并确保可持续排水，而加强生物多样性义务等措施应有助于鼓励公共当局考虑可持续的替代方案。”",
+        "en": "…the use of artificial grass must comply with the legal and policy safeguards in place to protect biodiversity and ensure sustainable drainage…",
+        "zh": "……以保护生物多样性并确保可持续排水，而加强生物多样性义务等措施应有助于鼓励公共当局考虑可持续的替代方案。",
         "provenance": "2023 · 阅读 Text 1 · 第6段原文"
       },
       {
@@ -4109,7 +4099,7 @@ window.EN2_2020_2026_KEY_VOCAB = [
     "freq": 6,
     "examHits": 4,
     "category": "同义替换与解题词",
-    "subbook": "2025真题",
+    "subbook": "2020真题",
     "morphology": "",
     "meaning": "n. 特征；特质",
     "examUses": [
@@ -4118,13 +4108,13 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "pos": "n.",
         "posMeaning": "特征；特质",
         "freq": 6,
-        "sentence": "One survey from Accenture found that 88 percent of graduating seniors this year chose their major with a job in mind. In a 2019 survey of University of Georgia students, meanwhile, the career office found the most desirable trait in a future employer was the ability to offer secure employment...",
-        "translation": "埃森哲的一项调查发现，今年88%的应届大学毕业生在选择专业时都考虑了未来的工作。与此同时，在佐治亚大学学生2019年的一项调查中，职业办公室发现未来雇主最令人向往的特质是提供稳定就业的能力……",
+        "sentence": "…the career office found the most desirable trait in a future employer was the ability to offer secure employment...",
+        "translation": "……未来雇主最理想的特质是提供稳定就业的能力（其次是专业发展和培训，然后是鼓舞人心的目标）。",
         "provenance": "2020 · 阅读 Text 4 · 第39题 原文定位句",
         "sentences": [
           {
-            "sentence": "One survey from Accenture found that 88 percent of graduating seniors this year chose their major with a job in mind. In a 2019 survey of University of Georgia students, meanwhile, the career office found the most desirable trait in a future employer was the ability to offer secure employment...",
-            "translation": "埃森哲的一项调查发现，今年88%的应届大学毕业生在选择专业时都考虑了未来的工作。与此同时，在佐治亚大学学生2019年的一项调查中，职业办公室发现未来雇主最令人向往的特质是提供稳定就业的能力……",
+            "sentence": "…the career office found the most desirable trait in a future employer was the ability to offer secure employment...",
+            "translation": "……未来雇主最理想的特质是提供稳定就业的能力（其次是专业发展和培训，然后是鼓舞人心的目标）。",
             "provenance": "2020 · 阅读 Text 4 · 第39题 原文定位句"
           },
           {
@@ -4135,13 +4125,13 @@ window.EN2_2020_2026_KEY_VOCAB = [
         ]
       }
     ],
-    "sentence": "One survey from Accenture found that 88 percent of graduating seniors this year chose their major with a job in mind. In a 2019 survey of University of Georgia students, meanwhile, the career office found the most desirable trait in a future employer was the ability to offer secure employment...",
-    "sentenceZh": "埃森哲的一项调查发现，今年88%的应届大学毕业生在选择专业时都考虑了未来的工作。与此同时，在佐治亚大学学生2019年的一项调查中，职业办公室发现未来雇主最令人向往的特质是提供稳定就业的能力……",
+    "sentence": "…the career office found the most desirable trait in a future employer was the ability to offer secure employment...",
+    "sentenceZh": "……未来雇主最理想的特质是提供稳定就业的能力（其次是专业发展和培训，然后是鼓舞人心的目标）。",
     "provenance": "2020 · 阅读 Text 4 · 第39题 原文定位句",
     "examples": [
       {
-        "en": "One survey from Accenture found that 88 percent of graduating seniors this year chose their major with a job in mind. In a 2019 survey of University of Georgia students, meanwhile, the career office found the most desirable trait in a future employer was the ability to offer secure employment...",
-        "zh": "埃森哲的一项调查发现，今年88%的应届大学毕业生在选择专业时都考虑了未来的工作。与此同时，在佐治亚大学学生2019年的一项调查中，职业办公室发现未来雇主最令人向往的特质是提供稳定就业的能力……",
+        "en": "…the career office found the most desirable trait in a future employer was the ability to offer secure employment...",
+        "zh": "……未来雇主最理想的特质是提供稳定就业的能力（其次是专业发展和培训，然后是鼓舞人心的目标）。",
         "provenance": "2020 · 阅读 Text 4 · 第39题 原文定位句"
       },
       {
@@ -4182,12 +4172,12 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "pos": "v.",
         "posMeaning": "治疗",
         "freq": 2,
-        "sentence": "Worse, when policies like the national obesity strategy are scrapped, taxpayers are left with the heavy price tag of treating the illnesses, like diabetes, that result.",
+        "sentence": "…taxpayers are left with the heavy price tag of treating the illnesses, like diabetes…",
         "translation": "更糟糕的是，当国家肥胖防控战略等政策被废弃时，纳税人只能背负起治疗由此引发的糖尿病等疾病的沉重账单。",
         "provenance": "2025 · 阅读 Text 2 · 第5段原文",
         "sentences": [
           {
-            "sentence": "Worse, when policies like the national obesity strategy are scrapped, taxpayers are left with the heavy price tag of treating the illnesses, like diabetes, that result.",
+            "sentence": "…taxpayers are left with the heavy price tag of treating the illnesses, like diabetes…",
             "translation": "更糟糕的是，当国家肥胖防控战略等政策被废弃时，纳税人只能背负起治疗由此引发的糖尿病等疾病的沉重账单。",
             "provenance": "2025 · 阅读 Text 2 · 第5段原文"
           }
@@ -4204,7 +4194,7 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "provenance": "2020 · 阅读 Text 1 · 第7段原文"
       },
       {
-        "en": "Worse, when policies like the national obesity strategy are scrapped, taxpayers are left with the heavy price tag of treating the illnesses, like diabetes, that result.",
+        "en": "…taxpayers are left with the heavy price tag of treating the illnesses, like diabetes…",
         "zh": "更糟糕的是，当国家肥胖防控战略等政策被废弃时，纳税人只能背负起治疗由此引发的糖尿病等疾病的沉重账单。",
         "provenance": "2025 · 阅读 Text 2 · 第5段原文"
       }
@@ -4283,7 +4273,7 @@ window.EN2_2020_2026_KEY_VOCAB = [
             "provenance": "2024 · 阅读 Text 4 · 第37题 选项[A] (正解)"
           },
           {
-            "sentence": "And if Sadiq Khan wins and extends it to the North and South Circular roads in 2021 as he intends, it is sure to spark intense opposition from the far larger number of motorists who will then be affected.",
+            "sentence": "And if Sadiq Khan wins and extends it to the North and South Circular roads in 2021 as he intends…",
             "translation": "如果萨迪克·汗获胜并按其设想在2021年将其扩大到南北环路，那肯定会引发届时将受到影响的更多司机的强烈反对。",
             "provenance": "2020 · 阅读 Text 3 · 第33题 原文定位句"
           }
@@ -4304,7 +4294,7 @@ window.EN2_2020_2026_KEY_VOCAB = [
             "provenance": "2023 · 阅读 Text 3 · 第31题 选项[D]"
           },
           {
-            "sentence": "To find out if this extends to non-living beings, Laleh Quinn at the University of California, San Diego, and her colleagues tested whether rats can detect social signals from robotic rats.",
+            "sentence": "To find out if this extends to non-living beings, Laleh Quinn at the University of California…",
             "translation": "为了查明这种能力是否能延伸到非生命物体上，加利福尼亚大学圣迭戈分校的拉莱·奎因及其同事测试了大鼠是否能从机器鼠身上探测到社交信号。",
             "provenance": "2020 · 阅读 Text 1 · 第21题 原文定位句"
           }
@@ -4321,7 +4311,7 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "provenance": "2024 · 阅读 Text 4 · 第37题 选项[A] (正解)"
       },
       {
-        "en": "And if Sadiq Khan wins and extends it to the North and South Circular roads in 2021 as he intends, it is sure to spark intense opposition from the far larger number of motorists who will then be affected.",
+        "en": "And if Sadiq Khan wins and extends it to the North and South Circular roads in 2021 as he intends…",
         "zh": "如果萨迪克·汗获胜并按其设想在2021年将其扩大到南北环路，那肯定会引发届时将受到影响的更多司机的强烈反对。",
         "provenance": "2020 · 阅读 Text 3 · 第33题 原文定位句"
       },
@@ -4331,7 +4321,7 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "provenance": "2023 · 阅读 Text 3 · 第31题 选项[D]"
       },
       {
-        "en": "To find out if this extends to non-living beings, Laleh Quinn at the University of California, San Diego, and her colleagues tested whether rats can detect social signals from robotic rats.",
+        "en": "To find out if this extends to non-living beings, Laleh Quinn at the University of California…",
         "zh": "为了查明这种能力是否能延伸到非生命物体上，加利福尼亚大学圣迭戈分校的拉莱·奎因及其同事测试了大鼠是否能从机器鼠身上探测到社交信号。",
         "provenance": "2020 · 阅读 Text 1 · 第21题 原文定位句"
       }
@@ -4352,12 +4342,12 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "pos": "v.",
         "posMeaning": "保留；保持",
         "freq": 5,
-        "sentence": "There's also a knowledge gap that needs to be addressed — 40% of individuals surveyed are unsure about who retains ownership over the content produced by AI.",
+        "sentence": "…40% of individuals surveyed are unsure about who retains ownership over the content produced by AI.",
         "translation": "此外还有一个亟待填补的认知盲区——40%的受访者不确定谁对人工智能生成的内容保留所有权。",
         "provenance": "2026 · 阅读 Text 2 · 第3段原文",
         "sentences": [
           {
-            "sentence": "There's also a knowledge gap that needs to be addressed — 40% of individuals surveyed are unsure about who retains ownership over the content produced by AI.",
+            "sentence": "…40% of individuals surveyed are unsure about who retains ownership over the content produced by AI.",
             "translation": "此外还有一个亟待填补的认知盲区——40%的受访者不确定谁对人工智能生成的内容保留所有权。",
             "provenance": "2026 · 阅读 Text 2 · 第3段原文"
           },
@@ -4369,12 +4359,12 @@ window.EN2_2020_2026_KEY_VOCAB = [
         ]
       }
     ],
-    "sentence": "There's also a knowledge gap that needs to be addressed — 40% of individuals surveyed are unsure about who retains ownership over the content produced by AI.",
+    "sentence": "…40% of individuals surveyed are unsure about who retains ownership over the content produced by AI.",
     "sentenceZh": "此外还有一个亟待填补的认知盲区——40%的受访者不确定谁对人工智能生成的内容保留所有权。",
     "provenance": "2026 · 阅读 Text 2 · 第3段原文",
     "examples": [
       {
-        "en": "There's also a knowledge gap that needs to be addressed — 40% of individuals surveyed are unsure about who retains ownership over the content produced by AI.",
+        "en": "…40% of individuals surveyed are unsure about who retains ownership over the content produced by AI.",
         "zh": "此外还有一个亟待填补的认知盲区——40%的受访者不确定谁对人工智能生成的内容保留所有权。",
         "provenance": "2026 · 阅读 Text 2 · 第3段原文"
       },
@@ -4460,7 +4450,7 @@ window.EN2_2020_2026_KEY_VOCAB = [
     "freq": 8,
     "examHits": 2,
     "category": "同义替换与解题词",
-    "subbook": "2022真题",
+    "subbook": "2021真题",
     "morphology": "",
     "meaning": "v. 依赖；依靠",
     "examUses": [
@@ -4533,12 +4523,12 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "pos": "n.",
         "posMeaning": "目标；对象",
         "freq": 2,
-        "sentence": "\"Reducing deaths in an emergency is a good target to have, but it's the lowest target,\" says climate researcher Chandni Singh.",
+        "sentence": "\"Reducing deaths in an emergency is a good target to have…",
         "translation": "“在紧急情况下减少死亡是一个不错的目标，但它是最低限度的目标，”气候研究员钱德尼·辛格说道。",
         "provenance": "2025 · 阅读 Text 3 · 第6段原文",
         "sentences": [
           {
-            "sentence": "\"Reducing deaths in an emergency is a good target to have, but it's the lowest target,\" says climate researcher Chandni Singh.",
+            "sentence": "\"Reducing deaths in an emergency is a good target to have…",
             "translation": "“在紧急情况下减少死亡是一个不错的目标，但它是最低限度的目标，”气候研究员钱德尼·辛格说道。",
             "provenance": "2025 · 阅读 Text 3 · 第6段原文"
           }
@@ -4555,7 +4545,7 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "provenance": "2025 · 阅读 Text 3 · 第34题 选项[B] (正解)"
       },
       {
-        "en": "\"Reducing deaths in an emergency is a good target to have, but it's the lowest target,\" says climate researcher Chandni Singh.",
+        "en": "\"Reducing deaths in an emergency is a good target to have…",
         "zh": "“在紧急情况下减少死亡是一个不错的目标，但它是最低限度的目标，”气候研究员钱德尼·辛格说道。",
         "provenance": "2025 · 阅读 Text 3 · 第6段原文"
       }
@@ -4640,13 +4630,13 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "pos": "v.",
         "posMeaning": "符合、达到要求",
         "freq": 1,
-        "sentence": "And people made car-buying decisions that were both objectively better and more personally satisfying when asked to focus on their feelings rather than on details, but only if the decision was complex—when they had a lot of information to process.",
-        "translation": "而且，当被要求关注自身感觉而不是细节时，人们做出的购车决策客观上更优、个人也更满意，但前提是该决策是复杂的——即当他们有大量信息需要处理时。",
+        "sentence": "…both objectively better and more personally satisfying when asked to focus on their feelings rather than on…",
+        "translation": "……当被要求关注自身感觉而不是细节时，人们做出的购车决策客观上更优、个人也更满意……",
         "provenance": "2021 · 阅读 Text 4 · 第39题 原文定位句",
         "sentences": [
           {
-            "sentence": "And people made car-buying decisions that were both objectively better and more personally satisfying when asked to focus on their feelings rather than on details, but only if the decision was complex—when they had a lot of information to process.",
-            "translation": "而且，当被要求关注自身感觉而不是细节时，人们做出的购车决策客观上更优、个人也更满意，但前提是该决策是复杂的——即当他们有大量信息需要处理时。",
+            "sentence": "…both objectively better and more personally satisfying when asked to focus on their feelings rather than on…",
+            "translation": "……当被要求关注自身感觉而不是细节时，人们做出的购车决策客观上更优、个人也更满意……",
             "provenance": "2021 · 阅读 Text 4 · 第39题 原文定位句"
           }
         ]
@@ -4662,8 +4652,8 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "provenance": "2025 · 阅读 Text 2 · 第26题 选项[B] (正解)"
       },
       {
-        "en": "And people made car-buying decisions that were both objectively better and more personally satisfying when asked to focus on their feelings rather than on details, but only if the decision was complex—when they had a lot of information to process.",
-        "zh": "而且，当被要求关注自身感觉而不是细节时，人们做出的购车决策客观上更优、个人也更满意，但前提是该决策是复杂的——即当他们有大量信息需要处理时。",
+        "en": "…both objectively better and more personally satisfying when asked to focus on their feelings rather than on…",
+        "zh": "……当被要求关注自身感觉而不是细节时，人们做出的购车决策客观上更优、个人也更满意……",
         "provenance": "2021 · 阅读 Text 4 · 第39题 原文定位句"
       }
     ]
@@ -4674,7 +4664,7 @@ window.EN2_2020_2026_KEY_VOCAB = [
     "freq": 16,
     "examHits": 4,
     "category": "阅读题干选项高频词",
-    "subbook": "2026真题",
+    "subbook": "2024真题",
     "morphology": "short（不足） +-age（状态的名词形式）",
     "meaning": "n. 短缺；不足",
     "examUses": [
@@ -4752,13 +4742,13 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "pos": "v.",
         "posMeaning": "给……下定义；解释；阐明",
         "freq": 1,
-        "sentence": "Regenerative products could be a hard sell, because the concept is tough to define quickly, says Julie Stanton, associate professor of agricultural economics... The industry is betting that the same consumers paying more for premium attributes... will embrace sustainability... Young adults “really care about the planet,” says John Brunnquell... “They are absolutely altering the food chain...”",
-        "translation": "宾夕法尼亚州立大学布兰迪万分校农业经济学副教授朱莉·斯坦顿表示，再生产品可能很难推销，因为这个概念很难迅速定义清晰……该产业押注，那些愿意为高端属性支付更高费用的消费者也会拥抱可持续性……创新蛋业总裁约翰·布伦奎尔说，年轻人“真的关心地球……他们绝对正在改变食物链……”",
+        "sentence": "…because the concept is tough to define quickly, says Julie Stanton, associate professor of agricultural economics...",
+        "translation": "宾夕法尼亚州立大学布兰迪万分校农业经济学副教授朱莉·斯坦顿表示，再生产品可能很难推销，因为这个概念很难快速定义。",
         "provenance": "2022 · 阅读 Text 1 · 第25题 原文定位句",
         "sentences": [
           {
-            "sentence": "Regenerative products could be a hard sell, because the concept is tough to define quickly, says Julie Stanton, associate professor of agricultural economics... The industry is betting that the same consumers paying more for premium attributes... will embrace sustainability... Young adults “really care about the planet,” says John Brunnquell... “They are absolutely altering the food chain...”",
-            "translation": "宾夕法尼亚州立大学布兰迪万分校农业经济学副教授朱莉·斯坦顿表示，再生产品可能很难推销，因为这个概念很难迅速定义清晰……该产业押注，那些愿意为高端属性支付更高费用的消费者也会拥抱可持续性……创新蛋业总裁约翰·布伦奎尔说，年轻人“真的关心地球……他们绝对正在改变食物链……”",
+            "sentence": "…because the concept is tough to define quickly, says Julie Stanton, associate professor of agricultural economics...",
+            "translation": "宾夕法尼亚州立大学布兰迪万分校农业经济学副教授朱莉·斯坦顿表示，再生产品可能很难推销，因为这个概念很难快速定义。",
             "provenance": "2022 · 阅读 Text 1 · 第25题 原文定位句"
           }
         ]
@@ -4795,8 +4785,8 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "provenance": "2020 · 阅读 Text 4 · 第38题 选项[B]"
       },
       {
-        "en": "Regenerative products could be a hard sell, because the concept is tough to define quickly, says Julie Stanton, associate professor of agricultural economics... The industry is betting that the same consumers paying more for premium attributes... will embrace sustainability... Young adults “really care about the planet,” says John Brunnquell... “They are absolutely altering the food chain...”",
-        "zh": "宾夕法尼亚州立大学布兰迪万分校农业经济学副教授朱莉·斯坦顿表示，再生产品可能很难推销，因为这个概念很难迅速定义清晰……该产业押注，那些愿意为高端属性支付更高费用的消费者也会拥抱可持续性……创新蛋业总裁约翰·布伦奎尔说，年轻人“真的关心地球……他们绝对正在改变食物链……”",
+        "en": "…because the concept is tough to define quickly, says Julie Stanton, associate professor of agricultural economics...",
+        "zh": "宾夕法尼亚州立大学布兰迪万分校农业经济学副教授朱莉·斯坦顿表示，再生产品可能很难推销，因为这个概念很难快速定义。",
         "provenance": "2022 · 阅读 Text 1 · 第25题 原文定位句"
       },
       {
@@ -4812,7 +4802,7 @@ window.EN2_2020_2026_KEY_VOCAB = [
     "freq": 20,
     "examHits": 1,
     "category": "新题型与多义考点词",
-    "subbook": "2022真题",
+    "subbook": "2020真题",
     "morphology": "",
     "meaning": "n. 测试、检验、试验；v. 测试、检验、试验",
     "examUses": [
@@ -4831,9 +4821,9 @@ window.EN2_2020_2026_KEY_VOCAB = [
             "provenance": "2020 · 阅读 Text 1 · 第21题 题干"
           },
           {
-            "sentence": "The egg industry’s push is the first major test of whether animal products from regenerative farms can become the next premium offering. In barely more than a decade, organic eggs went from being dismissed as a niche product in natural foods stores to being sold at Walmart. More recently there were similar doubts about probiotics and plant-based meats, but both have exploded into major supermarket categories. If the sustainable-egg rollout is successful, it could open the floodgates for regenerative beef, broccoli, and beyond.",
-            "translation": "鸡蛋产业的推进是一次重大考验，旨在检验来自再生农场的动物产品能否成为下一个溢价产品。在短短十多年的时间里，有机鸡蛋从在天然食品店中被斥为小众边缘产品，演变为在沃尔玛随处可见的热销品。最近，人们对益生菌和人造肉也有过类似的怀疑，但两者都已爆发式增长为超市的主要品类。如果可持续鸡蛋的推广获得成功，它将为再生牛肉、西蓝花等更多产品打开闸门。",
-            "provenance": "2022 · 阅读 Text 1 · 第23题 原文定位句"
+            "sentence": "…evidence either way is weak, relying on contrived laboratory tests or sometimes unreliable self-reports.",
+            "translation": "……证据都很薄弱，依赖于人为的实验室测试或有时不可靠的自我报告。",
+            "provenance": "2022 · 阅读 Text 4 · 第36题 原文定位句"
           }
         ]
       },
@@ -4842,13 +4832,13 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "pos": "v.",
         "posMeaning": "测试、检验、试验",
         "freq": 3,
-        "sentence": "To find out if this extends to non-living beings, Laleh Quinn at the University of California, San Diego, and her colleagues tested whether rats can detect social signals from robotic rats.",
-        "translation": "为了查明这种能力是否能延伸到非生命物体上，加利福尼亚大学圣迭戈分校的拉莱·奎因及其同事测试了大鼠是否能从机器鼠身上探测到社交信号。",
+        "sentence": "…and her colleagues tested whether rats can detect social signals from robotic rats.",
+        "translation": "……加利福尼亚大学圣迭戈分校的拉莱·奎因及其同事测试了大鼠是否能从机器鼠身上探测到社交信号。",
         "provenance": "2020 · 阅读 Text 1 · 第21题 原文定位句",
         "sentences": [
           {
-            "sentence": "To find out if this extends to non-living beings, Laleh Quinn at the University of California, San Diego, and her colleagues tested whether rats can detect social signals from robotic rats.",
-            "translation": "为了查明这种能力是否能延伸到非生命物体上，加利福尼亚大学圣迭戈分校的拉莱·奎因及其同事测试了大鼠是否能从机器鼠身上探测到社交信号。",
+            "sentence": "…and her colleagues tested whether rats can detect social signals from robotic rats.",
+            "translation": "……加利福尼亚大学圣迭戈分校的拉莱·奎因及其同事测试了大鼠是否能从机器鼠身上探测到社交信号。",
             "provenance": "2020 · 阅读 Text 1 · 第21题 原文定位句"
           }
         ]
@@ -4864,13 +4854,13 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "provenance": "2020 · 阅读 Text 1 · 第21题 题干"
       },
       {
-        "en": "The egg industry’s push is the first major test of whether animal products from regenerative farms can become the next premium offering. In barely more than a decade, organic eggs went from being dismissed as a niche product in natural foods stores to being sold at Walmart. More recently there were similar doubts about probiotics and plant-based meats, but both have exploded into major supermarket categories. If the sustainable-egg rollout is successful, it could open the floodgates for regenerative beef, broccoli, and beyond.",
-        "zh": "鸡蛋产业的推进是一次重大考验，旨在检验来自再生农场的动物产品能否成为下一个溢价产品。在短短十多年的时间里，有机鸡蛋从在天然食品店中被斥为小众边缘产品，演变为在沃尔玛随处可见的热销品。最近，人们对益生菌和人造肉也有过类似的怀疑，但两者都已爆发式增长为超市的主要品类。如果可持续鸡蛋的推广获得成功，它将为再生牛肉、西蓝花等更多产品打开闸门。",
-        "provenance": "2022 · 阅读 Text 1 · 第23题 原文定位句"
+        "en": "…evidence either way is weak, relying on contrived laboratory tests or sometimes unreliable self-reports.",
+        "zh": "……证据都很薄弱，依赖于人为的实验室测试或有时不可靠的自我报告。",
+        "provenance": "2022 · 阅读 Text 4 · 第36题 原文定位句"
       },
       {
-        "en": "To find out if this extends to non-living beings, Laleh Quinn at the University of California, San Diego, and her colleagues tested whether rats can detect social signals from robotic rats.",
-        "zh": "为了查明这种能力是否能延伸到非生命物体上，加利福尼亚大学圣迭戈分校的拉莱·奎因及其同事测试了大鼠是否能从机器鼠身上探测到社交信号。",
+        "en": "…and her colleagues tested whether rats can detect social signals from robotic rats.",
+        "zh": "……加利福尼亚大学圣迭戈分校的拉莱·奎因及其同事测试了大鼠是否能从机器鼠身上探测到社交信号。",
         "provenance": "2020 · 阅读 Text 1 · 第21题 原文定位句"
       }
     ]
@@ -4890,14 +4880,14 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "pos": "n.",
         "posMeaning": "词语；术语",
         "freq": 9,
-        "sentence": "First coined in 2010 by user experience expert Harry Brignull, “dark patterns” is a catch-all term for practices that manipulate user interfaces to influence the decision-making ability of users.",
-        "translation": "“黑暗模式”由用户体验专家 Harry Brignull 于 2010 年首次提出，是一个包罗万象的术语，指的是操纵用户界面以影响用户决策能力的实践。",
-        "provenance": "2022 · 阅读 Text 3 · 第2段原文",
+        "sentence": "…“dark patterns” is a catch-all term for practices that manipulate user interfaces to influence the decision-making ability of users.",
+        "translation": "……是一个包罗万象的术语，指的是操纵用户界面以影响用户决策能力的实践。",
+        "provenance": "2022 · 阅读 Text 3 · 第31题 原文定位句",
         "sentences": [
           {
-            "sentence": "First coined in 2010 by user experience expert Harry Brignull, “dark patterns” is a catch-all term for practices that manipulate user interfaces to influence the decision-making ability of users.",
-            "translation": "“黑暗模式”由用户体验专家 Harry Brignull 于 2010 年首次提出，是一个包罗万象的术语，指的是操纵用户界面以影响用户决策能力的实践。",
-            "provenance": "2022 · 阅读 Text 3 · 第2段原文"
+            "sentence": "…“dark patterns” is a catch-all term for practices that manipulate user interfaces to influence the decision-making ability of users.",
+            "translation": "……是一个包罗万象的术语，指的是操纵用户界面以影响用户决策能力的实践。",
+            "provenance": "2022 · 阅读 Text 3 · 第31题 原文定位句"
           }
         ]
       },
@@ -4918,14 +4908,14 @@ window.EN2_2020_2026_KEY_VOCAB = [
         ]
       }
     ],
-    "sentence": "First coined in 2010 by user experience expert Harry Brignull, “dark patterns” is a catch-all term for practices that manipulate user interfaces to influence the decision-making ability of users.",
-    "sentenceZh": "“黑暗模式”由用户体验专家 Harry Brignull 于 2010 年首次提出，是一个包罗万象的术语，指的是操纵用户界面以影响用户决策能力的实践。",
-    "provenance": "2022 · 阅读 Text 3 · 第2段原文",
+    "sentence": "…“dark patterns” is a catch-all term for practices that manipulate user interfaces to influence the decision-making ability of users.",
+    "sentenceZh": "……是一个包罗万象的术语，指的是操纵用户界面以影响用户决策能力的实践。",
+    "provenance": "2022 · 阅读 Text 3 · 第31题 原文定位句",
     "examples": [
       {
-        "en": "First coined in 2010 by user experience expert Harry Brignull, “dark patterns” is a catch-all term for practices that manipulate user interfaces to influence the decision-making ability of users.",
-        "zh": "“黑暗模式”由用户体验专家 Harry Brignull 于 2010 年首次提出，是一个包罗万象的术语，指的是操纵用户界面以影响用户决策能力的实践。",
-        "provenance": "2022 · 阅读 Text 3 · 第2段原文"
+        "en": "…“dark patterns” is a catch-all term for practices that manipulate user interfaces to influence the decision-making ability of users.",
+        "zh": "……是一个包罗万象的术语，指的是操纵用户界面以影响用户决策能力的实践。",
+        "provenance": "2022 · 阅读 Text 3 · 第31题 原文定位句"
       },
       {
         "en": "In many cases, it is the best option — in terms of travel time and cost — for both leisure and business travellers.",
@@ -4940,7 +4930,7 @@ window.EN2_2020_2026_KEY_VOCAB = [
     "freq": 8,
     "examHits": 3,
     "category": "同义替换与解题词",
-    "subbook": "2026真题",
+    "subbook": "2020真题",
     "morphology": "re-（解除；减轻） +lieve（举起；减轻，历史词干）",
     "meaning": "v. 缓解；减轻",
     "examUses": [
@@ -4997,36 +4987,36 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "pos": "n.",
         "posMeaning": "前景、可能性",
         "freq": 10,
-        "sentence": "This week, it asked the five most valuable US tech companies for information about their many small acquisitions over the past decade. Although only a research project at this stage, the request has raised the prospect of regulators wading into early-stage tech markets that until now have been beyond their reach.",
-        "translation": "本周，该机构要求美国市值最高的五家科技公司提供有关其在过去十年中进行的众多小型收购的信息。尽管在现阶段仅是一个研究项目，但这一要求引发了监管机构介入迄今为止超出其管辖范围的早期科技市场的可能前景。",
-        "provenance": "2021 · 阅读 Text 3 · 第34题 原文定位句",
+        "sentence": "As to the prospects for federal legislation…",
+        "translation": "至于联邦立法的前景，评论人士指出，全面的联邦隐私立法在短期内似乎不太可能出台。",
+        "provenance": "2024 · 阅读 Text 4 · 第5段原文",
         "sentences": [
           {
-            "sentence": "This week, it asked the five most valuable US tech companies for information about their many small acquisitions over the past decade. Although only a research project at this stage, the request has raised the prospect of regulators wading into early-stage tech markets that until now have been beyond their reach.",
-            "translation": "本周，该机构要求美国市值最高的五家科技公司提供有关其在过去十年中进行的众多小型收购的信息。尽管在现阶段仅是一个研究项目，但这一要求引发了监管机构介入迄今为止超出其管辖范围的早期科技市场的可能前景。",
-            "provenance": "2021 · 阅读 Text 3 · 第34题 原文定位句"
-          },
-          {
-            "sentence": "As to the prospects for federal legislation, commentators suggest that comprehensive federal privacy legislation seems unlikely in the short term.",
+            "sentence": "As to the prospects for federal legislation…",
             "translation": "至于联邦立法的前景，评论人士指出，全面的联邦隐私立法在短期内似乎不太可能出台。",
             "provenance": "2024 · 阅读 Text 4 · 第5段原文"
+          },
+          {
+            "sentence": "John Brunnquell would disagree with Julie Stanton over regenerative products’ [A] market prospects.",
+            "translation": "约翰·布伦奎尔会在再生产品的【市场前景/商业销路】上与朱莉·斯坦顿持不同意见。",
+            "provenance": "2022 · 阅读 Text 1 · 第25题 选项[A] (正解)"
           }
         ]
       }
     ],
-    "sentence": "This week, it asked the five most valuable US tech companies for information about their many small acquisitions over the past decade. Although only a research project at this stage, the request has raised the prospect of regulators wading into early-stage tech markets that until now have been beyond their reach.",
-    "sentenceZh": "本周，该机构要求美国市值最高的五家科技公司提供有关其在过去十年中进行的众多小型收购的信息。尽管在现阶段仅是一个研究项目，但这一要求引发了监管机构介入迄今为止超出其管辖范围的早期科技市场的可能前景。",
-    "provenance": "2021 · 阅读 Text 3 · 第34题 原文定位句",
+    "sentence": "As to the prospects for federal legislation…",
+    "sentenceZh": "至于联邦立法的前景，评论人士指出，全面的联邦隐私立法在短期内似乎不太可能出台。",
+    "provenance": "2024 · 阅读 Text 4 · 第5段原文",
     "examples": [
       {
-        "en": "This week, it asked the five most valuable US tech companies for information about their many small acquisitions over the past decade. Although only a research project at this stage, the request has raised the prospect of regulators wading into early-stage tech markets that until now have been beyond their reach.",
-        "zh": "本周，该机构要求美国市值最高的五家科技公司提供有关其在过去十年中进行的众多小型收购的信息。尽管在现阶段仅是一个研究项目，但这一要求引发了监管机构介入迄今为止超出其管辖范围的早期科技市场的可能前景。",
-        "provenance": "2021 · 阅读 Text 3 · 第34题 原文定位句"
-      },
-      {
-        "en": "As to the prospects for federal legislation, commentators suggest that comprehensive federal privacy legislation seems unlikely in the short term.",
+        "en": "As to the prospects for federal legislation…",
         "zh": "至于联邦立法的前景，评论人士指出，全面的联邦隐私立法在短期内似乎不太可能出台。",
         "provenance": "2024 · 阅读 Text 4 · 第5段原文"
+      },
+      {
+        "en": "John Brunnquell would disagree with Julie Stanton over regenerative products’ [A] market prospects.",
+        "zh": "约翰·布伦奎尔会在再生产品的【市场前景/商业销路】上与朱莉·斯坦顿持不同意见。",
+        "provenance": "2022 · 阅读 Text 1 · 第25题 选项[A] (正解)"
       }
     ]
   },
@@ -5109,18 +5099,18 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "pos": "adj.",
         "posMeaning": "关键的；至关重要的",
         "freq": 4,
-        "sentence": "Goodall added: \"While food production and biodiversity health are clearly of critical importance, we need our land to also provide secure supplies of wood for construction, manufacturing and contribute to net zero.\"",
-        "translation": "古道尔补充道：“尽管粮食生产与生物多样性健康显然至关重要，但我们也需要让土地为建筑和制造业提供可靠的木材供应，并为净零排放目标作出贡献。”",
+        "sentence": "…\"While food production and biodiversity health are clearly of critical importance…",
+        "translation": "……“尽管粮食生产与生物多样性健康显然至关重要，但我们也需要让土地为建筑和制造业提供可靠的木材供应……",
         "provenance": "2024 · 阅读 Text 2 · 第30题 原文定位句",
         "sentences": [
           {
-            "sentence": "Goodall added: \"While food production and biodiversity health are clearly of critical importance, we need our land to also provide secure supplies of wood for construction, manufacturing and contribute to net zero.\"",
-            "translation": "古道尔补充道：“尽管粮食生产与生物多样性健康显然至关重要，但我们也需要让土地为建筑和制造业提供可靠的木材供应，并为净零排放目标作出贡献。”",
+            "sentence": "…\"While food production and biodiversity health are clearly of critical importance…",
+            "translation": "……“尽管粮食生产与生物多样性健康显然至关重要，但我们也需要让土地为建筑和制造业提供可靠的木材供应……",
             "provenance": "2024 · 阅读 Text 2 · 第30题 原文定位句"
           },
           {
-            "sentence": "Critically, another group was asked to spend a minute writing down reasons for their judgment, before giving the rating. Accuracy dropped dramatically. Ambady suspected that deliberation focused them on vivid but misleading cues, such as certain gestures or utterances, rather than letting the complex interplay of subtle signals form a holistic impression.",
-            "translation": "关键在于，另一组参与者被要求在给出评分之前，花一分钟写下他们做出判断的理由。准确率急剧下降。安巴迪推测，深思熟虑使他们聚焦于生动但具有误导性的线索上，例如某些特定的手势或话语，而不是让微妙信号的复杂相互作用形成一个整体印象。",
+            "sentence": "Critically, another group was asked to spend a minute writing down reasons for their judgment, before giving the rating.",
+            "translation": "至关重要的是，另一组被要求在给出评级之前花一分钟写下他们的判断理由。",
             "provenance": "2021 · 阅读 Text 4 · 第37题 原文定位句"
           }
         ]
@@ -5136,13 +5126,13 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "provenance": "2022 · 阅读 Text 4 · 第38题 选项[A]"
       },
       {
-        "en": "Goodall added: \"While food production and biodiversity health are clearly of critical importance, we need our land to also provide secure supplies of wood for construction, manufacturing and contribute to net zero.\"",
-        "zh": "古道尔补充道：“尽管粮食生产与生物多样性健康显然至关重要，但我们也需要让土地为建筑和制造业提供可靠的木材供应，并为净零排放目标作出贡献。”",
+        "en": "…\"While food production and biodiversity health are clearly of critical importance…",
+        "zh": "……“尽管粮食生产与生物多样性健康显然至关重要，但我们也需要让土地为建筑和制造业提供可靠的木材供应……",
         "provenance": "2024 · 阅读 Text 2 · 第30题 原文定位句"
       },
       {
-        "en": "Critically, another group was asked to spend a minute writing down reasons for their judgment, before giving the rating. Accuracy dropped dramatically. Ambady suspected that deliberation focused them on vivid but misleading cues, such as certain gestures or utterances, rather than letting the complex interplay of subtle signals form a holistic impression.",
-        "zh": "关键在于，另一组参与者被要求在给出评分之前，花一分钟写下他们做出判断的理由。准确率急剧下降。安巴迪推测，深思熟虑使他们聚焦于生动但具有误导性的线索上，例如某些特定的手势或话语，而不是让微妙信号的复杂相互作用形成一个整体印象。",
+        "en": "Critically, another group was asked to spend a minute writing down reasons for their judgment, before giving the rating.",
+        "zh": "至关重要的是，另一组被要求在给出评级之前花一分钟写下他们的判断理由。",
         "provenance": "2021 · 阅读 Text 4 · 第37题 原文定位句"
       }
     ]
@@ -5335,7 +5325,7 @@ window.EN2_2020_2026_KEY_VOCAB = [
     "freq": 10,
     "examHits": 2,
     "category": "阅读题干选项高频词",
-    "subbook": "2026真题",
+    "subbook": "2025真题",
     "morphology": "re-（再次、加强） +quest（寻求、 询问）",
     "meaning": "n. 请求；要求；v. 请求；要求",
     "examUses": [
@@ -5344,12 +5334,12 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "pos": "n.",
         "posMeaning": "请求；要求",
         "freq": 2,
-        "sentence": "Although only a research project at this stage, the request has raised the prospect of regulators wading into early-stage tech markets that until now have been beyond their reach.",
+        "sentence": "…the request has raised the prospect of regulators wading into early-stage tech markets that until now have been beyond their reach.",
         "translation": "尽管现阶段只是一个研究项目，但该请求提高了监管机构涉足早期科技市场的前景，而迄今为止，这些市场仍是他们无法触及的。",
         "provenance": "2021 · 阅读 Text 3 · 第5段原文",
         "sentences": [
           {
-            "sentence": "Although only a research project at this stage, the request has raised the prospect of regulators wading into early-stage tech markets that until now have been beyond their reach.",
+            "sentence": "…the request has raised the prospect of regulators wading into early-stage tech markets that until now have been beyond their reach.",
             "translation": "尽管现阶段只是一个研究项目，但该请求提高了监管机构涉足早期科技市场的前景，而迄今为止，这些市场仍是他们无法触及的。",
             "provenance": "2021 · 阅读 Text 3 · 第5段原文"
           },
@@ -5375,19 +5365,19 @@ window.EN2_2020_2026_KEY_VOCAB = [
             "provenance": "2025 · 阅读 Text 1 · 第22题 选项[B]"
           },
           {
-            "sentence": "We often hear people ask why we solicit donations at our entry points, especially when the city's largest festivals like the Chicago Jazz Festival do not request donations.",
+            "sentence": "…especially when the city's largest festivals like the Chicago Jazz Festival do not request donations.",
             "translation": "我们经常听到有人发问：为什么我们要在入口处募捐，尤其是像芝加哥爵士音乐节这样规模最大的市级节庆活动并不要求观众捐款。",
             "provenance": "2026 · 阅读 Text 4 · 第4段原文"
           }
         ]
       }
     ],
-    "sentence": "Although only a research project at this stage, the request has raised the prospect of regulators wading into early-stage tech markets that until now have been beyond their reach.",
+    "sentence": "…the request has raised the prospect of regulators wading into early-stage tech markets that until now have been beyond their reach.",
     "sentenceZh": "尽管现阶段只是一个研究项目，但该请求提高了监管机构涉足早期科技市场的前景，而迄今为止，这些市场仍是他们无法触及的。",
     "provenance": "2021 · 阅读 Text 3 · 第5段原文",
     "examples": [
       {
-        "en": "Although only a research project at this stage, the request has raised the prospect of regulators wading into early-stage tech markets that until now have been beyond their reach.",
+        "en": "…the request has raised the prospect of regulators wading into early-stage tech markets that until now have been beyond their reach.",
         "zh": "尽管现阶段只是一个研究项目，但该请求提高了监管机构涉足早期科技市场的前景，而迄今为止，这些市场仍是他们无法触及的。",
         "provenance": "2021 · 阅读 Text 3 · 第5段原文"
       },
@@ -5402,7 +5392,7 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "provenance": "2025 · 阅读 Text 1 · 第22题 选项[B]"
       },
       {
-        "en": "We often hear people ask why we solicit donations at our entry points, especially when the city's largest festivals like the Chicago Jazz Festival do not request donations.",
+        "en": "…especially when the city's largest festivals like the Chicago Jazz Festival do not request donations.",
         "zh": "我们经常听到有人发问：为什么我们要在入口处募捐，尤其是像芝加哥爵士音乐节这样规模最大的市级节庆活动并不要求观众捐款。",
         "provenance": "2026 · 阅读 Text 4 · 第4段原文"
       }
@@ -5416,10 +5406,31 @@ window.EN2_2020_2026_KEY_VOCAB = [
     "category": "新题型与多义考点词",
     "subbook": "2026真题",
     "morphology": "",
-    "meaning": "v. 与……互动（engage with）；v. 参与；从事（engage in）",
+    "meaning": "v. 参与；从事（engage in）；v. 与……互动（engage with）",
     "examUses": [
       {
         "itemNum": 1,
+        "pos": "v.",
+        "posMeaning": "参与；从事（engage in）",
+        "freq": 2,
+        "sentence": "Businesses should engage in conversations with IT, compliance, risk…",
+        "translation": "……并让负责公司用户界面的客户/用户体验设计师和编码人员，以及负责注册、结账篮、定价和促销的营销人员和广告商参与讨论。",
+        "provenance": "2022 · 阅读 Text 3 · 第33题 原文定位句",
+        "sentences": [
+          {
+            "sentence": "Businesses should engage in conversations with IT, compliance, risk…",
+            "translation": "……并让负责公司用户界面的客户/用户体验设计师和编码人员，以及负责注册、结账篮、定价和促销的营销人员和广告商参与讨论。",
+            "provenance": "2022 · 阅读 Text 3 · 第33题 原文定位句"
+          },
+          {
+            "sentence": "“Rats have been shown to engage in multiple forms of reciprocal help and cooperation…",
+            "translation": "……老鼠会参与多种形式的互惠帮助和合作，包括所谓的直接互惠……",
+            "provenance": "2020 · 阅读 Text 1 · 第5段原文"
+          }
+        ]
+      },
+      {
+        "itemNum": 2,
         "pos": "v.",
         "posMeaning": "与……互动（engage with）",
         "freq": 2,
@@ -5433,47 +5444,26 @@ window.EN2_2020_2026_KEY_VOCAB = [
             "provenance": "2026 · 阅读 Text 2 · 第26题 原文定位句"
           }
         ]
-      },
-      {
-        "itemNum": 2,
-        "pos": "v.",
-        "posMeaning": "参与；从事（engage in）",
-        "freq": 2,
-        "sentence": "Businesses should engage in conversations with IT, compliance, risk, and legal teams to review their privacy policy, and include in the discussion the customer/user experience designers and coders responsible for the company’s user interface, as well as the marketers and advertisers responsible for sign-ups, checkout baskets, pricing, and promotions.",
-        "translation": "企业应与 IT、合规、风险和法律团队进行对话，以审查其隐私政策，并让负责公司用户界面的客户/用户体验设计师和编码人员，以及负责注册、结账篮、定价和促销的营销人员和广告商参与讨论。",
-        "provenance": "2022 · 阅读 Text 3 · 第4段原文",
-        "sentences": [
-          {
-            "sentence": "Businesses should engage in conversations with IT, compliance, risk, and legal teams to review their privacy policy, and include in the discussion the customer/user experience designers and coders responsible for the company’s user interface, as well as the marketers and advertisers responsible for sign-ups, checkout baskets, pricing, and promotions.",
-            "translation": "企业应与 IT、合规、风险和法律团队进行对话，以审查其隐私政策，并让负责公司用户界面的客户/用户体验设计师和编码人员，以及负责注册、结账篮、定价和促销的营销人员和广告商参与讨论。",
-            "provenance": "2022 · 阅读 Text 3 · 第4段原文"
-          },
-          {
-            "sentence": "“Rats have been shown to engage in multiple forms of reciprocal help and cooperation, including what is referred to as direct reciprocity where a rat will help another rat that has previously helped them,” says Quinn.",
-            "translation": "奎因说：“研究表明，老鼠会参与多种形式的互惠帮助和合作，包括所谓的直接互惠——一只老鼠会帮助另一只曾经帮助过它们的老鼠。”",
-            "provenance": "2020 · 阅读 Text 1 · 第5段原文"
-          }
-        ]
       }
     ],
-    "sentence": "Our data shows that engaging with AI like this can leave us feeling heard and less isolated.",
-    "sentenceZh": "我们的数据显示，以这种方式与人工智能互动能够让我们感到被倾听，从而减轻孤独感。",
-    "provenance": "2026 · 阅读 Text 2 · 第26题 原文定位句",
+    "sentence": "Businesses should engage in conversations with IT, compliance, risk…",
+    "sentenceZh": "……并让负责公司用户界面的客户/用户体验设计师和编码人员，以及负责注册、结账篮、定价和促销的营销人员和广告商参与讨论。",
+    "provenance": "2022 · 阅读 Text 3 · 第33题 原文定位句",
     "examples": [
+      {
+        "en": "Businesses should engage in conversations with IT, compliance, risk…",
+        "zh": "……并让负责公司用户界面的客户/用户体验设计师和编码人员，以及负责注册、结账篮、定价和促销的营销人员和广告商参与讨论。",
+        "provenance": "2022 · 阅读 Text 3 · 第33题 原文定位句"
+      },
+      {
+        "en": "“Rats have been shown to engage in multiple forms of reciprocal help and cooperation…",
+        "zh": "……老鼠会参与多种形式的互惠帮助和合作，包括所谓的直接互惠……",
+        "provenance": "2020 · 阅读 Text 1 · 第5段原文"
+      },
       {
         "en": "Our data shows that engaging with AI like this can leave us feeling heard and less isolated.",
         "zh": "我们的数据显示，以这种方式与人工智能互动能够让我们感到被倾听，从而减轻孤独感。",
         "provenance": "2026 · 阅读 Text 2 · 第26题 原文定位句"
-      },
-      {
-        "en": "Businesses should engage in conversations with IT, compliance, risk, and legal teams to review their privacy policy, and include in the discussion the customer/user experience designers and coders responsible for the company’s user interface, as well as the marketers and advertisers responsible for sign-ups, checkout baskets, pricing, and promotions.",
-        "zh": "企业应与 IT、合规、风险和法律团队进行对话，以审查其隐私政策，并让负责公司用户界面的客户/用户体验设计师和编码人员，以及负责注册、结账篮、定价和促销的营销人员和广告商参与讨论。",
-        "provenance": "2022 · 阅读 Text 3 · 第4段原文"
-      },
-      {
-        "en": "“Rats have been shown to engage in multiple forms of reciprocal help and cooperation, including what is referred to as direct reciprocity where a rat will help another rat that has previously helped them,” says Quinn.",
-        "zh": "奎因说：“研究表明，老鼠会参与多种形式的互惠帮助和合作，包括所谓的直接互惠——一只老鼠会帮助另一只曾经帮助过它们的老鼠。”",
-        "provenance": "2020 · 阅读 Text 1 · 第5段原文"
       }
     ]
   },
@@ -5483,7 +5473,7 @@ window.EN2_2020_2026_KEY_VOCAB = [
     "freq": 7,
     "examHits": 3,
     "category": "阅读题干选项高频词",
-    "subbook": "2024真题",
+    "subbook": "2023真题",
     "morphology": "op-（相对、对着） +posit-（放置） +-ion（行为、状态或相关的一方）",
     "meaning": "n. 反对；抵制",
     "examUses": [
@@ -5492,13 +5482,13 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "pos": "n.",
         "posMeaning": "反对；抵制",
         "freq": 6,
-        "sentence": "About eight million square metres of plastic grass is sold each year but opposition has now spread to the highest gardening circles... In response to another petition last year about banning fake lawns... the government responded that it has “no plans to ban the use of artificial grass”.",
-        "translation": "每年售出约800万平方米的塑料草坪，但反对之声如今已蔓延至最高层级的园艺圈……针对去年另一份关于禁止假草坪的请愿书……政府回应称其“没有禁止使用人造草坪的计划”。",
+        "sentence": "…square metres of plastic grass is sold each year but opposition has now spread to the highest gardening circles...",
+        "translation": "塑料草每年售出约 800 万平方米，但反对声音现已蔓延至最高园艺界。",
         "provenance": "2023 · 阅读 Text 1 · 第25题 原文定位句",
         "sentences": [
           {
-            "sentence": "About eight million square metres of plastic grass is sold each year but opposition has now spread to the highest gardening circles... In response to another petition last year about banning fake lawns... the government responded that it has “no plans to ban the use of artificial grass”.",
-            "translation": "每年售出约800万平方米的塑料草坪，但反对之声如今已蔓延至最高层级的园艺圈……针对去年另一份关于禁止假草坪的请愿书……政府回应称其“没有禁止使用人造草坪的计划”。",
+            "sentence": "…square metres of plastic grass is sold each year but opposition has now spread to the highest gardening circles...",
+            "translation": "塑料草每年售出约 800 万平方米，但反对声音现已蔓延至最高园艺界。",
             "provenance": "2023 · 阅读 Text 1 · 第25题 原文定位句"
           },
           {
@@ -5509,13 +5499,13 @@ window.EN2_2020_2026_KEY_VOCAB = [
         ]
       }
     ],
-    "sentence": "About eight million square metres of plastic grass is sold each year but opposition has now spread to the highest gardening circles... In response to another petition last year about banning fake lawns... the government responded that it has “no plans to ban the use of artificial grass”.",
-    "sentenceZh": "每年售出约800万平方米的塑料草坪，但反对之声如今已蔓延至最高层级的园艺圈……针对去年另一份关于禁止假草坪的请愿书……政府回应称其“没有禁止使用人造草坪的计划”。",
+    "sentence": "…square metres of plastic grass is sold each year but opposition has now spread to the highest gardening circles...",
+    "sentenceZh": "塑料草每年售出约 800 万平方米，但反对声音现已蔓延至最高园艺界。",
     "provenance": "2023 · 阅读 Text 1 · 第25题 原文定位句",
     "examples": [
       {
-        "en": "About eight million square metres of plastic grass is sold each year but opposition has now spread to the highest gardening circles... In response to another petition last year about banning fake lawns... the government responded that it has “no plans to ban the use of artificial grass”.",
-        "zh": "每年售出约800万平方米的塑料草坪，但反对之声如今已蔓延至最高层级的园艺圈……针对去年另一份关于禁止假草坪的请愿书……政府回应称其“没有禁止使用人造草坪的计划”。",
+        "en": "…square metres of plastic grass is sold each year but opposition has now spread to the highest gardening circles...",
+        "zh": "塑料草每年售出约 800 万平方米，但反对声音现已蔓延至最高园艺界。",
         "provenance": "2023 · 阅读 Text 1 · 第25题 原文定位句"
       },
       {
@@ -5531,7 +5521,7 @@ window.EN2_2020_2026_KEY_VOCAB = [
     "freq": 19,
     "examHits": 1,
     "category": "新题型与多义考点词",
-    "subbook": "2024真题",
+    "subbook": "2023真题",
     "morphology": "",
     "meaning": "n. 事情；问题；n. 无论（no matter）",
     "examUses": [
@@ -5540,18 +5530,18 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "pos": "n.",
         "posMeaning": "事情；问题",
         "freq": 11,
-        "sentence": "In response to another petition last year about banning fake lawns, which gathered 30,000 signatures, the government responded that it has “no plans to ban the use of artificial grass”. It added: “We prefer to help people and organisations make the right choice rather than legislating on such matters. However, the use of artificial grass must comply with the legal and policy safeguards in place to protect biodiversity and ensure sustainable drainage...”",
-        "translation": "针对去年另一份征集了3万个签名的关于禁止假草坪的请愿书，政府回应称其“没有禁止使用人造草坪的计划”。政府补充道：“我们倾向于帮助民众和组织做出正确的选择，而不是就此类问题进行立法。然而，使用人造草坪必须遵守现行保护生物多样性和确保可持续排水的法律与政策保障措施……”",
+        "sentence": "It added: “We prefer to help people and organisations make the right choice rather than legislating on such matters.",
+        "translation": "它补充道：“我们更愿意帮助人们和组织做出正确的选择，而不是就此类问题立法。",
         "provenance": "2023 · 阅读 Text 1 · 第24题 原文定位句",
         "sentences": [
           {
-            "sentence": "In response to another petition last year about banning fake lawns, which gathered 30,000 signatures, the government responded that it has “no plans to ban the use of artificial grass”. It added: “We prefer to help people and organisations make the right choice rather than legislating on such matters. However, the use of artificial grass must comply with the legal and policy safeguards in place to protect biodiversity and ensure sustainable drainage...”",
-            "translation": "针对去年另一份征集了3万个签名的关于禁止假草坪的请愿书，政府回应称其“没有禁止使用人造草坪的计划”。政府补充道：“我们倾向于帮助民众和组织做出正确的选择，而不是就此类问题进行立法。然而，使用人造草坪必须遵守现行保护生物多样性和确保可持续排水的法律与政策保障措施……”",
+            "sentence": "It added: “We prefer to help people and organisations make the right choice rather than legislating on such matters.",
+            "translation": "它补充道：“我们更愿意帮助人们和组织做出正确的选择，而不是就此类问题立法。",
             "provenance": "2023 · 阅读 Text 1 · 第24题 原文定位句"
           },
           {
-            "sentence": "Flo Health and the FTC settled the matter with a Consent Order requiring the company to get app users' express affirmative consent before sharing their health information as well as to instruct the third parties to delete the data they had obtained.",
-            "translation": "Flo Health 与联邦贸易委员会达成同意令解决此事，该命令要求该公司在分享健康信息前必须取得应用用户的明确肯定同意，并指示第三方删除已获取的数据。",
+            "sentence": "Flo Health and the FTC settled the matter with a Consent Order requiring the company to get app users' express…",
+            "translation": "Flo Health 与联邦贸易委员会达成同意令解决此事……",
             "provenance": "2024 · 阅读 Text 4 · 第38题 原文定位句"
           }
         ]
@@ -5561,34 +5551,34 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "pos": "n.",
         "posMeaning": "无论（no matter）",
         "freq": 3,
-        "sentence": "Of course, it is not like you can take an unemployed waiter and train him to be a doctor in a few weeks, no matter who pays for it.",
+        "sentence": "…it is not like you can take an unemployed waiter and train him to be a doctor in a few weeks, no matter who pays for it.",
         "translation": "当然，无论由谁来买单，你都不可能在短短几周内将一个失业的餐厅服务员培训成一名医生。",
         "provenance": "2021 · 阅读 Text 1 · 第4段原文",
         "sentences": [
           {
-            "sentence": "Of course, it is not like you can take an unemployed waiter and train him to be a doctor in a few weeks, no matter who pays for it.",
+            "sentence": "…it is not like you can take an unemployed waiter and train him to be a doctor in a few weeks, no matter who pays for it.",
             "translation": "当然，无论由谁来买单，你都不可能在短短几周内将一个失业的餐厅服务员培训成一名医生。",
             "provenance": "2021 · 阅读 Text 1 · 第4段原文"
           }
         ]
       }
     ],
-    "sentence": "In response to another petition last year about banning fake lawns, which gathered 30,000 signatures, the government responded that it has “no plans to ban the use of artificial grass”. It added: “We prefer to help people and organisations make the right choice rather than legislating on such matters. However, the use of artificial grass must comply with the legal and policy safeguards in place to protect biodiversity and ensure sustainable drainage...”",
-    "sentenceZh": "针对去年另一份征集了3万个签名的关于禁止假草坪的请愿书，政府回应称其“没有禁止使用人造草坪的计划”。政府补充道：“我们倾向于帮助民众和组织做出正确的选择，而不是就此类问题进行立法。然而，使用人造草坪必须遵守现行保护生物多样性和确保可持续排水的法律与政策保障措施……”",
+    "sentence": "It added: “We prefer to help people and organisations make the right choice rather than legislating on such matters.",
+    "sentenceZh": "它补充道：“我们更愿意帮助人们和组织做出正确的选择，而不是就此类问题立法。",
     "provenance": "2023 · 阅读 Text 1 · 第24题 原文定位句",
     "examples": [
       {
-        "en": "In response to another petition last year about banning fake lawns, which gathered 30,000 signatures, the government responded that it has “no plans to ban the use of artificial grass”. It added: “We prefer to help people and organisations make the right choice rather than legislating on such matters. However, the use of artificial grass must comply with the legal and policy safeguards in place to protect biodiversity and ensure sustainable drainage...”",
-        "zh": "针对去年另一份征集了3万个签名的关于禁止假草坪的请愿书，政府回应称其“没有禁止使用人造草坪的计划”。政府补充道：“我们倾向于帮助民众和组织做出正确的选择，而不是就此类问题进行立法。然而，使用人造草坪必须遵守现行保护生物多样性和确保可持续排水的法律与政策保障措施……”",
+        "en": "It added: “We prefer to help people and organisations make the right choice rather than legislating on such matters.",
+        "zh": "它补充道：“我们更愿意帮助人们和组织做出正确的选择，而不是就此类问题立法。",
         "provenance": "2023 · 阅读 Text 1 · 第24题 原文定位句"
       },
       {
-        "en": "Flo Health and the FTC settled the matter with a Consent Order requiring the company to get app users' express affirmative consent before sharing their health information as well as to instruct the third parties to delete the data they had obtained.",
-        "zh": "Flo Health 与联邦贸易委员会达成同意令解决此事，该命令要求该公司在分享健康信息前必须取得应用用户的明确肯定同意，并指示第三方删除已获取的数据。",
+        "en": "Flo Health and the FTC settled the matter with a Consent Order requiring the company to get app users' express…",
+        "zh": "Flo Health 与联邦贸易委员会达成同意令解决此事……",
         "provenance": "2024 · 阅读 Text 4 · 第38题 原文定位句"
       },
       {
-        "en": "Of course, it is not like you can take an unemployed waiter and train him to be a doctor in a few weeks, no matter who pays for it.",
+        "en": "…it is not like you can take an unemployed waiter and train him to be a doctor in a few weeks, no matter who pays for it.",
         "zh": "当然，无论由谁来买单，你都不可能在短短几周内将一个失业的餐厅服务员培训成一名医生。",
         "provenance": "2021 · 阅读 Text 1 · 第4段原文"
       }
@@ -5600,7 +5590,7 @@ window.EN2_2020_2026_KEY_VOCAB = [
     "freq": 6,
     "examHits": 2,
     "category": "新题型与多义考点词",
-    "subbook": "2026真题",
+    "subbook": "2022真题",
     "morphology": "aware（意识到的、察觉的）+-n ess（状态）",
     "meaning": "n. 意识、认识",
     "examUses": [
@@ -5657,25 +5647,25 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "pos": "v.",
         "posMeaning": "消耗；耗费（燃料、能源、时间等）",
         "freq": 4,
-        "sentence": "However, supporters of fake grass point out that there is also an environmental impact with natural lawns, which need mowing and therefore usually consume electricity or petrol. The industry also points out that real grass requires considerable amounts of water, weed killer or other treatments...",
-        "translation": "然而，假草的支持者指出，天然草坪同样对环境有影响，天然草坪需要修剪，因此通常会消耗电力或汽油。该行业还指出，真草需要大量的水、除草剂或其他养护处理……",
+        "sentence": "…which need mowing and therefore usually consume electricity or petrol.",
+        "translation": "然而，假草的支持者指出，天然草坪也会对环境造成影响，因为天然草坪需要修剪，因此通常会消耗电力或汽油。",
         "provenance": "2023 · 阅读 Text 1 · 第23题 原文定位句",
         "sentences": [
           {
-            "sentence": "However, supporters of fake grass point out that there is also an environmental impact with natural lawns, which need mowing and therefore usually consume electricity or petrol. The industry also points out that real grass requires considerable amounts of water, weed killer or other treatments...",
-            "translation": "然而，假草的支持者指出，天然草坪同样对环境有影响，天然草坪需要修剪，因此通常会消耗电力或汽油。该行业还指出，真草需要大量的水、除草剂或其他养护处理……",
+            "sentence": "…which need mowing and therefore usually consume electricity or petrol.",
+            "translation": "然而，假草的支持者指出，天然草坪也会对环境造成影响，因为天然草坪需要修剪，因此通常会消耗电力或汽油。",
             "provenance": "2023 · 阅读 Text 1 · 第23题 原文定位句"
           }
         ]
       }
     ],
-    "sentence": "However, supporters of fake grass point out that there is also an environmental impact with natural lawns, which need mowing and therefore usually consume electricity or petrol. The industry also points out that real grass requires considerable amounts of water, weed killer or other treatments...",
-    "sentenceZh": "然而，假草的支持者指出，天然草坪同样对环境有影响，天然草坪需要修剪，因此通常会消耗电力或汽油。该行业还指出，真草需要大量的水、除草剂或其他养护处理……",
+    "sentence": "…which need mowing and therefore usually consume electricity or petrol.",
+    "sentenceZh": "然而，假草的支持者指出，天然草坪也会对环境造成影响，因为天然草坪需要修剪，因此通常会消耗电力或汽油。",
     "provenance": "2023 · 阅读 Text 1 · 第23题 原文定位句",
     "examples": [
       {
-        "en": "However, supporters of fake grass point out that there is also an environmental impact with natural lawns, which need mowing and therefore usually consume electricity or petrol. The industry also points out that real grass requires considerable amounts of water, weed killer or other treatments...",
-        "zh": "然而，假草的支持者指出，天然草坪同样对环境有影响，天然草坪需要修剪，因此通常会消耗电力或汽油。该行业还指出，真草需要大量的水、除草剂或其他养护处理……",
+        "en": "…which need mowing and therefore usually consume electricity or petrol.",
+        "zh": "然而，假草的支持者指出，天然草坪也会对环境造成影响，因为天然草坪需要修剪，因此通常会消耗电力或汽油。",
         "provenance": "2023 · 阅读 Text 1 · 第23题 原文定位句"
       }
     ]
@@ -5743,36 +5733,36 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "pos": "adj.",
         "posMeaning": "有价值的；有用的",
         "freq": 9,
-        "sentence": "Urban planners interpret desire paths as more than just convenient shortcuts; they offer valuable insights into the dynamics between planning and behaviour.",
+        "sentence": "…they offer valuable insights into the dynamics between planning and behaviour.",
         "translation": "城市规划师将意愿路径视为比便捷捷径更深层的存在：它们为人们洞察规划与行为之间的互动关系提供了宝贵视角。",
         "provenance": "2025 · 阅读 Text 4 · 第2段原文",
         "sentences": [
           {
-            "sentence": "Urban planners interpret desire paths as more than just convenient shortcuts; they offer valuable insights into the dynamics between planning and behaviour.",
+            "sentence": "…they offer valuable insights into the dynamics between planning and behaviour.",
             "translation": "城市规划师将意愿路径视为比便捷捷径更深层的存在：它们为人们洞察规划与行为之间的互动关系提供了宝贵视角。",
             "provenance": "2025 · 阅读 Text 4 · 第2段原文"
           },
           {
-            "sentence": "This week, it asked the five most valuable US tech companies for information about their many small acquisitions over the past decade.",
+            "sentence": "…it asked the five most valuable US tech companies for information about their many small acquisitions over the past decade.",
             "translation": "本周，它向五家最有价值的美国科技公司询问了过去十年中许多小型收购的信息。",
-            "provenance": "2021 · 阅读 Text 3 · 第5段原文"
+            "provenance": "2021 · 阅读 Text 3 · 第34题 原文定位句"
           }
         ]
       }
     ],
-    "sentence": "Urban planners interpret desire paths as more than just convenient shortcuts; they offer valuable insights into the dynamics between planning and behaviour.",
+    "sentence": "…they offer valuable insights into the dynamics between planning and behaviour.",
     "sentenceZh": "城市规划师将意愿路径视为比便捷捷径更深层的存在：它们为人们洞察规划与行为之间的互动关系提供了宝贵视角。",
     "provenance": "2025 · 阅读 Text 4 · 第2段原文",
     "examples": [
       {
-        "en": "Urban planners interpret desire paths as more than just convenient shortcuts; they offer valuable insights into the dynamics between planning and behaviour.",
+        "en": "…they offer valuable insights into the dynamics between planning and behaviour.",
         "zh": "城市规划师将意愿路径视为比便捷捷径更深层的存在：它们为人们洞察规划与行为之间的互动关系提供了宝贵视角。",
         "provenance": "2025 · 阅读 Text 4 · 第2段原文"
       },
       {
-        "en": "This week, it asked the five most valuable US tech companies for information about their many small acquisitions over the past decade.",
+        "en": "…it asked the five most valuable US tech companies for information about their many small acquisitions over the past decade.",
         "zh": "本周，它向五家最有价值的美国科技公司询问了过去十年中许多小型收购的信息。",
-        "provenance": "2021 · 阅读 Text 3 · 第5段原文"
+        "provenance": "2021 · 阅读 Text 3 · 第34题 原文定位句"
       }
     ]
   },
@@ -5807,13 +5797,13 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "pos": "v.",
         "posMeaning": "未能（做到）",
         "freq": 14,
-        "sentence": "Coming at a time of fresh incentives from the UK government for landowners to grow more trees, the trade body says these don't go far enough and fail to promote the benefits of planting them to boost timber supplies.",
-        "translation": "在英国政府近期推出激励土地所有者多种树的新举措之际，该贸易协会指出，这些激励力度远远不够，也未能宣传通过种树来增加木材供应的益处。",
+        "sentence": "…the trade body says these don't go far enough and fail to promote the benefits of planting them to boost timber supplies.",
+        "translation": "……这些激励力度远远不够，也未能宣传通过种树来增加木材供应的益处。",
         "provenance": "2024 · 阅读 Text 2 · 第27题 原文定位句",
         "sentences": [
           {
-            "sentence": "Coming at a time of fresh incentives from the UK government for landowners to grow more trees, the trade body says these don't go far enough and fail to promote the benefits of planting them to boost timber supplies.",
-            "translation": "在英国政府近期推出激励土地所有者多种树的新举措之际，该贸易协会指出，这些激励力度远远不够，也未能宣传通过种树来增加木材供应的益处。",
+            "sentence": "…the trade body says these don't go far enough and fail to promote the benefits of planting them to boost timber supplies.",
+            "translation": "……这些激励力度远远不够，也未能宣传通过种树来增加木材供应的益处。",
             "provenance": "2024 · 阅读 Text 2 · 第27题 原文定位句"
           },
           {
@@ -5834,8 +5824,8 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "provenance": "2023 · 阅读 Text 3 · 第32题 选项[B]"
       },
       {
-        "en": "Coming at a time of fresh incentives from the UK government for landowners to grow more trees, the trade body says these don't go far enough and fail to promote the benefits of planting them to boost timber supplies.",
-        "zh": "在英国政府近期推出激励土地所有者多种树的新举措之际，该贸易协会指出，这些激励力度远远不够，也未能宣传通过种树来增加木材供应的益处。",
+        "en": "…the trade body says these don't go far enough and fail to promote the benefits of planting them to boost timber supplies.",
+        "zh": "……这些激励力度远远不够，也未能宣传通过种树来增加木材供应的益处。",
         "provenance": "2024 · 阅读 Text 2 · 第27题 原文定位句"
       },
       {
@@ -5899,7 +5889,7 @@ window.EN2_2020_2026_KEY_VOCAB = [
     "freq": 9,
     "examHits": 1,
     "category": "同义替换与解题词",
-    "subbook": "2026真题",
+    "subbook": "2023真题",
     "morphology": "high（高）+light （光）",
     "meaning": "v. 突出、强调",
     "examUses": [
@@ -5918,8 +5908,8 @@ window.EN2_2020_2026_KEY_VOCAB = [
             "provenance": "2023 · 阅读 Text 4 · 第37题 选项[D]"
           },
           {
-            "sentence": "Williams pointed to rising production costs and declining attendee donations as primary reasons the Silver Room Block Party could not continue, highlighting a reality that all street festival organizers face right now.",
-            "translation": "威廉姆斯指出，制作成本不断攀升以及参与者捐款持续下滑，是“银屋街区派对”难以为继的首要原因，这也凸显了当前所有街头节日组织者共同面临的现实困境。",
+            "sentence": "…highlighting a reality that all street festival organizers face right now.",
+            "translation": "……是“银屋街区派对”难以为继的首要原因，这也凸显了当前所有街头节日组织者共同面临的现实困境。",
             "provenance": "2026 · 阅读 Text 4 · 第37题 原文定位句"
           }
         ]
@@ -5935,8 +5925,8 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "provenance": "2023 · 阅读 Text 4 · 第37题 选项[D]"
       },
       {
-        "en": "Williams pointed to rising production costs and declining attendee donations as primary reasons the Silver Room Block Party could not continue, highlighting a reality that all street festival organizers face right now.",
-        "zh": "威廉姆斯指出，制作成本不断攀升以及参与者捐款持续下滑，是“银屋街区派对”难以为继的首要原因，这也凸显了当前所有街头节日组织者共同面临的现实困境。",
+        "en": "…highlighting a reality that all street festival organizers face right now.",
+        "zh": "……是“银屋街区派对”难以为继的首要原因，这也凸显了当前所有街头节日组织者共同面临的现实困境。",
         "provenance": "2026 · 阅读 Text 4 · 第37题 原文定位句"
       }
     ]
@@ -5947,7 +5937,7 @@ window.EN2_2020_2026_KEY_VOCAB = [
     "freq": 7,
     "examHits": 2,
     "category": "同义替换与解题词",
-    "subbook": "2023真题",
+    "subbook": "2022真题",
     "morphology": "sustain（支撑、 维持）+-able（ 能够被……的）",
     "meaning": "adj. 可持续的、能够维持的",
     "examUses": [
@@ -5956,35 +5946,35 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "pos": "adj.",
         "posMeaning": "可持续的、能够维持的",
         "freq": 7,
-        "sentence": "The egg industry’s push is the first major test of whether animal products from regenerative farms can become the next premium offering. In barely more than a decade, organic eggs went from being dismissed as a niche product in natural foods stores to being sold at Walmart. More recently there were similar doubts about probiotics and plant-based meats, but both have exploded into major supermarket categories. If the sustainable-egg rollout is successful, it could open the floodgates for regenerative beef, broccoli, and beyond.",
-        "translation": "鸡蛋产业的推进是一次重大考验，旨在检验来自再生农场的动物产品能否成为下一个溢价产品。在短短十多年的时间里，有机鸡蛋从在天然食品店中被斥为小众边缘产品，演变为在沃尔玛随处可见的热销品。最近，人们对益生菌和人造肉也有过类似的怀疑，但两者都已爆发式增长为超市的主要品类。如果可持续鸡蛋的推广获得成功，它将为再生牛肉、西蓝花等更多产品打开闸门。",
+        "sentence": "If the sustainable-egg rollout is successful, it could open the floodgates for regenerative beef, broccoli, and beyond.",
+        "translation": "如果可持续鸡蛋的推广成功，它可能会为再生牛肉、西兰花等产品打开大门。",
         "provenance": "2022 · 阅读 Text 1 · 第23题 原文定位句",
         "sentences": [
           {
-            "sentence": "The egg industry’s push is the first major test of whether animal products from regenerative farms can become the next premium offering. In barely more than a decade, organic eggs went from being dismissed as a niche product in natural foods stores to being sold at Walmart. More recently there were similar doubts about probiotics and plant-based meats, but both have exploded into major supermarket categories. If the sustainable-egg rollout is successful, it could open the floodgates for regenerative beef, broccoli, and beyond.",
-            "translation": "鸡蛋产业的推进是一次重大考验，旨在检验来自再生农场的动物产品能否成为下一个溢价产品。在短短十多年的时间里，有机鸡蛋从在天然食品店中被斥为小众边缘产品，演变为在沃尔玛随处可见的热销品。最近，人们对益生菌和人造肉也有过类似的怀疑，但两者都已爆发式增长为超市的主要品类。如果可持续鸡蛋的推广获得成功，它将为再生牛肉、西蓝花等更多产品打开闸门。",
+            "sentence": "If the sustainable-egg rollout is successful, it could open the floodgates for regenerative beef, broccoli, and beyond.",
+            "translation": "如果可持续鸡蛋的推广成功，它可能会为再生牛肉、西兰花等产品打开大门。",
             "provenance": "2022 · 阅读 Text 1 · 第23题 原文定位句"
           },
           {
-            "sentence": "However, the use of artificial grass must comply with the legal and policy safeguards in place to protect biodiversity and ensure sustainable drainage, while measures such as the strengthened biodiversity duty should serve to encourage public authorities to consider sustainable alternatives.”",
-            "translation": "然而，人造草的使用必须符合现有的法律和政策保障措施，以保护生物多样性并确保可持续排水，而加强生物多样性义务等措施应有助于鼓励公共当局考虑可持续的替代方案。”",
+            "sentence": "…the use of artificial grass must comply with the legal and policy safeguards in place to protect biodiversity and ensure sustainable drainage…",
+            "translation": "……以保护生物多样性并确保可持续排水，而加强生物多样性义务等措施应有助于鼓励公共当局考虑可持续的替代方案。",
             "provenance": "2023 · 阅读 Text 1 · 第6段原文"
           }
         ]
       }
     ],
-    "sentence": "The egg industry’s push is the first major test of whether animal products from regenerative farms can become the next premium offering. In barely more than a decade, organic eggs went from being dismissed as a niche product in natural foods stores to being sold at Walmart. More recently there were similar doubts about probiotics and plant-based meats, but both have exploded into major supermarket categories. If the sustainable-egg rollout is successful, it could open the floodgates for regenerative beef, broccoli, and beyond.",
-    "sentenceZh": "鸡蛋产业的推进是一次重大考验，旨在检验来自再生农场的动物产品能否成为下一个溢价产品。在短短十多年的时间里，有机鸡蛋从在天然食品店中被斥为小众边缘产品，演变为在沃尔玛随处可见的热销品。最近，人们对益生菌和人造肉也有过类似的怀疑，但两者都已爆发式增长为超市的主要品类。如果可持续鸡蛋的推广获得成功，它将为再生牛肉、西蓝花等更多产品打开闸门。",
+    "sentence": "If the sustainable-egg rollout is successful, it could open the floodgates for regenerative beef, broccoli, and beyond.",
+    "sentenceZh": "如果可持续鸡蛋的推广成功，它可能会为再生牛肉、西兰花等产品打开大门。",
     "provenance": "2022 · 阅读 Text 1 · 第23题 原文定位句",
     "examples": [
       {
-        "en": "The egg industry’s push is the first major test of whether animal products from regenerative farms can become the next premium offering. In barely more than a decade, organic eggs went from being dismissed as a niche product in natural foods stores to being sold at Walmart. More recently there were similar doubts about probiotics and plant-based meats, but both have exploded into major supermarket categories. If the sustainable-egg rollout is successful, it could open the floodgates for regenerative beef, broccoli, and beyond.",
-        "zh": "鸡蛋产业的推进是一次重大考验，旨在检验来自再生农场的动物产品能否成为下一个溢价产品。在短短十多年的时间里，有机鸡蛋从在天然食品店中被斥为小众边缘产品，演变为在沃尔玛随处可见的热销品。最近，人们对益生菌和人造肉也有过类似的怀疑，但两者都已爆发式增长为超市的主要品类。如果可持续鸡蛋的推广获得成功，它将为再生牛肉、西蓝花等更多产品打开闸门。",
+        "en": "If the sustainable-egg rollout is successful, it could open the floodgates for regenerative beef, broccoli, and beyond.",
+        "zh": "如果可持续鸡蛋的推广成功，它可能会为再生牛肉、西兰花等产品打开大门。",
         "provenance": "2022 · 阅读 Text 1 · 第23题 原文定位句"
       },
       {
-        "en": "However, the use of artificial grass must comply with the legal and policy safeguards in place to protect biodiversity and ensure sustainable drainage, while measures such as the strengthened biodiversity duty should serve to encourage public authorities to consider sustainable alternatives.”",
-        "zh": "然而，人造草的使用必须符合现有的法律和政策保障措施，以保护生物多样性并确保可持续排水，而加强生物多样性义务等措施应有助于鼓励公共当局考虑可持续的替代方案。”",
+        "en": "…the use of artificial grass must comply with the legal and policy safeguards in place to protect biodiversity and ensure sustainable drainage…",
+        "zh": "……以保护生物多样性并确保可持续排水，而加强生物多样性义务等措施应有助于鼓励公共当局考虑可持续的替代方案。",
         "provenance": "2023 · 阅读 Text 1 · 第6段原文"
       }
     ]
@@ -6073,8 +6063,8 @@ window.EN2_2020_2026_KEY_VOCAB = [
             "provenance": "2024 · 阅读 Text 1 · 第22题 选项[C] (正解)"
           },
           {
-            "sentence": "We’re fairly good at judging people based on first impressions, thin slices of experience ranging from a glimpse of a photo to five-minute interaction... In one study of the ability she called “thin slicing,” the late psychologist Nalini Ambady asked participants to watch silent 10-second video clips of professors and to rate the instructor’s overall effectiveness. Their ratings correlated strongly with students’ end-of-semester ratings.",
-            "translation": "我们相当擅长根据第一印象来评判他人，这种第一印象来自薄片式的经验，从瞥一眼照片到五分钟的互动不等……在已故心理学家纳利尼·安巴迪对她称之为“薄片截取”能力的一项研究中，她让参与者观看教授们10秒钟的无声视频剪辑，并对授课教师的整体效能进行评分。他们的评分与学生们学期末的评分高度相关。",
+            "sentence": "…participants to watch silent 10-second video clips of professors and to rate the instructor’s overall effectiveness.",
+            "translation": "……已故心理学家 Nalini Ambady 要求参与者观看教授的 10 秒无声视频片段，并对讲师的整体效率进行评分。",
             "provenance": "2021 · 阅读 Text 4 · 第36题 原文定位句"
           }
         ]
@@ -6084,17 +6074,17 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "pos": "adv.",
         "posMeaning": "总体而言；总体上",
         "freq": 3,
-        "sentence": "“There may be costs associated with our increased reliance on the Internet, but I’d have to imagine that overall the benefits are going to outweigh those costs,” observes psychology professor Benjamin Storm. “It seems pretty clear that memory is changing, but is it changing for the better? At this point, we don’t know.”",
-        "translation": "“随着我们对互联网依赖的增加，可能会产生成本代价，但我不得不认为，总体而言收益将超过这些成本，”心理学教授本杰明·斯托姆指出。“记忆显然正在发生改变，但它是变好了吗？在现阶段，我们还不知道。”",
+        "sentence": "…but I’d have to imagine that overall the benefits are going to outweigh those costs,” observes psychology professor Benjamin Storm.",
+        "translation": "……“我们对互联网的依赖程度增加可能会带来成本，但我可以想象，总体而言，收益将超过这些成本。”",
         "provenance": "2023 · 阅读 Text 3 · 第35题 原文定位句",
         "sentences": [
           {
-            "sentence": "“There may be costs associated with our increased reliance on the Internet, but I’d have to imagine that overall the benefits are going to outweigh those costs,” observes psychology professor Benjamin Storm. “It seems pretty clear that memory is changing, but is it changing for the better? At this point, we don’t know.”",
-            "translation": "“随着我们对互联网依赖的增加，可能会产生成本代价，但我不得不认为，总体而言收益将超过这些成本，”心理学教授本杰明·斯托姆指出。“记忆显然正在发生改变，但它是变好了吗？在现阶段，我们还不知道。”",
+            "sentence": "…but I’d have to imagine that overall the benefits are going to outweigh those costs,” observes psychology professor Benjamin Storm.",
+            "translation": "……“我们对互联网的依赖程度增加可能会带来成本，但我可以想象，总体而言，收益将超过这些成本。”",
             "provenance": "2023 · 阅读 Text 3 · 第35题 原文定位句"
           },
           {
-            "sentence": "Among the most popular ways they are doing this, the company said, is by reducing their overall expenses, securing life insurance or maximizing their contributions to retirement accounts.",
+            "sentence": "Among the most popular ways they are doing this, the company said, is by reducing their overall expenses…",
             "translation": "该公司表示，他们这样做最受欢迎的方式之一是减少总体开支、购买人寿保险或最大限度地增加对退休账户的缴款。",
             "provenance": "2022 · 阅读 Text 2 · 第6段原文"
           }
@@ -6111,17 +6101,17 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "provenance": "2024 · 阅读 Text 1 · 第22题 选项[C] (正解)"
       },
       {
-        "en": "We’re fairly good at judging people based on first impressions, thin slices of experience ranging from a glimpse of a photo to five-minute interaction... In one study of the ability she called “thin slicing,” the late psychologist Nalini Ambady asked participants to watch silent 10-second video clips of professors and to rate the instructor’s overall effectiveness. Their ratings correlated strongly with students’ end-of-semester ratings.",
-        "zh": "我们相当擅长根据第一印象来评判他人，这种第一印象来自薄片式的经验，从瞥一眼照片到五分钟的互动不等……在已故心理学家纳利尼·安巴迪对她称之为“薄片截取”能力的一项研究中，她让参与者观看教授们10秒钟的无声视频剪辑，并对授课教师的整体效能进行评分。他们的评分与学生们学期末的评分高度相关。",
+        "en": "…participants to watch silent 10-second video clips of professors and to rate the instructor’s overall effectiveness.",
+        "zh": "……已故心理学家 Nalini Ambady 要求参与者观看教授的 10 秒无声视频片段，并对讲师的整体效率进行评分。",
         "provenance": "2021 · 阅读 Text 4 · 第36题 原文定位句"
       },
       {
-        "en": "“There may be costs associated with our increased reliance on the Internet, but I’d have to imagine that overall the benefits are going to outweigh those costs,” observes psychology professor Benjamin Storm. “It seems pretty clear that memory is changing, but is it changing for the better? At this point, we don’t know.”",
-        "zh": "“随着我们对互联网依赖的增加，可能会产生成本代价，但我不得不认为，总体而言收益将超过这些成本，”心理学教授本杰明·斯托姆指出。“记忆显然正在发生改变，但它是变好了吗？在现阶段，我们还不知道。”",
+        "en": "…but I’d have to imagine that overall the benefits are going to outweigh those costs,” observes psychology professor Benjamin Storm.",
+        "zh": "……“我们对互联网的依赖程度增加可能会带来成本，但我可以想象，总体而言，收益将超过这些成本。”",
         "provenance": "2023 · 阅读 Text 3 · 第35题 原文定位句"
       },
       {
-        "en": "Among the most popular ways they are doing this, the company said, is by reducing their overall expenses, securing life insurance or maximizing their contributions to retirement accounts.",
+        "en": "Among the most popular ways they are doing this, the company said, is by reducing their overall expenses…",
         "zh": "该公司表示，他们这样做最受欢迎的方式之一是减少总体开支、购买人寿保险或最大限度地增加对退休账户的缴款。",
         "provenance": "2022 · 阅读 Text 2 · 第6段原文"
       }
@@ -6174,13 +6164,13 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "pos": "v.",
         "posMeaning": "使面临（危险、风险）",
         "freq": 1,
-        "sentence": "\"For decades we have not taken responsibility for investing in our domestic wood supply, leaving us exposed to fluctuating prices and fighting for future supplies of wood as global demand rises and our own supplies fall.\"",
-        "translation": "“几十年来，我们一直没有切实担起投资本土木材供应的责任，导致随着全球需求上升而本国供应萎缩，我们不得不暴露在价格剧烈波动的风险之中，并为争夺未来木材货源而苦苦挣扎。”",
+        "sentence": "…leaving us exposed to fluctuating prices and fighting for future supplies of wood as global demand rises and our own supplies fall.\"",
+        "translation": "……我们不得不暴露在价格剧烈波动的风险之中，并为争夺未来木材货源而苦苦挣扎。",
         "provenance": "2024 · 阅读 Text 2 · 第28题 原文定位句",
         "sentences": [
           {
-            "sentence": "\"For decades we have not taken responsibility for investing in our domestic wood supply, leaving us exposed to fluctuating prices and fighting for future supplies of wood as global demand rises and our own supplies fall.\"",
-            "translation": "“几十年来，我们一直没有切实担起投资本土木材供应的责任，导致随着全球需求上升而本国供应萎缩，我们不得不暴露在价格剧烈波动的风险之中，并为争夺未来木材货源而苦苦挣扎。”",
+            "sentence": "…leaving us exposed to fluctuating prices and fighting for future supplies of wood as global demand rises and our own supplies fall.\"",
+            "translation": "……我们不得不暴露在价格剧烈波动的风险之中，并为争夺未来木材货源而苦苦挣扎。",
             "provenance": "2024 · 阅读 Text 2 · 第28题 原文定位句"
           }
         ]
@@ -6201,8 +6191,8 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "provenance": "2026 · 阅读 Text 2 · 第27题 原文定位句"
       },
       {
-        "en": "\"For decades we have not taken responsibility for investing in our domestic wood supply, leaving us exposed to fluctuating prices and fighting for future supplies of wood as global demand rises and our own supplies fall.\"",
-        "zh": "“几十年来，我们一直没有切实担起投资本土木材供应的责任，导致随着全球需求上升而本国供应萎缩，我们不得不暴露在价格剧烈波动的风险之中，并为争夺未来木材货源而苦苦挣扎。”",
+        "en": "…leaving us exposed to fluctuating prices and fighting for future supplies of wood as global demand rises and our own supplies fall.\"",
+        "zh": "……我们不得不暴露在价格剧烈波动的风险之中，并为争夺未来木材货源而苦苦挣扎。",
         "provenance": "2024 · 阅读 Text 2 · 第28题 原文定位句"
       }
     ]
@@ -6405,7 +6395,7 @@ window.EN2_2020_2026_KEY_VOCAB = [
     "freq": 2,
     "examHits": 1,
     "category": "同义替换与解题词",
-    "subbook": "2025真题",
+    "subbook": "2023真题",
     "morphology": "",
     "meaning": "n. 奖励；回报",
     "examUses": [
@@ -6414,14 +6404,14 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "pos": "n.",
         "posMeaning": "奖励；回报",
         "freq": 2,
-        "sentence": "One idea is that teenage behavior is related to what researchers call “reward sensitivity.” Decision-making always involves balancing rewards and risks, benefits and costs.",
+        "sentence": "One idea is that teenage behavior is related to what researchers call “reward sensitivity.”",
         "translation": "一种观点是，青少年的行为与研究人员所说的“奖励敏感性”有关。决策总是涉及平衡回报与风险、收益与成本。",
-        "provenance": "2023 · 阅读 Text 4 · 第6段原文",
+        "provenance": "2023 · 阅读 Text 4 · 第40题 原文定位句",
         "sentences": [
           {
-            "sentence": "One idea is that teenage behavior is related to what researchers call “reward sensitivity.” Decision-making always involves balancing rewards and risks, benefits and costs.",
+            "sentence": "One idea is that teenage behavior is related to what researchers call “reward sensitivity.”",
             "translation": "一种观点是，青少年的行为与研究人员所说的“奖励敏感性”有关。决策总是涉及平衡回报与风险、收益与成本。",
-            "provenance": "2023 · 阅读 Text 4 · 第6段原文"
+            "provenance": "2023 · 阅读 Text 4 · 第40题 原文定位句"
           },
           {
             "sentence": "According to Paragraph 1, the practice of tipping in the U.S. [C] was a way of rewarding diligence.",
@@ -6431,14 +6421,14 @@ window.EN2_2020_2026_KEY_VOCAB = [
         ]
       }
     ],
-    "sentence": "One idea is that teenage behavior is related to what researchers call “reward sensitivity.” Decision-making always involves balancing rewards and risks, benefits and costs.",
+    "sentence": "One idea is that teenage behavior is related to what researchers call “reward sensitivity.”",
     "sentenceZh": "一种观点是，青少年的行为与研究人员所说的“奖励敏感性”有关。决策总是涉及平衡回报与风险、收益与成本。",
-    "provenance": "2023 · 阅读 Text 4 · 第6段原文",
+    "provenance": "2023 · 阅读 Text 4 · 第40题 原文定位句",
     "examples": [
       {
-        "en": "One idea is that teenage behavior is related to what researchers call “reward sensitivity.” Decision-making always involves balancing rewards and risks, benefits and costs.",
+        "en": "One idea is that teenage behavior is related to what researchers call “reward sensitivity.”",
         "zh": "一种观点是，青少年的行为与研究人员所说的“奖励敏感性”有关。决策总是涉及平衡回报与风险、收益与成本。",
-        "provenance": "2023 · 阅读 Text 4 · 第6段原文"
+        "provenance": "2023 · 阅读 Text 4 · 第40题 原文定位句"
       },
       {
         "en": "According to Paragraph 1, the practice of tipping in the U.S. [C] was a way of rewarding diligence.",
@@ -6462,12 +6452,12 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "pos": "n.",
         "posMeaning": "方法、手段",
         "freq": 8,
-        "sentence": "Since the 2008 launch of the high-speed rail network between Rome and Milan, trains have become the preferred means of travel across Italy for locals and tourists alike.",
+        "sentence": "…trains have become the preferred means of travel across Italy for locals and tourists alike.",
         "translation": "自2008年罗马至米兰的高铁网络开通运营以来，火车已成为当地居民和游客在意大利各地出行的首选交通方式。",
         "provenance": "2026 · 阅读 Text 3 · 第31题 原文定位句",
         "sentences": [
           {
-            "sentence": "Since the 2008 launch of the high-speed rail network between Rome and Milan, trains have become the preferred means of travel across Italy for locals and tourists alike.",
+            "sentence": "…trains have become the preferred means of travel across Italy for locals and tourists alike.",
             "translation": "自2008年罗马至米兰的高铁网络开通运营以来，火车已成为当地居民和游客在意大利各地出行的首选交通方式。",
             "provenance": "2026 · 阅读 Text 3 · 第31题 原文定位句"
           },
@@ -6479,12 +6469,12 @@ window.EN2_2020_2026_KEY_VOCAB = [
         ]
       }
     ],
-    "sentence": "Since the 2008 launch of the high-speed rail network between Rome and Milan, trains have become the preferred means of travel across Italy for locals and tourists alike.",
+    "sentence": "…trains have become the preferred means of travel across Italy for locals and tourists alike.",
     "sentenceZh": "自2008年罗马至米兰的高铁网络开通运营以来，火车已成为当地居民和游客在意大利各地出行的首选交通方式。",
     "provenance": "2026 · 阅读 Text 3 · 第31题 原文定位句",
     "examples": [
       {
-        "en": "Since the 2008 launch of the high-speed rail network between Rome and Milan, trains have become the preferred means of travel across Italy for locals and tourists alike.",
+        "en": "…trains have become the preferred means of travel across Italy for locals and tourists alike.",
         "zh": "自2008年罗马至米兰的高铁网络开通运营以来，火车已成为当地居民和游客在意大利各地出行的首选交通方式。",
         "provenance": "2026 · 阅读 Text 3 · 第31题 原文定位句"
       },
@@ -6526,12 +6516,12 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "pos": "v.",
         "posMeaning": "带来；造成",
         "freq": 2,
-        "sentence": "The situation presents a delicate balance between leveraging AI for its productivity gains and risking confidential data exposure.",
+        "sentence": "The situation presents a delicate balance between leveraging AI for its productivity gains and risking confidential…",
         "translation": "这一局面在利用人工智能获取效率收益与承担机密数据泄露风险之间形成了一种微妙的平衡。",
         "provenance": "2026 · 阅读 Text 2 · 第3段原文",
         "sentences": [
           {
-            "sentence": "The situation presents a delicate balance between leveraging AI for its productivity gains and risking confidential data exposure.",
+            "sentence": "The situation presents a delicate balance between leveraging AI for its productivity gains and risking confidential…",
             "translation": "这一局面在利用人工智能获取效率收益与承担机密数据泄露风险之间形成了一种微妙的平衡。",
             "provenance": "2026 · 阅读 Text 2 · 第3段原文"
           }
@@ -6548,7 +6538,7 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "provenance": "2020 · 阅读 Text 2 · 第30题 选项[B]"
       },
       {
-        "en": "The situation presents a delicate balance between leveraging AI for its productivity gains and risking confidential data exposure.",
+        "en": "The situation presents a delicate balance between leveraging AI for its productivity gains and risking confidential…",
         "zh": "这一局面在利用人工智能获取效率收益与承担机密数据泄露风险之间形成了一种微妙的平衡。",
         "provenance": "2026 · 阅读 Text 2 · 第3段原文"
       }
@@ -6656,7 +6646,7 @@ window.EN2_2020_2026_KEY_VOCAB = [
     "freq": 10,
     "examHits": 3,
     "category": "阅读题干选项高频词",
-    "subbook": "2023真题",
+    "subbook": "2021真题",
     "morphology": "re-（再）+strict （拉紧、约束）",
     "meaning": "v. 限制；约束",
     "examUses": [
@@ -6701,12 +6691,12 @@ window.EN2_2020_2026_KEY_VOCAB = [
   {
     "rank": 110,
     "word": "turn",
-    "freq": 4,
+    "freq": 3,
     "examHits": 1,
     "category": "新题型与多义考点词",
     "subbook": "2024真题",
     "morphology": "",
-    "meaning": "v. 求助于；转向（turn to）；v. 转变；变成；v. 上交；交出（turn in）",
+    "meaning": "v. 求助于；转向（turn to）；v. 上交；交出（turn in）",
     "examUses": [
       {
         "itemNum": 1,
@@ -6732,30 +6722,14 @@ window.EN2_2020_2026_KEY_VOCAB = [
       {
         "itemNum": 2,
         "pos": "v.",
-        "posMeaning": "转变；变成",
-        "freq": 1,
-        "sentence": "To Microsoft’s critics, the fates of Wunderlist and Sunrise are examples of a remorseless drive by Big Tech to chew up any innovative companies that lie in their path. “They bought the seedlings and closed them down,” complained Paul Arnold... putting an end to businesses that might one day turn into competitors.",
-        "translation": "在微软的批评者看来，Wunderlist和Sunrise的命运是大型科技公司无情吞噬其发展道路上任何创新公司的典型范例。“他们买下幼苗然后将它们关闭，”保罗·阿诺德抱怨道……终结了那些有朝一日可能变成竞争对手的企业。",
-        "provenance": "2021 · 阅读 Text 3 · 第32题 原文定位句",
-        "sentences": [
-          {
-            "sentence": "To Microsoft’s critics, the fates of Wunderlist and Sunrise are examples of a remorseless drive by Big Tech to chew up any innovative companies that lie in their path. “They bought the seedlings and closed them down,” complained Paul Arnold... putting an end to businesses that might one day turn into competitors.",
-            "translation": "在微软的批评者看来，Wunderlist和Sunrise的命运是大型科技公司无情吞噬其发展道路上任何创新公司的典型范例。“他们买下幼苗然后将它们关闭，”保罗·阿诺德抱怨道……终结了那些有朝一日可能变成竞争对手的企业。",
-            "provenance": "2021 · 阅读 Text 3 · 第32题 原文定位句"
-          }
-        ]
-      },
-      {
-        "itemNum": 3,
-        "pos": "v.",
         "posMeaning": "上交；交出（turn in）",
         "freq": 2,
-        "sentence": "One of the biggest challenges in keeping unsafe aging drivers off the road is convincing them that it's time to turn over the keys.",
+        "sentence": "…challenges in keeping unsafe aging drivers off the road is convincing them that it's time to turn over the keys.",
         "translation": "让不安全的高龄驾驶者远离道路的最大挑战之一，就是说服他们是时候交出车钥匙了。",
         "provenance": "2024 · 阅读 Text 3 · 第31题 原文定位句",
         "sentences": [
           {
-            "sentence": "One of the biggest challenges in keeping unsafe aging drivers off the road is convincing them that it's time to turn over the keys.",
+            "sentence": "…challenges in keeping unsafe aging drivers off the road is convincing them that it's time to turn over the keys.",
             "translation": "让不安全的高龄驾驶者远离道路的最大挑战之一，就是说服他们是时候交出车钥匙了。",
             "provenance": "2024 · 阅读 Text 3 · 第31题 原文定位句"
           }
@@ -6777,12 +6751,7 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "provenance": "2021 · 阅读 Text 1 · 第2段原文"
       },
       {
-        "en": "To Microsoft’s critics, the fates of Wunderlist and Sunrise are examples of a remorseless drive by Big Tech to chew up any innovative companies that lie in their path. “They bought the seedlings and closed them down,” complained Paul Arnold... putting an end to businesses that might one day turn into competitors.",
-        "zh": "在微软的批评者看来，Wunderlist和Sunrise的命运是大型科技公司无情吞噬其发展道路上任何创新公司的典型范例。“他们买下幼苗然后将它们关闭，”保罗·阿诺德抱怨道……终结了那些有朝一日可能变成竞争对手的企业。",
-        "provenance": "2021 · 阅读 Text 3 · 第32题 原文定位句"
-      },
-      {
-        "en": "One of the biggest challenges in keeping unsafe aging drivers off the road is convincing them that it's time to turn over the keys.",
+        "en": "…challenges in keeping unsafe aging drivers off the road is convincing them that it's time to turn over the keys.",
         "zh": "让不安全的高龄驾驶者远离道路的最大挑战之一，就是说服他们是时候交出车钥匙了。",
         "provenance": "2024 · 阅读 Text 3 · 第31题 原文定位句"
       }
@@ -6851,13 +6820,13 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "pos": "n.",
         "posMeaning": "互动；交流",
         "freq": 9,
-        "sentence": "We’re fairly good at judging people based on first impressions, thin slices of experience ranging from a glimpse of a photo to five-minute interaction... In one study of the ability she called “thin slicing,” the late psychologist Nalini Ambady asked participants to watch silent 10-second video clips of professors and to rate the instructor’s overall effectiveness. Their ratings correlated strongly with students’ end-of-semester ratings.",
-        "translation": "我们相当擅长根据第一印象来评判他人，这种第一印象来自薄片式的经验，从瞥一眼照片到五分钟的互动不等……在已故心理学家纳利尼·安巴迪对她称之为“薄片截取”能力的一项研究中，她让参与者观看教授们10秒钟的无声视频剪辑，并对授课教师的整体效能进行评分。他们的评分与学生们学期末的评分高度相关。",
+        "sentence": "…thin slices of experience ranging from a glimpse of a photo to five-minute interaction...",
+        "translation": "我们相当擅长根据第一印象、从瞥见一张照片到五分钟互动等细微的经验来判断一个人，而深思熟虑不仅是无关紧要的……",
         "provenance": "2021 · 阅读 Text 4 · 第36题 原文定位句",
         "sentences": [
           {
-            "sentence": "We’re fairly good at judging people based on first impressions, thin slices of experience ranging from a glimpse of a photo to five-minute interaction... In one study of the ability she called “thin slicing,” the late psychologist Nalini Ambady asked participants to watch silent 10-second video clips of professors and to rate the instructor’s overall effectiveness. Their ratings correlated strongly with students’ end-of-semester ratings.",
-            "translation": "我们相当擅长根据第一印象来评判他人，这种第一印象来自薄片式的经验，从瞥一眼照片到五分钟的互动不等……在已故心理学家纳利尼·安巴迪对她称之为“薄片截取”能力的一项研究中，她让参与者观看教授们10秒钟的无声视频剪辑，并对授课教师的整体效能进行评分。他们的评分与学生们学期末的评分高度相关。",
+            "sentence": "…thin slices of experience ranging from a glimpse of a photo to five-minute interaction...",
+            "translation": "我们相当擅长根据第一印象、从瞥见一张照片到五分钟互动等细微的经验来判断一个人，而深思熟虑不仅是无关紧要的……",
             "provenance": "2021 · 阅读 Text 4 · 第36题 原文定位句"
           },
           {
@@ -6868,13 +6837,13 @@ window.EN2_2020_2026_KEY_VOCAB = [
         ]
       }
     ],
-    "sentence": "We’re fairly good at judging people based on first impressions, thin slices of experience ranging from a glimpse of a photo to five-minute interaction... In one study of the ability she called “thin slicing,” the late psychologist Nalini Ambady asked participants to watch silent 10-second video clips of professors and to rate the instructor’s overall effectiveness. Their ratings correlated strongly with students’ end-of-semester ratings.",
-    "sentenceZh": "我们相当擅长根据第一印象来评判他人，这种第一印象来自薄片式的经验，从瞥一眼照片到五分钟的互动不等……在已故心理学家纳利尼·安巴迪对她称之为“薄片截取”能力的一项研究中，她让参与者观看教授们10秒钟的无声视频剪辑，并对授课教师的整体效能进行评分。他们的评分与学生们学期末的评分高度相关。",
+    "sentence": "…thin slices of experience ranging from a glimpse of a photo to five-minute interaction...",
+    "sentenceZh": "我们相当擅长根据第一印象、从瞥见一张照片到五分钟互动等细微的经验来判断一个人，而深思熟虑不仅是无关紧要的……",
     "provenance": "2021 · 阅读 Text 4 · 第36题 原文定位句",
     "examples": [
       {
-        "en": "We’re fairly good at judging people based on first impressions, thin slices of experience ranging from a glimpse of a photo to five-minute interaction... In one study of the ability she called “thin slicing,” the late psychologist Nalini Ambady asked participants to watch silent 10-second video clips of professors and to rate the instructor’s overall effectiveness. Their ratings correlated strongly with students’ end-of-semester ratings.",
-        "zh": "我们相当擅长根据第一印象来评判他人，这种第一印象来自薄片式的经验，从瞥一眼照片到五分钟的互动不等……在已故心理学家纳利尼·安巴迪对她称之为“薄片截取”能力的一项研究中，她让参与者观看教授们10秒钟的无声视频剪辑，并对授课教师的整体效能进行评分。他们的评分与学生们学期末的评分高度相关。",
+        "en": "…thin slices of experience ranging from a glimpse of a photo to five-minute interaction...",
+        "zh": "我们相当擅长根据第一印象、从瞥见一张照片到五分钟互动等细微的经验来判断一个人，而深思熟虑不仅是无关紧要的……",
         "provenance": "2021 · 阅读 Text 4 · 第36题 原文定位句"
       },
       {
@@ -6920,13 +6889,13 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "pos": "v.",
         "posMeaning": "耕作；培肥（土壤）",
         "freq": 1,
-        "sentence": "These eggs, which are making their debut now on shelves for as much as $8 a dozen, are still labeled organic and animal-friendly, but they’re also from birds that live on farms using regenerative agriculture—special techniques to cultivate rich soils that can trap greenhouse gases.",
-        "translation": "这些鸡蛋首次亮相货架，价格高达每打 8 美元，仍然贴有有机和动物友好型标签，但它们也来自生活在采用再生农业农场的鸟类，农场采用特殊技术培育肥沃的土壤，捕获温室气体。",
+        "sentence": "…special techniques to cultivate rich soils that can trap greenhouse gases.",
+        "translation": "……但它们也来自生活在采用再生农业农场的鸟类，农场采用特殊技术培育肥沃的土壤，捕获温室气体。",
         "provenance": "2022 · 阅读 Text 1 · 第2段原文",
         "sentences": [
           {
-            "sentence": "These eggs, which are making their debut now on shelves for as much as $8 a dozen, are still labeled organic and animal-friendly, but they’re also from birds that live on farms using regenerative agriculture—special techniques to cultivate rich soils that can trap greenhouse gases.",
-            "translation": "这些鸡蛋首次亮相货架，价格高达每打 8 美元，仍然贴有有机和动物友好型标签，但它们也来自生活在采用再生农业农场的鸟类，农场采用特殊技术培育肥沃的土壤，捕获温室气体。",
+            "sentence": "…special techniques to cultivate rich soils that can trap greenhouse gases.",
+            "translation": "……但它们也来自生活在采用再生农业农场的鸟类，农场采用特殊技术培育肥沃的土壤，捕获温室气体。",
             "provenance": "2022 · 阅读 Text 1 · 第2段原文"
           }
         ]
@@ -6947,8 +6916,8 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "provenance": "2021 · 阅读 Text 4 · 第38题 选项[C]"
       },
       {
-        "en": "These eggs, which are making their debut now on shelves for as much as $8 a dozen, are still labeled organic and animal-friendly, but they’re also from birds that live on farms using regenerative agriculture—special techniques to cultivate rich soils that can trap greenhouse gases.",
-        "zh": "这些鸡蛋首次亮相货架，价格高达每打 8 美元，仍然贴有有机和动物友好型标签，但它们也来自生活在采用再生农业农场的鸟类，农场采用特殊技术培育肥沃的土壤，捕获温室气体。",
+        "en": "…special techniques to cultivate rich soils that can trap greenhouse gases.",
+        "zh": "……但它们也来自生活在采用再生农业农场的鸟类，农场采用特殊技术培育肥沃的土壤，捕获温室气体。",
         "provenance": "2022 · 阅读 Text 1 · 第2段原文"
       }
     ]
@@ -6968,12 +6937,12 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "pos": "n.",
         "posMeaning": "形势；领域的格局",
         "freq": 3,
-        "sentence": "By instilling best practices in AI engagement and creating policies that evolve with the technology, businesses can positively shift the AI landscape.",
+        "sentence": "…businesses can positively shift the AI landscape.",
         "translation": "通过在人工智能应用实践中灌输最佳实践规范，并制定随技术发展而演进的管理政策，企业能够积极改变人工智能的使用生态。",
         "provenance": "2026 · 阅读 Text 2 · 第29题 原文定位句",
         "sentences": [
           {
-            "sentence": "By instilling best practices in AI engagement and creating policies that evolve with the technology, businesses can positively shift the AI landscape.",
+            "sentence": "…businesses can positively shift the AI landscape.",
             "translation": "通过在人工智能应用实践中灌输最佳实践规范，并制定随技术发展而演进的管理政策，企业能够积极改变人工智能的使用生态。",
             "provenance": "2026 · 阅读 Text 2 · 第29题 原文定位句"
           },
@@ -6989,24 +6958,24 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "pos": "n.",
         "posMeaning": "空间；环境",
         "freq": 1,
-        "sentence": "As desire paths criss-cross through both physical and virtual landscapes, they stand as a proof of the collective insistence on forging unconventional routes and embracing the spirit of communal choice.",
+        "sentence": "As desire paths criss-cross through both physical and virtual landscapes…",
         "translation": "当意愿路径纵横交错于实体景观与虚拟网络之时，它们成为人类坚持开辟非常规路线、拥抱集体选择精神的有力见证。",
         "provenance": "2025 · 阅读 Text 4 · 第6段原文",
         "sentences": [
           {
-            "sentence": "As desire paths criss-cross through both physical and virtual landscapes, they stand as a proof of the collective insistence on forging unconventional routes and embracing the spirit of communal choice.",
+            "sentence": "As desire paths criss-cross through both physical and virtual landscapes…",
             "translation": "当意愿路径纵横交错于实体景观与虚拟网络之时，它们成为人类坚持开辟非常规路线、拥抱集体选择精神的有力见证。",
             "provenance": "2025 · 阅读 Text 4 · 第6段原文"
           }
         ]
       }
     ],
-    "sentence": "By instilling best practices in AI engagement and creating policies that evolve with the technology, businesses can positively shift the AI landscape.",
+    "sentence": "…businesses can positively shift the AI landscape.",
     "sentenceZh": "通过在人工智能应用实践中灌输最佳实践规范，并制定随技术发展而演进的管理政策，企业能够积极改变人工智能的使用生态。",
     "provenance": "2026 · 阅读 Text 2 · 第29题 原文定位句",
     "examples": [
       {
-        "en": "By instilling best practices in AI engagement and creating policies that evolve with the technology, businesses can positively shift the AI landscape.",
+        "en": "…businesses can positively shift the AI landscape.",
         "zh": "通过在人工智能应用实践中灌输最佳实践规范，并制定随技术发展而演进的管理政策，企业能够积极改变人工智能的使用生态。",
         "provenance": "2026 · 阅读 Text 2 · 第29题 原文定位句"
       },
@@ -7016,7 +6985,7 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "provenance": "2026 · 阅读 Text 2 · 第29题 题干"
       },
       {
-        "en": "As desire paths criss-cross through both physical and virtual landscapes, they stand as a proof of the collective insistence on forging unconventional routes and embracing the spirit of communal choice.",
+        "en": "As desire paths criss-cross through both physical and virtual landscapes…",
         "zh": "当意愿路径纵横交错于实体景观与虚拟网络之时，它们成为人类坚持开辟非常规路线、拥抱集体选择精神的有力见证。",
         "provenance": "2025 · 阅读 Text 4 · 第6段原文"
       }
@@ -7028,7 +6997,7 @@ window.EN2_2020_2026_KEY_VOCAB = [
     "freq": 6,
     "examHits": 2,
     "category": "同义替换与解题词",
-    "subbook": "2026真题",
+    "subbook": "2023真题",
     "morphology": "ad-（向）+just （正好符合）",
     "meaning": "v. 调整；调节",
     "examUses": [
@@ -7037,14 +7006,14 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "pos": "v.",
         "posMeaning": "调整；调节",
         "freq": 4,
-        "sentence": "Congress allocates only $3 billion a year to the national park system—an amount that has been flat since 2001 (in inflation-adjusted dollars) with the exception of a onetime boost in 2009.",
-        "translation": "国会每年仅向国家公园系统拨款30亿美元——除2009年曾有过一次性的追加拨款外，这一数额自2001年以来一直持平（按通胀调整后的美元计算）。",
-        "provenance": "2023 · 阅读 Text 2 · 第7段原文",
+        "sentence": "…an amount that has been flat since 2001 (in inflation-adjusted dollars)...",
+        "translation": "……除2009年曾有过一次性的追加拨款外，这一数额自2001年以来一直持平（按通胀调整后的美元计算）。",
+        "provenance": "2023 · 阅读 Text 2 · 第30题 原文定位句",
         "sentences": [
           {
-            "sentence": "Congress allocates only $3 billion a year to the national park system—an amount that has been flat since 2001 (in inflation-adjusted dollars) with the exception of a onetime boost in 2009.",
-            "translation": "国会每年仅向国家公园系统拨款30亿美元——除2009年曾有过一次性的追加拨款外，这一数额自2001年以来一直持平（按通胀调整后的美元计算）。",
-            "provenance": "2023 · 阅读 Text 2 · 第7段原文"
+            "sentence": "…an amount that has been flat since 2001 (in inflation-adjusted dollars)...",
+            "translation": "……除2009年曾有过一次性的追加拨款外，这一数额自2001年以来一直持平（按通胀调整后的美元计算）。",
+            "provenance": "2023 · 阅读 Text 2 · 第30题 原文定位句"
           },
           {
             "sentence": "To positively shift the AI landscape, businesses should [D] adjust their management to AI development.",
@@ -7054,14 +7023,14 @@ window.EN2_2020_2026_KEY_VOCAB = [
         ]
       }
     ],
-    "sentence": "Congress allocates only $3 billion a year to the national park system—an amount that has been flat since 2001 (in inflation-adjusted dollars) with the exception of a onetime boost in 2009.",
-    "sentenceZh": "国会每年仅向国家公园系统拨款30亿美元——除2009年曾有过一次性的追加拨款外，这一数额自2001年以来一直持平（按通胀调整后的美元计算）。",
-    "provenance": "2023 · 阅读 Text 2 · 第7段原文",
+    "sentence": "…an amount that has been flat since 2001 (in inflation-adjusted dollars)...",
+    "sentenceZh": "……除2009年曾有过一次性的追加拨款外，这一数额自2001年以来一直持平（按通胀调整后的美元计算）。",
+    "provenance": "2023 · 阅读 Text 2 · 第30题 原文定位句",
     "examples": [
       {
-        "en": "Congress allocates only $3 billion a year to the national park system—an amount that has been flat since 2001 (in inflation-adjusted dollars) with the exception of a onetime boost in 2009.",
-        "zh": "国会每年仅向国家公园系统拨款30亿美元——除2009年曾有过一次性的追加拨款外，这一数额自2001年以来一直持平（按通胀调整后的美元计算）。",
-        "provenance": "2023 · 阅读 Text 2 · 第7段原文"
+        "en": "…an amount that has been flat since 2001 (in inflation-adjusted dollars)...",
+        "zh": "……除2009年曾有过一次性的追加拨款外，这一数额自2001年以来一直持平（按通胀调整后的美元计算）。",
+        "provenance": "2023 · 阅读 Text 2 · 第30题 原文定位句"
       },
       {
         "en": "To positively shift the AI landscape, businesses should [D] adjust their management to AI development.",
@@ -7135,7 +7104,7 @@ window.EN2_2020_2026_KEY_VOCAB = [
     "freq": 8,
     "examHits": 3,
     "category": "同义替换与解题词",
-    "subbook": "2026真题",
+    "subbook": "2020真题",
     "morphology": "",
     "meaning": "adj. 严格的",
     "examUses": [
@@ -7183,7 +7152,7 @@ window.EN2_2020_2026_KEY_VOCAB = [
     "freq": 5,
     "examHits": 3,
     "category": "同义替换与解题词",
-    "subbook": "2025真题",
+    "subbook": "2022真题",
     "morphology": "re-（加强）+lev （提起）+-ant（ 具有这种性质的）",
     "meaning": "adj. 相关的；适用的",
     "examUses": [
@@ -7231,7 +7200,7 @@ window.EN2_2020_2026_KEY_VOCAB = [
     "freq": 5,
     "examHits": 2,
     "category": "阅读题干选项高频词",
-    "subbook": "2025真题",
+    "subbook": "2022真题",
     "morphology": "pre-（预先） +serv（保持、保存）+e（词形结尾）",
     "meaning": "v. 保存；保护；保持",
     "examUses": [
@@ -7240,13 +7209,13 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "pos": "v.",
         "posMeaning": "保存；保护；保持",
         "freq": 5,
-        "sentence": "Because of longer life spans, Americans are also boosting their savings to preserve their nest eggs, the TD Ameritrade study showed, which surveyed 2000 adults between 40 and 79.",
-        "translation": "德美利证券 (TD Ameritrade) 对 2000 名 40 至 79 岁成年人进行的调查显示，由于寿命更长，美国人也在增加储蓄以保存储蓄。",
+        "sentence": "…Americans are also boosting their savings to preserve their nest eggs, the TD Ameritrade study showed…",
+        "translation": "……由于寿命更长，美国人也在增加储蓄以保存储蓄。",
         "provenance": "2022 · 阅读 Text 2 · 第6段原文",
         "sentences": [
           {
-            "sentence": "Because of longer life spans, Americans are also boosting their savings to preserve their nest eggs, the TD Ameritrade study showed, which surveyed 2000 adults between 40 and 79.",
-            "translation": "德美利证券 (TD Ameritrade) 对 2000 名 40 至 79 岁成年人进行的调查显示，由于寿命更长，美国人也在增加储蓄以保存储蓄。",
+            "sentence": "…Americans are also boosting their savings to preserve their nest eggs, the TD Ameritrade study showed…",
+            "translation": "……由于寿命更长，美国人也在增加储蓄以保存储蓄。",
             "provenance": "2022 · 阅读 Text 2 · 第6段原文"
           },
           {
@@ -7257,13 +7226,13 @@ window.EN2_2020_2026_KEY_VOCAB = [
         ]
       }
     ],
-    "sentence": "Because of longer life spans, Americans are also boosting their savings to preserve their nest eggs, the TD Ameritrade study showed, which surveyed 2000 adults between 40 and 79.",
-    "sentenceZh": "德美利证券 (TD Ameritrade) 对 2000 名 40 至 79 岁成年人进行的调查显示，由于寿命更长，美国人也在增加储蓄以保存储蓄。",
+    "sentence": "…Americans are also boosting their savings to preserve their nest eggs, the TD Ameritrade study showed…",
+    "sentenceZh": "……由于寿命更长，美国人也在增加储蓄以保存储蓄。",
     "provenance": "2022 · 阅读 Text 2 · 第6段原文",
     "examples": [
       {
-        "en": "Because of longer life spans, Americans are also boosting their savings to preserve their nest eggs, the TD Ameritrade study showed, which surveyed 2000 adults between 40 and 79.",
-        "zh": "德美利证券 (TD Ameritrade) 对 2000 名 40 至 79 岁成年人进行的调查显示，由于寿命更长，美国人也在增加储蓄以保存储蓄。",
+        "en": "…Americans are also boosting their savings to preserve their nest eggs, the TD Ameritrade study showed…",
+        "zh": "……由于寿命更长，美国人也在增加储蓄以保存储蓄。",
         "provenance": "2022 · 阅读 Text 2 · 第6段原文"
       },
       {
@@ -7288,13 +7257,13 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "pos": "adj.",
         "posMeaning": "稳定的、平稳的",
         "freq": 5,
-        "sentence": "But among student subjects who discussed meat ethics, meal purchases containing meat decreased from 52 to 45 percent— and this effect held steady for the study’s duration of several weeks.",
-        "translation": "但在讨论肉类伦理的学生受试者中，购买含有肉类的膳食的比例从 52% 下降到 45%，而且这种影响在研究持续数周的时间内保持稳定。",
+        "sentence": "…and this effect held steady for the study’s duration of several weeks.",
+        "translation": "……购买含有肉类的膳食的比例从 52% 下降到 45%，而且这种影响在研究持续数周的时间内保持稳定。",
         "provenance": "2022 · 阅读 Text 4 · 第3段原文",
         "sentences": [
           {
-            "sentence": "But among student subjects who discussed meat ethics, meal purchases containing meat decreased from 52 to 45 percent— and this effect held steady for the study’s duration of several weeks.",
-            "translation": "但在讨论肉类伦理的学生受试者中，购买含有肉类的膳食的比例从 52% 下降到 45%，而且这种影响在研究持续数周的时间内保持稳定。",
+            "sentence": "…and this effect held steady for the study’s duration of several weeks.",
+            "translation": "……购买含有肉类的膳食的比例从 52% 下降到 45%，而且这种影响在研究持续数周的时间内保持稳定。",
             "provenance": "2022 · 阅读 Text 4 · 第3段原文"
           },
           {
@@ -7305,13 +7274,13 @@ window.EN2_2020_2026_KEY_VOCAB = [
         ]
       }
     ],
-    "sentence": "But among student subjects who discussed meat ethics, meal purchases containing meat decreased from 52 to 45 percent— and this effect held steady for the study’s duration of several weeks.",
-    "sentenceZh": "但在讨论肉类伦理的学生受试者中，购买含有肉类的膳食的比例从 52% 下降到 45%，而且这种影响在研究持续数周的时间内保持稳定。",
+    "sentence": "…and this effect held steady for the study’s duration of several weeks.",
+    "sentenceZh": "……购买含有肉类的膳食的比例从 52% 下降到 45%，而且这种影响在研究持续数周的时间内保持稳定。",
     "provenance": "2022 · 阅读 Text 4 · 第3段原文",
     "examples": [
       {
-        "en": "But among student subjects who discussed meat ethics, meal purchases containing meat decreased from 52 to 45 percent— and this effect held steady for the study’s duration of several weeks.",
-        "zh": "但在讨论肉类伦理的学生受试者中，购买含有肉类的膳食的比例从 52% 下降到 45%，而且这种影响在研究持续数周的时间内保持稳定。",
+        "en": "…and this effect held steady for the study’s duration of several weeks.",
+        "zh": "……购买含有肉类的膳食的比例从 52% 下降到 45%，而且这种影响在研究持续数周的时间内保持稳定。",
         "provenance": "2022 · 阅读 Text 4 · 第3段原文"
       },
       {
@@ -7327,7 +7296,7 @@ window.EN2_2020_2026_KEY_VOCAB = [
     "freq": 7,
     "examHits": 1,
     "category": "阅读题干选项高频词",
-    "subbook": "2024真题",
+    "subbook": "2022真题",
     "morphology": "em-（进入） +brac（手臂）+e （词形结尾）",
     "meaning": "v. 欣然接受；拥护",
     "examUses": [
@@ -7336,34 +7305,34 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "pos": "v.",
         "posMeaning": "欣然接受；拥护",
         "freq": 7,
-        "sentence": "The industry is betting that the same consumers paying more for premium attributes such as free-range, non-GMO, and pasture-raised eggs will embrace sustainability.",
+        "sentence": "…non-GMO, and pasture-raised eggs will embrace sustainability.",
         "translation": "该行业押注，为自由放养、非转基因和牧场饲养鸡蛋等优质产品支付更多费用的消费者将接受可持续发展。",
         "provenance": "2022 · 阅读 Text 1 · 第6段原文",
         "sentences": [
           {
-            "sentence": "The industry is betting that the same consumers paying more for premium attributes such as free-range, non-GMO, and pasture-raised eggs will embrace sustainability.",
+            "sentence": "…non-GMO, and pasture-raised eggs will embrace sustainability.",
             "translation": "该行业押注，为自由放养、非转基因和牧场饲养鸡蛋等优质产品支付更多费用的消费者将接受可持续发展。",
             "provenance": "2022 · 阅读 Text 1 · 第6段原文"
           },
           {
-            "sentence": "But people can't be expected to embrace the changes if they're not seeing the benefits—if they're just seeing good jobs being destroyed.",
+            "sentence": "But people can't be expected to embrace the changes if they're not seeing the benefits…",
             "translation": "然而，如果人们根本看不到任何好处——反而只看到好工作正在被摧毁——就不能指望他们欣然接受这些变革。",
             "provenance": "2024 · 阅读 Text 1 · 第2段原文"
           }
         ]
       }
     ],
-    "sentence": "The industry is betting that the same consumers paying more for premium attributes such as free-range, non-GMO, and pasture-raised eggs will embrace sustainability.",
+    "sentence": "…non-GMO, and pasture-raised eggs will embrace sustainability.",
     "sentenceZh": "该行业押注，为自由放养、非转基因和牧场饲养鸡蛋等优质产品支付更多费用的消费者将接受可持续发展。",
     "provenance": "2022 · 阅读 Text 1 · 第6段原文",
     "examples": [
       {
-        "en": "The industry is betting that the same consumers paying more for premium attributes such as free-range, non-GMO, and pasture-raised eggs will embrace sustainability.",
+        "en": "…non-GMO, and pasture-raised eggs will embrace sustainability.",
         "zh": "该行业押注，为自由放养、非转基因和牧场饲养鸡蛋等优质产品支付更多费用的消费者将接受可持续发展。",
         "provenance": "2022 · 阅读 Text 1 · 第6段原文"
       },
       {
-        "en": "But people can't be expected to embrace the changes if they're not seeing the benefits—if they're just seeing good jobs being destroyed.",
+        "en": "But people can't be expected to embrace the changes if they're not seeing the benefits…",
         "zh": "然而，如果人们根本看不到任何好处——反而只看到好工作正在被摧毁——就不能指望他们欣然接受这些变革。",
         "provenance": "2024 · 阅读 Text 1 · 第2段原文"
       }
@@ -7394,7 +7363,7 @@ window.EN2_2020_2026_KEY_VOCAB = [
             "provenance": "2025 · 阅读 Text 2 · 第27题 原文定位句"
           },
           {
-            "sentence": "The forestry and wood trade body has called for urgent action to reduce the country's reliance on timber imports and provide a stable supply of wood for future generations.",
+            "sentence": "…for urgent action to reduce the country's reliance on timber imports and provide a stable supply of wood for…",
             "translation": "该林业与木材贸易机构呼吁立即采取紧急行动，减少英国对木材进口的依赖，并为子孙后代提供稳定的木材供应。",
             "provenance": "2024 · 阅读 Text 2 · 第26题 原文定位句"
           }
@@ -7411,7 +7380,7 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "provenance": "2025 · 阅读 Text 2 · 第27题 原文定位句"
       },
       {
-        "en": "The forestry and wood trade body has called for urgent action to reduce the country's reliance on timber imports and provide a stable supply of wood for future generations.",
+        "en": "…for urgent action to reduce the country's reliance on timber imports and provide a stable supply of wood for…",
         "zh": "该林业与木材贸易机构呼吁立即采取紧急行动，减少英国对木材进口的依赖，并为子孙后代提供稳定的木材供应。",
         "provenance": "2024 · 阅读 Text 2 · 第26题 原文定位句"
       }
@@ -7423,7 +7392,7 @@ window.EN2_2020_2026_KEY_VOCAB = [
     "freq": 2,
     "examHits": 1,
     "category": "同义替换与解题词",
-    "subbook": "2025真题",
+    "subbook": "2024真题",
     "morphology": "",
     "meaning": "n. 流行；普遍；普及",
     "examUses": [
@@ -7605,7 +7574,7 @@ window.EN2_2020_2026_KEY_VOCAB = [
     "freq": 20,
     "examHits": 3,
     "category": "新题型与多义考点词",
-    "subbook": "2026真题",
+    "subbook": "2023真题",
     "morphology": "",
     "meaning": "n. 层次；级别；n. 水平；程度",
     "examUses": [
@@ -7733,7 +7702,7 @@ window.EN2_2020_2026_KEY_VOCAB = [
     "freq": 7,
     "examHits": 2,
     "category": "同义替换与解题词",
-    "subbook": "2026真题",
+    "subbook": "2024真题",
     "morphology": "ob-（向）+tain （持有）",
     "meaning": "v. 获得",
     "examUses": [
@@ -7806,13 +7775,13 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "pos": "n.",
         "posMeaning": "受试者；实验对象",
         "freq": 3,
-        "sentence": "But among student subjects who discussed meat ethics, meal purchases containing meat decreased from 52 to 45 percent— and this effect held steady for the study’s duration of several weeks.",
-        "translation": "但在讨论肉类伦理的学生受试者中，购买含有肉类的膳食的比例从 52% 下降到 45%，而且这种影响在研究持续数周的时间内保持稳定。",
+        "sentence": "But among student subjects who discussed meat ethics, meal purchases containing meat decreased from 52 to 45 percent…",
+        "translation": "但在讨论肉类伦理的学生受试者中，购买含有肉类的膳食的比例从 52% 下降到 45%……",
         "provenance": "2022 · 阅读 Text 4 · 第3段原文",
         "sentences": [
           {
-            "sentence": "But among student subjects who discussed meat ethics, meal purchases containing meat decreased from 52 to 45 percent— and this effect held steady for the study’s duration of several weeks.",
-            "translation": "但在讨论肉类伦理的学生受试者中，购买含有肉类的膳食的比例从 52% 下降到 45%，而且这种影响在研究持续数周的时间内保持稳定。",
+            "sentence": "But among student subjects who discussed meat ethics, meal purchases containing meat decreased from 52 to 45 percent…",
+            "translation": "但在讨论肉类伦理的学生受试者中，购买含有肉类的膳食的比例从 52% 下降到 45%……",
             "provenance": "2022 · 阅读 Text 4 · 第3段原文"
           }
         ]
@@ -7828,8 +7797,8 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "provenance": "2023 · 阅读 Text 4 · 第38题 选项[C]"
       },
       {
-        "en": "But among student subjects who discussed meat ethics, meal purchases containing meat decreased from 52 to 45 percent— and this effect held steady for the study’s duration of several weeks.",
-        "zh": "但在讨论肉类伦理的学生受试者中，购买含有肉类的膳食的比例从 52% 下降到 45%，而且这种影响在研究持续数周的时间内保持稳定。",
+        "en": "But among student subjects who discussed meat ethics, meal purchases containing meat decreased from 52 to 45 percent…",
+        "zh": "但在讨论肉类伦理的学生受试者中，购买含有肉类的膳食的比例从 52% 下降到 45%……",
         "provenance": "2022 · 阅读 Text 4 · 第3段原文"
       }
     ]
@@ -7859,8 +7828,8 @@ window.EN2_2020_2026_KEY_VOCAB = [
             "provenance": "2021 · 阅读 Text 1 · 第21题 选项[B] (正解)"
           },
           {
-            "sentence": "Today’s CEO, at least for major American firms, must have many more skills than simply being able to “run the company.” CEOs must have a good sense of financial markets and maybe even how the company should trade in them.",
-            "translation": "今天的首席执行官，至少对于美国大公司来说，必须拥有更多的技能，而不仅仅是能够“经营公司”。首席执行官必须对金融市场有良好的了解，甚至可能对公司应该如何在金融市场进行交易有很好的了解。",
+            "sentence": "Today’s CEO, at least for major American firms, must have many more skills than simply being able to “run the company.”",
+            "translation": "今天的首席执行官，至少对于美国大公司来说，必须拥有更多的技能，而不仅仅是能够“经营公司”。",
             "provenance": "2020 · 阅读 Text 2 · 第3段原文"
           }
         ]
@@ -7876,8 +7845,8 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "provenance": "2021 · 阅读 Text 1 · 第21题 选项[B] (正解)"
       },
       {
-        "en": "Today’s CEO, at least for major American firms, must have many more skills than simply being able to “run the company.” CEOs must have a good sense of financial markets and maybe even how the company should trade in them.",
-        "zh": "今天的首席执行官，至少对于美国大公司来说，必须拥有更多的技能，而不仅仅是能够“经营公司”。首席执行官必须对金融市场有良好的了解，甚至可能对公司应该如何在金融市场进行交易有很好的了解。",
+        "en": "Today’s CEO, at least for major American firms, must have many more skills than simply being able to “run the company.”",
+        "zh": "今天的首席执行官，至少对于美国大公司来说，必须拥有更多的技能，而不仅仅是能够“经营公司”。",
         "provenance": "2020 · 阅读 Text 2 · 第3段原文"
       }
     ]
@@ -8031,13 +8000,13 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "pos": "v.",
         "posMeaning": "回应；回答；作出反应",
         "freq": 3,
-        "sentence": "In response to another petition last year about banning fake lawns, which gathered 30,000 signatures, the government responded that it has “no plans to ban the use of artificial grass”. It added: “We prefer to help people and organisations make the right choice rather than legislating on such matters. However, the use of artificial grass must comply with the legal and policy safeguards in place to protect biodiversity and ensure sustainable drainage...”",
-        "translation": "针对去年另一份征集了3万个签名的关于禁止假草坪的请愿书，政府回应称其“没有禁止使用人造草坪的计划”。政府补充道：“我们倾向于帮助民众和组织做出正确的选择，而不是就此类问题进行立法。然而，使用人造草坪必须遵守现行保护生物多样性和确保可持续排水的法律与政策保障措施……”",
+        "sentence": "…the government responded that it has “no plans to ban the use of artificial grass”.",
+        "translation": "去年，另一份关于禁止假草坪的请愿书收集了 30,000 个签名，在回应时，政府回应称“没有计划禁止使用人造草坪”。",
         "provenance": "2023 · 阅读 Text 1 · 第24题 原文定位句",
         "sentences": [
           {
-            "sentence": "In response to another petition last year about banning fake lawns, which gathered 30,000 signatures, the government responded that it has “no plans to ban the use of artificial grass”. It added: “We prefer to help people and organisations make the right choice rather than legislating on such matters. However, the use of artificial grass must comply with the legal and policy safeguards in place to protect biodiversity and ensure sustainable drainage...”",
-            "translation": "针对去年另一份征集了3万个签名的关于禁止假草坪的请愿书，政府回应称其“没有禁止使用人造草坪的计划”。政府补充道：“我们倾向于帮助民众和组织做出正确的选择，而不是就此类问题进行立法。然而，使用人造草坪必须遵守现行保护生物多样性和确保可持续排水的法律与政策保障措施……”",
+            "sentence": "…the government responded that it has “no plans to ban the use of artificial grass”.",
+            "translation": "去年，另一份关于禁止假草坪的请愿书收集了 30,000 个签名，在回应时，政府回应称“没有计划禁止使用人造草坪”。",
             "provenance": "2023 · 阅读 Text 1 · 第24题 原文定位句"
           },
           {
@@ -8048,13 +8017,13 @@ window.EN2_2020_2026_KEY_VOCAB = [
         ]
       }
     ],
-    "sentence": "In response to another petition last year about banning fake lawns, which gathered 30,000 signatures, the government responded that it has “no plans to ban the use of artificial grass”. It added: “We prefer to help people and organisations make the right choice rather than legislating on such matters. However, the use of artificial grass must comply with the legal and policy safeguards in place to protect biodiversity and ensure sustainable drainage...”",
-    "sentenceZh": "针对去年另一份征集了3万个签名的关于禁止假草坪的请愿书，政府回应称其“没有禁止使用人造草坪的计划”。政府补充道：“我们倾向于帮助民众和组织做出正确的选择，而不是就此类问题进行立法。然而，使用人造草坪必须遵守现行保护生物多样性和确保可持续排水的法律与政策保障措施……”",
+    "sentence": "…the government responded that it has “no plans to ban the use of artificial grass”.",
+    "sentenceZh": "去年，另一份关于禁止假草坪的请愿书收集了 30,000 个签名，在回应时，政府回应称“没有计划禁止使用人造草坪”。",
     "provenance": "2023 · 阅读 Text 1 · 第24题 原文定位句",
     "examples": [
       {
-        "en": "In response to another petition last year about banning fake lawns, which gathered 30,000 signatures, the government responded that it has “no plans to ban the use of artificial grass”. It added: “We prefer to help people and organisations make the right choice rather than legislating on such matters. However, the use of artificial grass must comply with the legal and policy safeguards in place to protect biodiversity and ensure sustainable drainage...”",
-        "zh": "针对去年另一份征集了3万个签名的关于禁止假草坪的请愿书，政府回应称其“没有禁止使用人造草坪的计划”。政府补充道：“我们倾向于帮助民众和组织做出正确的选择，而不是就此类问题进行立法。然而，使用人造草坪必须遵守现行保护生物多样性和确保可持续排水的法律与政策保障措施……”",
+        "en": "…the government responded that it has “no plans to ban the use of artificial grass”.",
+        "zh": "去年，另一份关于禁止假草坪的请愿书收集了 30,000 个签名，在回应时，政府回应称“没有计划禁止使用人造草坪”。",
         "provenance": "2023 · 阅读 Text 1 · 第24题 原文定位句"
       },
       {
@@ -8137,7 +8106,7 @@ window.EN2_2020_2026_KEY_VOCAB = [
             "provenance": "2024 · 新题型 Part B · 选项[A]"
           },
           {
-            "sentence": "Notably, Broadway stands out as one of the few areas in NYC that defies the grid-based system applied to the rest of the city, cutting a diagonal across parts of the city.",
+            "sentence": "…Broadway stands out as one of the few areas in NYC that defies the grid-based system applied to the rest of the city…",
             "translation": "值得注意的是，百老汇是纽约市少数几个打破全市网格化道路布局的区域之一，它以对角线斜穿城市部分街区。",
             "provenance": "2025 · 阅读 Text 4 · 第4段原文"
           }
@@ -8148,12 +8117,12 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "pos": "v.",
         "posMeaning": "作为……而存在；象征（stand as）",
         "freq": 1,
-        "sentence": "As desire paths criss-cross through both physical and virtual landscapes, they stand as a proof of the collective insistence on forging unconventional routes and embracing the spirit of communal choice.",
+        "sentence": "…they stand as a proof of the collective insistence on forging unconventional routes and embracing the spirit of communal choice.",
         "translation": "当意愿路径纵横交错于实体景观与虚拟网络之时，它们成为人类坚持开辟非常规路线、拥抱集体选择精神的有力见证。",
         "provenance": "2025 · 阅读 Text 4 · 第6段原文",
         "sentences": [
           {
-            "sentence": "As desire paths criss-cross through both physical and virtual landscapes, they stand as a proof of the collective insistence on forging unconventional routes and embracing the spirit of communal choice.",
+            "sentence": "…they stand as a proof of the collective insistence on forging unconventional routes and embracing the spirit of communal choice.",
             "translation": "当意愿路径纵横交错于实体景观与虚拟网络之时，它们成为人类坚持开辟非常规路线、拥抱集体选择精神的有力见证。",
             "provenance": "2025 · 阅读 Text 4 · 第6段原文"
           }
@@ -8170,12 +8139,12 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "provenance": "2024 · 新题型 Part B · 选项[A]"
       },
       {
-        "en": "Notably, Broadway stands out as one of the few areas in NYC that defies the grid-based system applied to the rest of the city, cutting a diagonal across parts of the city.",
+        "en": "…Broadway stands out as one of the few areas in NYC that defies the grid-based system applied to the rest of the city…",
         "zh": "值得注意的是，百老汇是纽约市少数几个打破全市网格化道路布局的区域之一，它以对角线斜穿城市部分街区。",
         "provenance": "2025 · 阅读 Text 4 · 第4段原文"
       },
       {
-        "en": "As desire paths criss-cross through both physical and virtual landscapes, they stand as a proof of the collective insistence on forging unconventional routes and embracing the spirit of communal choice.",
+        "en": "…they stand as a proof of the collective insistence on forging unconventional routes and embracing the spirit of communal choice.",
         "zh": "当意愿路径纵横交错于实体景观与虚拟网络之时，它们成为人类坚持开辟非常规路线、拥抱集体选择精神的有力见证。",
         "provenance": "2025 · 阅读 Text 4 · 第6段原文"
       }
@@ -8235,7 +8204,7 @@ window.EN2_2020_2026_KEY_VOCAB = [
     "freq": 11,
     "examHits": 1,
     "category": "阅读题干选项高频词",
-    "subbook": "2026真题",
+    "subbook": "2020真题",
     "morphology": "",
     "meaning": "prep. 尽管",
     "examUses": [
@@ -8244,13 +8213,13 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "pos": "prep.",
         "posMeaning": "尽管",
         "freq": 11,
-        "sentence": "Despite graduating into the best economy in the past 50 years, Gen Zs know what an economic train wreck looks like. They were impressionable kids during the crash of 2008, when many of their parents lost their jobs or their life savings or both.",
-        "translation": "尽管赶上了过去50年来最好的经济时期毕业，但Z世代深知经济灾难是什么样子。2008年金融危机爆发时，他们还是处于易受影响时期的孩子，当时他们的许多父母失去了工作、失去了毕生积蓄，或者两者皆失。",
+        "sentence": "Despite graduating into the best economy in the past 50 years, Gen Zs know what an economic train wreck looks like.",
+        "translation": "尽管 Z 世代已经进入了过去 50 年来最好的经济体，但他们知道经济列车失事是什么样子。",
         "provenance": "2020 · 阅读 Text 4 · 第37题 原文定位句",
         "sentences": [
           {
-            "sentence": "Despite graduating into the best economy in the past 50 years, Gen Zs know what an economic train wreck looks like. They were impressionable kids during the crash of 2008, when many of their parents lost their jobs or their life savings or both.",
-            "translation": "尽管赶上了过去50年来最好的经济时期毕业，但Z世代深知经济灾难是什么样子。2008年金融危机爆发时，他们还是处于易受影响时期的孩子，当时他们的许多父母失去了工作、失去了毕生积蓄，或者两者皆失。",
+            "sentence": "Despite graduating into the best economy in the past 50 years, Gen Zs know what an economic train wreck looks like.",
+            "translation": "尽管 Z 世代已经进入了过去 50 年来最好的经济体，但他们知道经济列车失事是什么样子。",
             "provenance": "2020 · 阅读 Text 4 · 第37题 原文定位句"
           },
           {
@@ -8261,13 +8230,13 @@ window.EN2_2020_2026_KEY_VOCAB = [
         ]
       }
     ],
-    "sentence": "Despite graduating into the best economy in the past 50 years, Gen Zs know what an economic train wreck looks like. They were impressionable kids during the crash of 2008, when many of their parents lost their jobs or their life savings or both.",
-    "sentenceZh": "尽管赶上了过去50年来最好的经济时期毕业，但Z世代深知经济灾难是什么样子。2008年金融危机爆发时，他们还是处于易受影响时期的孩子，当时他们的许多父母失去了工作、失去了毕生积蓄，或者两者皆失。",
+    "sentence": "Despite graduating into the best economy in the past 50 years, Gen Zs know what an economic train wreck looks like.",
+    "sentenceZh": "尽管 Z 世代已经进入了过去 50 年来最好的经济体，但他们知道经济列车失事是什么样子。",
     "provenance": "2020 · 阅读 Text 4 · 第37题 原文定位句",
     "examples": [
       {
-        "en": "Despite graduating into the best economy in the past 50 years, Gen Zs know what an economic train wreck looks like. They were impressionable kids during the crash of 2008, when many of their parents lost their jobs or their life savings or both.",
-        "zh": "尽管赶上了过去50年来最好的经济时期毕业，但Z世代深知经济灾难是什么样子。2008年金融危机爆发时，他们还是处于易受影响时期的孩子，当时他们的许多父母失去了工作、失去了毕生积蓄，或者两者皆失。",
+        "en": "Despite graduating into the best economy in the past 50 years, Gen Zs know what an economic train wreck looks like.",
+        "zh": "尽管 Z 世代已经进入了过去 50 年来最好的经济体，但他们知道经济列车失事是什么样子。",
         "provenance": "2020 · 阅读 Text 4 · 第37题 原文定位句"
       },
       {
@@ -8366,7 +8335,7 @@ window.EN2_2020_2026_KEY_VOCAB = [
             "provenance": "2020 · 阅读 Text 1 · 第4段原文"
           },
           {
-            "sentence": "To find out if this extends to non-living beings, Laleh Quinn at the University of California, San Diego, and her colleagues tested whether rats can detect social signals from robotic rats.",
+            "sentence": "To find out if this extends to non-living beings, Laleh Quinn at the University of California…",
             "translation": "为了查明这种能力是否能延伸到非生命物体上，加利福尼亚大学圣迭戈分校的拉莱·奎因及其同事测试了大鼠是否能从机器鼠身上探测到社交信号。",
             "provenance": "2020 · 阅读 Text 1 · 第21题 原文定位句"
           }
@@ -8388,7 +8357,7 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "provenance": "2020 · 阅读 Text 1 · 第4段原文"
       },
       {
-        "en": "To find out if this extends to non-living beings, Laleh Quinn at the University of California, San Diego, and her colleagues tested whether rats can detect social signals from robotic rats.",
+        "en": "To find out if this extends to non-living beings, Laleh Quinn at the University of California…",
         "zh": "为了查明这种能力是否能延伸到非生命物体上，加利福尼亚大学圣迭戈分校的拉莱·奎因及其同事测试了大鼠是否能从机器鼠身上探测到社交信号。",
         "provenance": "2020 · 阅读 Text 1 · 第21题 原文定位句"
       }
@@ -8409,18 +8378,18 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "pos": "v.",
         "posMeaning": "在一定范围内变化；包括从……到 ……",
         "freq": 7,
-        "sentence": "The causes of the UK's current position are complex and range from outdated perceptions of productive forestry to the decimation of trees by grey squirrels.",
+        "sentence": "…of the UK's current position are complex and range from outdated perceptions of productive forestry to the…",
         "translation": "英国当前局面的成因错综复杂，既包括对生产性林业的陈旧偏见，也涵盖灰松鼠对林木的啃食毁坏。",
         "provenance": "2024 · 阅读 Text 2 · 第3段原文",
         "sentences": [
           {
-            "sentence": "The causes of the UK's current position are complex and range from outdated perceptions of productive forestry to the decimation of trees by grey squirrels.",
+            "sentence": "…of the UK's current position are complex and range from outdated perceptions of productive forestry to the…",
             "translation": "英国当前局面的成因错综复杂，既包括对生产性林业的陈旧偏见，也涵盖灰松鼠对林木的啃食毁坏。",
             "provenance": "2024 · 阅读 Text 2 · 第3段原文"
           },
           {
-            "sentence": "First coined in 2010 by user experience expert Harry Brignull, “dark patterns” is a catch-all term for practices that manipulate user interfaces to influence the decision-making ability of users. Brignull identifies 12 types of common dark patterns, ranging from misdirection and hidden costs to “roach motel,” where a user experience seems easy and intuitive at the start, but turns difficult when the user tries to get out.",
-            "translation": "“暗黑模式”一词由用户体验专家哈里·布里格努尔于2010年首次创造，它是一个总称，指操纵用户界面以影响用户决策能力的各种做法。布里格努尔确定了12种常见的暗黑模式，从错误引导和隐藏费用到“蟑螂汽车旅馆”——即用户体验在开始时看似简单直观，但当用户试图退出时却变得困难重重。",
+            "sentence": "…ranging from misdirection and hidden costs to “roach motel,” where a user experience seems easy and intuitive at the start…",
+            "translation": "……从误导和隐藏成本到“蟑螂汽车旅馆”，用户体验一开始似乎简单直观……",
             "provenance": "2022 · 阅读 Text 3 · 第31题 原文定位句"
           }
         ]
@@ -8430,12 +8399,12 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "pos": "adj.",
         "posMeaning": "散养的（free-range）",
         "freq": 1,
-        "sentence": "The industry is betting that the same consumers paying more for premium attributes such as free-range, non-GMO, and pasture-raised eggs will embrace sustainability.",
+        "sentence": "The industry is betting that the same consumers paying more for premium attributes such as free-range…",
         "translation": "该行业押注，为自由放养、非转基因和牧场饲养鸡蛋等优质产品支付更多费用的消费者将接受可持续发展。",
         "provenance": "2022 · 阅读 Text 1 · 第6段原文",
         "sentences": [
           {
-            "sentence": "The industry is betting that the same consumers paying more for premium attributes such as free-range, non-GMO, and pasture-raised eggs will embrace sustainability.",
+            "sentence": "The industry is betting that the same consumers paying more for premium attributes such as free-range…",
             "translation": "该行业押注，为自由放养、非转基因和牧场饲养鸡蛋等优质产品支付更多费用的消费者将接受可持续发展。",
             "provenance": "2022 · 阅读 Text 1 · 第6段原文"
           }
@@ -8458,22 +8427,22 @@ window.EN2_2020_2026_KEY_VOCAB = [
         ]
       }
     ],
-    "sentence": "The causes of the UK's current position are complex and range from outdated perceptions of productive forestry to the decimation of trees by grey squirrels.",
+    "sentence": "…of the UK's current position are complex and range from outdated perceptions of productive forestry to the…",
     "sentenceZh": "英国当前局面的成因错综复杂，既包括对生产性林业的陈旧偏见，也涵盖灰松鼠对林木的啃食毁坏。",
     "provenance": "2024 · 阅读 Text 2 · 第3段原文",
     "examples": [
       {
-        "en": "The causes of the UK's current position are complex and range from outdated perceptions of productive forestry to the decimation of trees by grey squirrels.",
+        "en": "…of the UK's current position are complex and range from outdated perceptions of productive forestry to the…",
         "zh": "英国当前局面的成因错综复杂，既包括对生产性林业的陈旧偏见，也涵盖灰松鼠对林木的啃食毁坏。",
         "provenance": "2024 · 阅读 Text 2 · 第3段原文"
       },
       {
-        "en": "First coined in 2010 by user experience expert Harry Brignull, “dark patterns” is a catch-all term for practices that manipulate user interfaces to influence the decision-making ability of users. Brignull identifies 12 types of common dark patterns, ranging from misdirection and hidden costs to “roach motel,” where a user experience seems easy and intuitive at the start, but turns difficult when the user tries to get out.",
-        "zh": "“暗黑模式”一词由用户体验专家哈里·布里格努尔于2010年首次创造，它是一个总称，指操纵用户界面以影响用户决策能力的各种做法。布里格努尔确定了12种常见的暗黑模式，从错误引导和隐藏费用到“蟑螂汽车旅馆”——即用户体验在开始时看似简单直观，但当用户试图退出时却变得困难重重。",
+        "en": "…ranging from misdirection and hidden costs to “roach motel,” where a user experience seems easy and intuitive at the start…",
+        "zh": "……从误导和隐藏成本到“蟑螂汽车旅馆”，用户体验一开始似乎简单直观……",
         "provenance": "2022 · 阅读 Text 3 · 第31题 原文定位句"
       },
       {
-        "en": "The industry is betting that the same consumers paying more for premium attributes such as free-range, non-GMO, and pasture-raised eggs will embrace sustainability.",
+        "en": "The industry is betting that the same consumers paying more for premium attributes such as free-range…",
         "zh": "该行业押注，为自由放养、非转基因和牧场饲养鸡蛋等优质产品支付更多费用的消费者将接受可持续发展。",
         "provenance": "2022 · 阅读 Text 1 · 第6段原文"
       },
@@ -8558,12 +8527,12 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "pos": "n.",
         "posMeaning": "就业",
         "freq": 17,
-        "sentence": "While books are, and should always be, at the heart of any library, a multitude of other services are offered: employment advice, language classes or digital access and support.",
+        "sentence": "…a multitude of other services are offered: employment advice, language classes or digital access and support.",
         "translation": "虽然书籍始终是且应当永远是任何图书馆的核心，但这里还提供着林林总总的其他服务：就业指导、语言课程或是数字接入与技术支持。",
         "provenance": "2026 · 阅读 Text 1 · 第22题 原文定位句",
         "sentences": [
           {
-            "sentence": "While books are, and should always be, at the heart of any library, a multitude of other services are offered: employment advice, language classes or digital access and support.",
+            "sentence": "…a multitude of other services are offered: employment advice, language classes or digital access and support.",
             "translation": "虽然书籍始终是且应当永远是任何图书馆的核心，但这里还提供着林林总总的其他服务：就业指导、语言课程或是数字接入与技术支持。",
             "provenance": "2026 · 阅读 Text 1 · 第22题 原文定位句"
           },
@@ -8575,12 +8544,12 @@ window.EN2_2020_2026_KEY_VOCAB = [
         ]
       }
     ],
-    "sentence": "While books are, and should always be, at the heart of any library, a multitude of other services are offered: employment advice, language classes or digital access and support.",
+    "sentence": "…a multitude of other services are offered: employment advice, language classes or digital access and support.",
     "sentenceZh": "虽然书籍始终是且应当永远是任何图书馆的核心，但这里还提供着林林总总的其他服务：就业指导、语言课程或是数字接入与技术支持。",
     "provenance": "2026 · 阅读 Text 1 · 第22题 原文定位句",
     "examples": [
       {
-        "en": "While books are, and should always be, at the heart of any library, a multitude of other services are offered: employment advice, language classes or digital access and support.",
+        "en": "…a multitude of other services are offered: employment advice, language classes or digital access and support.",
         "zh": "虽然书籍始终是且应当永远是任何图书馆的核心，但这里还提供着林林总总的其他服务：就业指导、语言课程或是数字接入与技术支持。",
         "provenance": "2026 · 阅读 Text 1 · 第22题 原文定位句"
       },
@@ -8645,7 +8614,7 @@ window.EN2_2020_2026_KEY_VOCAB = [
     "freq": 10,
     "examHits": 3,
     "category": "阅读题干选项高频词",
-    "subbook": "2024真题",
+    "subbook": "2021真题",
     "morphology": "prior（在前的、 较先的）+-ity（ 性质、地位，也可指具有这种地位的事）",
     "meaning": "n. 优先事项、优先权",
     "examUses": [
@@ -8712,7 +8681,7 @@ window.EN2_2020_2026_KEY_VOCAB = [
             "provenance": "2026 · 阅读 Text 2 · 第29题 题干"
           },
           {
-            "sentence": "By instilling best practices in AI engagement and creating policies that evolve with the technology, businesses can positively shift the AI landscape.",
+            "sentence": "…businesses can positively shift the AI landscape.",
             "translation": "通过在人工智能应用实践中灌输最佳实践规范，并制定随技术发展而演进的管理政策，企业能够积极改变人工智能的使用生态。",
             "provenance": "2026 · 阅读 Text 2 · 第29题 原文定位句"
           }
@@ -8729,7 +8698,7 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "provenance": "2026 · 阅读 Text 2 · 第29题 题干"
       },
       {
-        "en": "By instilling best practices in AI engagement and creating policies that evolve with the technology, businesses can positively shift the AI landscape.",
+        "en": "…businesses can positively shift the AI landscape.",
         "zh": "通过在人工智能应用实践中灌输最佳实践规范，并制定随技术发展而演进的管理政策，企业能够积极改变人工智能的使用生态。",
         "provenance": "2026 · 阅读 Text 2 · 第29题 原文定位句"
       }
@@ -8750,18 +8719,18 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "pos": "n.",
         "posMeaning": "审查；调查报告；评估",
         "freq": 2,
-        "sentence": "The reality is startlingly different, as I discovered when the culture department commissioned me to conduct an independent review of English public libraries, published yesterday.",
+        "sentence": "…as I discovered when the culture department commissioned me to conduct an independent review of English public libraries…",
         "translation": "正如我在文化部委托我对英格兰公共图书馆进行独立调查（报告于昨日发布）时所发现的那样，现实情况却截然不同，令人大吃一惊。",
         "provenance": "2026 · 阅读 Text 1 · 第21题 原文定位句",
         "sentences": [
           {
-            "sentence": "The reality is startlingly different, as I discovered when the culture department commissioned me to conduct an independent review of English public libraries, published yesterday.",
+            "sentence": "…as I discovered when the culture department commissioned me to conduct an independent review of English public libraries…",
             "translation": "正如我在文化部委托我对英格兰公共图书馆进行独立调查（报告于昨日发布）时所发现的那样，现实情况却截然不同，令人大吃一惊。",
             "provenance": "2026 · 阅读 Text 1 · 第21题 原文定位句"
           },
           {
-            "sentence": "Recent research from the Organization for the Review of Care and Health Applications found that 350,000 health apps were available on the market, 90,000 of which launched in 2020 alone.",
-            "translation": "医疗保健与健康应用评估机构（ORCHA）最近的一项研究发现，市面上已有35万款健康应用可供使用，其中仅2020年一年就上线了9万款。",
+            "sentence": "Recent research from the Organization for the Review of Care and Health Applications found that 350,000 health apps were available on the market…",
+            "translation": "医疗保健与健康应用评估机构（ORCHA）最近的一项研究发现，市面上已有35万款健康应用可供使用……",
             "provenance": "2024 · 阅读 Text 4 · 第36题 原文定位句"
           }
         ]
@@ -8771,35 +8740,35 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "pos": "v.",
         "posMeaning": "审查",
         "freq": 5,
-        "sentence": "Businesses should engage in conversations with IT, compliance, risk, and legal teams to review their privacy policy, and include in the discussion the customer/user experience designers and coders responsible for the company’s user interface, as well as the marketers and advertisers responsible for sign-ups, checkout baskets, pricing, and promotions. Any or all these teams can play a role in creating or avoiding “digital deception.”",
-        "translation": "企业应与IT、合规、风险和法务团队展开对话以审查其隐私政策，并将负责公司用户界面的客户/用户体验设计师和程序员，以及负责注册、购物车结账、定价和促销的营销和广告人员纳入讨论。所有这些团队都可以在制造或避免“数字欺骗”方面发挥作用。",
+        "sentence": "…compliance, risk, and legal teams to review their privacy policy…",
+        "translation": "……以审查其隐私政策，并让负责公司用户界面的客户/用户体验设计师和编码人员……",
         "provenance": "2022 · 阅读 Text 3 · 第33题 原文定位句",
         "sentences": [
           {
-            "sentence": "Businesses should engage in conversations with IT, compliance, risk, and legal teams to review their privacy policy, and include in the discussion the customer/user experience designers and coders responsible for the company’s user interface, as well as the marketers and advertisers responsible for sign-ups, checkout baskets, pricing, and promotions. Any or all these teams can play a role in creating or avoiding “digital deception.”",
-            "translation": "企业应与IT、合规、风险和法务团队展开对话以审查其隐私政策，并将负责公司用户界面的客户/用户体验设计师和程序员，以及负责注册、购物车结账、定价和促销的营销和广告人员纳入讨论。所有这些团队都可以在制造或避免“数字欺骗”方面发挥作用。",
+            "sentence": "…compliance, risk, and legal teams to review their privacy policy…",
+            "translation": "……以审查其隐私政策，并让负责公司用户界面的客户/用户体验设计师和编码人员……",
             "provenance": "2022 · 阅读 Text 3 · 第33题 原文定位句"
           }
         ]
       }
     ],
-    "sentence": "The reality is startlingly different, as I discovered when the culture department commissioned me to conduct an independent review of English public libraries, published yesterday.",
+    "sentence": "…as I discovered when the culture department commissioned me to conduct an independent review of English public libraries…",
     "sentenceZh": "正如我在文化部委托我对英格兰公共图书馆进行独立调查（报告于昨日发布）时所发现的那样，现实情况却截然不同，令人大吃一惊。",
     "provenance": "2026 · 阅读 Text 1 · 第21题 原文定位句",
     "examples": [
       {
-        "en": "The reality is startlingly different, as I discovered when the culture department commissioned me to conduct an independent review of English public libraries, published yesterday.",
+        "en": "…as I discovered when the culture department commissioned me to conduct an independent review of English public libraries…",
         "zh": "正如我在文化部委托我对英格兰公共图书馆进行独立调查（报告于昨日发布）时所发现的那样，现实情况却截然不同，令人大吃一惊。",
         "provenance": "2026 · 阅读 Text 1 · 第21题 原文定位句"
       },
       {
-        "en": "Recent research from the Organization for the Review of Care and Health Applications found that 350,000 health apps were available on the market, 90,000 of which launched in 2020 alone.",
-        "zh": "医疗保健与健康应用评估机构（ORCHA）最近的一项研究发现，市面上已有35万款健康应用可供使用，其中仅2020年一年就上线了9万款。",
+        "en": "Recent research from the Organization for the Review of Care and Health Applications found that 350,000 health apps were available on the market…",
+        "zh": "医疗保健与健康应用评估机构（ORCHA）最近的一项研究发现，市面上已有35万款健康应用可供使用……",
         "provenance": "2024 · 阅读 Text 4 · 第36题 原文定位句"
       },
       {
-        "en": "Businesses should engage in conversations with IT, compliance, risk, and legal teams to review their privacy policy, and include in the discussion the customer/user experience designers and coders responsible for the company’s user interface, as well as the marketers and advertisers responsible for sign-ups, checkout baskets, pricing, and promotions. Any or all these teams can play a role in creating or avoiding “digital deception.”",
-        "zh": "企业应与IT、合规、风险和法务团队展开对话以审查其隐私政策，并将负责公司用户界面的客户/用户体验设计师和程序员，以及负责注册、购物车结账、定价和促销的营销和广告人员纳入讨论。所有这些团队都可以在制造或避免“数字欺骗”方面发挥作用。",
+        "en": "…compliance, risk, and legal teams to review their privacy policy…",
+        "zh": "……以审查其隐私政策，并让负责公司用户界面的客户/用户体验设计师和编码人员……",
         "provenance": "2022 · 阅读 Text 3 · 第33题 原文定位句"
       }
     ]
@@ -8878,25 +8847,25 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "pos": "n.",
         "posMeaning": "手动挡；变速杆（stick shift）",
         "freq": 2,
-        "sentence": "“It’s as if you’re driving a stick shift,” says Judith Hall, a psychologist at Northeastern University, “and if you start thinking about it too much, you can’t remember what you’re doing. But if you go on automatic pilot, you’re fine. Much of our social life is like that.”",
-        "translation": "“这就像你在开手动挡汽车一样，”美国东北大学的心理学家朱迪丝·霍尔说，“如果你开始想得太多，你反而记不起自己在做什么。但如果你处于自动驾驶（下意识反应）状态，你就没事。我们的大多数社交生活也是如此。”",
+        "sentence": "“It’s as if you’re driving a stick shift,” says Judith Hall, a psychologist at Northeastern University…",
+        "translation": "……“这就好像你在开手动挡，如果你开始想得太多，你就会记不起自己在做什么。",
         "provenance": "2021 · 阅读 Text 4 · 第38题 原文定位句",
         "sentences": [
           {
-            "sentence": "“It’s as if you’re driving a stick shift,” says Judith Hall, a psychologist at Northeastern University, “and if you start thinking about it too much, you can’t remember what you’re doing. But if you go on automatic pilot, you’re fine. Much of our social life is like that.”",
-            "translation": "“这就像你在开手动挡汽车一样，”美国东北大学的心理学家朱迪丝·霍尔说，“如果你开始想得太多，你反而记不起自己在做什么。但如果你处于自动驾驶（下意识反应）状态，你就没事。我们的大多数社交生活也是如此。”",
+            "sentence": "“It’s as if you’re driving a stick shift,” says Judith Hall, a psychologist at Northeastern University…",
+            "translation": "……“这就好像你在开手动挡，如果你开始想得太多，你就会记不起自己在做什么。",
             "provenance": "2021 · 阅读 Text 4 · 第38题 原文定位句"
           }
         ]
       }
     ],
-    "sentence": "“It’s as if you’re driving a stick shift,” says Judith Hall, a psychologist at Northeastern University, “and if you start thinking about it too much, you can’t remember what you’re doing. But if you go on automatic pilot, you’re fine. Much of our social life is like that.”",
-    "sentenceZh": "“这就像你在开手动挡汽车一样，”美国东北大学的心理学家朱迪丝·霍尔说，“如果你开始想得太多，你反而记不起自己在做什么。但如果你处于自动驾驶（下意识反应）状态，你就没事。我们的大多数社交生活也是如此。”",
+    "sentence": "“It’s as if you’re driving a stick shift,” says Judith Hall, a psychologist at Northeastern University…",
+    "sentenceZh": "……“这就好像你在开手动挡，如果你开始想得太多，你就会记不起自己在做什么。",
     "provenance": "2021 · 阅读 Text 4 · 第38题 原文定位句",
     "examples": [
       {
-        "en": "“It’s as if you’re driving a stick shift,” says Judith Hall, a psychologist at Northeastern University, “and if you start thinking about it too much, you can’t remember what you’re doing. But if you go on automatic pilot, you’re fine. Much of our social life is like that.”",
-        "zh": "“这就像你在开手动挡汽车一样，”美国东北大学的心理学家朱迪丝·霍尔说，“如果你开始想得太多，你反而记不起自己在做什么。但如果你处于自动驾驶（下意识反应）状态，你就没事。我们的大多数社交生活也是如此。”",
+        "en": "“It’s as if you’re driving a stick shift,” says Judith Hall, a psychologist at Northeastern University…",
+        "zh": "……“这就好像你在开手动挡，如果你开始想得太多，你就会记不起自己在做什么。",
         "provenance": "2021 · 阅读 Text 4 · 第38题 原文定位句"
       }
     ]
@@ -8955,7 +8924,7 @@ window.EN2_2020_2026_KEY_VOCAB = [
     "freq": 2,
     "examHits": 1,
     "category": "同义替换与解题词",
-    "subbook": "2026真题",
+    "subbook": "2025真题",
     "morphology": "",
     "meaning": "n. 功能、作用",
     "examUses": [
@@ -8964,13 +8933,13 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "pos": "n.",
         "posMeaning": "功能、作用",
         "freq": 2,
-        "sentence": "What health functions should remain at the centre, and what should be given to local leaders, often responsible for services that create health, and with a much better understanding of the needs of their populations?",
-        "translation": "哪些卫生职能应当保留在中央，哪些则应下放给地方领导——他们往往直接负责创造健康的公共服务，并能更深刻地了解本地民众的需求？",
+        "sentence": "What health functions should remain at the centre, and what should be given to local leaders…",
+        "translation": "哪些卫生职能应当保留在中央，哪些则应下放给地方领导……",
         "provenance": "2025 · 阅读 Text 2 · 第30题 原文定位句",
         "sentences": [
           {
-            "sentence": "What health functions should remain at the centre, and what should be given to local leaders, often responsible for services that create health, and with a much better understanding of the needs of their populations?",
-            "translation": "哪些卫生职能应当保留在中央，哪些则应下放给地方领导——他们往往直接负责创造健康的公共服务，并能更深刻地了解本地民众的需求？",
+            "sentence": "What health functions should remain at the centre, and what should be given to local leaders…",
+            "translation": "哪些卫生职能应当保留在中央，哪些则应下放给地方领导……",
             "provenance": "2025 · 阅读 Text 2 · 第30题 原文定位句"
           },
           {
@@ -8981,13 +8950,13 @@ window.EN2_2020_2026_KEY_VOCAB = [
         ]
       }
     ],
-    "sentence": "What health functions should remain at the centre, and what should be given to local leaders, often responsible for services that create health, and with a much better understanding of the needs of their populations?",
-    "sentenceZh": "哪些卫生职能应当保留在中央，哪些则应下放给地方领导——他们往往直接负责创造健康的公共服务，并能更深刻地了解本地民众的需求？",
+    "sentence": "What health functions should remain at the centre, and what should be given to local leaders…",
+    "sentenceZh": "哪些卫生职能应当保留在中央，哪些则应下放给地方领导……",
     "provenance": "2025 · 阅读 Text 2 · 第30题 原文定位句",
     "examples": [
       {
-        "en": "What health functions should remain at the centre, and what should be given to local leaders, often responsible for services that create health, and with a much better understanding of the needs of their populations?",
-        "zh": "哪些卫生职能应当保留在中央，哪些则应下放给地方领导——他们往往直接负责创造健康的公共服务，并能更深刻地了解本地民众的需求？",
+        "en": "What health functions should remain at the centre, and what should be given to local leaders…",
+        "zh": "哪些卫生职能应当保留在中央，哪些则应下放给地方领导……",
         "provenance": "2025 · 阅读 Text 2 · 第30题 原文定位句"
       },
       {
@@ -9012,34 +8981,34 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "pos": "n.",
         "posMeaning": "安全；保障",
         "freq": 9,
-        "sentence": "With the global population predicted to hit close to 10 billion by 2050, and forecasts that agricultural production in some regions will need to nearly double to keep pace, food security is increasingly making headlines.",
-        "translation": "预计到 2050 年，全球人口将接近 100 亿，并且预测某些地区的农业产量需要增加近一倍才能跟上步伐，粮食安全越来越成为头条新闻。",
+        "sentence": "…food security is increasingly making headlines.",
+        "translation": "……并且预测某些地区的农业产量需要增加近一倍才能跟上步伐，粮食安全越来越成为头条新闻。",
         "provenance": "2021 · 阅读 Text 2 · 第1段原文",
         "sentences": [
           {
-            "sentence": "With the global population predicted to hit close to 10 billion by 2050, and forecasts that agricultural production in some regions will need to nearly double to keep pace, food security is increasingly making headlines.",
-            "translation": "预计到 2050 年，全球人口将接近 100 亿，并且预测某些地区的农业产量需要增加近一倍才能跟上步伐，粮食安全越来越成为头条新闻。",
+            "sentence": "…food security is increasingly making headlines.",
+            "translation": "……并且预测某些地区的农业产量需要增加近一倍才能跟上步伐，粮食安全越来越成为头条新闻。",
             "provenance": "2021 · 阅读 Text 2 · 第1段原文"
           },
           {
-            "sentence": "Job security or stability was the second most important career goal (work-life balance was number one), followed by a sense of being dedicated to a cause or to feel good about serving the greater good.",
+            "sentence": "Job security or stability was the second most important career goal (work-life balance was number one)…",
             "translation": "工作保障或稳定是第二重要的职业目标（工作与生活的平衡是第一位的），其次是致力于一项事业的感觉或为更大的利益服务的感觉。",
             "provenance": "2020 · 阅读 Text 4 · 第3段原文"
           }
         ]
       }
     ],
-    "sentence": "With the global population predicted to hit close to 10 billion by 2050, and forecasts that agricultural production in some regions will need to nearly double to keep pace, food security is increasingly making headlines.",
-    "sentenceZh": "预计到 2050 年，全球人口将接近 100 亿，并且预测某些地区的农业产量需要增加近一倍才能跟上步伐，粮食安全越来越成为头条新闻。",
+    "sentence": "…food security is increasingly making headlines.",
+    "sentenceZh": "……并且预测某些地区的农业产量需要增加近一倍才能跟上步伐，粮食安全越来越成为头条新闻。",
     "provenance": "2021 · 阅读 Text 2 · 第1段原文",
     "examples": [
       {
-        "en": "With the global population predicted to hit close to 10 billion by 2050, and forecasts that agricultural production in some regions will need to nearly double to keep pace, food security is increasingly making headlines.",
-        "zh": "预计到 2050 年，全球人口将接近 100 亿，并且预测某些地区的农业产量需要增加近一倍才能跟上步伐，粮食安全越来越成为头条新闻。",
+        "en": "…food security is increasingly making headlines.",
+        "zh": "……并且预测某些地区的农业产量需要增加近一倍才能跟上步伐，粮食安全越来越成为头条新闻。",
         "provenance": "2021 · 阅读 Text 2 · 第1段原文"
       },
       {
-        "en": "Job security or stability was the second most important career goal (work-life balance was number one), followed by a sense of being dedicated to a cause or to feel good about serving the greater good.",
+        "en": "Job security or stability was the second most important career goal (work-life balance was number one)…",
         "zh": "工作保障或稳定是第二重要的职业目标（工作与生活的平衡是第一位的），其次是致力于一项事业的感觉或为更大的利益服务的感觉。",
         "provenance": "2020 · 阅读 Text 4 · 第3段原文"
       }
@@ -9060,12 +9029,12 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "pos": "n.",
         "posMeaning": "忽视、疏于照管",
         "freq": 6,
-        "sentence": "But the effects of the heat were amplified by humidity—an often neglected factor in heat alert systems—and the lack of shade at the late-morning outdoor ceremony.",
+        "sentence": "But the effects of the heat were amplified by humidity— an often neglected factor in heat alert systems…",
         "translation": "然而，高温带来的影响因空气湿度（高温预警系统中常被忽视的一个因素）以及上午晚些时候户外仪式缺乏遮阴而进一步放大。",
         "provenance": "2025 · 阅读 Text 3 · 第33题 原文定位句",
         "sentences": [
           {
-            "sentence": "But the effects of the heat were amplified by humidity—an often neglected factor in heat alert systems—and the lack of shade at the late-morning outdoor ceremony.",
+            "sentence": "But the effects of the heat were amplified by humidity— an often neglected factor in heat alert systems…",
             "translation": "然而，高温带来的影响因空气湿度（高温预警系统中常被忽视的一个因素）以及上午晚些时候户外仪式缺乏遮阴而进一步放大。",
             "provenance": "2025 · 阅读 Text 3 · 第33题 原文定位句"
           },
@@ -9077,12 +9046,12 @@ window.EN2_2020_2026_KEY_VOCAB = [
         ]
       }
     ],
-    "sentence": "But the effects of the heat were amplified by humidity—an often neglected factor in heat alert systems—and the lack of shade at the late-morning outdoor ceremony.",
+    "sentence": "But the effects of the heat were amplified by humidity— an often neglected factor in heat alert systems…",
     "sentenceZh": "然而，高温带来的影响因空气湿度（高温预警系统中常被忽视的一个因素）以及上午晚些时候户外仪式缺乏遮阴而进一步放大。",
     "provenance": "2025 · 阅读 Text 3 · 第33题 原文定位句",
     "examples": [
       {
-        "en": "But the effects of the heat were amplified by humidity—an often neglected factor in heat alert systems—and the lack of shade at the late-morning outdoor ceremony.",
+        "en": "But the effects of the heat were amplified by humidity— an often neglected factor in heat alert systems…",
         "zh": "然而，高温带来的影响因空气湿度（高温预警系统中常被忽视的一个因素）以及上午晚些时候户外仪式缺乏遮阴而进一步放大。",
         "provenance": "2025 · 阅读 Text 3 · 第33题 原文定位句"
       },
@@ -9099,7 +9068,7 @@ window.EN2_2020_2026_KEY_VOCAB = [
     "freq": 4,
     "examHits": 2,
     "category": "阅读题干选项高频词",
-    "subbook": "2026真题",
+    "subbook": "2023真题",
     "morphology": "mainten-（ maintain的词干变体，维持、维护）+-ance（行为）",
     "meaning": "n. 维护；维修",
     "examUses": [
@@ -9108,13 +9077,13 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "pos": "n.",
         "posMeaning": "维护；维修",
         "freq": 4,
-        "sentence": "Collectively, they have a maintenance backlog of more than $12 billion. Roads, trails, restrooms, visitor centers and other infrastructure are crumbling.",
-        "translation": "总的来看，它们面临着超过120亿美元的维护积压。道路、步道、洗手间、游客中心以及其他基础设施都正在分崩离析。",
+        "sentence": "Collectively, they have a maintenance backlog of more than $12 billion.",
+        "translation": "他们总共有超过 120 亿美元的维护积压。",
         "provenance": "2023 · 阅读 Text 2 · 第26题 原文定位句",
         "sentences": [
           {
-            "sentence": "Collectively, they have a maintenance backlog of more than $12 billion. Roads, trails, restrooms, visitor centers and other infrastructure are crumbling.",
-            "translation": "总的来看，它们面临着超过120亿美元的维护积压。道路、步道、洗手间、游客中心以及其他基础设施都正在分崩离析。",
+            "sentence": "Collectively, they have a maintenance backlog of more than $12 billion.",
+            "translation": "他们总共有超过 120 亿美元的维护积压。",
             "provenance": "2023 · 阅读 Text 2 · 第26题 原文定位句"
           },
           {
@@ -9125,13 +9094,13 @@ window.EN2_2020_2026_KEY_VOCAB = [
         ]
       }
     ],
-    "sentence": "Collectively, they have a maintenance backlog of more than $12 billion. Roads, trails, restrooms, visitor centers and other infrastructure are crumbling.",
-    "sentenceZh": "总的来看，它们面临着超过120亿美元的维护积压。道路、步道、洗手间、游客中心以及其他基础设施都正在分崩离析。",
+    "sentence": "Collectively, they have a maintenance backlog of more than $12 billion.",
+    "sentenceZh": "他们总共有超过 120 亿美元的维护积压。",
     "provenance": "2023 · 阅读 Text 2 · 第26题 原文定位句",
     "examples": [
       {
-        "en": "Collectively, they have a maintenance backlog of more than $12 billion. Roads, trails, restrooms, visitor centers and other infrastructure are crumbling.",
-        "zh": "总的来看，它们面临着超过120亿美元的维护积压。道路、步道、洗手间、游客中心以及其他基础设施都正在分崩离析。",
+        "en": "Collectively, they have a maintenance backlog of more than $12 billion.",
+        "zh": "他们总共有超过 120 亿美元的维护积压。",
         "provenance": "2023 · 阅读 Text 2 · 第26题 原文定位句"
       },
       {
@@ -9156,12 +9125,12 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "pos": "adj.",
         "posMeaning": "紧急的；急迫的；急切的",
         "freq": 2,
-        "sentence": "The forestry and wood trade body has called for urgent action to reduce the country's reliance on timber imports and provide a stable supply of wood for future generations.",
+        "sentence": "The forestry and wood trade body has called for urgent action to reduce the country's reliance on timber imports and…",
         "translation": "该林业与木材贸易机构呼吁立即采取紧急行动，减少英国对木材进口的依赖，并为子孙后代提供稳定的木材供应。",
         "provenance": "2024 · 阅读 Text 2 · 第26题 原文定位句",
         "sentences": [
           {
-            "sentence": "The forestry and wood trade body has called for urgent action to reduce the country's reliance on timber imports and provide a stable supply of wood for future generations.",
+            "sentence": "The forestry and wood trade body has called for urgent action to reduce the country's reliance on timber imports and…",
             "translation": "该林业与木材贸易机构呼吁立即采取紧急行动，减少英国对木材进口的依赖，并为子孙后代提供稳定的木材供应。",
             "provenance": "2024 · 阅读 Text 2 · 第26题 原文定位句"
           },
@@ -9173,12 +9142,12 @@ window.EN2_2020_2026_KEY_VOCAB = [
         ]
       }
     ],
-    "sentence": "The forestry and wood trade body has called for urgent action to reduce the country's reliance on timber imports and provide a stable supply of wood for future generations.",
+    "sentence": "The forestry and wood trade body has called for urgent action to reduce the country's reliance on timber imports and…",
     "sentenceZh": "该林业与木材贸易机构呼吁立即采取紧急行动，减少英国对木材进口的依赖，并为子孙后代提供稳定的木材供应。",
     "provenance": "2024 · 阅读 Text 2 · 第26题 原文定位句",
     "examples": [
       {
-        "en": "The forestry and wood trade body has called for urgent action to reduce the country's reliance on timber imports and provide a stable supply of wood for future generations.",
+        "en": "The forestry and wood trade body has called for urgent action to reduce the country's reliance on timber imports and…",
         "zh": "该林业与木材贸易机构呼吁立即采取紧急行动，减少英国对木材进口的依赖，并为子孙后代提供稳定的木材供应。",
         "provenance": "2024 · 阅读 Text 2 · 第26题 原文定位句"
       },
@@ -9195,7 +9164,7 @@ window.EN2_2020_2026_KEY_VOCAB = [
     "freq": 3,
     "examHits": 1,
     "category": "阅读题干选项高频词",
-    "subbook": "2026真题",
+    "subbook": "2020真题",
     "morphology": "oper（工作、操作）+-ate（动词后缀）",
     "meaning": "v. 经营；运营",
     "examUses": [
@@ -9214,8 +9183,8 @@ window.EN2_2020_2026_KEY_VOCAB = [
             "provenance": "2020 · 阅读 Text 2 · 第27题 选项[D] (正解)"
           },
           {
-            "sentence": "Ferrovie dello Stato Italiane, the publicly controlled group that owns train operator Trenitalia and the national train network RFI, said 23 percent of all high-speed trains it operated were late in 2023.",
-            "translation": "控股列车运营商意铁公司和国家铁路网公司 RFI 的国有集团意大利国家铁路公司表示，2023年其运营的所有高速列车中有23%出现晚点。",
+            "sentence": "…said 23 percent of all high-speed trains it operated were late in 2023.",
+            "translation": "……2023年其运营的所有高速列车中有23%出现晚点。",
             "provenance": "2026 · 阅读 Text 3 · 第32题 原文定位句"
           }
         ]
@@ -9231,8 +9200,8 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "provenance": "2020 · 阅读 Text 2 · 第27题 选项[D] (正解)"
       },
       {
-        "en": "Ferrovie dello Stato Italiane, the publicly controlled group that owns train operator Trenitalia and the national train network RFI, said 23 percent of all high-speed trains it operated were late in 2023.",
-        "zh": "控股列车运营商意铁公司和国家铁路网公司 RFI 的国有集团意大利国家铁路公司表示，2023年其运营的所有高速列车中有23%出现晚点。",
+        "en": "…said 23 percent of all high-speed trains it operated were late in 2023.",
+        "zh": "……2023年其运营的所有高速列车中有23%出现晚点。",
         "provenance": "2026 · 阅读 Text 3 · 第32题 原文定位句"
       }
     ]
@@ -9302,7 +9271,7 @@ window.EN2_2020_2026_KEY_VOCAB = [
     "freq": 11,
     "examHits": 1,
     "category": "阅读题干选项高频词",
-    "subbook": "2026真题",
+    "subbook": "2023真题",
     "morphology": "infra-（在下面） +structure（结构）",
     "meaning": "n. 基础设施",
     "examUses": [
@@ -9311,13 +9280,13 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "pos": "n.",
         "posMeaning": "基础设施",
         "freq": 3,
-        "sentence": "Collectively, they have a maintenance backlog of more than $12 billion. Roads, trails, restrooms, visitor centers and other infrastructure are crumbling.",
-        "translation": "总的来看，它们面临着超过120亿美元的维护积压。道路、步道、洗手间、游客中心以及其他基础设施都正在分崩离析。",
+        "sentence": "Roads, trails, restrooms, visitor centers and other infrastructure are crumbling.",
+        "translation": "道路、小径、卫生间、游客中心和其他基础设施都在崩溃。",
         "provenance": "2023 · 阅读 Text 2 · 第26题 原文定位句",
         "sentences": [
           {
-            "sentence": "Collectively, they have a maintenance backlog of more than $12 billion. Roads, trails, restrooms, visitor centers and other infrastructure are crumbling.",
-            "translation": "总的来看，它们面临着超过120亿美元的维护积压。道路、步道、洗手间、游客中心以及其他基础设施都正在分崩离析。",
+            "sentence": "Roads, trails, restrooms, visitor centers and other infrastructure are crumbling.",
+            "translation": "道路、小径、卫生间、游客中心和其他基础设施都在崩溃。",
             "provenance": "2023 · 阅读 Text 2 · 第26题 原文定位句"
           },
           {
@@ -9328,13 +9297,13 @@ window.EN2_2020_2026_KEY_VOCAB = [
         ]
       }
     ],
-    "sentence": "Collectively, they have a maintenance backlog of more than $12 billion. Roads, trails, restrooms, visitor centers and other infrastructure are crumbling.",
-    "sentenceZh": "总的来看，它们面临着超过120亿美元的维护积压。道路、步道、洗手间、游客中心以及其他基础设施都正在分崩离析。",
+    "sentence": "Roads, trails, restrooms, visitor centers and other infrastructure are crumbling.",
+    "sentenceZh": "道路、小径、卫生间、游客中心和其他基础设施都在崩溃。",
     "provenance": "2023 · 阅读 Text 2 · 第26题 原文定位句",
     "examples": [
       {
-        "en": "Collectively, they have a maintenance backlog of more than $12 billion. Roads, trails, restrooms, visitor centers and other infrastructure are crumbling.",
-        "zh": "总的来看，它们面临着超过120亿美元的维护积压。道路、步道、洗手间、游客中心以及其他基础设施都正在分崩离析。",
+        "en": "Roads, trails, restrooms, visitor centers and other infrastructure are crumbling.",
+        "zh": "道路、小径、卫生间、游客中心和其他基础设施都在崩溃。",
         "provenance": "2023 · 阅读 Text 2 · 第26题 原文定位句"
       },
       {
@@ -9398,7 +9367,7 @@ window.EN2_2020_2026_KEY_VOCAB = [
     "freq": 7,
     "examHits": 2,
     "category": "阅读题干选项高频词",
-    "subbook": "2023真题",
+    "subbook": "2021真题",
     "morphology": "",
     "meaning": "v. 分析",
     "examUses": [
@@ -9407,12 +9376,12 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "pos": "v.",
         "posMeaning": "分析",
         "freq": 7,
-        "sentence": "College students’ ratings of strawberry jams and college courses aligned better with experts’ opinions when the students weren’t asked to analyze their rationale.",
+        "sentence": "…and college courses aligned better with experts’ opinions when the students weren’t asked to analyze their rationale.",
         "translation": "当大学生没有被要求分析其理由时，他们对草莓酱和大学课程的评价与专家的意见更加一致。",
         "provenance": "2021 · 阅读 Text 4 · 第4段原文",
         "sentences": [
           {
-            "sentence": "College students’ ratings of strawberry jams and college courses aligned better with experts’ opinions when the students weren’t asked to analyze their rationale.",
+            "sentence": "…and college courses aligned better with experts’ opinions when the students weren’t asked to analyze their rationale.",
             "translation": "当大学生没有被要求分析其理由时，他们对草莓酱和大学课程的评价与专家的意见更加一致。",
             "provenance": "2021 · 阅读 Text 4 · 第4段原文"
           },
@@ -9424,12 +9393,12 @@ window.EN2_2020_2026_KEY_VOCAB = [
         ]
       }
     ],
-    "sentence": "College students’ ratings of strawberry jams and college courses aligned better with experts’ opinions when the students weren’t asked to analyze their rationale.",
+    "sentence": "…and college courses aligned better with experts’ opinions when the students weren’t asked to analyze their rationale.",
     "sentenceZh": "当大学生没有被要求分析其理由时，他们对草莓酱和大学课程的评价与专家的意见更加一致。",
     "provenance": "2021 · 阅读 Text 4 · 第4段原文",
     "examples": [
       {
-        "en": "College students’ ratings of strawberry jams and college courses aligned better with experts’ opinions when the students weren’t asked to analyze their rationale.",
+        "en": "…and college courses aligned better with experts’ opinions when the students weren’t asked to analyze their rationale.",
         "zh": "当大学生没有被要求分析其理由时，他们对草莓酱和大学课程的评价与专家的意见更加一致。",
         "provenance": "2021 · 阅读 Text 4 · 第4段原文"
       },
@@ -9532,7 +9501,7 @@ window.EN2_2020_2026_KEY_VOCAB = [
     "freq": 6,
     "examHits": 2,
     "category": "阅读题干选项高频词",
-    "subbook": "2023真题",
+    "subbook": "2022真题",
     "morphology": "",
     "meaning": "v. 应对；处理（困难局面）",
     "examUses": [
@@ -9580,7 +9549,7 @@ window.EN2_2020_2026_KEY_VOCAB = [
     "freq": 6,
     "examHits": 2,
     "category": "阅读题干选项高频词",
-    "subbook": "2025真题",
+    "subbook": "2021真题",
     "morphology": "",
     "meaning": "adj. 微妙的、不易察觉的",
     "examUses": [
@@ -9589,13 +9558,13 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "pos": "adj.",
         "posMeaning": "微妙的、不易察觉的",
         "freq": 6,
-        "sentence": "Critically, another group was asked to spend a minute writing down reasons for their judgment, before giving the rating. Accuracy dropped dramatically. Ambady suspected that deliberation focused them on vivid but misleading cues, such as certain gestures or utterances, rather than letting the complex interplay of subtle signals form a holistic impression.",
-        "translation": "关键在于，另一组参与者被要求在给出评分之前，花一分钟写下他们做出判断的理由。准确率急剧下降。安巴迪推测，深思熟虑使他们聚焦于生动但具有误导性的线索上，例如某些特定的手势或话语，而不是让微妙信号的复杂相互作用形成一个整体印象。",
+        "sentence": "…rather than letting the complex interplay of subtle signals form a holistic impression.",
+        "translation": "……例如某些手势或话语，而不是让微妙信号的复杂相互作用形成整体印象。",
         "provenance": "2021 · 阅读 Text 4 · 第37题 原文定位句",
         "sentences": [
           {
-            "sentence": "Critically, another group was asked to spend a minute writing down reasons for their judgment, before giving the rating. Accuracy dropped dramatically. Ambady suspected that deliberation focused them on vivid but misleading cues, such as certain gestures or utterances, rather than letting the complex interplay of subtle signals form a holistic impression.",
-            "translation": "关键在于，另一组参与者被要求在给出评分之前，花一分钟写下他们做出判断的理由。准确率急剧下降。安巴迪推测，深思熟虑使他们聚焦于生动但具有误导性的线索上，例如某些特定的手势或话语，而不是让微妙信号的复杂相互作用形成一个整体印象。",
+            "sentence": "…rather than letting the complex interplay of subtle signals form a holistic impression.",
+            "translation": "……例如某些手势或话语，而不是让微妙信号的复杂相互作用形成整体印象。",
             "provenance": "2021 · 阅读 Text 4 · 第37题 原文定位句"
           },
           {
@@ -9606,13 +9575,13 @@ window.EN2_2020_2026_KEY_VOCAB = [
         ]
       }
     ],
-    "sentence": "Critically, another group was asked to spend a minute writing down reasons for their judgment, before giving the rating. Accuracy dropped dramatically. Ambady suspected that deliberation focused them on vivid but misleading cues, such as certain gestures or utterances, rather than letting the complex interplay of subtle signals form a holistic impression.",
-    "sentenceZh": "关键在于，另一组参与者被要求在给出评分之前，花一分钟写下他们做出判断的理由。准确率急剧下降。安巴迪推测，深思熟虑使他们聚焦于生动但具有误导性的线索上，例如某些特定的手势或话语，而不是让微妙信号的复杂相互作用形成一个整体印象。",
+    "sentence": "…rather than letting the complex interplay of subtle signals form a holistic impression.",
+    "sentenceZh": "……例如某些手势或话语，而不是让微妙信号的复杂相互作用形成整体印象。",
     "provenance": "2021 · 阅读 Text 4 · 第37题 原文定位句",
     "examples": [
       {
-        "en": "Critically, another group was asked to spend a minute writing down reasons for their judgment, before giving the rating. Accuracy dropped dramatically. Ambady suspected that deliberation focused them on vivid but misleading cues, such as certain gestures or utterances, rather than letting the complex interplay of subtle signals form a holistic impression.",
-        "zh": "关键在于，另一组参与者被要求在给出评分之前，花一分钟写下他们做出判断的理由。准确率急剧下降。安巴迪推测，深思熟虑使他们聚焦于生动但具有误导性的线索上，例如某些特定的手势或话语，而不是让微妙信号的复杂相互作用形成一个整体印象。",
+        "en": "…rather than letting the complex interplay of subtle signals form a holistic impression.",
+        "zh": "……例如某些手势或话语，而不是让微妙信号的复杂相互作用形成整体印象。",
         "provenance": "2021 · 阅读 Text 4 · 第37题 原文定位句"
       },
       {
@@ -9701,13 +9670,13 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "pos": "adj.",
         "posMeaning": "著名的、有声望的",
         "freq": 1,
-        "sentence": "Given their combined market value of more than $5.5 trillion, rifling through such small deals—many of them much less prominent than Wunderlist and Sunrise—might seem beside the point. Between them, the five biggest tech companies have spent an average of only $3.4 billion a year on sub-$1 billion acquisitions over the past five years—a drop in the ocean compared with their massive financial reserves...",
-        "translation": "鉴于它们超过5.5万亿美元的总市值，翻查这类小交易——其中许多远不如Wunderlist和Sunrise知名——可能显得有些无关紧要。在过去的五年里，这五大科技公司在低于10亿美元的收购上平均每年总共仅花费34亿美元——与其庞大的财务储备相比，简直是沧海一粟……",
+        "sentence": "…many of them much less prominent than Wunderlist and Sunrise— might seem beside the point.",
+        "translation": "……通过如此小的交易（其中许多交易远不如 Wunderlist 和 Sunrise 引人注目）似乎没有意义。",
         "provenance": "2021 · 阅读 Text 3 · 第35题 原文定位句",
         "sentences": [
           {
-            "sentence": "Given their combined market value of more than $5.5 trillion, rifling through such small deals—many of them much less prominent than Wunderlist and Sunrise—might seem beside the point. Between them, the five biggest tech companies have spent an average of only $3.4 billion a year on sub-$1 billion acquisitions over the past five years—a drop in the ocean compared with their massive financial reserves...",
-            "translation": "鉴于它们超过5.5万亿美元的总市值，翻查这类小交易——其中许多远不如Wunderlist和Sunrise知名——可能显得有些无关紧要。在过去的五年里，这五大科技公司在低于10亿美元的收购上平均每年总共仅花费34亿美元——与其庞大的财务储备相比，简直是沧海一粟……",
+            "sentence": "…many of them much less prominent than Wunderlist and Sunrise— might seem beside the point.",
+            "translation": "……通过如此小的交易（其中许多交易远不如 Wunderlist 和 Sunrise 引人注目）似乎没有意义。",
             "provenance": "2021 · 阅读 Text 3 · 第35题 原文定位句"
           }
         ]
@@ -9723,8 +9692,8 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "provenance": "2026 · 阅读 Text 4 · 第39题 选项[C]"
       },
       {
-        "en": "Given their combined market value of more than $5.5 trillion, rifling through such small deals—many of them much less prominent than Wunderlist and Sunrise—might seem beside the point. Between them, the five biggest tech companies have spent an average of only $3.4 billion a year on sub-$1 billion acquisitions over the past five years—a drop in the ocean compared with their massive financial reserves...",
-        "zh": "鉴于它们超过5.5万亿美元的总市值，翻查这类小交易——其中许多远不如Wunderlist和Sunrise知名——可能显得有些无关紧要。在过去的五年里，这五大科技公司在低于10亿美元的收购上平均每年总共仅花费34亿美元——与其庞大的财务储备相比，简直是沧海一粟……",
+        "en": "…many of them much less prominent than Wunderlist and Sunrise— might seem beside the point.",
+        "zh": "……通过如此小的交易（其中许多交易远不如 Wunderlist 和 Sunrise 引人注目）似乎没有意义。",
         "provenance": "2021 · 阅读 Text 3 · 第35题 原文定位句"
       }
     ]
@@ -9744,13 +9713,13 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "pos": "v.",
         "posMeaning": "证明……有理；为……辩解",
         "freq": 5,
-        "sentence": "There will be no charge and you will never be asked to justify or explain yourself; you will simply be welcomed in, offered help if you need it, and left alone if you do not.",
-        "translation": "这里不收取任何费用，也绝不会要求你证明自己或作出解释；如果你需要帮助，馆方就会热情迎候、施以援手；如果你不需要，也绝不会被打扰。",
+        "sentence": "There will be no charge and you will never be asked to justify or explain yourself…",
+        "translation": "……也绝不会要求你证明自己或作出解释；如果你需要帮助……",
         "provenance": "2026 · 阅读 Text 1 · 第5段原文",
         "sentences": [
           {
-            "sentence": "There will be no charge and you will never be asked to justify or explain yourself; you will simply be welcomed in, offered help if you need it, and left alone if you do not.",
-            "translation": "这里不收取任何费用，也绝不会要求你证明自己或作出解释；如果你需要帮助，馆方就会热情迎候、施以援手；如果你不需要，也绝不会被打扰。",
+            "sentence": "There will be no charge and you will never be asked to justify or explain yourself…",
+            "translation": "……也绝不会要求你证明自己或作出解释；如果你需要帮助……",
             "provenance": "2026 · 阅读 Text 1 · 第5段原文"
           },
           {
@@ -9761,13 +9730,13 @@ window.EN2_2020_2026_KEY_VOCAB = [
         ]
       }
     ],
-    "sentence": "There will be no charge and you will never be asked to justify or explain yourself; you will simply be welcomed in, offered help if you need it, and left alone if you do not.",
-    "sentenceZh": "这里不收取任何费用，也绝不会要求你证明自己或作出解释；如果你需要帮助，馆方就会热情迎候、施以援手；如果你不需要，也绝不会被打扰。",
+    "sentence": "There will be no charge and you will never be asked to justify or explain yourself…",
+    "sentenceZh": "……也绝不会要求你证明自己或作出解释；如果你需要帮助……",
     "provenance": "2026 · 阅读 Text 1 · 第5段原文",
     "examples": [
       {
-        "en": "There will be no charge and you will never be asked to justify or explain yourself; you will simply be welcomed in, offered help if you need it, and left alone if you do not.",
-        "zh": "这里不收取任何费用，也绝不会要求你证明自己或作出解释；如果你需要帮助，馆方就会热情迎候、施以援手；如果你不需要，也绝不会被打扰。",
+        "en": "There will be no charge and you will never be asked to justify or explain yourself…",
+        "zh": "……也绝不会要求你证明自己或作出解释；如果你需要帮助……",
         "provenance": "2026 · 阅读 Text 1 · 第5段原文"
       },
       {
@@ -9840,13 +9809,13 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "pos": "n.",
         "posMeaning": "替代方案；可供选择的事物",
         "freq": 3,
-        "sentence": "However, the use of artificial grass must comply with the legal and policy safeguards in place to protect biodiversity and ensure sustainable drainage, while measures such as the strengthened biodiversity duty should serve to encourage public authorities to consider sustainable alternatives.”",
-        "translation": "然而，人造草的使用必须符合现有的法律和政策保障措施，以保护生物多样性并确保可持续排水，而加强生物多样性义务等措施应有助于鼓励公共当局考虑可持续的替代方案。”",
+        "sentence": "…while measures such as the strengthened biodiversity duty should serve to encourage public authorities to consider sustainable alternatives.”",
+        "translation": "……而加强生物多样性义务等措施应有助于鼓励公共当局考虑可持续的替代方案。”",
         "provenance": "2023 · 阅读 Text 1 · 第6段原文",
         "sentences": [
           {
-            "sentence": "However, the use of artificial grass must comply with the legal and policy safeguards in place to protect biodiversity and ensure sustainable drainage, while measures such as the strengthened biodiversity duty should serve to encourage public authorities to consider sustainable alternatives.”",
-            "translation": "然而，人造草的使用必须符合现有的法律和政策保障措施，以保护生物多样性并确保可持续排水，而加强生物多样性义务等措施应有助于鼓励公共当局考虑可持续的替代方案。”",
+            "sentence": "…while measures such as the strengthened biodiversity duty should serve to encourage public authorities to consider sustainable alternatives.”",
+            "translation": "……而加强生物多样性义务等措施应有助于鼓励公共当局考虑可持续的替代方案。”",
             "provenance": "2023 · 阅读 Text 1 · 第6段原文"
           },
           {
@@ -9857,13 +9826,13 @@ window.EN2_2020_2026_KEY_VOCAB = [
         ]
       }
     ],
-    "sentence": "However, the use of artificial grass must comply with the legal and policy safeguards in place to protect biodiversity and ensure sustainable drainage, while measures such as the strengthened biodiversity duty should serve to encourage public authorities to consider sustainable alternatives.”",
-    "sentenceZh": "然而，人造草的使用必须符合现有的法律和政策保障措施，以保护生物多样性并确保可持续排水，而加强生物多样性义务等措施应有助于鼓励公共当局考虑可持续的替代方案。”",
+    "sentence": "…while measures such as the strengthened biodiversity duty should serve to encourage public authorities to consider sustainable alternatives.”",
+    "sentenceZh": "……而加强生物多样性义务等措施应有助于鼓励公共当局考虑可持续的替代方案。”",
     "provenance": "2023 · 阅读 Text 1 · 第6段原文",
     "examples": [
       {
-        "en": "However, the use of artificial grass must comply with the legal and policy safeguards in place to protect biodiversity and ensure sustainable drainage, while measures such as the strengthened biodiversity duty should serve to encourage public authorities to consider sustainable alternatives.”",
-        "zh": "然而，人造草的使用必须符合现有的法律和政策保障措施，以保护生物多样性并确保可持续排水，而加强生物多样性义务等措施应有助于鼓励公共当局考虑可持续的替代方案。”",
+        "en": "…while measures such as the strengthened biodiversity duty should serve to encourage public authorities to consider sustainable alternatives.”",
+        "zh": "……而加强生物多样性义务等措施应有助于鼓励公共当局考虑可持续的替代方案。”",
         "provenance": "2023 · 阅读 Text 1 · 第6段原文"
       },
       {
@@ -9947,34 +9916,34 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "pos": "n.",
         "posMeaning": "曝光；泄露",
         "freq": 2,
-        "sentence": "The situation presents a delicate balance between leveraging AI for its productivity gains and risking confidential data exposure.",
+        "sentence": "…presents a delicate balance between leveraging AI for its productivity gains and risking confidential data exposure.",
         "translation": "这一局面在利用人工智能获取效率收益与承担机密数据泄露风险之间形成了一种微妙的平衡。",
         "provenance": "2026 · 阅读 Text 2 · 第3段原文",
         "sentences": [
           {
-            "sentence": "The situation presents a delicate balance between leveraging AI for its productivity gains and risking confidential data exposure.",
+            "sentence": "…presents a delicate balance between leveraging AI for its productivity gains and risking confidential data exposure.",
             "translation": "这一局面在利用人工智能获取效率收益与承担机密数据泄露风险之间形成了一种微妙的平衡。",
             "provenance": "2026 · 阅读 Text 2 · 第3段原文"
           },
           {
-            "sentence": "Now the researchers are probing the specific effects of teaching style, teaching assistants’ eating habits and students’ video exposure.",
+            "sentence": "…teaching assistants’ eating habits and students’ video exposure.",
             "translation": "现在研究人员正在探讨教学风格、助教的饮食习惯和学生视频曝光的具体影响。",
             "provenance": "2022 · 阅读 Text 4 · 第5段原文"
           }
         ]
       }
     ],
-    "sentence": "The situation presents a delicate balance between leveraging AI for its productivity gains and risking confidential data exposure.",
+    "sentence": "…presents a delicate balance between leveraging AI for its productivity gains and risking confidential data exposure.",
     "sentenceZh": "这一局面在利用人工智能获取效率收益与承担机密数据泄露风险之间形成了一种微妙的平衡。",
     "provenance": "2026 · 阅读 Text 2 · 第3段原文",
     "examples": [
       {
-        "en": "The situation presents a delicate balance between leveraging AI for its productivity gains and risking confidential data exposure.",
+        "en": "…presents a delicate balance between leveraging AI for its productivity gains and risking confidential data exposure.",
         "zh": "这一局面在利用人工智能获取效率收益与承担机密数据泄露风险之间形成了一种微妙的平衡。",
         "provenance": "2026 · 阅读 Text 2 · 第3段原文"
       },
       {
-        "en": "Now the researchers are probing the specific effects of teaching style, teaching assistants’ eating habits and students’ video exposure.",
+        "en": "…teaching assistants’ eating habits and students’ video exposure.",
         "zh": "现在研究人员正在探讨教学风格、助教的饮食习惯和学生视频曝光的具体影响。",
         "provenance": "2022 · 阅读 Text 4 · 第5段原文"
       }
@@ -10033,13 +10002,13 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "pos": "v.",
         "posMeaning": "忽视；不理会",
         "freq": 9,
-        "sentence": "\"The American Medical Association advises physicians that 'in situations where clear evidence of substantial driving impairment implies a strong threat to patient and public safety, and where the physician's advice to discontinue driving privileges is ignored, it is desirable and ethical to notify the Department of Motor Vehicles,'\" Menke wrote.",
-        "translation": "门克写道：“美国医学会建议医生：‘在确凿证据表明驾驶能力严重受损、对患者和公共安全构成重大威胁，且医生提出的停止驾驶建议遭到无视的情况下，通知机动车管理部门既是合宜之举，也符合职业伦理。’”",
+        "sentence": "…and where the physician's advice to discontinue driving privileges is ignored…",
+        "translation": "……且医生提出的停止驾驶建议遭到无视的情况下，通知机动车管理部门既是合宜之举……",
         "provenance": "2024 · 阅读 Text 3 · 第2段原文",
         "sentences": [
           {
-            "sentence": "\"The American Medical Association advises physicians that 'in situations where clear evidence of substantial driving impairment implies a strong threat to patient and public safety, and where the physician's advice to discontinue driving privileges is ignored, it is desirable and ethical to notify the Department of Motor Vehicles,'\" Menke wrote.",
-            "translation": "门克写道：“美国医学会建议医生：‘在确凿证据表明驾驶能力严重受损、对患者和公共安全构成重大威胁，且医生提出的停止驾驶建议遭到无视的情况下，通知机动车管理部门既是合宜之举，也符合职业伦理。’”",
+            "sentence": "…and where the physician's advice to discontinue driving privileges is ignored…",
+            "translation": "……且医生提出的停止驾驶建议遭到无视的情况下，通知机动车管理部门既是合宜之举……",
             "provenance": "2024 · 阅读 Text 3 · 第2段原文"
           },
           {
@@ -10050,13 +10019,13 @@ window.EN2_2020_2026_KEY_VOCAB = [
         ]
       }
     ],
-    "sentence": "\"The American Medical Association advises physicians that 'in situations where clear evidence of substantial driving impairment implies a strong threat to patient and public safety, and where the physician's advice to discontinue driving privileges is ignored, it is desirable and ethical to notify the Department of Motor Vehicles,'\" Menke wrote.",
-    "sentenceZh": "门克写道：“美国医学会建议医生：‘在确凿证据表明驾驶能力严重受损、对患者和公共安全构成重大威胁，且医生提出的停止驾驶建议遭到无视的情况下，通知机动车管理部门既是合宜之举，也符合职业伦理。’”",
+    "sentence": "…and where the physician's advice to discontinue driving privileges is ignored…",
+    "sentenceZh": "……且医生提出的停止驾驶建议遭到无视的情况下，通知机动车管理部门既是合宜之举……",
     "provenance": "2024 · 阅读 Text 3 · 第2段原文",
     "examples": [
       {
-        "en": "\"The American Medical Association advises physicians that 'in situations where clear evidence of substantial driving impairment implies a strong threat to patient and public safety, and where the physician's advice to discontinue driving privileges is ignored, it is desirable and ethical to notify the Department of Motor Vehicles,'\" Menke wrote.",
-        "zh": "门克写道：“美国医学会建议医生：‘在确凿证据表明驾驶能力严重受损、对患者和公共安全构成重大威胁，且医生提出的停止驾驶建议遭到无视的情况下，通知机动车管理部门既是合宜之举，也符合职业伦理。’”",
+        "en": "…and where the physician's advice to discontinue driving privileges is ignored…",
+        "zh": "……且医生提出的停止驾驶建议遭到无视的情况下，通知机动车管理部门既是合宜之举……",
         "provenance": "2024 · 阅读 Text 3 · 第2段原文"
       },
       {
@@ -10072,7 +10041,7 @@ window.EN2_2020_2026_KEY_VOCAB = [
     "freq": 5,
     "examHits": 1,
     "category": "阅读题干选项高频词",
-    "subbook": "2026真题",
+    "subbook": "2022真题",
     "morphology": "present（去掉词尾ent，在场的、 存在的）+-ence （状态）",
     "meaning": "n. 存在；在场",
     "examUses": [
@@ -10091,8 +10060,8 @@ window.EN2_2020_2026_KEY_VOCAB = [
             "provenance": "2022 · 阅读 Text 3 · 第32题 选项[D] (正解)"
           },
           {
-            "sentence": "The review recommends a national branding campaign to give libraries a stronger physical presence, the reintroduction of a scheme to enable members to use their card in any library in the country, and automatic memberships for children.",
-            "translation": "该调查报告建议开展一场全国性品牌宣传活动，以赋予图书馆更鲜明的实体存在感；重新推出一项允许会员持卡在全英任意图书馆借阅的通借计划；并为儿童自动办理借书证。",
+            "sentence": "The review recommends a national branding campaign to give libraries a stronger physical presence…",
+            "translation": "……以赋予图书馆更鲜明的实体存在感；重新推出一项允许会员持卡在全英任意图书馆借阅的通借计划……",
             "provenance": "2026 · 阅读 Text 1 · 第25题 原文定位句"
           }
         ]
@@ -10108,8 +10077,8 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "provenance": "2022 · 阅读 Text 3 · 第32题 选项[D] (正解)"
       },
       {
-        "en": "The review recommends a national branding campaign to give libraries a stronger physical presence, the reintroduction of a scheme to enable members to use their card in any library in the country, and automatic memberships for children.",
-        "zh": "该调查报告建议开展一场全国性品牌宣传活动，以赋予图书馆更鲜明的实体存在感；重新推出一项允许会员持卡在全英任意图书馆借阅的通借计划；并为儿童自动办理借书证。",
+        "en": "The review recommends a national branding campaign to give libraries a stronger physical presence…",
+        "zh": "……以赋予图书馆更鲜明的实体存在感；重新推出一项允许会员持卡在全英任意图书馆借阅的通借计划……",
         "provenance": "2026 · 阅读 Text 1 · 第25题 原文定位句"
       }
     ]
@@ -10139,8 +10108,8 @@ window.EN2_2020_2026_KEY_VOCAB = [
             "provenance": "2022 · 阅读 Text 4 · 第39题 选项[C] (正解)"
           },
           {
-            "sentence": "A judge has now overruled the city’s decision to stop levying fines, ordering them reinstated. But with legal battles ahead, the zone’s future looks uncertain at best.",
-            "translation": "一名法官现已推翻了该市停止征收罚款的决定，下令恢复罚款。但随着前方诉讼战的展开，该区域的前景充其量是充满不确定性的。",
+            "sentence": "But with legal battles ahead, the zone’s future looks uncertain at best.",
+            "translation": "但随着未来的法律斗争，该地区的未来充其量也是不确定的。",
             "provenance": "2020 · 阅读 Text 3 · 第31题 原文定位句"
           }
         ]
@@ -10156,8 +10125,8 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "provenance": "2022 · 阅读 Text 4 · 第39题 选项[C] (正解)"
       },
       {
-        "en": "A judge has now overruled the city’s decision to stop levying fines, ordering them reinstated. But with legal battles ahead, the zone’s future looks uncertain at best.",
-        "zh": "一名法官现已推翻了该市停止征收罚款的决定，下令恢复罚款。但随着前方诉讼战的展开，该区域的前景充其量是充满不确定性的。",
+        "en": "But with legal battles ahead, the zone’s future looks uncertain at best.",
+        "zh": "但随着未来的法律斗争，该地区的未来充其量也是不确定的。",
         "provenance": "2020 · 阅读 Text 3 · 第31题 原文定位句"
       }
     ]
@@ -10177,34 +10146,34 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "pos": "n.",
         "posMeaning": "要求；需要",
         "freq": 11,
-        "sentence": "As more states consider promulgating additional regulations, there is a need for greater accountability from within the business community. Dark patterns also can be addressed on a self-regulatory basis, but only if organizations hold themselves accountable, not just to legal requirements, but also to industry best practices and standards.",
-        "translation": "随着越来越多的州考虑颁布更多法规，商业界内部需要承担更大的问责责任。暗黑模式也可以在自律的基础上加以解决，但前提是各机构不仅要对自己符合法律要求负责，还要对行业最佳实践和标准负责。",
-        "provenance": "2022 · 阅读 Text 3 · 第35题 原文定位句",
+        "sentence": "According to the last paragraph, a key to coping with dark patterns is [A] new legal requirements.",
+        "translation": "根据最后一段，应对暗黑模式的一个关键是【新的法律要求】。",
+        "provenance": "2022 · 阅读 Text 3 · 第35题 选项[A]",
         "sentences": [
           {
-            "sentence": "As more states consider promulgating additional regulations, there is a need for greater accountability from within the business community. Dark patterns also can be addressed on a self-regulatory basis, but only if organizations hold themselves accountable, not just to legal requirements, but also to industry best practices and standards.",
-            "translation": "随着越来越多的州考虑颁布更多法规，商业界内部需要承担更大的问责责任。暗黑模式也可以在自律的基础上加以解决，但前提是各机构不仅要对自己符合法律要求负责，还要对行业最佳实践和标准负责。",
-            "provenance": "2022 · 阅读 Text 3 · 第35题 原文定位句"
+            "sentence": "According to the last paragraph, a key to coping with dark patterns is [A] new legal requirements.",
+            "translation": "根据最后一段，应对暗黑模式的一个关键是【新的法律要求】。",
+            "provenance": "2022 · 阅读 Text 3 · 第35题 选项[A]"
           },
           {
-            "sentence": "“Reskilling” is something that sounds like a buzzword but is actually a requirement if we plan to have a future where a lot of would-be workers do not get left behind.",
+            "sentence": "…that sounds like a buzzword but is actually a requirement if we plan to have a future where a lot of would-be…",
             "translation": "“再培训”听起来像是一个流行词，但如果我们计划拥有一个让许多未来的工人不被抛在后面的未来，那么它实际上是一个要求。",
             "provenance": "2021 · 阅读 Text 1 · 第1段原文"
           }
         ]
       }
     ],
-    "sentence": "As more states consider promulgating additional regulations, there is a need for greater accountability from within the business community. Dark patterns also can be addressed on a self-regulatory basis, but only if organizations hold themselves accountable, not just to legal requirements, but also to industry best practices and standards.",
-    "sentenceZh": "随着越来越多的州考虑颁布更多法规，商业界内部需要承担更大的问责责任。暗黑模式也可以在自律的基础上加以解决，但前提是各机构不仅要对自己符合法律要求负责，还要对行业最佳实践和标准负责。",
-    "provenance": "2022 · 阅读 Text 3 · 第35题 原文定位句",
+    "sentence": "According to the last paragraph, a key to coping with dark patterns is [A] new legal requirements.",
+    "sentenceZh": "根据最后一段，应对暗黑模式的一个关键是【新的法律要求】。",
+    "provenance": "2022 · 阅读 Text 3 · 第35题 选项[A]",
     "examples": [
       {
-        "en": "As more states consider promulgating additional regulations, there is a need for greater accountability from within the business community. Dark patterns also can be addressed on a self-regulatory basis, but only if organizations hold themselves accountable, not just to legal requirements, but also to industry best practices and standards.",
-        "zh": "随着越来越多的州考虑颁布更多法规，商业界内部需要承担更大的问责责任。暗黑模式也可以在自律的基础上加以解决，但前提是各机构不仅要对自己符合法律要求负责，还要对行业最佳实践和标准负责。",
-        "provenance": "2022 · 阅读 Text 3 · 第35题 原文定位句"
+        "en": "According to the last paragraph, a key to coping with dark patterns is [A] new legal requirements.",
+        "zh": "根据最后一段，应对暗黑模式的一个关键是【新的法律要求】。",
+        "provenance": "2022 · 阅读 Text 3 · 第35题 选项[A]"
       },
       {
-        "en": "“Reskilling” is something that sounds like a buzzword but is actually a requirement if we plan to have a future where a lot of would-be workers do not get left behind.",
+        "en": "…that sounds like a buzzword but is actually a requirement if we plan to have a future where a lot of would-be…",
         "zh": "“再培训”听起来像是一个流行词，但如果我们计划拥有一个让许多未来的工人不被抛在后面的未来，那么它实际上是一个要求。",
         "provenance": "2021 · 阅读 Text 1 · 第1段原文"
       }
@@ -10302,7 +10271,7 @@ window.EN2_2020_2026_KEY_VOCAB = [
     "freq": 2,
     "examHits": 2,
     "category": "同义替换与解题词",
-    "subbook": "2024真题",
+    "subbook": "2023真题",
     "morphology": "signific-（表示； 意味）+-ance（ 性质、状态）",
     "meaning": "n. 重要性；意义",
     "examUses": [
@@ -10455,8 +10424,8 @@ window.EN2_2020_2026_KEY_VOCAB = [
             "provenance": "2024 · 阅读 Text 4 · 第38题 选项[C]"
           },
           {
-            "sentence": "Even if we converted all the suitable land to fields of fruit and veg—which would involve taking out all the nature reserves and removing thousands of people from their homes—we would achieve only a 30 per cent boost in crop production.",
-            "translation": "即使我们将所有合适的土地改造成果蔬田（这将涉及清除所有自然保护区并让数千人离开家园），我们也只能实现农作物产量提高 30%。",
+            "sentence": "…which would involve taking out all the nature reserves and removing thousands of people from their homes…",
+            "translation": "即使我们将所有合适的土地改造成果蔬田（这将涉及清除所有自然保护区并让数千人离开家园）……",
             "provenance": "2021 · 阅读 Text 2 · 第5段原文"
           }
         ]
@@ -10472,8 +10441,8 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "provenance": "2024 · 阅读 Text 4 · 第38题 选项[C]"
       },
       {
-        "en": "Even if we converted all the suitable land to fields of fruit and veg—which would involve taking out all the nature reserves and removing thousands of people from their homes—we would achieve only a 30 per cent boost in crop production.",
-        "zh": "即使我们将所有合适的土地改造成果蔬田（这将涉及清除所有自然保护区并让数千人离开家园），我们也只能实现农作物产量提高 30%。",
+        "en": "…which would involve taking out all the nature reserves and removing thousands of people from their homes…",
+        "zh": "即使我们将所有合适的土地改造成果蔬田（这将涉及清除所有自然保护区并让数千人离开家园）……",
         "provenance": "2021 · 阅读 Text 2 · 第5段原文"
       }
     ]
@@ -10522,7 +10491,7 @@ window.EN2_2020_2026_KEY_VOCAB = [
     "freq": 3,
     "examHits": 1,
     "category": "阅读题干选项高频词",
-    "subbook": "2024真题",
+    "subbook": "2022真题",
     "morphology": "ethic（道德；伦理）+-al（与…… 有关的）",
     "meaning": "adj. 合乎道德的",
     "examUses": [
@@ -10541,8 +10510,8 @@ window.EN2_2020_2026_KEY_VOCAB = [
             "provenance": "2022 · 阅读 Text 3 · 第4段原文"
           },
           {
-            "sentence": "\"The American Medical Association advises physicians that 'in situations where clear evidence of substantial driving impairment implies a strong threat to patient and public safety, and where the physician's advice to discontinue driving privileges is ignored, it is desirable and ethical to notify the Department of Motor Vehicles,'\" Menke wrote.",
-            "translation": "门克写道：“美国医学会建议医生：‘在确凿证据表明驾驶能力严重受损、对患者和公共安全构成重大威胁，且医生提出的停止驾驶建议遭到无视的情况下，通知机动车管理部门既是合宜之举，也符合职业伦理。’”",
+            "sentence": "…it is desirable and ethical to notify the Department of Motor Vehicles,'\" Menke wrote.",
+            "translation": "……通知机动车管理部门既是合宜之举，也符合职业伦理。’”",
             "provenance": "2024 · 阅读 Text 3 · 第2段原文"
           }
         ]
@@ -10558,8 +10527,8 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "provenance": "2022 · 阅读 Text 3 · 第4段原文"
       },
       {
-        "en": "\"The American Medical Association advises physicians that 'in situations where clear evidence of substantial driving impairment implies a strong threat to patient and public safety, and where the physician's advice to discontinue driving privileges is ignored, it is desirable and ethical to notify the Department of Motor Vehicles,'\" Menke wrote.",
-        "zh": "门克写道：“美国医学会建议医生：‘在确凿证据表明驾驶能力严重受损、对患者和公共安全构成重大威胁，且医生提出的停止驾驶建议遭到无视的情况下，通知机动车管理部门既是合宜之举，也符合职业伦理。’”",
+        "en": "…it is desirable and ethical to notify the Department of Motor Vehicles,'\" Menke wrote.",
+        "zh": "……通知机动车管理部门既是合宜之举，也符合职业伦理。’”",
         "provenance": "2024 · 阅读 Text 3 · 第2段原文"
       }
     ]
@@ -10570,7 +10539,7 @@ window.EN2_2020_2026_KEY_VOCAB = [
     "freq": 9,
     "examHits": 1,
     "category": "阅读题干选项高频词",
-    "subbook": "2026真题",
+    "subbook": "2021真题",
     "morphology": "e-（移出）+limi n（门槛、界限） +-ate（形成动作）",
     "meaning": "v. 消除；去除；取消",
     "examUses": [
@@ -10589,8 +10558,8 @@ window.EN2_2020_2026_KEY_VOCAB = [
             "provenance": "2021 · 阅读 Text 3 · 第32题 选项[B] (正解)"
           },
           {
-            "sentence": "We are eliminating a stage, booking fewer performers and making additional cuts to reduce our costs, all while striving to keep the festival as vibrant as ever, as supportive of local artists and businesses, and as true to Wicker Park's unique spirit and reputation as festgoers have come to expect.",
-            "translation": "我们取消了一个舞台、减少了表演场次并进一步削减开支，同时竭力保持节日一如既往的活力、一如既往对本土艺术家和商户的支持，以及不负参与者长久期待的威克公园独特精神与口碑。",
+            "sentence": "We are eliminating a stage, booking fewer performers and making additional cuts to reduce our costs…",
+            "translation": "我们取消了一个舞台、减少了表演场次并进一步削减开支……",
             "provenance": "2026 · 阅读 Text 4 · 第39题 原文定位句"
           }
         ]
@@ -10606,8 +10575,8 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "provenance": "2021 · 阅读 Text 3 · 第32题 选项[B] (正解)"
       },
       {
-        "en": "We are eliminating a stage, booking fewer performers and making additional cuts to reduce our costs, all while striving to keep the festival as vibrant as ever, as supportive of local artists and businesses, and as true to Wicker Park's unique spirit and reputation as festgoers have come to expect.",
-        "zh": "我们取消了一个舞台、减少了表演场次并进一步削减开支，同时竭力保持节日一如既往的活力、一如既往对本土艺术家和商户的支持，以及不负参与者长久期待的威克公园独特精神与口碑。",
+        "en": "We are eliminating a stage, booking fewer performers and making additional cuts to reduce our costs…",
+        "zh": "我们取消了一个舞台、减少了表演场次并进一步削减开支……",
         "provenance": "2026 · 阅读 Text 4 · 第39题 原文定位句"
       }
     ]
@@ -10627,12 +10596,12 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "pos": "v.",
         "posMeaning": "使能够、使成为可能",
         "freq": 4,
-        "sentence": "The Nagpur project has already created a risk and vulnerability map, which enabled Kotharkar to tell officials which neighborhoods to focus on in the event of a heat wave this summer.",
+        "sentence": "…which enabled Kotharkar to tell officials which neighborhoods to focus on in the event of a heat wave this summer.",
         "translation": "那格浦尔项目已经绘制出一份风险与脆弱性地图，使科塔卡尔能够告知官员在今年夏季热浪来袭时应重点关注哪些社区。",
         "provenance": "2025 · 阅读 Text 3 · 第34题 原文定位句",
         "sentences": [
           {
-            "sentence": "The Nagpur project has already created a risk and vulnerability map, which enabled Kotharkar to tell officials which neighborhoods to focus on in the event of a heat wave this summer.",
+            "sentence": "…which enabled Kotharkar to tell officials which neighborhoods to focus on in the event of a heat wave this summer.",
             "translation": "那格浦尔项目已经绘制出一份风险与脆弱性地图，使科塔卡尔能够告知官员在今年夏季热浪来袭时应重点关注哪些社区。",
             "provenance": "2025 · 阅读 Text 3 · 第34题 原文定位句"
           },
@@ -10644,12 +10613,12 @@ window.EN2_2020_2026_KEY_VOCAB = [
         ]
       }
     ],
-    "sentence": "The Nagpur project has already created a risk and vulnerability map, which enabled Kotharkar to tell officials which neighborhoods to focus on in the event of a heat wave this summer.",
+    "sentence": "…which enabled Kotharkar to tell officials which neighborhoods to focus on in the event of a heat wave this summer.",
     "sentenceZh": "那格浦尔项目已经绘制出一份风险与脆弱性地图，使科塔卡尔能够告知官员在今年夏季热浪来袭时应重点关注哪些社区。",
     "provenance": "2025 · 阅读 Text 3 · 第34题 原文定位句",
     "examples": [
       {
-        "en": "The Nagpur project has already created a risk and vulnerability map, which enabled Kotharkar to tell officials which neighborhoods to focus on in the event of a heat wave this summer.",
+        "en": "…which enabled Kotharkar to tell officials which neighborhoods to focus on in the event of a heat wave this summer.",
         "zh": "那格浦尔项目已经绘制出一份风险与脆弱性地图，使科塔卡尔能够告知官员在今年夏季热浪来袭时应重点关注哪些社区。",
         "provenance": "2025 · 阅读 Text 3 · 第34题 原文定位句"
       },
@@ -10666,7 +10635,7 @@ window.EN2_2020_2026_KEY_VOCAB = [
     "freq": 10,
     "examHits": 1,
     "category": "阅读题干选项高频词",
-    "subbook": "2025真题",
+    "subbook": "2022真题",
     "morphology": "work（工作） +force（人员组成的力量）",
     "meaning": "n. 劳动力；全体工作人员",
     "examUses": [
@@ -10685,7 +10654,7 @@ window.EN2_2020_2026_KEY_VOCAB = [
             "provenance": "2022 · 阅读 Text 2 · 第1段原文"
           },
           {
-            "sentence": "As demand for healthcare continues to grow, pressures on the workforce—which is already near breaking point—will only become more acute.",
+            "sentence": "…pressures on the workforce— which is already near breaking point— will only become more acute.",
             "translation": "随着医疗需求持续攀升，本就已接近崩溃边缘的医护人力压力只会变得更为严峻。",
             "provenance": "2025 · 阅读 Text 2 · 第2段原文"
           }
@@ -10702,7 +10671,7 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "provenance": "2022 · 阅读 Text 2 · 第1段原文"
       },
       {
-        "en": "As demand for healthcare continues to grow, pressures on the workforce—which is already near breaking point—will only become more acute.",
+        "en": "…pressures on the workforce— which is already near breaking point— will only become more acute.",
         "zh": "随着医疗需求持续攀升，本就已接近崩溃边缘的医护人力压力只会变得更为严峻。",
         "provenance": "2025 · 阅读 Text 2 · 第2段原文"
       }
@@ -10714,7 +10683,7 @@ window.EN2_2020_2026_KEY_VOCAB = [
     "freq": 2,
     "examHits": 1,
     "category": "阅读题干选项高频词",
-    "subbook": "2023真题",
+    "subbook": "2020真题",
     "morphology": "controversy（争论，去掉末尾y） +-ial（与……有关的）",
     "meaning": "adj. 有争议的",
     "examUses": [
@@ -10723,12 +10692,12 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "pos": "adj.",
         "posMeaning": "有争议的",
         "freq": 2,
-        "sentence": "Among other weaknesses, the measures cities must employ when left to tackle dirty air on their own are politically controversial, and therefore vulnerable.",
+        "sentence": "…the measures cities must employ when left to tackle dirty air on their own are politically controversial…",
         "translation": "除其他弱点外，城市在自行解决空气污染问题时必须采取的措施在政治上存在争议，因此很脆弱。",
         "provenance": "2020 · 阅读 Text 3 · 第3段原文",
         "sentences": [
           {
-            "sentence": "Among other weaknesses, the measures cities must employ when left to tackle dirty air on their own are politically controversial, and therefore vulnerable.",
+            "sentence": "…the measures cities must employ when left to tackle dirty air on their own are politically controversial…",
             "translation": "除其他弱点外，城市在自行解决空气污染问题时必须采取的措施在政治上存在争议，因此很脆弱。",
             "provenance": "2020 · 阅读 Text 3 · 第3段原文"
           },
@@ -10740,12 +10709,12 @@ window.EN2_2020_2026_KEY_VOCAB = [
         ]
       }
     ],
-    "sentence": "Among other weaknesses, the measures cities must employ when left to tackle dirty air on their own are politically controversial, and therefore vulnerable.",
+    "sentence": "…the measures cities must employ when left to tackle dirty air on their own are politically controversial…",
     "sentenceZh": "除其他弱点外，城市在自行解决空气污染问题时必须采取的措施在政治上存在争议，因此很脆弱。",
     "provenance": "2020 · 阅读 Text 3 · 第3段原文",
     "examples": [
       {
-        "en": "Among other weaknesses, the measures cities must employ when left to tackle dirty air on their own are politically controversial, and therefore vulnerable.",
+        "en": "…the measures cities must employ when left to tackle dirty air on their own are politically controversial…",
         "zh": "除其他弱点外，城市在自行解决空气污染问题时必须采取的措施在政治上存在争议，因此很脆弱。",
         "provenance": "2020 · 阅读 Text 3 · 第3段原文"
       },
@@ -10841,7 +10810,7 @@ window.EN2_2020_2026_KEY_VOCAB = [
     "freq": 17,
     "examHits": 1,
     "category": "新题型与多义考点词",
-    "subbook": "2024真题",
+    "subbook": "2023真题",
     "morphology": "re-（带回）+lat （携带、承载） +e（词形结尾）",
     "meaning": "v. 与……有关；涉及",
     "examUses": [
@@ -10850,14 +10819,14 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "pos": "v.",
         "posMeaning": "与……有关；涉及",
         "freq": 16,
-        "sentence": "One idea is that teenage behavior is related to what researchers call “reward sensitivity.” Decision-making always involves balancing rewards and risks, benefits and costs.",
+        "sentence": "One idea is that teenage behavior is related to what researchers call “reward sensitivity.” ...",
         "translation": "一种观点是，青少年的行为与研究人员所说的“奖励敏感性”有关。决策总是涉及平衡回报与风险、收益与成本。",
-        "provenance": "2023 · 阅读 Text 4 · 第6段原文",
+        "provenance": "2023 · 阅读 Text 4 · 第39题 原文定位句",
         "sentences": [
           {
-            "sentence": "One idea is that teenage behavior is related to what researchers call “reward sensitivity.” Decision-making always involves balancing rewards and risks, benefits and costs.",
+            "sentence": "One idea is that teenage behavior is related to what researchers call “reward sensitivity.” ...",
             "translation": "一种观点是，青少年的行为与研究人员所说的“奖励敏感性”有关。决策总是涉及平衡回报与风险、收益与成本。",
-            "provenance": "2023 · 阅读 Text 4 · 第6段原文"
+            "provenance": "2023 · 阅读 Text 4 · 第39题 原文定位句"
           },
           {
             "sentence": "If you look at the apps on your phone, chances are you have at least one related to your health—and probably several.",
@@ -10867,14 +10836,14 @@ window.EN2_2020_2026_KEY_VOCAB = [
         ]
       }
     ],
-    "sentence": "One idea is that teenage behavior is related to what researchers call “reward sensitivity.” Decision-making always involves balancing rewards and risks, benefits and costs.",
+    "sentence": "One idea is that teenage behavior is related to what researchers call “reward sensitivity.” ...",
     "sentenceZh": "一种观点是，青少年的行为与研究人员所说的“奖励敏感性”有关。决策总是涉及平衡回报与风险、收益与成本。",
-    "provenance": "2023 · 阅读 Text 4 · 第6段原文",
+    "provenance": "2023 · 阅读 Text 4 · 第39题 原文定位句",
     "examples": [
       {
-        "en": "One idea is that teenage behavior is related to what researchers call “reward sensitivity.” Decision-making always involves balancing rewards and risks, benefits and costs.",
+        "en": "One idea is that teenage behavior is related to what researchers call “reward sensitivity.” ...",
         "zh": "一种观点是，青少年的行为与研究人员所说的“奖励敏感性”有关。决策总是涉及平衡回报与风险、收益与成本。",
-        "provenance": "2023 · 阅读 Text 4 · 第6段原文"
+        "provenance": "2023 · 阅读 Text 4 · 第39题 原文定位句"
       },
       {
         "en": "If you look at the apps on your phone, chances are you have at least one related to your health—and probably several.",
@@ -10898,34 +10867,34 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "pos": "n.",
         "posMeaning": "人才；有才能的人",
         "freq": 5,
-        "sentence": "Both apps, however, were later scrapped, after Microsoft said it had used their best features in its own products. Their teams of engineers stayed on, making them two of the many “acqui-hires” that the biggest companies have used to feed their great hunger for tech talent.",
-        "translation": "然而，在微软表示已在其自身产品中使用了它们最好的功能后，这两款应用程序随后都被废弃了。但它们的工程师团队留了下来，成为大公司用来满足对技术人才巨大渴求的众多“人才收购”中的两例。",
+        "sentence": "…making them two of the many “acqui-hires” that the biggest companies have used to feed their great hunger for tech talent.",
+        "translation": "他们的工程师团队留下来，使他们成为最大的公司用来满足对技术人才的巨大渴望的众多“收购员工”中的两个。",
         "provenance": "2021 · 阅读 Text 3 · 第31题 原文定位句",
         "sentences": [
           {
-            "sentence": "Both apps, however, were later scrapped, after Microsoft said it had used their best features in its own products. Their teams of engineers stayed on, making them two of the many “acqui-hires” that the biggest companies have used to feed their great hunger for tech talent.",
-            "translation": "然而，在微软表示已在其自身产品中使用了它们最好的功能后，这两款应用程序随后都被废弃了。但它们的工程师团队留了下来，成为大公司用来满足对技术人才巨大渴求的众多“人才收购”中的两例。",
+            "sentence": "…making them two of the many “acqui-hires” that the biggest companies have used to feed their great hunger for tech talent.",
+            "translation": "他们的工程师团队留下来，使他们成为最大的公司用来满足对技术人才的巨大渴望的众多“收购员工”中的两个。",
             "provenance": "2021 · 阅读 Text 3 · 第31题 原文定位句"
           },
           {
-            "sentence": "The best model for understanding the growth of CEO pay is that of limited CEO talent in a world where business opportunities for the top firms are growing rapidly.",
+            "sentence": "…the growth of CEO pay is that of limited CEO talent in a world where business opportunities for the top firms are…",
             "translation": "理解CEO薪酬增长的最佳模型是：在这个顶尖企业的商业机会迅速增长的世界里，顶尖CEO人才却是有限的。",
             "provenance": "2020 · 阅读 Text 2 · 第26题 原文定位句"
           }
         ]
       }
     ],
-    "sentence": "Both apps, however, were later scrapped, after Microsoft said it had used their best features in its own products. Their teams of engineers stayed on, making them two of the many “acqui-hires” that the biggest companies have used to feed their great hunger for tech talent.",
-    "sentenceZh": "然而，在微软表示已在其自身产品中使用了它们最好的功能后，这两款应用程序随后都被废弃了。但它们的工程师团队留了下来，成为大公司用来满足对技术人才巨大渴求的众多“人才收购”中的两例。",
+    "sentence": "…making them two of the many “acqui-hires” that the biggest companies have used to feed their great hunger for tech talent.",
+    "sentenceZh": "他们的工程师团队留下来，使他们成为最大的公司用来满足对技术人才的巨大渴望的众多“收购员工”中的两个。",
     "provenance": "2021 · 阅读 Text 3 · 第31题 原文定位句",
     "examples": [
       {
-        "en": "Both apps, however, were later scrapped, after Microsoft said it had used their best features in its own products. Their teams of engineers stayed on, making them two of the many “acqui-hires” that the biggest companies have used to feed their great hunger for tech talent.",
-        "zh": "然而，在微软表示已在其自身产品中使用了它们最好的功能后，这两款应用程序随后都被废弃了。但它们的工程师团队留了下来，成为大公司用来满足对技术人才巨大渴求的众多“人才收购”中的两例。",
+        "en": "…making them two of the many “acqui-hires” that the biggest companies have used to feed their great hunger for tech talent.",
+        "zh": "他们的工程师团队留下来，使他们成为最大的公司用来满足对技术人才的巨大渴望的众多“收购员工”中的两个。",
         "provenance": "2021 · 阅读 Text 3 · 第31题 原文定位句"
       },
       {
-        "en": "The best model for understanding the growth of CEO pay is that of limited CEO talent in a world where business opportunities for the top firms are growing rapidly.",
+        "en": "…the growth of CEO pay is that of limited CEO talent in a world where business opportunities for the top firms are…",
         "zh": "理解CEO薪酬增长的最佳模型是：在这个顶尖企业的商业机会迅速增长的世界里，顶尖CEO人才却是有限的。",
         "provenance": "2020 · 阅读 Text 2 · 第26题 原文定位句"
       }
@@ -11020,7 +10989,7 @@ window.EN2_2020_2026_KEY_VOCAB = [
   {
     "rank": 195,
     "word": "treatment",
-    "freq": 4,
+    "freq": 3,
     "examHits": 1,
     "category": "新题型与多义考点词",
     "subbook": "2025真题",
@@ -11042,8 +11011,8 @@ window.EN2_2020_2026_KEY_VOCAB = [
             "provenance": "2025 · 阅读 Text 3 · 第35题 选项[A]"
           },
           {
-            "sentence": "With more than 6.8 million on waitlists, healthcare is becoming increasingly inaccessible for those who cannot opt to pay for private treatment; and the cost of providing healthcare is increasingly squeezing out investment in other public services.",
-            "translation": "如今有超过680万人在候诊名单上排队，对于无力选择自费私立医疗的人而言，看病正变得越来越难；同时，维持医疗体系的支出也在不断挤压对其他公共服务的投入。",
+            "sentence": "…healthcare is becoming increasingly inaccessible for those who cannot opt to pay for private treatment…",
+            "translation": "……对于无力选择自费私立医疗的人而言，看病正变得越来越难……",
             "provenance": "2025 · 阅读 Text 2 · 第26题 原文定位句"
           }
         ]
@@ -11053,19 +11022,14 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "pos": "n.",
         "posMeaning": "对待；待遇；处理",
         "freq": 2,
-        "sentence": "However, supporters of fake grass point out that there is also an environmental impact with natural lawns, which need mowing and therefore usually consume electricity or petrol. The industry also points out that real grass requires considerable amounts of water, weed killer or other treatments...",
-        "translation": "然而，假草的支持者指出，天然草坪同样对环境有影响，天然草坪需要修剪，因此通常会消耗电力或汽油。该行业还指出，真草需要大量的水、除草剂或其他养护处理……",
+        "sentence": "The industry also points out that real grass requires considerable amounts of water, weed killer or other treatments...",
+        "translation": "该行业还指出，真草需要大量的水、除草剂或其他处理方法，而铺设假草的人往往会更多地使用他们的花园。",
         "provenance": "2023 · 阅读 Text 1 · 第23题 原文定位句",
         "sentences": [
           {
-            "sentence": "However, supporters of fake grass point out that there is also an environmental impact with natural lawns, which need mowing and therefore usually consume electricity or petrol. The industry also points out that real grass requires considerable amounts of water, weed killer or other treatments...",
-            "translation": "然而，假草的支持者指出，天然草坪同样对环境有影响，天然草坪需要修剪，因此通常会消耗电力或汽油。该行业还指出，真草需要大量的水、除草剂或其他养护处理……",
-            "provenance": "2023 · 阅读 Text 1 · 第23题 原文定位句"
-          },
-          {
-            "sentence": "The industry also points out that real grass requires considerable amounts of water, weed killer or other treatments and that people who lay fake grass tend to use their garden more.",
+            "sentence": "The industry also points out that real grass requires considerable amounts of water, weed killer or other treatments...",
             "translation": "该行业还指出，真草需要大量的水、除草剂或其他处理方法，而铺设假草的人往往会更多地使用他们的花园。",
-            "provenance": "2023 · 阅读 Text 1 · 第4段原文"
+            "provenance": "2023 · 阅读 Text 1 · 第23题 原文定位句"
           }
         ]
       }
@@ -11080,19 +11044,14 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "provenance": "2025 · 阅读 Text 3 · 第35题 选项[A]"
       },
       {
-        "en": "With more than 6.8 million on waitlists, healthcare is becoming increasingly inaccessible for those who cannot opt to pay for private treatment; and the cost of providing healthcare is increasingly squeezing out investment in other public services.",
-        "zh": "如今有超过680万人在候诊名单上排队，对于无力选择自费私立医疗的人而言，看病正变得越来越难；同时，维持医疗体系的支出也在不断挤压对其他公共服务的投入。",
+        "en": "…healthcare is becoming increasingly inaccessible for those who cannot opt to pay for private treatment…",
+        "zh": "……对于无力选择自费私立医疗的人而言，看病正变得越来越难……",
         "provenance": "2025 · 阅读 Text 2 · 第26题 原文定位句"
       },
       {
-        "en": "However, supporters of fake grass point out that there is also an environmental impact with natural lawns, which need mowing and therefore usually consume electricity or petrol. The industry also points out that real grass requires considerable amounts of water, weed killer or other treatments...",
-        "zh": "然而，假草的支持者指出，天然草坪同样对环境有影响，天然草坪需要修剪，因此通常会消耗电力或汽油。该行业还指出，真草需要大量的水、除草剂或其他养护处理……",
-        "provenance": "2023 · 阅读 Text 1 · 第23题 原文定位句"
-      },
-      {
-        "en": "The industry also points out that real grass requires considerable amounts of water, weed killer or other treatments and that people who lay fake grass tend to use their garden more.",
+        "en": "The industry also points out that real grass requires considerable amounts of water, weed killer or other treatments...",
         "zh": "该行业还指出，真草需要大量的水、除草剂或其他处理方法，而铺设假草的人往往会更多地使用他们的花园。",
-        "provenance": "2023 · 阅读 Text 1 · 第4段原文"
+        "provenance": "2023 · 阅读 Text 1 · 第23题 原文定位句"
       }
     ]
   },
@@ -11111,36 +11070,36 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "pos": "v.",
         "posMeaning": "不予理会；将……斥为（dismiss as）",
         "freq": 3,
-        "sentence": "The egg industry’s push is the first major test of whether animal products from regenerative farms can become the next premium offering. In barely more than a decade, organic eggs went from being dismissed as a niche product in natural foods stores to being sold at Walmart. More recently there were similar doubts about probiotics and plant-based meats, but both have exploded into major supermarket categories. If the sustainable-egg rollout is successful, it could open the floodgates for regenerative beef, broccoli, and beyond.",
-        "translation": "鸡蛋产业的推进是一次重大考验，旨在检验来自再生农场的动物产品能否成为下一个溢价产品。在短短十多年的时间里，有机鸡蛋从在天然食品店中被斥为小众边缘产品，演变为在沃尔玛随处可见的热销品。最近，人们对益生菌和人造肉也有过类似的怀疑，但两者都已爆发式增长为超市的主要品类。如果可持续鸡蛋的推广获得成功，它将为再生牛肉、西蓝花等更多产品打开闸门。",
-        "provenance": "2022 · 阅读 Text 1 · 第23题 原文定位句",
+        "sentence": "The American Medical Association's advice[C] is widely dismissed as unnecessary.",
+        "translation": "美国医学会（AMA）的建议 【被广泛认为没有必要而驳回】。",
+        "provenance": "2024 · 阅读 Text 3 · 第32题 选项[C]",
         "sentences": [
-          {
-            "sentence": "The egg industry’s push is the first major test of whether animal products from regenerative farms can become the next premium offering. In barely more than a decade, organic eggs went from being dismissed as a niche product in natural foods stores to being sold at Walmart. More recently there were similar doubts about probiotics and plant-based meats, but both have exploded into major supermarket categories. If the sustainable-egg rollout is successful, it could open the floodgates for regenerative beef, broccoli, and beyond.",
-            "translation": "鸡蛋产业的推进是一次重大考验，旨在检验来自再生农场的动物产品能否成为下一个溢价产品。在短短十多年的时间里，有机鸡蛋从在天然食品店中被斥为小众边缘产品，演变为在沃尔玛随处可见的热销品。最近，人们对益生菌和人造肉也有过类似的怀疑，但两者都已爆发式增长为超市的主要品类。如果可持续鸡蛋的推广获得成功，它将为再生牛肉、西蓝花等更多产品打开闸门。",
-            "provenance": "2022 · 阅读 Text 1 · 第23题 原文定位句"
-          },
           {
             "sentence": "The American Medical Association's advice[C] is widely dismissed as unnecessary.",
             "translation": "美国医学会（AMA）的建议 【被广泛认为没有必要而驳回】。",
             "provenance": "2024 · 阅读 Text 3 · 第32题 选项[C]"
+          },
+          {
+            "sentence": "…organic eggs went from being dismissed as a niche product in natural foods stores to being sold at Walmart.",
+            "translation": "在不到十年的时间里，有机鸡蛋从被视为天然食品商店的小众产品而被忽视，变成了在沃尔玛出售。",
+            "provenance": "2022 · 阅读 Text 1 · 第23题 原文定位句"
           }
         ]
       }
     ],
-    "sentence": "The egg industry’s push is the first major test of whether animal products from regenerative farms can become the next premium offering. In barely more than a decade, organic eggs went from being dismissed as a niche product in natural foods stores to being sold at Walmart. More recently there were similar doubts about probiotics and plant-based meats, but both have exploded into major supermarket categories. If the sustainable-egg rollout is successful, it could open the floodgates for regenerative beef, broccoli, and beyond.",
-    "sentenceZh": "鸡蛋产业的推进是一次重大考验，旨在检验来自再生农场的动物产品能否成为下一个溢价产品。在短短十多年的时间里，有机鸡蛋从在天然食品店中被斥为小众边缘产品，演变为在沃尔玛随处可见的热销品。最近，人们对益生菌和人造肉也有过类似的怀疑，但两者都已爆发式增长为超市的主要品类。如果可持续鸡蛋的推广获得成功，它将为再生牛肉、西蓝花等更多产品打开闸门。",
-    "provenance": "2022 · 阅读 Text 1 · 第23题 原文定位句",
+    "sentence": "The American Medical Association's advice[C] is widely dismissed as unnecessary.",
+    "sentenceZh": "美国医学会（AMA）的建议 【被广泛认为没有必要而驳回】。",
+    "provenance": "2024 · 阅读 Text 3 · 第32题 选项[C]",
     "examples": [
-      {
-        "en": "The egg industry’s push is the first major test of whether animal products from regenerative farms can become the next premium offering. In barely more than a decade, organic eggs went from being dismissed as a niche product in natural foods stores to being sold at Walmart. More recently there were similar doubts about probiotics and plant-based meats, but both have exploded into major supermarket categories. If the sustainable-egg rollout is successful, it could open the floodgates for regenerative beef, broccoli, and beyond.",
-        "zh": "鸡蛋产业的推进是一次重大考验，旨在检验来自再生农场的动物产品能否成为下一个溢价产品。在短短十多年的时间里，有机鸡蛋从在天然食品店中被斥为小众边缘产品，演变为在沃尔玛随处可见的热销品。最近，人们对益生菌和人造肉也有过类似的怀疑，但两者都已爆发式增长为超市的主要品类。如果可持续鸡蛋的推广获得成功，它将为再生牛肉、西蓝花等更多产品打开闸门。",
-        "provenance": "2022 · 阅读 Text 1 · 第23题 原文定位句"
-      },
       {
         "en": "The American Medical Association's advice[C] is widely dismissed as unnecessary.",
         "zh": "美国医学会（AMA）的建议 【被广泛认为没有必要而驳回】。",
         "provenance": "2024 · 阅读 Text 3 · 第32题 选项[C]"
+      },
+      {
+        "en": "…organic eggs went from being dismissed as a niche product in natural foods stores to being sold at Walmart.",
+        "zh": "在不到十年的时间里，有机鸡蛋从被视为天然食品商店的小众产品而被忽视，变成了在沃尔玛出售。",
+        "provenance": "2022 · 阅读 Text 1 · 第23题 原文定位句"
       }
     ]
   },
@@ -11169,8 +11128,8 @@ window.EN2_2020_2026_KEY_VOCAB = [
             "provenance": "2026 · 阅读 Text 4 · 第37题 选项[B]"
           },
           {
-            "sentence": "Primary care providers have their hands full and may not be able to follow through with patients who have trouble driving because they can't turn their heads or remember where they are going—or have gotten shorter and haven't changed their seat settings sufficiently to reach car pedals easily.",
-            "translation": "基层全科医生本身已经忙得不可开交，可能无法持续跟进那些因无法自如转头、记不住自己要去哪里——或者身高变矮却未能充分调整座椅设置而够不着汽车踏板——而陷入驾驶困难的患者。",
+            "sentence": "…or have gotten shorter and haven't changed their seat settings sufficiently to reach car pedals easily.",
+            "translation": "……或者身高变矮却未能充分调整座椅设置而够不着汽车踏板——而陷入驾驶困难的患者。",
             "provenance": "2024 · 阅读 Text 3 · 第34题 原文定位句"
           }
         ]
@@ -11186,8 +11145,8 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "provenance": "2026 · 阅读 Text 4 · 第37题 选项[B]"
       },
       {
-        "en": "Primary care providers have their hands full and may not be able to follow through with patients who have trouble driving because they can't turn their heads or remember where they are going—or have gotten shorter and haven't changed their seat settings sufficiently to reach car pedals easily.",
-        "zh": "基层全科医生本身已经忙得不可开交，可能无法持续跟进那些因无法自如转头、记不住自己要去哪里——或者身高变矮却未能充分调整座椅设置而够不着汽车踏板——而陷入驾驶困难的患者。",
+        "en": "…or have gotten shorter and haven't changed their seat settings sufficiently to reach car pedals easily.",
+        "zh": "……或者身高变矮却未能充分调整座椅设置而够不着汽车踏板——而陷入驾驶困难的患者。",
         "provenance": "2024 · 阅读 Text 3 · 第34题 原文定位句"
       }
     ]
@@ -11198,7 +11157,7 @@ window.EN2_2020_2026_KEY_VOCAB = [
     "freq": 4,
     "examHits": 1,
     "category": "阅读题干选项高频词",
-    "subbook": "2025真题",
+    "subbook": "2024真题",
     "morphology": "im-（加强、完全） +ple-（填满、补足）+-ment（相关事物）",
     "meaning": "v. 实施；执行",
     "examUses": [
@@ -11265,8 +11224,8 @@ window.EN2_2020_2026_KEY_VOCAB = [
             "provenance": "2024 · 阅读 Text 3 · 第34题 选项[C]"
           },
           {
-            "sentence": "They chose this particular behavior for three reasons, according to study co-author Eric Schwitzgebel, a philosopher at the University of California, Riverside: students’ attitudes on the topic are variable and unstable, behavior is easily measurable, and ethics literature largely agrees that eating less meat is good because it reduces environmental harm and animal suffering.",
-            "translation": "研究报告的合著者、加州大学河滨分校的哲学家埃里克·施维茨格贝尔（Eric Sc​​hwitzgebel）表示，他们选择这种特殊行为有三个原因：学生对这个话题的态度是多变且不稳定的，行为很容易衡量，道德文献在很大程度上同意少吃肉是好的，因为它可以减少环境危害和动物痛苦。",
+            "sentence": "…and ethics literature largely agrees that eating less meat is good because it reduces environmental harm and animal suffering.",
+            "translation": "……道德文献在很大程度上同意少吃肉是好的，因为它可以减少环境危害和动物痛苦。",
             "provenance": "2022 · 阅读 Text 4 · 第2段原文"
           }
         ]
@@ -11282,8 +11241,8 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "provenance": "2024 · 阅读 Text 3 · 第34题 选项[C]"
       },
       {
-        "en": "They chose this particular behavior for three reasons, according to study co-author Eric Schwitzgebel, a philosopher at the University of California, Riverside: students’ attitudes on the topic are variable and unstable, behavior is easily measurable, and ethics literature largely agrees that eating less meat is good because it reduces environmental harm and animal suffering.",
-        "zh": "研究报告的合著者、加州大学河滨分校的哲学家埃里克·施维茨格贝尔（Eric Sc​​hwitzgebel）表示，他们选择这种特殊行为有三个原因：学生对这个话题的态度是多变且不稳定的，行为很容易衡量，道德文献在很大程度上同意少吃肉是好的，因为它可以减少环境危害和动物痛苦。",
+        "en": "…and ethics literature largely agrees that eating less meat is good because it reduces environmental harm and animal suffering.",
+        "zh": "……道德文献在很大程度上同意少吃肉是好的，因为它可以减少环境危害和动物痛苦。",
         "provenance": "2022 · 阅读 Text 4 · 第2段原文"
       }
     ]
@@ -11427,12 +11386,12 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "pos": "n.",
         "posMeaning": "洞察；深刻理解",
         "freq": 5,
-        "sentence": "Urban planners interpret desire paths as more than just convenient shortcuts; they offer valuable insights into the dynamics between planning and behaviour.",
+        "sentence": "…they offer valuable insights into the dynamics between planning and behaviour.",
         "translation": "城市规划师将意愿路径视为比便捷捷径更深层的存在：它们为人们洞察规划与行为之间的互动关系提供了宝贵视角。",
         "provenance": "2025 · 阅读 Text 4 · 第2段原文",
         "sentences": [
           {
-            "sentence": "Urban planners interpret desire paths as more than just convenient shortcuts; they offer valuable insights into the dynamics between planning and behaviour.",
+            "sentence": "…they offer valuable insights into the dynamics between planning and behaviour.",
             "translation": "城市规划师将意愿路径视为比便捷捷径更深层的存在：它们为人们洞察规划与行为之间的互动关系提供了宝贵视角。",
             "provenance": "2025 · 阅读 Text 4 · 第2段原文"
           },
@@ -11444,12 +11403,12 @@ window.EN2_2020_2026_KEY_VOCAB = [
         ]
       }
     ],
-    "sentence": "Urban planners interpret desire paths as more than just convenient shortcuts; they offer valuable insights into the dynamics between planning and behaviour.",
+    "sentence": "…they offer valuable insights into the dynamics between planning and behaviour.",
     "sentenceZh": "城市规划师将意愿路径视为比便捷捷径更深层的存在：它们为人们洞察规划与行为之间的互动关系提供了宝贵视角。",
     "provenance": "2025 · 阅读 Text 4 · 第2段原文",
     "examples": [
       {
-        "en": "Urban planners interpret desire paths as more than just convenient shortcuts; they offer valuable insights into the dynamics between planning and behaviour.",
+        "en": "…they offer valuable insights into the dynamics between planning and behaviour.",
         "zh": "城市规划师将意愿路径视为比便捷捷径更深层的存在：它们为人们洞察规划与行为之间的互动关系提供了宝贵视角。",
         "provenance": "2025 · 阅读 Text 4 · 第2段原文"
       },
@@ -11466,7 +11425,7 @@ window.EN2_2020_2026_KEY_VOCAB = [
     "freq": 3,
     "examHits": 1,
     "category": "阅读题干选项高频词",
-    "subbook": "2022真题",
+    "subbook": "2021真题",
     "morphology": "su-（在下面， sub-的历史变体） +spect（看）",
     "meaning": "v. 怀疑；猜测",
     "examUses": [
@@ -11475,36 +11434,36 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "pos": "v.",
         "posMeaning": "怀疑；猜测",
         "freq": 3,
-        "sentence": "Ambady suspected that deliberation focused them on vivid but misleading cues, such as certain gestures or utterances, rather than letting the complex interplay of subtle signals form a holistic impression.",
-        "translation": "安巴迪怀疑，深思熟虑将他们集中在生动但具有误导性的线索上，例如某些手势或话语，而不是让微妙信号的复杂相互作用形成整体印象。",
-        "provenance": "2021 · 阅读 Text 4 · 第2段原文",
+        "sentence": "Ambady suspected that deliberation focused them on vivid but misleading cues, such as certain gestures or utterances…",
+        "translation": "安巴迪怀疑，深思熟虑将他们集中在生动但具有误导性的线索上……",
+        "provenance": "2021 · 阅读 Text 4 · 第37题 原文定位句",
         "sentences": [
           {
-            "sentence": "Ambady suspected that deliberation focused them on vivid but misleading cues, such as certain gestures or utterances, rather than letting the complex interplay of subtle signals form a holistic impression.",
-            "translation": "安巴迪怀疑，深思熟虑将他们集中在生动但具有误导性的线索上，例如某些手势或话语，而不是让微妙信号的复杂相互作用形成整体印象。",
-            "provenance": "2021 · 阅读 Text 4 · 第2段原文"
+            "sentence": "Ambady suspected that deliberation focused them on vivid but misleading cues, such as certain gestures or utterances…",
+            "translation": "安巴迪怀疑，深思熟虑将他们集中在生动但具有误导性的线索上……",
+            "provenance": "2021 · 阅读 Text 4 · 第37题 原文定位句"
           },
           {
-            "sentence": "Schwitzgebel suspects the greatest impact came from social influence—classmates or teaching assistants leading the discussions may have shared their own vegetarianism, showing it as achievable or more common.",
-            "translation": "施维茨格贝尔怀疑最大的影响来自社会影响——主导讨论的同学或助教可能分享了他们自己的素食主义，表明它是可以实现的或更普遍的。",
-            "provenance": "2022 · 阅读 Text 4 · 第5段原文"
+            "sentence": "Schwitzgebel suspects the greatest impact came from social influence…",
+            "translation": "施维茨格贝尔怀疑最大的影响来自社会影响——主导讨论的同学或助教可能分享了他们自己的素食主义……",
+            "provenance": "2022 · 阅读 Text 4 · 第40题 原文定位句"
           }
         ]
       }
     ],
-    "sentence": "Ambady suspected that deliberation focused them on vivid but misleading cues, such as certain gestures or utterances, rather than letting the complex interplay of subtle signals form a holistic impression.",
-    "sentenceZh": "安巴迪怀疑，深思熟虑将他们集中在生动但具有误导性的线索上，例如某些手势或话语，而不是让微妙信号的复杂相互作用形成整体印象。",
-    "provenance": "2021 · 阅读 Text 4 · 第2段原文",
+    "sentence": "Ambady suspected that deliberation focused them on vivid but misleading cues, such as certain gestures or utterances…",
+    "sentenceZh": "安巴迪怀疑，深思熟虑将他们集中在生动但具有误导性的线索上……",
+    "provenance": "2021 · 阅读 Text 4 · 第37题 原文定位句",
     "examples": [
       {
-        "en": "Ambady suspected that deliberation focused them on vivid but misleading cues, such as certain gestures or utterances, rather than letting the complex interplay of subtle signals form a holistic impression.",
-        "zh": "安巴迪怀疑，深思熟虑将他们集中在生动但具有误导性的线索上，例如某些手势或话语，而不是让微妙信号的复杂相互作用形成整体印象。",
-        "provenance": "2021 · 阅读 Text 4 · 第2段原文"
+        "en": "Ambady suspected that deliberation focused them on vivid but misleading cues, such as certain gestures or utterances…",
+        "zh": "安巴迪怀疑，深思熟虑将他们集中在生动但具有误导性的线索上……",
+        "provenance": "2021 · 阅读 Text 4 · 第37题 原文定位句"
       },
       {
-        "en": "Schwitzgebel suspects the greatest impact came from social influence—classmates or teaching assistants leading the discussions may have shared their own vegetarianism, showing it as achievable or more common.",
-        "zh": "施维茨格贝尔怀疑最大的影响来自社会影响——主导讨论的同学或助教可能分享了他们自己的素食主义，表明它是可以实现的或更普遍的。",
-        "provenance": "2022 · 阅读 Text 4 · 第5段原文"
+        "en": "Schwitzgebel suspects the greatest impact came from social influence…",
+        "zh": "施维茨格贝尔怀疑最大的影响来自社会影响——主导讨论的同学或助教可能分享了他们自己的素食主义……",
+        "provenance": "2022 · 阅读 Text 4 · 第40题 原文定位句"
       }
     ]
   },
@@ -11599,13 +11558,13 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "pos": "adj.",
         "posMeaning": "至关重要的、必不可少的",
         "freq": 4,
-        "sentence": "Tipping has always been a vital source of income for workers in historically tipped services, like restaurants, where the tipped minimum wage can be as low as US$2.13 an hour.",
-        "translation": "在餐厅等历来有给小费传统的服务行业中，小费一直是劳动者的重要收入来源，在这些行业中，享受小费员工的最低底薪可能低至每小时2.13美元。",
+        "sentence": "Tipping has always been a vital source of income for workers in historically tipped services…",
+        "translation": "……小费一直是劳动者的重要收入来源，在这些行业中，享受小费员工的最低底薪可能低至每小时2.13美元。",
         "provenance": "2025 · 阅读 Text 1 · 第5段原文",
         "sentences": [
           {
-            "sentence": "Tipping has always been a vital source of income for workers in historically tipped services, like restaurants, where the tipped minimum wage can be as low as US$2.13 an hour.",
-            "translation": "在餐厅等历来有给小费传统的服务行业中，小费一直是劳动者的重要收入来源，在这些行业中，享受小费员工的最低底薪可能低至每小时2.13美元。",
+            "sentence": "Tipping has always been a vital source of income for workers in historically tipped services…",
+            "translation": "……小费一直是劳动者的重要收入来源，在这些行业中，享受小费员工的最低底薪可能低至每小时2.13美元。",
             "provenance": "2025 · 阅读 Text 1 · 第5段原文"
           },
           {
@@ -11616,13 +11575,13 @@ window.EN2_2020_2026_KEY_VOCAB = [
         ]
       }
     ],
-    "sentence": "Tipping has always been a vital source of income for workers in historically tipped services, like restaurants, where the tipped minimum wage can be as low as US$2.13 an hour.",
-    "sentenceZh": "在餐厅等历来有给小费传统的服务行业中，小费一直是劳动者的重要收入来源，在这些行业中，享受小费员工的最低底薪可能低至每小时2.13美元。",
+    "sentence": "Tipping has always been a vital source of income for workers in historically tipped services…",
+    "sentenceZh": "……小费一直是劳动者的重要收入来源，在这些行业中，享受小费员工的最低底薪可能低至每小时2.13美元。",
     "provenance": "2025 · 阅读 Text 1 · 第5段原文",
     "examples": [
       {
-        "en": "Tipping has always been a vital source of income for workers in historically tipped services, like restaurants, where the tipped minimum wage can be as low as US$2.13 an hour.",
-        "zh": "在餐厅等历来有给小费传统的服务行业中，小费一直是劳动者的重要收入来源，在这些行业中，享受小费员工的最低底薪可能低至每小时2.13美元。",
+        "en": "Tipping has always been a vital source of income for workers in historically tipped services…",
+        "zh": "……小费一直是劳动者的重要收入来源，在这些行业中，享受小费员工的最低底薪可能低至每小时2.13美元。",
         "provenance": "2025 · 阅读 Text 1 · 第5段原文"
       },
       {
@@ -11695,8 +11654,8 @@ window.EN2_2020_2026_KEY_VOCAB = [
             "provenance": "2021 · 阅读 Text 4 · 第40题 选项[D]"
           },
           {
-            "sentence": "And people made car-buying decisions that were both objectively better and more personally satisfying when asked to focus on their feelings rather than on details, but only if the decision was complex—when they had a lot of information to process.",
-            "translation": "而且，当被要求关注自身感觉而不是细节时，人们做出的购车决策客观上更优、个人也更满意，但前提是该决策是复杂的——即当他们有大量信息需要处理时。",
+            "sentence": "…made car-buying decisions that were both objectively better and more personally satisfying when asked to focus…",
+            "translation": "……人们做出的购车决策客观上更优、个人也更满意，但前提是该决策是复杂的……",
             "provenance": "2021 · 阅读 Text 4 · 第39题 原文定位句"
           }
         ]
@@ -11712,8 +11671,8 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "provenance": "2021 · 阅读 Text 4 · 第40题 选项[D]"
       },
       {
-        "en": "And people made car-buying decisions that were both objectively better and more personally satisfying when asked to focus on their feelings rather than on details, but only if the decision was complex—when they had a lot of information to process.",
-        "zh": "而且，当被要求关注自身感觉而不是细节时，人们做出的购车决策客观上更优、个人也更满意，但前提是该决策是复杂的——即当他们有大量信息需要处理时。",
+        "en": "…made car-buying decisions that were both objectively better and more personally satisfying when asked to focus…",
+        "zh": "……人们做出的购车决策客观上更优、个人也更满意，但前提是该决策是复杂的……",
         "provenance": "2021 · 阅读 Text 4 · 第39题 原文定位句"
       }
     ]
@@ -11724,7 +11683,7 @@ window.EN2_2020_2026_KEY_VOCAB = [
     "freq": 2,
     "examHits": 1,
     "category": "阅读题干选项高频词",
-    "subbook": "2025真题",
+    "subbook": "2020真题",
     "morphology": "sus-（从下方） +pend（悬挂）",
     "meaning": "v. 暂停；中止",
     "examUses": [
@@ -11733,12 +11692,12 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "pos": "v.",
         "posMeaning": "暂停；中止",
         "freq": 2,
-        "sentence": "Seven months and one election day later, a new conservative city council suspended enforcement of the clean air zone, a first step toward its possible demise.",
+        "sentence": "…a new conservative city council suspended enforcement of the clean air zone, a first step toward its possible demise.",
         "translation": "七个月和一个选举日后，新的保守派市议会暂停了清洁空气区的执法，这是其可能终结的第一步。",
         "provenance": "2020 · 阅读 Text 3 · 第1段原文",
         "sentences": [
           {
-            "sentence": "Seven months and one election day later, a new conservative city council suspended enforcement of the clean air zone, a first step toward its possible demise.",
+            "sentence": "…a new conservative city council suspended enforcement of the clean air zone, a first step toward its possible demise.",
             "translation": "七个月和一个选举日后，新的保守派市议会暂停了清洁空气区的执法，这是其可能终结的第一步。",
             "provenance": "2020 · 阅读 Text 3 · 第1段原文"
           },
@@ -11750,12 +11709,12 @@ window.EN2_2020_2026_KEY_VOCAB = [
         ]
       }
     ],
-    "sentence": "Seven months and one election day later, a new conservative city council suspended enforcement of the clean air zone, a first step toward its possible demise.",
+    "sentence": "…a new conservative city council suspended enforcement of the clean air zone, a first step toward its possible demise.",
     "sentenceZh": "七个月和一个选举日后，新的保守派市议会暂停了清洁空气区的执法，这是其可能终结的第一步。",
     "provenance": "2020 · 阅读 Text 3 · 第1段原文",
     "examples": [
       {
-        "en": "Seven months and one election day later, a new conservative city council suspended enforcement of the clean air zone, a first step toward its possible demise.",
+        "en": "…a new conservative city council suspended enforcement of the clean air zone, a first step toward its possible demise.",
         "zh": "七个月和一个选举日后，新的保守派市议会暂停了清洁空气区的执法，这是其可能终结的第一步。",
         "provenance": "2020 · 阅读 Text 3 · 第1段原文"
       },
@@ -11915,35 +11874,35 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "pos": "v.",
         "posMeaning": "发起；推出；创办",
         "freq": 6,
-        "sentence": "That is why the Reform think tank is launching a new programme of work entitled \"Reimagining health\", supported by ten former health ministers.",
+        "sentence": "That is why the Reform think tank is launching a new programme of work entitled \"Reimagining health\"…",
         "translation": "正因如此，在十位前任卫生大臣的支持下，智库“改革”正在发起一项名为“重塑健康”的新工作项目。",
         "provenance": "2025 · 阅读 Text 2 · 第4段原文",
         "sentences": [
           {
-            "sentence": "That is why the Reform think tank is launching a new programme of work entitled \"Reimagining health\", supported by ten former health ministers.",
+            "sentence": "That is why the Reform think tank is launching a new programme of work entitled \"Reimagining health\"…",
             "translation": "正因如此，在十位前任卫生大臣的支持下，智库“改革”正在发起一项名为“重塑健康”的新工作项目。",
             "provenance": "2025 · 阅读 Text 2 · 第4段原文"
           },
           {
-            "sentence": "Ed Horne, of the RHS, said: “We launched our sustainability strategy last year and fake grass is just not in line with our ethos and views on plastic.",
-            "translation": "英国皇家园艺学会的埃德·霍恩（Ed Horne）表示：“我们去年推出了可持续发展战略，而假草不符合我们对塑料的精神和观点。",
+            "sentence": "…“We launched our sustainability strategy last year and fake grass is just not in line with our ethos and views on plastic.",
+            "translation": "……“我们去年推出了可持续发展战略，而假草不符合我们对塑料的精神和观点。",
             "provenance": "2023 · 阅读 Text 1 · 第2段原文"
           }
         ]
       }
     ],
-    "sentence": "That is why the Reform think tank is launching a new programme of work entitled \"Reimagining health\", supported by ten former health ministers.",
+    "sentence": "That is why the Reform think tank is launching a new programme of work entitled \"Reimagining health\"…",
     "sentenceZh": "正因如此，在十位前任卫生大臣的支持下，智库“改革”正在发起一项名为“重塑健康”的新工作项目。",
     "provenance": "2025 · 阅读 Text 2 · 第4段原文",
     "examples": [
       {
-        "en": "That is why the Reform think tank is launching a new programme of work entitled \"Reimagining health\", supported by ten former health ministers.",
+        "en": "That is why the Reform think tank is launching a new programme of work entitled \"Reimagining health\"…",
         "zh": "正因如此，在十位前任卫生大臣的支持下，智库“改革”正在发起一项名为“重塑健康”的新工作项目。",
         "provenance": "2025 · 阅读 Text 2 · 第4段原文"
       },
       {
-        "en": "Ed Horne, of the RHS, said: “We launched our sustainability strategy last year and fake grass is just not in line with our ethos and views on plastic.",
-        "zh": "英国皇家园艺学会的埃德·霍恩（Ed Horne）表示：“我们去年推出了可持续发展战略，而假草不符合我们对塑料的精神和观点。",
+        "en": "…“We launched our sustainability strategy last year and fake grass is just not in line with our ethos and views on plastic.",
+        "zh": "……“我们去年推出了可持续发展战略，而假草不符合我们对塑料的精神和观点。",
         "provenance": "2023 · 阅读 Text 1 · 第2段原文"
       }
     ]
@@ -11963,35 +11922,35 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "pos": "n.",
         "posMeaning": "趋势；潮流",
         "freq": 12,
-        "sentence": "Some worry that this is having a destructive effect on society, but Sparrow sees an upside. Perhaps, she suggests, the trend will change our approach to learning from a focus on individual facts and memorization to an emphasis on more conceptual thinking— something that is not available on the Internet. “I personally have never seen all that much intellectual value in memorizing things,” Sparrow says, adding that we haven’t lost our ability to do it.",
-        "translation": "有人担心这正在对社会产生破坏性影响，但斯帕罗看到了积极的一面。她提出，也许这种趋势将改变我们的学习方法，从专注于单个事实和死记硬背，转向强调更多的概念性思维——而这是在互联网上找不到的。斯帕罗说：“我个人从未觉得死记硬背有什么智力价值，”她补充说我们并没有失去死记硬背的能力。",
+        "sentence": "…the trend will change our approach to learning from a focus on individual facts and memorization to an emphasis on more conceptual thinking…",
+        "translation": "她认为，也许这一趋势将改变我们的学习方法，从关注个人事实和记忆转向强调更多概念性思维——这是互联网上无法提供的。",
         "provenance": "2023 · 阅读 Text 3 · 第33题 原文定位句",
         "sentences": [
           {
-            "sentence": "Some worry that this is having a destructive effect on society, but Sparrow sees an upside. Perhaps, she suggests, the trend will change our approach to learning from a focus on individual facts and memorization to an emphasis on more conceptual thinking— something that is not available on the Internet. “I personally have never seen all that much intellectual value in memorizing things,” Sparrow says, adding that we haven’t lost our ability to do it.",
-            "translation": "有人担心这正在对社会产生破坏性影响，但斯帕罗看到了积极的一面。她提出，也许这种趋势将改变我们的学习方法，从专注于单个事实和死记硬背，转向强调更多的概念性思维——而这是在互联网上找不到的。斯帕罗说：“我个人从未觉得死记硬背有什么智力价值，”她补充说我们并没有失去死记硬背的能力。",
+            "sentence": "…the trend will change our approach to learning from a focus on individual facts and memorization to an emphasis on more conceptual thinking…",
+            "translation": "她认为，也许这一趋势将改变我们的学习方法，从关注个人事实和记忆转向强调更多概念性思维——这是互联网上无法提供的。",
             "provenance": "2023 · 阅读 Text 3 · 第33题 原文定位句"
           },
           {
-            "sentence": "Financial needs aren’t the only culprit for the “unretirement” trend. Other reasons, according to the study, include personal fulfillment such as staying mentally fit, preventing boredom or avoiding depression.",
-            "translation": "财务需求并不是“不退休”趋势的唯一罪魁祸首。根据这项研究，其他原因包括个人自我实现，比如保持心理健康、防止无聊或避免抑郁。",
+            "sentence": "Financial needs aren’t the only culprit for the “unretirement” trend.",
+            "translation": "财务需求并不是“不退休”趋势的唯一罪魁祸首。",
             "provenance": "2022 · 阅读 Text 2 · 第27题 原文定位句"
           }
         ]
       }
     ],
-    "sentence": "Some worry that this is having a destructive effect on society, but Sparrow sees an upside. Perhaps, she suggests, the trend will change our approach to learning from a focus on individual facts and memorization to an emphasis on more conceptual thinking— something that is not available on the Internet. “I personally have never seen all that much intellectual value in memorizing things,” Sparrow says, adding that we haven’t lost our ability to do it.",
-    "sentenceZh": "有人担心这正在对社会产生破坏性影响，但斯帕罗看到了积极的一面。她提出，也许这种趋势将改变我们的学习方法，从专注于单个事实和死记硬背，转向强调更多的概念性思维——而这是在互联网上找不到的。斯帕罗说：“我个人从未觉得死记硬背有什么智力价值，”她补充说我们并没有失去死记硬背的能力。",
+    "sentence": "…the trend will change our approach to learning from a focus on individual facts and memorization to an emphasis on more conceptual thinking…",
+    "sentenceZh": "她认为，也许这一趋势将改变我们的学习方法，从关注个人事实和记忆转向强调更多概念性思维——这是互联网上无法提供的。",
     "provenance": "2023 · 阅读 Text 3 · 第33题 原文定位句",
     "examples": [
       {
-        "en": "Some worry that this is having a destructive effect on society, but Sparrow sees an upside. Perhaps, she suggests, the trend will change our approach to learning from a focus on individual facts and memorization to an emphasis on more conceptual thinking— something that is not available on the Internet. “I personally have never seen all that much intellectual value in memorizing things,” Sparrow says, adding that we haven’t lost our ability to do it.",
-        "zh": "有人担心这正在对社会产生破坏性影响，但斯帕罗看到了积极的一面。她提出，也许这种趋势将改变我们的学习方法，从专注于单个事实和死记硬背，转向强调更多的概念性思维——而这是在互联网上找不到的。斯帕罗说：“我个人从未觉得死记硬背有什么智力价值，”她补充说我们并没有失去死记硬背的能力。",
+        "en": "…the trend will change our approach to learning from a focus on individual facts and memorization to an emphasis on more conceptual thinking…",
+        "zh": "她认为，也许这一趋势将改变我们的学习方法，从关注个人事实和记忆转向强调更多概念性思维——这是互联网上无法提供的。",
         "provenance": "2023 · 阅读 Text 3 · 第33题 原文定位句"
       },
       {
-        "en": "Financial needs aren’t the only culprit for the “unretirement” trend. Other reasons, according to the study, include personal fulfillment such as staying mentally fit, preventing boredom or avoiding depression.",
-        "zh": "财务需求并不是“不退休”趋势的唯一罪魁祸首。根据这项研究，其他原因包括个人自我实现，比如保持心理健康、防止无聊或避免抑郁。",
+        "en": "Financial needs aren’t the only culprit for the “unretirement” trend.",
+        "zh": "财务需求并不是“不退休”趋势的唯一罪魁祸首。",
         "provenance": "2022 · 阅读 Text 2 · 第27题 原文定位句"
       }
     ]
@@ -12002,7 +11961,7 @@ window.EN2_2020_2026_KEY_VOCAB = [
     "freq": 8,
     "examHits": 2,
     "category": "阅读题干选项高频词",
-    "subbook": "2024真题",
+    "subbook": "2020真题",
     "morphology": "veh（运载）+-icl e（工具）",
     "meaning": "n. 车辆；交通工具",
     "examUses": [
@@ -12117,8 +12076,8 @@ window.EN2_2020_2026_KEY_VOCAB = [
             "provenance": "2025 · 阅读 Text 2 · 第5段原文"
           },
           {
-            "sentence": "New AI technologies are particularly concentrated: Brookings's Mark Muro and Sifan Liu estimate that just 15 cities account for two-thirds of the AI assets and capabilities in the United States.",
-            "translation": "新一代人工智能技术集中度尤甚：布鲁金斯学会的马克·穆罗和刘思凡估算，美国仅15座城市就囊括了全国三分之二的人工智能资产与研发实力。",
+            "sentence": "…Brookings's Mark Muro and Sifan Liu estimate that just 15 cities account for two-thirds of the AI assets and capabilities in the United States.",
+            "translation": "……布鲁金斯学会的马克·穆罗和刘思凡估算，美国仅15座城市就囊括了全国三分之二的人工智能资产与研发实力。",
             "provenance": "2024 · 阅读 Text 1 · 第24题 原文定位句"
           }
         ]
@@ -12134,8 +12093,8 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "provenance": "2025 · 阅读 Text 2 · 第5段原文"
       },
       {
-        "en": "New AI technologies are particularly concentrated: Brookings's Mark Muro and Sifan Liu estimate that just 15 cities account for two-thirds of the AI assets and capabilities in the United States.",
-        "zh": "新一代人工智能技术集中度尤甚：布鲁金斯学会的马克·穆罗和刘思凡估算，美国仅15座城市就囊括了全国三分之二的人工智能资产与研发实力。",
+        "en": "…Brookings's Mark Muro and Sifan Liu estimate that just 15 cities account for two-thirds of the AI assets and capabilities in the United States.",
+        "zh": "……布鲁金斯学会的马克·穆罗和刘思凡估算，美国仅15座城市就囊括了全国三分之二的人工智能资产与研发实力。",
         "provenance": "2024 · 阅读 Text 1 · 第24题 原文定位句"
       }
     ]
@@ -12261,8 +12220,8 @@ window.EN2_2020_2026_KEY_VOCAB = [
             "provenance": "2020 · 阅读 Text 3 · 第4段原文"
           },
           {
-            "sentence": "While productive tree planting can deliver real financial benefits to rural economies and contribute to the UK's net-zero strategy, the focus of government support continues to be on food production and the rewilding and planting of native woodland solely for biodiversity.",
-            "translation": "虽然生产性植树造林能为农村经济带来切实的经济效益，并助力英国实现净零排放战略，但政府支持的重心依然放在粮食生产以及纯粹出于生物多样性考虑的野化与原生林种植上。",
+            "sentence": "While productive tree planting can deliver real financial benefits to rural economies and contribute to the UK's net-zero strategy…",
+            "translation": "……并助力英国实现净零排放战略，但政府支持的重心依然放在粮食生产以及纯粹出于生物多样性考虑的野化与原生林种植上。",
             "provenance": "2024 · 阅读 Text 2 · 第4段原文"
           }
         ]
@@ -12272,12 +12231,12 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "pos": "v.",
         "posMeaning": "递送；送达",
         "freq": 1,
-        "sentence": "Customers in the past nearly always paid tips after receiving a service, such as at the conclusion of a restaurant meal, after getting a haircut or once a pizza was delivered.",
+        "sentence": "…such as at the conclusion of a restaurant meal, after getting a haircut or once a pizza was delivered.",
         "translation": "过去的顾客几乎总是在接受服务之后才支付小费，例如餐厅用餐结束时、理发之后或披萨送到之后。",
         "provenance": "2025 · 阅读 Text 1 · 第2段原文",
         "sentences": [
           {
-            "sentence": "Customers in the past nearly always paid tips after receiving a service, such as at the conclusion of a restaurant meal, after getting a haircut or once a pizza was delivered.",
+            "sentence": "…such as at the conclusion of a restaurant meal, after getting a haircut or once a pizza was delivered.",
             "translation": "过去的顾客几乎总是在接受服务之后才支付小费，例如餐厅用餐结束时、理发之后或披萨送到之后。",
             "provenance": "2025 · 阅读 Text 1 · 第2段原文"
           }
@@ -12294,12 +12253,12 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "provenance": "2020 · 阅读 Text 3 · 第4段原文"
       },
       {
-        "en": "While productive tree planting can deliver real financial benefits to rural economies and contribute to the UK's net-zero strategy, the focus of government support continues to be on food production and the rewilding and planting of native woodland solely for biodiversity.",
-        "zh": "虽然生产性植树造林能为农村经济带来切实的经济效益，并助力英国实现净零排放战略，但政府支持的重心依然放在粮食生产以及纯粹出于生物多样性考虑的野化与原生林种植上。",
+        "en": "While productive tree planting can deliver real financial benefits to rural economies and contribute to the UK's net-zero strategy…",
+        "zh": "……并助力英国实现净零排放战略，但政府支持的重心依然放在粮食生产以及纯粹出于生物多样性考虑的野化与原生林种植上。",
         "provenance": "2024 · 阅读 Text 2 · 第4段原文"
       },
       {
-        "en": "Customers in the past nearly always paid tips after receiving a service, such as at the conclusion of a restaurant meal, after getting a haircut or once a pizza was delivered.",
+        "en": "…such as at the conclusion of a restaurant meal, after getting a haircut or once a pizza was delivered.",
         "zh": "过去的顾客几乎总是在接受服务之后才支付小费，例如餐厅用餐结束时、理发之后或披萨送到之后。",
         "provenance": "2025 · 阅读 Text 1 · 第2段原文"
       }
@@ -12320,12 +12279,12 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "pos": "v.",
         "posMeaning": "解释；理解",
         "freq": 9,
-        "sentence": "Urban planners interpret desire paths as more than just convenient shortcuts; they offer valuable insights into the dynamics between planning and behaviour.",
+        "sentence": "Urban planners interpret desire paths as more than just convenient shortcuts…",
         "translation": "城市规划师将意愿路径视为比便捷捷径更深层的存在：它们为人们洞察规划与行为之间的互动关系提供了宝贵视角。",
         "provenance": "2025 · 阅读 Text 4 · 第2段原文",
         "sentences": [
           {
-            "sentence": "Urban planners interpret desire paths as more than just convenient shortcuts; they offer valuable insights into the dynamics between planning and behaviour.",
+            "sentence": "Urban planners interpret desire paths as more than just convenient shortcuts…",
             "translation": "城市规划师将意愿路径视为比便捷捷径更深层的存在：它们为人们洞察规划与行为之间的互动关系提供了宝贵视角。",
             "provenance": "2025 · 阅读 Text 4 · 第2段原文"
           },
@@ -12337,12 +12296,12 @@ window.EN2_2020_2026_KEY_VOCAB = [
         ]
       }
     ],
-    "sentence": "Urban planners interpret desire paths as more than just convenient shortcuts; they offer valuable insights into the dynamics between planning and behaviour.",
+    "sentence": "Urban planners interpret desire paths as more than just convenient shortcuts…",
     "sentenceZh": "城市规划师将意愿路径视为比便捷捷径更深层的存在：它们为人们洞察规划与行为之间的互动关系提供了宝贵视角。",
     "provenance": "2025 · 阅读 Text 4 · 第2段原文",
     "examples": [
       {
-        "en": "Urban planners interpret desire paths as more than just convenient shortcuts; they offer valuable insights into the dynamics between planning and behaviour.",
+        "en": "Urban planners interpret desire paths as more than just convenient shortcuts…",
         "zh": "城市规划师将意愿路径视为比便捷捷径更深层的存在：它们为人们洞察规划与行为之间的互动关系提供了宝贵视角。",
         "provenance": "2025 · 阅读 Text 4 · 第2段原文"
       },
@@ -12378,7 +12337,7 @@ window.EN2_2020_2026_KEY_VOCAB = [
             "provenance": "2022 · 阅读 Text 2 · 第29题 选项[A]"
           },
           {
-            "sentence": "And the stock market reacts positively when companies tie CEO pay to, say, stock prices, a sign that those practices build up corporate value not just for the CEO.",
+            "sentence": "And the stock market reacts positively when companies tie CEO pay to, say…",
             "translation": "当公司将首席执行官的薪酬与股票价格挂钩时，股市会做出积极反应，这表明这些做法不仅为首席执行官创造了企业价值。",
             "provenance": "2020 · 阅读 Text 2 · 第5段原文"
           }
@@ -12395,7 +12354,7 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "provenance": "2022 · 阅读 Text 2 · 第29题 选项[A]"
       },
       {
-        "en": "And the stock market reacts positively when companies tie CEO pay to, say, stock prices, a sign that those practices build up corporate value not just for the CEO.",
+        "en": "And the stock market reacts positively when companies tie CEO pay to, say…",
         "zh": "当公司将首席执行官的薪酬与股票价格挂钩时，股市会做出积极反应，这表明这些做法不仅为首席执行官创造了企业价值。",
         "provenance": "2020 · 阅读 Text 2 · 第5段原文"
       }
@@ -12502,13 +12461,13 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "pos": "v.",
         "posMeaning": "建立；确立",
         "freq": 7,
-        "sentence": "Ohio State University allowed its students to navigate the Oval, a lawn in the centre of campus, freely, then proceeded to pave the desire paths, creating a web of effective routes students had established.",
-        "translation": "俄亥俄州立大学曾允许学生自由穿行校园中心一片名为“椭圆广场”的草坪，随后将学生踩出的意愿路径铺设成正式步道，从而建成了一张由学生自行确立的高效路线网络。",
+        "sentence": "…then proceeded to pave the desire paths, creating a web of effective routes students had established.",
+        "translation": "……随后将学生踩出的意愿路径铺设成正式步道，从而建成了一张由学生自行确立的高效路线网络。",
         "provenance": "2025 · 阅读 Text 4 · 第37题 原文定位句",
         "sentences": [
           {
-            "sentence": "Ohio State University allowed its students to navigate the Oval, a lawn in the centre of campus, freely, then proceeded to pave the desire paths, creating a web of effective routes students had established.",
-            "translation": "俄亥俄州立大学曾允许学生自由穿行校园中心一片名为“椭圆广场”的草坪，随后将学生踩出的意愿路径铺设成正式步道，从而建成了一张由学生自行确立的高效路线网络。",
+            "sentence": "…then proceeded to pave the desire paths, creating a web of effective routes students had established.",
+            "translation": "……随后将学生踩出的意愿路径铺设成正式步道，从而建成了一张由学生自行确立的高效路线网络。",
             "provenance": "2025 · 阅读 Text 4 · 第37题 原文定位句"
           },
           {
@@ -12519,13 +12478,13 @@ window.EN2_2020_2026_KEY_VOCAB = [
         ]
       }
     ],
-    "sentence": "Ohio State University allowed its students to navigate the Oval, a lawn in the centre of campus, freely, then proceeded to pave the desire paths, creating a web of effective routes students had established.",
-    "sentenceZh": "俄亥俄州立大学曾允许学生自由穿行校园中心一片名为“椭圆广场”的草坪，随后将学生踩出的意愿路径铺设成正式步道，从而建成了一张由学生自行确立的高效路线网络。",
+    "sentence": "…then proceeded to pave the desire paths, creating a web of effective routes students had established.",
+    "sentenceZh": "……随后将学生踩出的意愿路径铺设成正式步道，从而建成了一张由学生自行确立的高效路线网络。",
     "provenance": "2025 · 阅读 Text 4 · 第37题 原文定位句",
     "examples": [
       {
-        "en": "Ohio State University allowed its students to navigate the Oval, a lawn in the centre of campus, freely, then proceeded to pave the desire paths, creating a web of effective routes students had established.",
-        "zh": "俄亥俄州立大学曾允许学生自由穿行校园中心一片名为“椭圆广场”的草坪，随后将学生踩出的意愿路径铺设成正式步道，从而建成了一张由学生自行确立的高效路线网络。",
+        "en": "…then proceeded to pave the desire paths, creating a web of effective routes students had established.",
+        "zh": "……随后将学生踩出的意愿路径铺设成正式步道，从而建成了一张由学生自行确立的高效路线网络。",
         "provenance": "2025 · 阅读 Text 4 · 第37题 原文定位句"
       },
       {
@@ -12550,13 +12509,13 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "pos": "adj.",
         "posMeaning": "迫切的；紧迫的；即刻的",
         "freq": 3,
-        "sentence": "A more immediate response is to broaden our digital imaginations to conceive of AI technologies that don't simply replace jobs but expand opportunities in the sectors that different parts of the country care most about, like health care, education, and manufacturing.",
-        "translation": "更为迫切的应对之策是拓宽我们的数字想象力，去构想那些不只是替代工作岗位、还能在全国各地最关切的领域（如医疗、教育和制造业）拓展机遇的人工智能技术。",
+        "sentence": "A more immediate response is to broaden our digital imaginations to conceive of AI technologies that don't simply…",
+        "translation": "更为迫切的应对之策是拓宽我们的数字想象力……",
         "provenance": "2024 · 阅读 Text 1 · 第25题 原文定位句",
         "sentences": [
           {
-            "sentence": "A more immediate response is to broaden our digital imaginations to conceive of AI technologies that don't simply replace jobs but expand opportunities in the sectors that different parts of the country care most about, like health care, education, and manufacturing.",
-            "translation": "更为迫切的应对之策是拓宽我们的数字想象力，去构想那些不只是替代工作岗位、还能在全国各地最关切的领域（如医疗、教育和制造业）拓展机遇的人工智能技术。",
+            "sentence": "A more immediate response is to broaden our digital imaginations to conceive of AI technologies that don't simply…",
+            "translation": "更为迫切的应对之策是拓宽我们的数字想象力……",
             "provenance": "2024 · 阅读 Text 1 · 第25题 原文定位句"
           },
           {
@@ -12567,13 +12526,13 @@ window.EN2_2020_2026_KEY_VOCAB = [
         ]
       }
     ],
-    "sentence": "A more immediate response is to broaden our digital imaginations to conceive of AI technologies that don't simply replace jobs but expand opportunities in the sectors that different parts of the country care most about, like health care, education, and manufacturing.",
-    "sentenceZh": "更为迫切的应对之策是拓宽我们的数字想象力，去构想那些不只是替代工作岗位、还能在全国各地最关切的领域（如医疗、教育和制造业）拓展机遇的人工智能技术。",
+    "sentence": "A more immediate response is to broaden our digital imaginations to conceive of AI technologies that don't simply…",
+    "sentenceZh": "更为迫切的应对之策是拓宽我们的数字想象力……",
     "provenance": "2024 · 阅读 Text 1 · 第25题 原文定位句",
     "examples": [
       {
-        "en": "A more immediate response is to broaden our digital imaginations to conceive of AI technologies that don't simply replace jobs but expand opportunities in the sectors that different parts of the country care most about, like health care, education, and manufacturing.",
-        "zh": "更为迫切的应对之策是拓宽我们的数字想象力，去构想那些不只是替代工作岗位、还能在全国各地最关切的领域（如医疗、教育和制造业）拓展机遇的人工智能技术。",
+        "en": "A more immediate response is to broaden our digital imaginations to conceive of AI technologies that don't simply…",
+        "zh": "更为迫切的应对之策是拓宽我们的数字想象力……",
         "provenance": "2024 · 阅读 Text 1 · 第25题 原文定位句"
       },
       {
@@ -12704,8 +12663,8 @@ window.EN2_2020_2026_KEY_VOCAB = [
             "provenance": "2023 · 阅读 Text 4 · 第37题 选项[B]"
           },
           {
-            "sentence": "Schwitzgebel suspects the greatest impact came from social influence—classmates or teaching assistants leading the discussions may have shared their own vegetarianism, showing it as achievable or more common. Second, the video may have had an emotional impact. Least rousing, he thinks, was rational argument, although his co-authors say reason might play a bigger role.",
-            "translation": "施维茨格贝尔推测，最显著的影响来自社会社交影响——主持讨论的同学或助教可能分享了自己的素食经历，表明吃素是完全可行的，或者更为普遍。其次，视频可能带来了情绪上的震撼冲击。他认为最不起作用的反而是理性论证，尽管他的合著者认为理性可能扮演了更大角色。",
+            "sentence": "Second, the video may have had an emotional impact.",
+            "translation": "其次，该视频可能产生了情感影响。",
             "provenance": "2022 · 阅读 Text 4 · 第40题 原文定位句"
           }
         ]
@@ -12721,8 +12680,8 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "provenance": "2023 · 阅读 Text 4 · 第37题 选项[B]"
       },
       {
-        "en": "Schwitzgebel suspects the greatest impact came from social influence—classmates or teaching assistants leading the discussions may have shared their own vegetarianism, showing it as achievable or more common. Second, the video may have had an emotional impact. Least rousing, he thinks, was rational argument, although his co-authors say reason might play a bigger role.",
-        "zh": "施维茨格贝尔推测，最显著的影响来自社会社交影响——主持讨论的同学或助教可能分享了自己的素食经历，表明吃素是完全可行的，或者更为普遍。其次，视频可能带来了情绪上的震撼冲击。他认为最不起作用的反而是理性论证，尽管他的合著者认为理性可能扮演了更大角色。",
+        "en": "Second, the video may have had an emotional impact.",
+        "zh": "其次，该视频可能产生了情感影响。",
         "provenance": "2022 · 阅读 Text 4 · 第40题 原文定位句"
       }
     ]
@@ -12733,7 +12692,7 @@ window.EN2_2020_2026_KEY_VOCAB = [
     "freq": 6,
     "examHits": 1,
     "category": "阅读题干选项高频词",
-    "subbook": "2024真题",
+    "subbook": "2022真题",
     "morphology": "wide（范围宽、 差距大）+-ly（以这种方式）",
     "meaning": "adv. 广泛地；普遍地",
     "examUses": [
@@ -12742,13 +12701,13 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "pos": "adv.",
         "posMeaning": "广泛地；普遍地",
         "freq": 6,
-        "sentence": "In a 2019 study of 53,000 product pages and 11,000 websites, researchers found that about one in 10 employs these design practices. Though widely prevalent, the concept of dark patterns is still not well understood.",
-        "translation": "在一项针对53,000个产品页面和11,000个网站的2019年研究中，研究人员发现约有十分之一采用了这些设计手法。尽管黑暗模式十分普遍，但其概念仍未被充分理解。",
+        "sentence": "Though widely prevalent, the concept of dark patterns is still not well understood.",
+        "translation": "尽管深色图案的概念广泛流行，但仍然没有得到很好的理解。",
         "provenance": "2022 · 阅读 Text 3 · 第32题 原文定位句",
         "sentences": [
           {
-            "sentence": "In a 2019 study of 53,000 product pages and 11,000 websites, researchers found that about one in 10 employs these design practices. Though widely prevalent, the concept of dark patterns is still not well understood.",
-            "translation": "在一项针对53,000个产品页面和11,000个网站的2019年研究中，研究人员发现约有十分之一采用了这些设计手法。尽管黑暗模式十分普遍，但其概念仍未被充分理解。",
+            "sentence": "Though widely prevalent, the concept of dark patterns is still not well understood.",
+            "translation": "尽管深色图案的概念广泛流行，但仍然没有得到很好的理解。",
             "provenance": "2022 · 阅读 Text 3 · 第32题 原文定位句"
           },
           {
@@ -12759,13 +12718,13 @@ window.EN2_2020_2026_KEY_VOCAB = [
         ]
       }
     ],
-    "sentence": "In a 2019 study of 53,000 product pages and 11,000 websites, researchers found that about one in 10 employs these design practices. Though widely prevalent, the concept of dark patterns is still not well understood.",
-    "sentenceZh": "在一项针对53,000个产品页面和11,000个网站的2019年研究中，研究人员发现约有十分之一采用了这些设计手法。尽管黑暗模式十分普遍，但其概念仍未被充分理解。",
+    "sentence": "Though widely prevalent, the concept of dark patterns is still not well understood.",
+    "sentenceZh": "尽管深色图案的概念广泛流行，但仍然没有得到很好的理解。",
     "provenance": "2022 · 阅读 Text 3 · 第32题 原文定位句",
     "examples": [
       {
-        "en": "In a 2019 study of 53,000 product pages and 11,000 websites, researchers found that about one in 10 employs these design practices. Though widely prevalent, the concept of dark patterns is still not well understood.",
-        "zh": "在一项针对53,000个产品页面和11,000个网站的2019年研究中，研究人员发现约有十分之一采用了这些设计手法。尽管黑暗模式十分普遍，但其概念仍未被充分理解。",
+        "en": "Though widely prevalent, the concept of dark patterns is still not well understood.",
+        "zh": "尽管深色图案的概念广泛流行，但仍然没有得到很好的理解。",
         "provenance": "2022 · 阅读 Text 3 · 第32题 原文定位句"
       },
       {
@@ -12838,8 +12797,8 @@ window.EN2_2020_2026_KEY_VOCAB = [
             "provenance": "2024 · 阅读 Text 1 · 第22题 选项[D]"
           },
           {
-            "sentence": "A more immediate response is to broaden our digital imaginations to conceive of AI technologies that don't simply replace jobs but expand opportunities in the sectors that different parts of the country care most about, like health care, education, and manufacturing.",
-            "translation": "更为迫切的应对之策是拓宽我们的数字想象力，去构想那些不只是替代工作岗位、还能在全国各地最关切的领域（如医疗、教育和制造业）拓展机遇的人工智能技术。",
+            "sentence": "…replace jobs but expand opportunities in the sectors that different parts of the country care most about, like…",
+            "translation": "……去构想那些不只是替代工作岗位、还能在全国各地最关切的领域（如医疗、教育和制造业）拓展机遇的人工智能技术。",
             "provenance": "2024 · 阅读 Text 1 · 第25题 原文定位句"
           }
         ]
@@ -12855,8 +12814,8 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "provenance": "2024 · 阅读 Text 1 · 第22题 选项[D]"
       },
       {
-        "en": "A more immediate response is to broaden our digital imaginations to conceive of AI technologies that don't simply replace jobs but expand opportunities in the sectors that different parts of the country care most about, like health care, education, and manufacturing.",
-        "zh": "更为迫切的应对之策是拓宽我们的数字想象力，去构想那些不只是替代工作岗位、还能在全国各地最关切的领域（如医疗、教育和制造业）拓展机遇的人工智能技术。",
+        "en": "…replace jobs but expand opportunities in the sectors that different parts of the country care most about, like…",
+        "zh": "……去构想那些不只是替代工作岗位、还能在全国各地最关切的领域（如医疗、教育和制造业）拓展机遇的人工智能技术。",
         "provenance": "2024 · 阅读 Text 1 · 第25题 原文定位句"
       }
     ]
@@ -12972,34 +12931,34 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "pos": "v.",
         "posMeaning": "声称；主张",
         "freq": 2,
-        "sentence": "A Twitter account, which claims to “cut through the greenwash” of artificial grass, already has more than 20,000 followers. It is trying to encourage people to sign two petitions, one calling for a ban on the sale of plastic grass and another calling for an “ecological damage” tax on such lawns. They have gathered 7,276 and 11,282 signatures.",
-        "translation": "一个声称要“识破人造草坪的环保粉饰”的推特账号已经拥有超过2万名粉丝。它正试图鼓励人们签署两份请愿书，一份呼吁禁止销售塑料草坪，另一份则呼吁对这种草坪征收“生态破坏税”。它们已分别收集了7276和11282个签名。",
+        "sentence": "A Twitter account, which claims to “cut through the greenwash” of artificial grass, already has more than 20,000 followers.",
+        "translation": "一个声称要“打破人造草绿化”的 Twitter 账户已经拥有超过 20,000 名粉丝。",
         "provenance": "2023 · 阅读 Text 1 · 第22题 原文定位句",
         "sentences": [
           {
-            "sentence": "A Twitter account, which claims to “cut through the greenwash” of artificial grass, already has more than 20,000 followers. It is trying to encourage people to sign two petitions, one calling for a ban on the sale of plastic grass and another calling for an “ecological damage” tax on such lawns. They have gathered 7,276 and 11,282 signatures.",
-            "translation": "一个声称要“识破人造草坪的环保粉饰”的推特账号已经拥有超过2万名粉丝。它正试图鼓励人们签署两份请愿书，一份呼吁禁止销售塑料草坪，另一份则呼吁对这种草坪征收“生态破坏税”。它们已分别收集了7276和11282个签名。",
+            "sentence": "A Twitter account, which claims to “cut through the greenwash” of artificial grass, already has more than 20,000 followers.",
+            "translation": "一个声称要“打破人造草绿化”的 Twitter 账户已经拥有超过 20,000 名粉丝。",
             "provenance": "2023 · 阅读 Text 1 · 第22题 原文定位句"
           },
           {
-            "sentence": "The industry also claims that people who lay fake grass spend an average of £500 on trees or shrubs for their garden, which provides habitat for insects.",
+            "sentence": "The industry also claims that people who lay fake grass spend an average of £500 on trees or shrubs for their garden…",
             "translation": "该行业还声称，铺设假草的人平均花费 500 英镑在花园里种植树木或灌木，为昆虫提供栖息地。",
             "provenance": "2023 · 阅读 Text 1 · 第4段原文"
           }
         ]
       }
     ],
-    "sentence": "A Twitter account, which claims to “cut through the greenwash” of artificial grass, already has more than 20,000 followers. It is trying to encourage people to sign two petitions, one calling for a ban on the sale of plastic grass and another calling for an “ecological damage” tax on such lawns. They have gathered 7,276 and 11,282 signatures.",
-    "sentenceZh": "一个声称要“识破人造草坪的环保粉饰”的推特账号已经拥有超过2万名粉丝。它正试图鼓励人们签署两份请愿书，一份呼吁禁止销售塑料草坪，另一份则呼吁对这种草坪征收“生态破坏税”。它们已分别收集了7276和11282个签名。",
+    "sentence": "A Twitter account, which claims to “cut through the greenwash” of artificial grass, already has more than 20,000 followers.",
+    "sentenceZh": "一个声称要“打破人造草绿化”的 Twitter 账户已经拥有超过 20,000 名粉丝。",
     "provenance": "2023 · 阅读 Text 1 · 第22题 原文定位句",
     "examples": [
       {
-        "en": "A Twitter account, which claims to “cut through the greenwash” of artificial grass, already has more than 20,000 followers. It is trying to encourage people to sign two petitions, one calling for a ban on the sale of plastic grass and another calling for an “ecological damage” tax on such lawns. They have gathered 7,276 and 11,282 signatures.",
-        "zh": "一个声称要“识破人造草坪的环保粉饰”的推特账号已经拥有超过2万名粉丝。它正试图鼓励人们签署两份请愿书，一份呼吁禁止销售塑料草坪，另一份则呼吁对这种草坪征收“生态破坏税”。它们已分别收集了7276和11282个签名。",
+        "en": "A Twitter account, which claims to “cut through the greenwash” of artificial grass, already has more than 20,000 followers.",
+        "zh": "一个声称要“打破人造草绿化”的 Twitter 账户已经拥有超过 20,000 名粉丝。",
         "provenance": "2023 · 阅读 Text 1 · 第22题 原文定位句"
       },
       {
-        "en": "The industry also claims that people who lay fake grass spend an average of £500 on trees or shrubs for their garden, which provides habitat for insects.",
+        "en": "The industry also claims that people who lay fake grass spend an average of £500 on trees or shrubs for their garden…",
         "zh": "该行业还声称，铺设假草的人平均花费 500 英镑在花园里种植树木或灌木，为昆虫提供栖息地。",
         "provenance": "2023 · 阅读 Text 1 · 第4段原文"
       }
@@ -13030,8 +12989,8 @@ window.EN2_2020_2026_KEY_VOCAB = [
             "provenance": "2025 · 阅读 Text 2 · 第27题 原文定位句"
           },
           {
-            "sentence": "Primary care providers have their hands full and may not be able to follow through with patients who have trouble driving because they can't turn their heads or remember where they are going—or have gotten shorter and haven't changed their seat settings sufficiently to reach car pedals easily.",
-            "translation": "基层全科医生本身已经忙得不可开交，可能无法持续跟进那些因无法自如转头、记不住自己要去哪里——或者身高变矮却未能充分调整座椅设置而够不着汽车踏板——而陷入驾驶困难的患者。",
+            "sentence": "Primary care providers have their hands full and may not be able to follow through with patients who have trouble…",
+            "translation": "基层全科医生本身已经忙得不可开交，可能无法持续跟进那些因无法自如转头、记不住自己要去哪里……",
             "provenance": "2024 · 阅读 Text 3 · 第34题 原文定位句"
           }
         ]
@@ -13041,13 +13000,13 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "pos": "adj.",
         "posMeaning": "主要的、首要的",
         "freq": 3,
-        "sentence": "Williams pointed to rising production costs and declining attendee donations as primary reasons the Silver Room Block Party could not continue, highlighting a reality that all street festival organizers face right now.",
-        "translation": "威廉姆斯指出，制作成本不断攀升以及参与者捐款持续下滑，是“银屋街区派对”难以为继的首要原因，这也凸显了当前所有街头节日组织者共同面临的现实困境。",
+        "sentence": "Williams pointed to rising production costs and declining attendee donations as primary reasons the Silver Room Block Party could not continue…",
+        "translation": "……是“银屋街区派对”难以为继的首要原因，这也凸显了当前所有街头节日组织者共同面临的现实困境。",
         "provenance": "2026 · 阅读 Text 4 · 第37题 原文定位句",
         "sentences": [
           {
-            "sentence": "Williams pointed to rising production costs and declining attendee donations as primary reasons the Silver Room Block Party could not continue, highlighting a reality that all street festival organizers face right now.",
-            "translation": "威廉姆斯指出，制作成本不断攀升以及参与者捐款持续下滑，是“银屋街区派对”难以为继的首要原因，这也凸显了当前所有街头节日组织者共同面临的现实困境。",
+            "sentence": "Williams pointed to rising production costs and declining attendee donations as primary reasons the Silver Room Block Party could not continue…",
+            "translation": "……是“银屋街区派对”难以为继的首要原因，这也凸显了当前所有街头节日组织者共同面临的现实困境。",
             "provenance": "2026 · 阅读 Text 4 · 第37题 原文定位句"
           },
           {
@@ -13068,13 +13027,13 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "provenance": "2025 · 阅读 Text 2 · 第27题 原文定位句"
       },
       {
-        "en": "Primary care providers have their hands full and may not be able to follow through with patients who have trouble driving because they can't turn their heads or remember where they are going—or have gotten shorter and haven't changed their seat settings sufficiently to reach car pedals easily.",
-        "zh": "基层全科医生本身已经忙得不可开交，可能无法持续跟进那些因无法自如转头、记不住自己要去哪里——或者身高变矮却未能充分调整座椅设置而够不着汽车踏板——而陷入驾驶困难的患者。",
+        "en": "Primary care providers have their hands full and may not be able to follow through with patients who have trouble…",
+        "zh": "基层全科医生本身已经忙得不可开交，可能无法持续跟进那些因无法自如转头、记不住自己要去哪里……",
         "provenance": "2024 · 阅读 Text 3 · 第34题 原文定位句"
       },
       {
-        "en": "Williams pointed to rising production costs and declining attendee donations as primary reasons the Silver Room Block Party could not continue, highlighting a reality that all street festival organizers face right now.",
-        "zh": "威廉姆斯指出，制作成本不断攀升以及参与者捐款持续下滑，是“银屋街区派对”难以为继的首要原因，这也凸显了当前所有街头节日组织者共同面临的现实困境。",
+        "en": "Williams pointed to rising production costs and declining attendee donations as primary reasons the Silver Room Block Party could not continue…",
+        "zh": "……是“银屋街区派对”难以为继的首要原因，这也凸显了当前所有街头节日组织者共同面临的现实困境。",
         "provenance": "2026 · 阅读 Text 4 · 第37题 原文定位句"
       },
       {
@@ -13109,7 +13068,7 @@ window.EN2_2020_2026_KEY_VOCAB = [
             "provenance": "2022 · 阅读 Text 3 · 第34题 选项[B] (正解)"
           },
           {
-            "sentence": "Think about the times you felt tricked or frustrated by a membership or subscription that had a seamless sign-up process but was later difficult to cancel.",
+            "sentence": "Think about the times you felt tricked or frustrated by a membership or subscription that had a seamless sign-up…",
             "translation": "想象一下您曾因会员资格或订阅具有无缝注册流程但后来很难取消而感到受骗或沮丧的时候。",
             "provenance": "2022 · 阅读 Text 3 · 第1段原文"
           }
@@ -13126,7 +13085,7 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "provenance": "2022 · 阅读 Text 3 · 第34题 选项[B] (正解)"
       },
       {
-        "en": "Think about the times you felt tricked or frustrated by a membership or subscription that had a seamless sign-up process but was later difficult to cancel.",
+        "en": "Think about the times you felt tricked or frustrated by a membership or subscription that had a seamless sign-up…",
         "zh": "想象一下您曾因会员资格或订阅具有无缝注册流程但后来很难取消而感到受骗或沮丧的时候。",
         "provenance": "2022 · 阅读 Text 3 · 第1段原文"
       }
@@ -13147,12 +13106,12 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "pos": "n.",
         "posMeaning": "保护；防护；保护措施",
         "freq": 3,
-        "sentence": "Without additional protections in place, companies may share (and potentially monetize) personal health information in a way consumers may not have authorized or anticipated.",
+        "sentence": "Without additional protections in place…",
         "translation": "在没有额外保护措施到位的情况下，企业可能会以消费者未曾授权或未曾预料到的方式分享（甚至可能借此盈利）个人健康信息。",
         "provenance": "2024 · 阅读 Text 4 · 第3段原文",
         "sentences": [
           {
-            "sentence": "Without additional protections in place, companies may share (and potentially monetize) personal health information in a way consumers may not have authorized or anticipated.",
+            "sentence": "Without additional protections in place…",
             "translation": "在没有额外保护措施到位的情况下，企业可能会以消费者未曾授权或未曾预料到的方式分享（甚至可能借此盈利）个人健康信息。",
             "provenance": "2024 · 阅读 Text 4 · 第3段原文"
           },
@@ -13164,12 +13123,12 @@ window.EN2_2020_2026_KEY_VOCAB = [
         ]
       }
     ],
-    "sentence": "Without additional protections in place, companies may share (and potentially monetize) personal health information in a way consumers may not have authorized or anticipated.",
+    "sentence": "Without additional protections in place…",
     "sentenceZh": "在没有额外保护措施到位的情况下，企业可能会以消费者未曾授权或未曾预料到的方式分享（甚至可能借此盈利）个人健康信息。",
     "provenance": "2024 · 阅读 Text 4 · 第3段原文",
     "examples": [
       {
-        "en": "Without additional protections in place, companies may share (and potentially monetize) personal health information in a way consumers may not have authorized or anticipated.",
+        "en": "Without additional protections in place…",
         "zh": "在没有额外保护措施到位的情况下，企业可能会以消费者未曾授权或未曾预料到的方式分享（甚至可能借此盈利）个人健康信息。",
         "provenance": "2024 · 阅读 Text 4 · 第3段原文"
       },
@@ -13224,7 +13183,7 @@ window.EN2_2020_2026_KEY_VOCAB = [
     "freq": 2,
     "examHits": 2,
     "category": "阅读题干选项高频词",
-    "subbook": "2026真题",
+    "subbook": "2021真题",
     "morphology": "expans（expan d的词干变体，扩展）+-ion（行为 ；结果）",
     "meaning": "n. 扩张、扩大",
     "examUses": [
@@ -13281,34 +13240,34 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "pos": "n.",
         "posMeaning": "生产率；工作效率",
         "freq": 5,
-        "sentence": "The situation presents a delicate balance between leveraging AI for its productivity gains and risking confidential data exposure.",
+        "sentence": "…presents a delicate balance between leveraging AI for its productivity gains and risking confidential data exposure.",
         "translation": "这一局面在利用人工智能获取效率收益与承担机密数据泄露风险之间形成了一种微妙的平衡。",
         "provenance": "2026 · 阅读 Text 2 · 第3段原文",
         "sentences": [
           {
-            "sentence": "The situation presents a delicate balance between leveraging AI for its productivity gains and risking confidential data exposure.",
+            "sentence": "…presents a delicate balance between leveraging AI for its productivity gains and risking confidential data exposure.",
             "translation": "这一局面在利用人工智能获取效率收益与承担机密数据泄露风险之间形成了一种微妙的平衡。",
             "provenance": "2026 · 阅读 Text 2 · 第3段原文"
           },
           {
-            "sentence": "Improving living standards and increasing prosperity for more people will require greater use of digital technologies to boost productivity in various sectors, including health care and construction, says Coyle.",
+            "sentence": "…greater use of digital technologies to boost productivity in various sectors, including health care and…",
             "translation": "科伊尔表示，要改善民众生活水平、让更多人更加富裕，就需要在医疗和建筑等各行各业加大对数字技术的应用，以提高生产率。",
             "provenance": "2024 · 阅读 Text 1 · 第22题 原文定位句"
           }
         ]
       }
     ],
-    "sentence": "The situation presents a delicate balance between leveraging AI for its productivity gains and risking confidential data exposure.",
+    "sentence": "…presents a delicate balance between leveraging AI for its productivity gains and risking confidential data exposure.",
     "sentenceZh": "这一局面在利用人工智能获取效率收益与承担机密数据泄露风险之间形成了一种微妙的平衡。",
     "provenance": "2026 · 阅读 Text 2 · 第3段原文",
     "examples": [
       {
-        "en": "The situation presents a delicate balance between leveraging AI for its productivity gains and risking confidential data exposure.",
+        "en": "…presents a delicate balance between leveraging AI for its productivity gains and risking confidential data exposure.",
         "zh": "这一局面在利用人工智能获取效率收益与承担机密数据泄露风险之间形成了一种微妙的平衡。",
         "provenance": "2026 · 阅读 Text 2 · 第3段原文"
       },
       {
-        "en": "Improving living standards and increasing prosperity for more people will require greater use of digital technologies to boost productivity in various sectors, including health care and construction, says Coyle.",
+        "en": "…greater use of digital technologies to boost productivity in various sectors, including health care and…",
         "zh": "科伊尔表示，要改善民众生活水平、让更多人更加富裕，就需要在医疗和建筑等各行各业加大对数字技术的应用，以提高生产率。",
         "provenance": "2024 · 阅读 Text 1 · 第22题 原文定位句"
       }
@@ -13339,8 +13298,8 @@ window.EN2_2020_2026_KEY_VOCAB = [
             "provenance": "2021 · 阅读 Text 4 · 第38题 选项[D]"
           },
           {
-            "sentence": "To find out if this extends to non-living beings, Laleh Quinn at the University of California, San Diego, and her colleagues tested whether rats can detect social signals from robotic rats.",
-            "translation": "为了查明这种能力是否能延伸到非生命物体上，加利福尼亚大学圣迭戈分校的拉莱·奎因及其同事测试了大鼠是否能从机器鼠身上探测到社交信号。",
+            "sentence": "…and her colleagues tested whether rats can detect social signals from robotic rats.",
+            "translation": "……加利福尼亚大学圣迭戈分校的拉莱·奎因及其同事测试了大鼠是否能从机器鼠身上探测到社交信号。",
             "provenance": "2020 · 阅读 Text 1 · 第21题 原文定位句"
           }
         ]
@@ -13356,8 +13315,8 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "provenance": "2021 · 阅读 Text 4 · 第38题 选项[D]"
       },
       {
-        "en": "To find out if this extends to non-living beings, Laleh Quinn at the University of California, San Diego, and her colleagues tested whether rats can detect social signals from robotic rats.",
-        "zh": "为了查明这种能力是否能延伸到非生命物体上，加利福尼亚大学圣迭戈分校的拉莱·奎因及其同事测试了大鼠是否能从机器鼠身上探测到社交信号。",
+        "en": "…and her colleagues tested whether rats can detect social signals from robotic rats.",
+        "zh": "……加利福尼亚大学圣迭戈分校的拉莱·奎因及其同事测试了大鼠是否能从机器鼠身上探测到社交信号。",
         "provenance": "2020 · 阅读 Text 1 · 第21题 原文定位句"
       }
     ]
@@ -13478,65 +13437,6 @@ window.EN2_2020_2026_KEY_VOCAB = [
   },
   {
     "rank": 247,
-    "word": "spread",
-    "freq": 5,
-    "examHits": 0,
-    "category": "新题型与多义考点词",
-    "subbook": "2023真题",
-    "morphology": "",
-    "meaning": "v. 传播；扩散；v. 分布；延伸",
-    "examUses": [
-      {
-        "itemNum": 1,
-        "pos": "v.",
-        "posMeaning": "传播；扩散",
-        "freq": 2,
-        "sentence": "About eight million square metres of plastic grass is sold each year but opposition has now spread to the highest gardening circles... In response to another petition last year about banning fake lawns... the government responded that it has “no plans to ban the use of artificial grass”.",
-        "translation": "每年售出约800万平方米的塑料草坪，但反对之声如今已蔓延至最高层级的园艺圈……针对去年另一份关于禁止假草坪的请愿书……政府回应称其“没有禁止使用人造草坪的计划”。",
-        "provenance": "2023 · 阅读 Text 1 · 第25题 原文定位句",
-        "sentences": [
-          {
-            "sentence": "About eight million square metres of plastic grass is sold each year but opposition has now spread to the highest gardening circles... In response to another petition last year about banning fake lawns... the government responded that it has “no plans to ban the use of artificial grass”.",
-            "translation": "每年售出约800万平方米的塑料草坪，但反对之声如今已蔓延至最高层级的园艺圈……针对去年另一份关于禁止假草坪的请愿书……政府回应称其“没有禁止使用人造草坪的计划”。",
-            "provenance": "2023 · 阅读 Text 1 · 第25题 原文定位句"
-          }
-        ]
-      },
-      {
-        "itemNum": 2,
-        "pos": "v.",
-        "posMeaning": "分布；延伸",
-        "freq": 2,
-        "sentence": "Then there’s the fact that large American companies are much more globalized than ever before, with supply chains spread across a larger number of countries. To lead in that system requires knowledge that is fairly mind-boggling.",
-        "translation": "此外，大型美国公司比以往任何时候都更加全球化，供应链分布在更多的国家。在这样的系统中进行领导需要掌握令人难以置信的丰富知识。",
-        "provenance": "2020 · 阅读 Text 2 · 第27题 原文定位句",
-        "sentences": [
-          {
-            "sentence": "Then there’s the fact that large American companies are much more globalized than ever before, with supply chains spread across a larger number of countries. To lead in that system requires knowledge that is fairly mind-boggling.",
-            "translation": "此外，大型美国公司比以往任何时候都更加全球化，供应链分布在更多的国家。在这样的系统中进行领导需要掌握令人难以置信的丰富知识。",
-            "provenance": "2020 · 阅读 Text 2 · 第27题 原文定位句"
-          }
-        ]
-      }
-    ],
-    "sentence": "About eight million square metres of plastic grass is sold each year but opposition has now spread to the highest gardening circles... In response to another petition last year about banning fake lawns... the government responded that it has “no plans to ban the use of artificial grass”.",
-    "sentenceZh": "每年售出约800万平方米的塑料草坪，但反对之声如今已蔓延至最高层级的园艺圈……针对去年另一份关于禁止假草坪的请愿书……政府回应称其“没有禁止使用人造草坪的计划”。",
-    "provenance": "2023 · 阅读 Text 1 · 第25题 原文定位句",
-    "examples": [
-      {
-        "en": "About eight million square metres of plastic grass is sold each year but opposition has now spread to the highest gardening circles... In response to another petition last year about banning fake lawns... the government responded that it has “no plans to ban the use of artificial grass”.",
-        "zh": "每年售出约800万平方米的塑料草坪，但反对之声如今已蔓延至最高层级的园艺圈……针对去年另一份关于禁止假草坪的请愿书……政府回应称其“没有禁止使用人造草坪的计划”。",
-        "provenance": "2023 · 阅读 Text 1 · 第25题 原文定位句"
-      },
-      {
-        "en": "Then there’s the fact that large American companies are much more globalized than ever before, with supply chains spread across a larger number of countries. To lead in that system requires knowledge that is fairly mind-boggling.",
-        "zh": "此外，大型美国公司比以往任何时候都更加全球化，供应链分布在更多的国家。在这样的系统中进行领导需要掌握令人难以置信的丰富知识。",
-        "provenance": "2020 · 阅读 Text 2 · 第27题 原文定位句"
-      }
-    ]
-  },
-  {
-    "rank": 248,
     "word": "barely",
     "freq": 3,
     "examHits": 1,
@@ -13560,8 +13460,8 @@ window.EN2_2020_2026_KEY_VOCAB = [
             "provenance": "2025 · 阅读 Text 2 · 第26题 选项[C]"
           },
           {
-            "sentence": "The egg industry’s push is the first major test of whether animal products from regenerative farms can become the next premium offering. In barely more than a decade, organic eggs went from being dismissed as a niche product in natural foods stores to being sold at Walmart. More recently there were similar doubts about probiotics and plant-based meats, but both have exploded into major supermarket categories. If the sustainable-egg rollout is successful, it could open the floodgates for regenerative beef, broccoli, and beyond.",
-            "translation": "鸡蛋产业的推进是一次重大考验，旨在检验来自再生农场的动物产品能否成为下一个溢价产品。在短短十多年的时间里，有机鸡蛋从在天然食品店中被斥为小众边缘产品，演变为在沃尔玛随处可见的热销品。最近，人们对益生菌和人造肉也有过类似的怀疑，但两者都已爆发式增长为超市的主要品类。如果可持续鸡蛋的推广获得成功，它将为再生牛肉、西蓝花等更多产品打开闸门。",
+            "sentence": "In barely more than a decade…",
+            "translation": "在不到十年的时间里，有机鸡蛋从被视为天然食品商店的小众产品而被忽视，变成了在沃尔玛出售。",
             "provenance": "2022 · 阅读 Text 1 · 第23题 原文定位句"
           }
         ]
@@ -13577,19 +13477,19 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "provenance": "2025 · 阅读 Text 2 · 第26题 选项[C]"
       },
       {
-        "en": "The egg industry’s push is the first major test of whether animal products from regenerative farms can become the next premium offering. In barely more than a decade, organic eggs went from being dismissed as a niche product in natural foods stores to being sold at Walmart. More recently there were similar doubts about probiotics and plant-based meats, but both have exploded into major supermarket categories. If the sustainable-egg rollout is successful, it could open the floodgates for regenerative beef, broccoli, and beyond.",
-        "zh": "鸡蛋产业的推进是一次重大考验，旨在检验来自再生农场的动物产品能否成为下一个溢价产品。在短短十多年的时间里，有机鸡蛋从在天然食品店中被斥为小众边缘产品，演变为在沃尔玛随处可见的热销品。最近，人们对益生菌和人造肉也有过类似的怀疑，但两者都已爆发式增长为超市的主要品类。如果可持续鸡蛋的推广获得成功，它将为再生牛肉、西蓝花等更多产品打开闸门。",
+        "en": "In barely more than a decade…",
+        "zh": "在不到十年的时间里，有机鸡蛋从被视为天然食品商店的小众产品而被忽视，变成了在沃尔玛出售。",
         "provenance": "2022 · 阅读 Text 1 · 第23题 原文定位句"
       }
     ]
   },
   {
-    "rank": 249,
+    "rank": 248,
     "word": "chronic",
     "freq": 3,
     "examHits": 1,
     "category": "阅读题干选项高频词",
-    "subbook": "2024真题",
+    "subbook": "2023真题",
     "morphology": "chron（时间、长期）+-ic（具有这种特点的）",
     "meaning": "adj. 长期的；慢性的",
     "examUses": [
@@ -13632,7 +13532,7 @@ window.EN2_2020_2026_KEY_VOCAB = [
     ]
   },
   {
-    "rank": 250,
+    "rank": 249,
     "word": "dispute",
     "freq": 3,
     "examHits": 1,
@@ -13680,7 +13580,7 @@ window.EN2_2020_2026_KEY_VOCAB = [
     ]
   },
   {
-    "rank": 251,
+    "rank": 250,
     "word": "intervention",
     "freq": 4,
     "examHits": 1,
@@ -13704,8 +13604,8 @@ window.EN2_2020_2026_KEY_VOCAB = [
             "provenance": "2022 · 阅读 Text 4 · 第39题 题干"
           },
           {
-            "sentence": "Schwitzgebel predicted the intervention would have no effect; he had previously found that ethics professors do not differ from other professors on a range of behaviors, including voting rates, blood donation and returning library books.",
-            "translation": "施维茨格贝尔此前曾预测这次干预不会产生任何效果；他早先的研究发现，伦理学教授在包括投票率、献血以及归还图书馆借书等一系列行为表现上与其他教授毫无差异。",
+            "sentence": "Schwitzgebel predicted the intervention would have no effect…",
+            "translation": "施维茨格贝尔此前曾预测这次干预不会产生任何效果；他早先的研究发现……",
             "provenance": "2022 · 阅读 Text 4 · 第38题 原文定位句"
           }
         ]
@@ -13721,14 +13621,14 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "provenance": "2022 · 阅读 Text 4 · 第39题 题干"
       },
       {
-        "en": "Schwitzgebel predicted the intervention would have no effect; he had previously found that ethics professors do not differ from other professors on a range of behaviors, including voting rates, blood donation and returning library books.",
-        "zh": "施维茨格贝尔此前曾预测这次干预不会产生任何效果；他早先的研究发现，伦理学教授在包括投票率、献血以及归还图书馆借书等一系列行为表现上与其他教授毫无差异。",
+        "en": "Schwitzgebel predicted the intervention would have no effect…",
+        "zh": "施维茨格贝尔此前曾预测这次干预不会产生任何效果；他早先的研究发现……",
         "provenance": "2022 · 阅读 Text 4 · 第38题 原文定位句"
       }
     ]
   },
   {
-    "rank": 252,
+    "rank": 251,
     "word": "optimistic",
     "freq": 2,
     "examHits": 2,
@@ -13776,7 +13676,7 @@ window.EN2_2020_2026_KEY_VOCAB = [
     ]
   },
   {
-    "rank": 253,
+    "rank": 252,
     "word": "struggle",
     "freq": 16,
     "examHits": 0,
@@ -13790,12 +13690,12 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "pos": "n.",
         "posMeaning": "搏斗；博弈；艰难斗争",
         "freq": 2,
-        "sentence": "This clash highlights an ongoing struggle between the organic, user-driven evolution of public spaces and the desire for a visually curated and controlled urban environment.",
+        "sentence": "This clash highlights an ongoing struggle between the organic…",
         "translation": "这种冲突凸显了公共空间自发、用户主导的演变与人们打造视觉精心修饰、受控城市环境的渴望之间持续不断的博弈。",
         "provenance": "2025 · 阅读 Text 4 · 第38题 原文定位句",
         "sentences": [
           {
-            "sentence": "This clash highlights an ongoing struggle between the organic, user-driven evolution of public spaces and the desire for a visually curated and controlled urban environment.",
+            "sentence": "This clash highlights an ongoing struggle between the organic…",
             "translation": "这种冲突凸显了公共空间自发、用户主导的演变与人们打造视觉精心修饰、受控城市环境的渴望之间持续不断的博弈。",
             "provenance": "2025 · 阅读 Text 4 · 第38题 原文定位句"
           }
@@ -13818,12 +13718,12 @@ window.EN2_2020_2026_KEY_VOCAB = [
         ]
       }
     ],
-    "sentence": "This clash highlights an ongoing struggle between the organic, user-driven evolution of public spaces and the desire for a visually curated and controlled urban environment.",
+    "sentence": "This clash highlights an ongoing struggle between the organic…",
     "sentenceZh": "这种冲突凸显了公共空间自发、用户主导的演变与人们打造视觉精心修饰、受控城市环境的渴望之间持续不断的博弈。",
     "provenance": "2025 · 阅读 Text 4 · 第38题 原文定位句",
     "examples": [
       {
-        "en": "This clash highlights an ongoing struggle between the organic, user-driven evolution of public spaces and the desire for a visually curated and controlled urban environment.",
+        "en": "This clash highlights an ongoing struggle between the organic…",
         "zh": "这种冲突凸显了公共空间自发、用户主导的演变与人们打造视觉精心修饰、受控城市环境的渴望之间持续不断的博弈。",
         "provenance": "2025 · 阅读 Text 4 · 第38题 原文定位句"
       },
@@ -13835,12 +13735,12 @@ window.EN2_2020_2026_KEY_VOCAB = [
     ]
   },
   {
-    "rank": 254,
+    "rank": 253,
     "word": "considerably",
     "freq": 2,
     "examHits": 1,
     "category": "阅读题干选项高频词",
-    "subbook": "2023真题",
+    "subbook": "2022真题",
     "morphology": "considerable（ 相当大的，-le改为-ly）+-ly（副词后缀）",
     "meaning": "adv. 相当地；显著地",
     "examUses": [
@@ -13883,12 +13783,12 @@ window.EN2_2020_2026_KEY_VOCAB = [
     ]
   },
   {
-    "rank": 255,
+    "rank": 254,
     "word": "cooperate",
     "freq": 2,
     "examHits": 1,
     "category": "阅读题干选项高频词",
-    "subbook": "2023真题",
+    "subbook": "2020真题",
     "morphology": "co-（共同） +operate（工作、 操作）",
     "meaning": "v. 合作；协作；配合",
     "examUses": [
@@ -13897,12 +13797,12 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "pos": "v.",
         "posMeaning": "合作；协作；配合",
         "freq": 3,
-        "sentence": "Rats and other animals need to be highly attuned to social signals from others so they can identify friends to cooperate with and enemies to avoid.",
+        "sentence": "…be highly attuned to social signals from others so they can identify friends to cooperate with and enemies to avoid.",
         "translation": "老鼠和其他动物需要高度适应来自他人的社交信号，这样它们才能识别出要合作的朋友和要避开的敌人。",
         "provenance": "2020 · 阅读 Text 1 · 第1段原文",
         "sentences": [
           {
-            "sentence": "Rats and other animals need to be highly attuned to social signals from others so they can identify friends to cooperate with and enemies to avoid.",
+            "sentence": "…be highly attuned to social signals from others so they can identify friends to cooperate with and enemies to avoid.",
             "translation": "老鼠和其他动物需要高度适应来自他人的社交信号，这样它们才能识别出要合作的朋友和要避开的敌人。",
             "provenance": "2020 · 阅读 Text 1 · 第1段原文"
           },
@@ -13914,12 +13814,12 @@ window.EN2_2020_2026_KEY_VOCAB = [
         ]
       }
     ],
-    "sentence": "Rats and other animals need to be highly attuned to social signals from others so they can identify friends to cooperate with and enemies to avoid.",
+    "sentence": "…be highly attuned to social signals from others so they can identify friends to cooperate with and enemies to avoid.",
     "sentenceZh": "老鼠和其他动物需要高度适应来自他人的社交信号，这样它们才能识别出要合作的朋友和要避开的敌人。",
     "provenance": "2020 · 阅读 Text 1 · 第1段原文",
     "examples": [
       {
-        "en": "Rats and other animals need to be highly attuned to social signals from others so they can identify friends to cooperate with and enemies to avoid.",
+        "en": "…be highly attuned to social signals from others so they can identify friends to cooperate with and enemies to avoid.",
         "zh": "老鼠和其他动物需要高度适应来自他人的社交信号，这样它们才能识别出要合作的朋友和要避开的敌人。",
         "provenance": "2020 · 阅读 Text 1 · 第1段原文"
       },
@@ -13931,7 +13831,7 @@ window.EN2_2020_2026_KEY_VOCAB = [
     ]
   },
   {
-    "rank": 256,
+    "rank": 255,
     "word": "sufficiency",
     "freq": 2,
     "examHits": 2,
@@ -13979,7 +13879,7 @@ window.EN2_2020_2026_KEY_VOCAB = [
     ]
   },
   {
-    "rank": 257,
+    "rank": 256,
     "word": "reliability",
     "freq": 1,
     "examHits": 1,
@@ -14017,12 +13917,12 @@ window.EN2_2020_2026_KEY_VOCAB = [
     ]
   },
   {
-    "rank": 258,
+    "rank": 257,
     "word": "preference",
     "freq": 6,
     "examHits": 1,
     "category": "阅读题干选项高频词",
-    "subbook": "2025真题",
+    "subbook": "2021真题",
     "morphology": "prefer（更喜欢、 宁愿）+-ence（ 倾向、选择或待遇的名词后缀）",
     "meaning": "n. 偏好；喜好",
     "examUses": [
@@ -14041,8 +13941,8 @@ window.EN2_2020_2026_KEY_VOCAB = [
             "provenance": "2021 · 阅读 Text 4 · 第4段原文"
           },
           {
-            "sentence": "Navigating beyond the organised pavements and parks of our urban spaces, desire paths are the unofficial footprints of a community, revealing the unspoken preferences, shared shortcuts and collective choices of humans.",
-            "translation": "蜿蜒穿行在城市空间整齐规划的人行道与公园之外，“意愿路径”（踩出来的小路）是一个社区留下的非官方足迹，揭示出人们未曾明言的偏好、共同的捷径以及集体选择。",
+            "sentence": "…revealing the unspoken preferences, shared shortcuts and collective choices of humans.",
+            "translation": "……“意愿路径”（踩出来的小路）是一个社区留下的非官方足迹，揭示出人们未曾明言的偏好、共同的捷径以及集体选择。",
             "provenance": "2025 · 阅读 Text 4 · 第1段原文"
           }
         ]
@@ -14058,14 +13958,14 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "provenance": "2021 · 阅读 Text 4 · 第4段原文"
       },
       {
-        "en": "Navigating beyond the organised pavements and parks of our urban spaces, desire paths are the unofficial footprints of a community, revealing the unspoken preferences, shared shortcuts and collective choices of humans.",
-        "zh": "蜿蜒穿行在城市空间整齐规划的人行道与公园之外，“意愿路径”（踩出来的小路）是一个社区留下的非官方足迹，揭示出人们未曾明言的偏好、共同的捷径以及集体选择。",
+        "en": "…revealing the unspoken preferences, shared shortcuts and collective choices of humans.",
+        "zh": "……“意愿路径”（踩出来的小路）是一个社区留下的非官方足迹，揭示出人们未曾明言的偏好、共同的捷径以及集体选择。",
         "provenance": "2025 · 阅读 Text 4 · 第1段原文"
       }
     ]
   },
   {
-    "rank": 259,
+    "rank": 258,
     "word": "strengthen",
     "freq": 6,
     "examHits": 1,
@@ -14089,8 +13989,8 @@ window.EN2_2020_2026_KEY_VOCAB = [
             "provenance": "2024 · 阅读 Text 4 · 第37题 选项[B]"
           },
           {
-            "sentence": "However, the use of artificial grass must comply with the legal and policy safeguards in place to protect biodiversity and ensure sustainable drainage, while measures such as the strengthened biodiversity duty should serve to encourage public authorities to consider sustainable alternatives.”",
-            "translation": "然而，人造草的使用必须符合现有的法律和政策保障措施，以保护生物多样性并确保可持续排水，而加强生物多样性义务等措施应有助于鼓励公共当局考虑可持续的替代方案。”",
+            "sentence": "…while measures such as the strengthened biodiversity duty should serve to encourage public authorities to consider sustainable alternatives.”",
+            "translation": "……而加强生物多样性义务等措施应有助于鼓励公共当局考虑可持续的替代方案。”",
             "provenance": "2023 · 阅读 Text 1 · 第6段原文"
           }
         ]
@@ -14106,14 +14006,14 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "provenance": "2024 · 阅读 Text 4 · 第37题 选项[B]"
       },
       {
-        "en": "However, the use of artificial grass must comply with the legal and policy safeguards in place to protect biodiversity and ensure sustainable drainage, while measures such as the strengthened biodiversity duty should serve to encourage public authorities to consider sustainable alternatives.”",
-        "zh": "然而，人造草的使用必须符合现有的法律和政策保障措施，以保护生物多样性并确保可持续排水，而加强生物多样性义务等措施应有助于鼓励公共当局考虑可持续的替代方案。”",
+        "en": "…while measures such as the strengthened biodiversity duty should serve to encourage public authorities to consider sustainable alternatives.”",
+        "zh": "……而加强生物多样性义务等措施应有助于鼓励公共当局考虑可持续的替代方案。”",
         "provenance": "2023 · 阅读 Text 1 · 第6段原文"
       }
     ]
   },
   {
-    "rank": 260,
+    "rank": 259,
     "word": "associate",
     "freq": 14,
     "examHits": 0,
@@ -14127,83 +14027,78 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "pos": "v.",
         "posMeaning": "联系；与……有关",
         "freq": 10,
-        "sentence": "Mandatory in-person renewal was associated with a 31 percent reduction in fatal crashes involving drivers 85 or older, according to one study.",
+        "sentence": "Mandatory in-person renewal was associated with a 31 percent reduction in fatal crashes involving drivers 85 or older…",
         "translation": "一项研究显示，强制要求本人到场换证与85岁及以上驾驶员致命车祸率下降31%存在相关性。",
         "provenance": "2024 · 阅读 Text 3 · 第4段原文",
         "sentences": [
           {
-            "sentence": "Mandatory in-person renewal was associated with a 31 percent reduction in fatal crashes involving drivers 85 or older, according to one study.",
+            "sentence": "Mandatory in-person renewal was associated with a 31 percent reduction in fatal crashes involving drivers 85 or older…",
             "translation": "一项研究显示，强制要求本人到场换证与85岁及以上驾驶员致命车祸率下降31%存在相关性。",
             "provenance": "2024 · 阅读 Text 3 · 第4段原文"
           },
           {
-            "sentence": "“There may be costs associated with our increased reliance on the Internet, but I’d have to imagine that overall the benefits are going to outweigh those costs,” observes psychology professor Benjamin Storm. “It seems pretty clear that memory is changing, but is it changing for the better? At this point, we don’t know.”",
-            "translation": "“随着我们对互联网依赖的增加，可能会产生成本代价，但我不得不认为，总体而言收益将超过这些成本，”心理学教授本杰明·斯托姆指出。“记忆显然正在发生改变，但它是变好了吗？在现阶段，我们还不知道。”",
+            "sentence": "“There may be costs associated with our increased reliance on the Internet…",
+            "translation": "心理学教授本杰明·斯托姆 (Benjamin Storm) 表示：“我们对互联网的依赖程度增加可能会带来成本……",
             "provenance": "2023 · 阅读 Text 3 · 第35题 原文定位句"
           }
         ]
       }
     ],
-    "sentence": "Mandatory in-person renewal was associated with a 31 percent reduction in fatal crashes involving drivers 85 or older, according to one study.",
+    "sentence": "Mandatory in-person renewal was associated with a 31 percent reduction in fatal crashes involving drivers 85 or older…",
     "sentenceZh": "一项研究显示，强制要求本人到场换证与85岁及以上驾驶员致命车祸率下降31%存在相关性。",
     "provenance": "2024 · 阅读 Text 3 · 第4段原文",
     "examples": [
       {
-        "en": "Mandatory in-person renewal was associated with a 31 percent reduction in fatal crashes involving drivers 85 or older, according to one study.",
+        "en": "Mandatory in-person renewal was associated with a 31 percent reduction in fatal crashes involving drivers 85 or older…",
         "zh": "一项研究显示，强制要求本人到场换证与85岁及以上驾驶员致命车祸率下降31%存在相关性。",
         "provenance": "2024 · 阅读 Text 3 · 第4段原文"
       },
       {
-        "en": "“There may be costs associated with our increased reliance on the Internet, but I’d have to imagine that overall the benefits are going to outweigh those costs,” observes psychology professor Benjamin Storm. “It seems pretty clear that memory is changing, but is it changing for the better? At this point, we don’t know.”",
-        "zh": "“随着我们对互联网依赖的增加，可能会产生成本代价，但我不得不认为，总体而言收益将超过这些成本，”心理学教授本杰明·斯托姆指出。“记忆显然正在发生改变，但它是变好了吗？在现阶段，我们还不知道。”",
+        "en": "“There may be costs associated with our increased reliance on the Internet…",
+        "zh": "心理学教授本杰明·斯托姆 (Benjamin Storm) 表示：“我们对互联网的依赖程度增加可能会带来成本……",
         "provenance": "2023 · 阅读 Text 3 · 第35题 原文定位句"
       }
     ]
   },
   {
-    "rank": 261,
+    "rank": 260,
     "word": "stage",
     "freq": 7,
     "examHits": 0,
     "category": "新题型与多义考点词",
     "subbook": "2026真题",
     "morphology": "",
-    "meaning": "n. 阶段；n. 舞台；v. 举办；上演",
+    "meaning": "n. 舞台；n. 阶段；v. 举办；上演",
     "examUses": [
       {
         "itemNum": 1,
         "pos": "n.",
-        "posMeaning": "阶段",
-        "freq": 5,
-        "sentence": "Although only a research project at this stage, the request has raised the prospect of regulators wading into early-stage tech markets that until now have been beyond their reach.",
-        "translation": "尽管现阶段只是一个研究项目，但该请求提高了监管机构涉足早期科技市场的前景，而迄今为止，这些市场仍是他们无法触及的。",
-        "provenance": "2021 · 阅读 Text 3 · 第5段原文",
+        "posMeaning": "舞台",
+        "freq": 1,
+        "sentence": "We are eliminating a stage, booking fewer performers and making additional cuts to reduce our costs…",
+        "translation": "我们取消了一个舞台、减少了表演场次并进一步削减开支……",
+        "provenance": "2026 · 阅读 Text 4 · 第39题 原文定位句",
         "sentences": [
           {
-            "sentence": "Although only a research project at this stage, the request has raised the prospect of regulators wading into early-stage tech markets that until now have been beyond their reach.",
-            "translation": "尽管现阶段只是一个研究项目，但该请求提高了监管机构涉足早期科技市场的前景，而迄今为止，这些市场仍是他们无法触及的。",
-            "provenance": "2021 · 阅读 Text 3 · 第5段原文"
-          },
-          {
-            "sentence": "This week, it asked the five most valuable US tech companies for information about their many small acquisitions over the past decade. Although only a research project at this stage, the request has raised the prospect of regulators wading into early-stage tech markets that until now have been beyond their reach.",
-            "translation": "本周，该机构要求美国市值最高的五家科技公司提供有关其在过去十年中进行的众多小型收购的信息。尽管在现阶段仅是一个研究项目，但这一要求引发了监管机构介入迄今为止超出其管辖范围的早期科技市场的可能前景。",
-            "provenance": "2021 · 阅读 Text 3 · 第34题 原文定位句"
+            "sentence": "We are eliminating a stage, booking fewer performers and making additional cuts to reduce our costs…",
+            "translation": "我们取消了一个舞台、减少了表演场次并进一步削减开支……",
+            "provenance": "2026 · 阅读 Text 4 · 第39题 原文定位句"
           }
         ]
       },
       {
         "itemNum": 2,
         "pos": "n.",
-        "posMeaning": "舞台",
-        "freq": 1,
-        "sentence": "We are eliminating a stage, booking fewer performers and making additional cuts to reduce our costs, all while striving to keep the festival as vibrant as ever, as supportive of local artists and businesses, and as true to Wicker Park's unique spirit and reputation as festgoers have come to expect.",
-        "translation": "我们取消了一个舞台、减少了表演场次并进一步削减开支，同时竭力保持节日一如既往的活力、一如既往对本土艺术家和商户的支持，以及不负参与者长久期待的威克公园独特精神与口碑。",
-        "provenance": "2026 · 阅读 Text 4 · 第39题 原文定位句",
+        "posMeaning": "阶段",
+        "freq": 5,
+        "sentence": "Although only a research project at this stage…",
+        "translation": "尽管现阶段只是一个研究项目，但该请求提高了监管机构涉足早期科技市场的前景，而迄今为止，这些市场仍是他们无法触及的。",
+        "provenance": "2021 · 阅读 Text 3 · 第5段原文",
         "sentences": [
           {
-            "sentence": "We are eliminating a stage, booking fewer performers and making additional cuts to reduce our costs, all while striving to keep the festival as vibrant as ever, as supportive of local artists and businesses, and as true to Wicker Park's unique spirit and reputation as festgoers have come to expect.",
-            "translation": "我们取消了一个舞台、减少了表演场次并进一步削减开支，同时竭力保持节日一如既往的活力、一如既往对本土艺术家和商户的支持，以及不负参与者长久期待的威克公园独特精神与口碑。",
-            "provenance": "2026 · 阅读 Text 4 · 第39题 原文定位句"
+            "sentence": "Although only a research project at this stage…",
+            "translation": "尽管现阶段只是一个研究项目，但该请求提高了监管机构涉足早期科技市场的前景，而迄今为止，这些市场仍是他们无法触及的。",
+            "provenance": "2021 · 阅读 Text 3 · 第5段原文"
           }
         ]
       },
@@ -14224,24 +14119,19 @@ window.EN2_2020_2026_KEY_VOCAB = [
         ]
       }
     ],
-    "sentence": "Although only a research project at this stage, the request has raised the prospect of regulators wading into early-stage tech markets that until now have been beyond their reach.",
-    "sentenceZh": "尽管现阶段只是一个研究项目，但该请求提高了监管机构涉足早期科技市场的前景，而迄今为止，这些市场仍是他们无法触及的。",
-    "provenance": "2021 · 阅读 Text 3 · 第5段原文",
+    "sentence": "We are eliminating a stage, booking fewer performers and making additional cuts to reduce our costs…",
+    "sentenceZh": "我们取消了一个舞台、减少了表演场次并进一步削减开支……",
+    "provenance": "2026 · 阅读 Text 4 · 第39题 原文定位句",
     "examples": [
       {
-        "en": "Although only a research project at this stage, the request has raised the prospect of regulators wading into early-stage tech markets that until now have been beyond their reach.",
+        "en": "We are eliminating a stage, booking fewer performers and making additional cuts to reduce our costs…",
+        "zh": "我们取消了一个舞台、减少了表演场次并进一步削减开支……",
+        "provenance": "2026 · 阅读 Text 4 · 第39题 原文定位句"
+      },
+      {
+        "en": "Although only a research project at this stage…",
         "zh": "尽管现阶段只是一个研究项目，但该请求提高了监管机构涉足早期科技市场的前景，而迄今为止，这些市场仍是他们无法触及的。",
         "provenance": "2021 · 阅读 Text 3 · 第5段原文"
-      },
-      {
-        "en": "This week, it asked the five most valuable US tech companies for information about their many small acquisitions over the past decade. Although only a research project at this stage, the request has raised the prospect of regulators wading into early-stage tech markets that until now have been beyond their reach.",
-        "zh": "本周，该机构要求美国市值最高的五家科技公司提供有关其在过去十年中进行的众多小型收购的信息。尽管在现阶段仅是一个研究项目，但这一要求引发了监管机构介入迄今为止超出其管辖范围的早期科技市场的可能前景。",
-        "provenance": "2021 · 阅读 Text 3 · 第34题 原文定位句"
-      },
-      {
-        "en": "We are eliminating a stage, booking fewer performers and making additional cuts to reduce our costs, all while striving to keep the festival as vibrant as ever, as supportive of local artists and businesses, and as true to Wicker Park's unique spirit and reputation as festgoers have come to expect.",
-        "zh": "我们取消了一个舞台、减少了表演场次并进一步削减开支，同时竭力保持节日一如既往的活力、一如既往对本土艺术家和商户的支持，以及不负参与者长久期待的威克公园独特精神与口碑。",
-        "provenance": "2026 · 阅读 Text 4 · 第39题 原文定位句"
       },
       {
         "en": "The Silver Room Block Party, staged by Hyde Park community leader Eric Williams, announced it would not return in 2024.",
@@ -14251,7 +14141,7 @@ window.EN2_2020_2026_KEY_VOCAB = [
     ]
   },
   {
-    "rank": 262,
+    "rank": 261,
     "word": "zone",
     "freq": 13,
     "examHits": 1,
@@ -14265,46 +14155,46 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "pos": "n.",
         "posMeaning": "区域；地带",
         "freq": 8,
-        "sentence": "A judge has now overruled the city’s decision to stop levying fines, ordering them reinstated. But with legal battles ahead, the zone’s future looks uncertain at best.",
-        "translation": "一名法官现已推翻了该市停止征收罚款的决定，下令恢复罚款。但随着前方诉讼战的展开，该区域的前景充其量是充满不确定性的。",
-        "provenance": "2020 · 阅读 Text 3 · 第31题 原文定位句",
+        "sentence": "Mayor José Luis Martinez-Almeida made opposition to the zone a centrepiece of his election campaign…",
+        "translation": "尽管该区域在改善空气质量方面取得了成功，但市长何塞·路易斯·马丁内斯-阿尔梅达仍将反对该区域作为其竞选活动的核心内容。",
+        "provenance": "2020 · 阅读 Text 3 · 第1段原文",
         "sentences": [
           {
-            "sentence": "A judge has now overruled the city’s decision to stop levying fines, ordering them reinstated. But with legal battles ahead, the zone’s future looks uncertain at best.",
-            "translation": "一名法官现已推翻了该市停止征收罚款的决定，下令恢复罚款。但随着前方诉讼战的展开，该区域的前景充其量是充满不确定性的。",
-            "provenance": "2020 · 阅读 Text 3 · 第31题 原文定位句"
-          },
-          {
-            "sentence": "Mayor José Luis Martinez-Almeida made opposition to the zone a centrepiece of his election campaign, despite its success in improving air quality.",
+            "sentence": "Mayor José Luis Martinez-Almeida made opposition to the zone a centrepiece of his election campaign…",
             "translation": "尽管该区域在改善空气质量方面取得了成功，但市长何塞·路易斯·马丁内斯-阿尔梅达仍将反对该区域作为其竞选活动的核心内容。",
             "provenance": "2020 · 阅读 Text 3 · 第1段原文"
+          },
+          {
+            "sentence": "The zones do deliver some improvements to air quality, and the science tells us that means real health benefits.",
+            "translation": "这些区域确实改善了空气质量，科学告诉我们这意味着真正的健康益处。",
+            "provenance": "2020 · 阅读 Text 3 · 第4段原文"
           }
         ]
       }
     ],
-    "sentence": "A judge has now overruled the city’s decision to stop levying fines, ordering them reinstated. But with legal battles ahead, the zone’s future looks uncertain at best.",
-    "sentenceZh": "一名法官现已推翻了该市停止征收罚款的决定，下令恢复罚款。但随着前方诉讼战的展开，该区域的前景充其量是充满不确定性的。",
-    "provenance": "2020 · 阅读 Text 3 · 第31题 原文定位句",
+    "sentence": "Mayor José Luis Martinez-Almeida made opposition to the zone a centrepiece of his election campaign…",
+    "sentenceZh": "尽管该区域在改善空气质量方面取得了成功，但市长何塞·路易斯·马丁内斯-阿尔梅达仍将反对该区域作为其竞选活动的核心内容。",
+    "provenance": "2020 · 阅读 Text 3 · 第1段原文",
     "examples": [
       {
-        "en": "A judge has now overruled the city’s decision to stop levying fines, ordering them reinstated. But with legal battles ahead, the zone’s future looks uncertain at best.",
-        "zh": "一名法官现已推翻了该市停止征收罚款的决定，下令恢复罚款。但随着前方诉讼战的展开，该区域的前景充其量是充满不确定性的。",
-        "provenance": "2020 · 阅读 Text 3 · 第31题 原文定位句"
-      },
-      {
-        "en": "Mayor José Luis Martinez-Almeida made opposition to the zone a centrepiece of his election campaign, despite its success in improving air quality.",
+        "en": "Mayor José Luis Martinez-Almeida made opposition to the zone a centrepiece of his election campaign…",
         "zh": "尽管该区域在改善空气质量方面取得了成功，但市长何塞·路易斯·马丁内斯-阿尔梅达仍将反对该区域作为其竞选活动的核心内容。",
         "provenance": "2020 · 阅读 Text 3 · 第1段原文"
+      },
+      {
+        "en": "The zones do deliver some improvements to air quality, and the science tells us that means real health benefits.",
+        "zh": "这些区域确实改善了空气质量，科学告诉我们这意味着真正的健康益处。",
+        "provenance": "2020 · 阅读 Text 3 · 第4段原文"
       }
     ]
   },
   {
-    "rank": 263,
+    "rank": 262,
     "word": "recovery",
     "freq": 5,
     "examHits": 1,
     "category": "阅读题干选项高频词",
-    "subbook": "2026真题",
+    "subbook": "2021真题",
     "morphology": "recover（恢复、 痊愈、重新获得） +-y（过程或结果的名词后缀）",
     "meaning": "n. 经济复苏；恢复发展",
     "examUses": [
@@ -14323,7 +14213,7 @@ window.EN2_2020_2026_KEY_VOCAB = [
             "provenance": "2021 · 阅读 Text 1 · 第24题 选项[D]"
           },
           {
-            "sentence": "RFI, the network operator, is the single largest European recovery fund beneficiary with planned investments of €24bn by 2026.",
+            "sentence": "…is the single largest European recovery fund beneficiary with planned investments of €24bn by 2026.",
             "translation": "作为路网运营商，RFI 是欧盟复苏基金的最大单一受益方，计划到2026年投入240亿欧元。",
             "provenance": "2026 · 阅读 Text 3 · 第4段原文"
           }
@@ -14340,14 +14230,14 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "provenance": "2021 · 阅读 Text 1 · 第24题 选项[D]"
       },
       {
-        "en": "RFI, the network operator, is the single largest European recovery fund beneficiary with planned investments of €24bn by 2026.",
+        "en": "…is the single largest European recovery fund beneficiary with planned investments of €24bn by 2026.",
         "zh": "作为路网运营商，RFI 是欧盟复苏基金的最大单一受益方，计划到2026年投入240亿欧元。",
         "provenance": "2026 · 阅读 Text 3 · 第4段原文"
       }
     ]
   },
   {
-    "rank": 264,
+    "rank": 263,
     "word": "track",
     "freq": 5,
     "examHits": 0,
@@ -14361,18 +14251,18 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "pos": "n.",
         "posMeaning": "小径；踩出来的路",
         "freq": 2,
-        "sentence": "A Reddit webpage devoted to the phenomenon, boasting nearly 50,000 members, showcases images of local desire paths adorned with signs instructing pedestrians to adhere to designated walkways, underscoring the rebellious nature inherent in these human-made tracks.",
-        "translation": "一个专门讨论该现象且拥有近5万名成员的 Reddit 网页展示了各地意愿路径的照片，这些小路旁往往竖着要求行人走指定人行道的告示牌，突显出这些人工踏出的小径本身固有的反叛意味。",
+        "sentence": "…underscoring the rebellious nature inherent in these human-made tracks.",
+        "translation": "……这些小路旁往往竖着要求行人走指定人行道的告示牌，突显出这些人工踏出的小径本身固有的反叛意味。",
         "provenance": "2025 · 阅读 Text 4 · 第3段原文",
         "sentences": [
           {
-            "sentence": "A Reddit webpage devoted to the phenomenon, boasting nearly 50,000 members, showcases images of local desire paths adorned with signs instructing pedestrians to adhere to designated walkways, underscoring the rebellious nature inherent in these human-made tracks.",
-            "translation": "一个专门讨论该现象且拥有近5万名成员的 Reddit 网页展示了各地意愿路径的照片，这些小路旁往往竖着要求行人走指定人行道的告示牌，突显出这些人工踏出的小径本身固有的反叛意味。",
+            "sentence": "…underscoring the rebellious nature inherent in these human-made tracks.",
+            "translation": "……这些小路旁往往竖着要求行人走指定人行道的告示牌，突显出这些人工踏出的小径本身固有的反叛意味。",
             "provenance": "2025 · 阅读 Text 4 · 第3段原文"
           },
           {
-            "sentence": "Often appearing as trodden dirt tracks through otherwise neat green spaces, these routes of collective disobedience cut corners, bisect lawns and cross hills, representing the natural capability of people (and animals) to go from point A to point B most effectively.",
-            "translation": "这些“集体不服从”的路线往往以踩踏出来的泥土小径形式穿过原本整洁的绿地，它们抄近道、横穿草坪、翻越山丘，体现出人类（以及动物）以最高效的方式从甲地到达乙地的天然本能。",
+            "sentence": "Often appearing as trodden dirt tracks through otherwise neat green spaces…",
+            "translation": "这些“集体不服从”的路线往往以踩踏出来的泥土小径形式穿过原本整洁的绿地，它们抄近道、横穿草坪、翻越山丘……",
             "provenance": "2025 · 阅读 Text 4 · 第36题 原文定位句"
           }
         ]
@@ -14382,12 +14272,12 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "pos": "v.",
         "posMeaning": "追踪；跟踪监测",
         "freq": 1,
-        "sentence": "The health information these apps and health data tracking wearables are collecting typically does not receive the same legal protections.",
+        "sentence": "…health information these apps and health data tracking wearables are collecting typically does not receive the same…",
         "translation": "这些应用程序与健康数据追踪可穿戴设备所收集的健康信息，通常并不能获得同等的法律保护。",
         "provenance": "2024 · 阅读 Text 4 · 第37题 原文定位句",
         "sentences": [
           {
-            "sentence": "The health information these apps and health data tracking wearables are collecting typically does not receive the same legal protections.",
+            "sentence": "…health information these apps and health data tracking wearables are collecting typically does not receive the same…",
             "translation": "这些应用程序与健康数据追踪可穿戴设备所收集的健康信息，通常并不能获得同等的法律保护。",
             "provenance": "2024 · 阅读 Text 4 · 第37题 原文定位句"
           }
@@ -14398,13 +14288,13 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "pos": "n.",
         "posMeaning": "掌握动态；记录（keep track of）",
         "freq": 1,
-        "sentence": "Whether it is a mental health app, a fitness tracker, a connected health device or something else, many of us are taking advantage of this technology to keep better track of our health in some shape or form.",
-        "translation": "无论是心理健康应用、健身追踪器、联网健康设备还是其他产品，我们中的许多人都在利用这项技术，以某种形式更好地跟踪自身的健康状况。",
+        "sentence": "Whether it is a mental health app, a fitness tracker, a connected health device or something else…",
+        "translation": "无论是心理健康应用、健身追踪器、联网健康设备还是其他产品，我们中的许多人都在利用这项技术……",
         "provenance": "2024 · 阅读 Text 4 · 第1段原文",
         "sentences": [
           {
-            "sentence": "Whether it is a mental health app, a fitness tracker, a connected health device or something else, many of us are taking advantage of this technology to keep better track of our health in some shape or form.",
-            "translation": "无论是心理健康应用、健身追踪器、联网健康设备还是其他产品，我们中的许多人都在利用这项技术，以某种形式更好地跟踪自身的健康状况。",
+            "sentence": "Whether it is a mental health app, a fitness tracker, a connected health device or something else…",
+            "translation": "无论是心理健康应用、健身追踪器、联网健康设备还是其他产品，我们中的许多人都在利用这项技术……",
             "provenance": "2024 · 阅读 Text 4 · 第1段原文"
           }
         ]
@@ -14414,51 +14304,51 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "pos": "n.",
         "posMeaning": "轨道；铁轨",
         "freq": 1,
-        "sentence": "A mixed system means that high-speed trains must travel on the regular tracks on certain routes or when passing through large cities.",
+        "sentence": "…that high-speed trains must travel on the regular tracks on certain routes or when passing through large cities.",
         "translation": "所谓混合系统，意味着高速列车在某些路段上或途经大城市时必须行驶在普通铁轨上。",
         "provenance": "2026 · 阅读 Text 3 · 第5段原文",
         "sentences": [
           {
-            "sentence": "A mixed system means that high-speed trains must travel on the regular tracks on certain routes or when passing through large cities.",
+            "sentence": "…that high-speed trains must travel on the regular tracks on certain routes or when passing through large cities.",
             "translation": "所谓混合系统，意味着高速列车在某些路段上或途经大城市时必须行驶在普通铁轨上。",
             "provenance": "2026 · 阅读 Text 3 · 第5段原文"
           }
         ]
       }
     ],
-    "sentence": "A Reddit webpage devoted to the phenomenon, boasting nearly 50,000 members, showcases images of local desire paths adorned with signs instructing pedestrians to adhere to designated walkways, underscoring the rebellious nature inherent in these human-made tracks.",
-    "sentenceZh": "一个专门讨论该现象且拥有近5万名成员的 Reddit 网页展示了各地意愿路径的照片，这些小路旁往往竖着要求行人走指定人行道的告示牌，突显出这些人工踏出的小径本身固有的反叛意味。",
+    "sentence": "…underscoring the rebellious nature inherent in these human-made tracks.",
+    "sentenceZh": "……这些小路旁往往竖着要求行人走指定人行道的告示牌，突显出这些人工踏出的小径本身固有的反叛意味。",
     "provenance": "2025 · 阅读 Text 4 · 第3段原文",
     "examples": [
       {
-        "en": "A Reddit webpage devoted to the phenomenon, boasting nearly 50,000 members, showcases images of local desire paths adorned with signs instructing pedestrians to adhere to designated walkways, underscoring the rebellious nature inherent in these human-made tracks.",
-        "zh": "一个专门讨论该现象且拥有近5万名成员的 Reddit 网页展示了各地意愿路径的照片，这些小路旁往往竖着要求行人走指定人行道的告示牌，突显出这些人工踏出的小径本身固有的反叛意味。",
+        "en": "…underscoring the rebellious nature inherent in these human-made tracks.",
+        "zh": "……这些小路旁往往竖着要求行人走指定人行道的告示牌，突显出这些人工踏出的小径本身固有的反叛意味。",
         "provenance": "2025 · 阅读 Text 4 · 第3段原文"
       },
       {
-        "en": "Often appearing as trodden dirt tracks through otherwise neat green spaces, these routes of collective disobedience cut corners, bisect lawns and cross hills, representing the natural capability of people (and animals) to go from point A to point B most effectively.",
-        "zh": "这些“集体不服从”的路线往往以踩踏出来的泥土小径形式穿过原本整洁的绿地，它们抄近道、横穿草坪、翻越山丘，体现出人类（以及动物）以最高效的方式从甲地到达乙地的天然本能。",
+        "en": "Often appearing as trodden dirt tracks through otherwise neat green spaces…",
+        "zh": "这些“集体不服从”的路线往往以踩踏出来的泥土小径形式穿过原本整洁的绿地，它们抄近道、横穿草坪、翻越山丘……",
         "provenance": "2025 · 阅读 Text 4 · 第36题 原文定位句"
       },
       {
-        "en": "The health information these apps and health data tracking wearables are collecting typically does not receive the same legal protections.",
+        "en": "…health information these apps and health data tracking wearables are collecting typically does not receive the same…",
         "zh": "这些应用程序与健康数据追踪可穿戴设备所收集的健康信息，通常并不能获得同等的法律保护。",
         "provenance": "2024 · 阅读 Text 4 · 第37题 原文定位句"
       },
       {
-        "en": "Whether it is a mental health app, a fitness tracker, a connected health device or something else, many of us are taking advantage of this technology to keep better track of our health in some shape or form.",
-        "zh": "无论是心理健康应用、健身追踪器、联网健康设备还是其他产品，我们中的许多人都在利用这项技术，以某种形式更好地跟踪自身的健康状况。",
+        "en": "Whether it is a mental health app, a fitness tracker, a connected health device or something else…",
+        "zh": "无论是心理健康应用、健身追踪器、联网健康设备还是其他产品，我们中的许多人都在利用这项技术……",
         "provenance": "2024 · 阅读 Text 4 · 第1段原文"
       },
       {
-        "en": "A mixed system means that high-speed trains must travel on the regular tracks on certain routes or when passing through large cities.",
+        "en": "…that high-speed trains must travel on the regular tracks on certain routes or when passing through large cities.",
         "zh": "所谓混合系统，意味着高速列车在某些路段上或途经大城市时必须行驶在普通铁轨上。",
         "provenance": "2026 · 阅读 Text 3 · 第5段原文"
       }
     ]
   },
   {
-    "rank": 265,
+    "rank": 264,
     "word": "settle",
     "freq": 6,
     "examHits": 0,
@@ -14472,18 +14362,13 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "pos": "v.",
         "posMeaning": "安定下来（settle down）",
         "freq": 2,
-        "sentence": "Even more surprising is that more than half of “unretirees”—those who plan to work in retirement or went back to work after retiring—said they would be employed in their later years even if they had enough money to settle down, the survey showed.",
-        "translation": "更令人惊讶的是，调查显示，超过一半的“未退休人员”（那些计划退休后工作或退休后重返工作岗位的人）表示，即使有足够的钱安定下来，他们也会在晚年找到工作。",
-        "provenance": "2022 · 阅读 Text 2 · 第2段原文",
+        "sentence": "…said they would be employed in their later years even if they had enough money to settle down, the survey showed.",
+        "translation": "……即使有足够的钱安定下来，他们也会在晚年找到工作。",
+        "provenance": "2022 · 阅读 Text 2 · 第26题 原文定位句",
         "sentences": [
           {
-            "sentence": "Even more surprising is that more than half of “unretirees”—those who plan to work in retirement or went back to work after retiring—said they would be employed in their later years even if they had enough money to settle down, the survey showed.",
-            "translation": "更令人惊讶的是，调查显示，超过一半的“未退休人员”（那些计划退休后工作或退休后重返工作岗位的人）表示，即使有足够的钱安定下来，他们也会在晚年找到工作。",
-            "provenance": "2022 · 阅读 Text 2 · 第2段原文"
-          },
-          {
-            "sentence": "One in three Americans who are at least 40 have, or plan to have a job in retirement to prepare for a longer life, according to a survey conducted by Harris Poll for TD Ameritrade. Even more surprising is that more than half of “unretirees”... said they would be employed in their later years even if they had enough money to settle down, the survey showed.",
-            "translation": "根据哈里斯民调为德美利证券开展的一项调查，在40岁及以上的美国人中，有三分之一的人在退休后已经有工作，或者计划在退休后找一份工作，以为更长的寿命做准备。调查显示，更令人惊讶的是，超过一半的“不退休者”……表示，即使他们有足够的钱安度晚年，他们也会在晚年继续工作。",
+            "sentence": "…said they would be employed in their later years even if they had enough money to settle down, the survey showed.",
+            "translation": "……即使有足够的钱安定下来，他们也会在晚年找到工作。",
             "provenance": "2022 · 阅读 Text 2 · 第26题 原文定位句"
           }
         ]
@@ -14493,46 +14378,41 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "pos": "v.",
         "posMeaning": "解决；确定",
         "freq": 2,
-        "sentence": "Flo Health and the FTC settled the matter with a Consent Order requiring the company to get app users' express affirmative consent before sharing their health information as well as to instruct the third parties to delete the data they had obtained.",
-        "translation": "Flo Health 与联邦贸易委员会达成同意令解决此事，该命令要求该公司在分享健康信息前必须取得应用用户的明确肯定同意，并指示第三方删除已获取的数据。",
+        "sentence": "Flo Health and the FTC settled the matter with a Consent Order requiring the company to get app users' express…",
+        "translation": "Flo Health 与联邦贸易委员会达成同意令解决此事……",
         "provenance": "2024 · 阅读 Text 4 · 第38题 原文定位句",
         "sentences": [
           {
-            "sentence": "Flo Health and the FTC settled the matter with a Consent Order requiring the company to get app users' express affirmative consent before sharing their health information as well as to instruct the third parties to delete the data they had obtained.",
-            "translation": "Flo Health 与联邦贸易委员会达成同意令解决此事，该命令要求该公司在分享健康信息前必须取得应用用户的明确肯定同意，并指示第三方删除已获取的数据。",
+            "sentence": "Flo Health and the FTC settled the matter with a Consent Order requiring the company to get app users' express…",
+            "translation": "Flo Health 与联邦贸易委员会达成同意令解决此事……",
             "provenance": "2024 · 阅读 Text 4 · 第38题 原文定位句"
           }
         ]
       }
     ],
-    "sentence": "Even more surprising is that more than half of “unretirees”—those who plan to work in retirement or went back to work after retiring—said they would be employed in their later years even if they had enough money to settle down, the survey showed.",
-    "sentenceZh": "更令人惊讶的是，调查显示，超过一半的“未退休人员”（那些计划退休后工作或退休后重返工作岗位的人）表示，即使有足够的钱安定下来，他们也会在晚年找到工作。",
-    "provenance": "2022 · 阅读 Text 2 · 第2段原文",
+    "sentence": "…said they would be employed in their later years even if they had enough money to settle down, the survey showed.",
+    "sentenceZh": "……即使有足够的钱安定下来，他们也会在晚年找到工作。",
+    "provenance": "2022 · 阅读 Text 2 · 第26题 原文定位句",
     "examples": [
       {
-        "en": "Even more surprising is that more than half of “unretirees”—those who plan to work in retirement or went back to work after retiring—said they would be employed in their later years even if they had enough money to settle down, the survey showed.",
-        "zh": "更令人惊讶的是，调查显示，超过一半的“未退休人员”（那些计划退休后工作或退休后重返工作岗位的人）表示，即使有足够的钱安定下来，他们也会在晚年找到工作。",
-        "provenance": "2022 · 阅读 Text 2 · 第2段原文"
-      },
-      {
-        "en": "One in three Americans who are at least 40 have, or plan to have a job in retirement to prepare for a longer life, according to a survey conducted by Harris Poll for TD Ameritrade. Even more surprising is that more than half of “unretirees”... said they would be employed in their later years even if they had enough money to settle down, the survey showed.",
-        "zh": "根据哈里斯民调为德美利证券开展的一项调查，在40岁及以上的美国人中，有三分之一的人在退休后已经有工作，或者计划在退休后找一份工作，以为更长的寿命做准备。调查显示，更令人惊讶的是，超过一半的“不退休者”……表示，即使他们有足够的钱安度晚年，他们也会在晚年继续工作。",
+        "en": "…said they would be employed in their later years even if they had enough money to settle down, the survey showed.",
+        "zh": "……即使有足够的钱安定下来，他们也会在晚年找到工作。",
         "provenance": "2022 · 阅读 Text 2 · 第26题 原文定位句"
       },
       {
-        "en": "Flo Health and the FTC settled the matter with a Consent Order requiring the company to get app users' express affirmative consent before sharing their health information as well as to instruct the third parties to delete the data they had obtained.",
-        "zh": "Flo Health 与联邦贸易委员会达成同意令解决此事，该命令要求该公司在分享健康信息前必须取得应用用户的明确肯定同意，并指示第三方删除已获取的数据。",
+        "en": "Flo Health and the FTC settled the matter with a Consent Order requiring the company to get app users' express…",
+        "zh": "Flo Health 与联邦贸易委员会达成同意令解决此事……",
         "provenance": "2024 · 阅读 Text 4 · 第38题 原文定位句"
       }
     ]
   },
   {
-    "rank": 266,
+    "rank": 265,
     "word": "limited",
     "freq": 7,
     "examHits": 3,
     "category": "同义替换与解题词",
-    "subbook": "2026真题",
+    "subbook": "2020真题",
     "morphology": "limit（界限、限制）+-ed（处于相应状态的）",
     "meaning": "adj. 有限的；受限的",
     "examUses": [
@@ -14541,12 +14421,12 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "pos": "adj.",
         "posMeaning": "有限的；受限的",
         "freq": 7,
-        "sentence": "The best model for understanding the growth of CEO pay is that of limited CEO talent in a world where business opportunities for the top firms are growing rapidly.",
+        "sentence": "…understanding the growth of CEO pay is that of limited CEO talent in a world where business opportunities for the…",
         "translation": "理解CEO薪酬增长的最佳模型是：在这个顶尖企业的商业机会迅速增长的世界里，顶尖CEO人才却是有限的。",
         "provenance": "2020 · 阅读 Text 2 · 第26题 原文定位句",
         "sentences": [
           {
-            "sentence": "The best model for understanding the growth of CEO pay is that of limited CEO talent in a world where business opportunities for the top firms are growing rapidly.",
+            "sentence": "…understanding the growth of CEO pay is that of limited CEO talent in a world where business opportunities for the…",
             "translation": "理解CEO薪酬增长的最佳模型是：在这个顶尖企业的商业机会迅速增长的世界里，顶尖CEO人才却是有限的。",
             "provenance": "2020 · 阅读 Text 2 · 第26题 原文定位句"
           },
@@ -14558,12 +14438,12 @@ window.EN2_2020_2026_KEY_VOCAB = [
         ]
       }
     ],
-    "sentence": "The best model for understanding the growth of CEO pay is that of limited CEO talent in a world where business opportunities for the top firms are growing rapidly.",
+    "sentence": "…understanding the growth of CEO pay is that of limited CEO talent in a world where business opportunities for the…",
     "sentenceZh": "理解CEO薪酬增长的最佳模型是：在这个顶尖企业的商业机会迅速增长的世界里，顶尖CEO人才却是有限的。",
     "provenance": "2020 · 阅读 Text 2 · 第26题 原文定位句",
     "examples": [
       {
-        "en": "The best model for understanding the growth of CEO pay is that of limited CEO talent in a world where business opportunities for the top firms are growing rapidly.",
+        "en": "…understanding the growth of CEO pay is that of limited CEO talent in a world where business opportunities for the…",
         "zh": "理解CEO薪酬增长的最佳模型是：在这个顶尖企业的商业机会迅速增长的世界里，顶尖CEO人才却是有限的。",
         "provenance": "2020 · 阅读 Text 2 · 第26题 原文定位句"
       },
@@ -14575,7 +14455,7 @@ window.EN2_2020_2026_KEY_VOCAB = [
     ]
   },
   {
-    "rank": 267,
+    "rank": 266,
     "word": "display",
     "freq": 5,
     "examHits": 1,
@@ -14623,12 +14503,12 @@ window.EN2_2020_2026_KEY_VOCAB = [
     ]
   },
   {
-    "rank": 268,
+    "rank": 267,
     "word": "construction",
     "freq": 13,
     "examHits": 3,
     "category": "同义替换与解题词",
-    "subbook": "2025真题",
+    "subbook": "2024真题",
     "morphology": "con-（共同、一起）+struct-（建造）+-ion（过程、 结果的名词后缀）",
     "meaning": "n. 建造；建筑工程",
     "examUses": [
@@ -14671,7 +14551,7 @@ window.EN2_2020_2026_KEY_VOCAB = [
     ]
   },
   {
-    "rank": 269,
+    "rank": 268,
     "word": "secure",
     "freq": 6,
     "examHits": 0,
@@ -14685,41 +14565,41 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "pos": "adj.",
         "posMeaning": "稳定可靠的、有保障的",
         "freq": 3,
-        "sentence": "Goodall added: \"While food production and biodiversity health are clearly of critical importance, we need our land to also provide secure supplies of wood for construction, manufacturing and contribute to net zero.\"",
-        "translation": "古道尔补充道：“尽管粮食生产与生物多样性健康显然至关重要，但我们也需要让土地为建筑和制造业提供可靠的木材供应，并为净零排放目标作出贡献。”",
+        "sentence": "…we need our land to also provide secure supplies of wood for construction, manufacturing and contribute to net zero.\"",
+        "translation": "……但我们也需要让土地为建筑和制造业提供可靠的木材供应，并为净零排放目标作出贡献。",
         "provenance": "2024 · 阅读 Text 2 · 第30题 原文定位句",
         "sentences": [
           {
-            "sentence": "Goodall added: \"While food production and biodiversity health are clearly of critical importance, we need our land to also provide secure supplies of wood for construction, manufacturing and contribute to net zero.\"",
-            "translation": "古道尔补充道：“尽管粮食生产与生物多样性健康显然至关重要，但我们也需要让土地为建筑和制造业提供可靠的木材供应，并为净零排放目标作出贡献。”",
+            "sentence": "…we need our land to also provide secure supplies of wood for construction, manufacturing and contribute to net zero.\"",
+            "translation": "……但我们也需要让土地为建筑和制造业提供可靠的木材供应，并为净零排放目标作出贡献。",
             "provenance": "2024 · 阅读 Text 2 · 第30题 原文定位句"
           },
           {
-            "sentence": "One survey from Accenture found that 88 percent of graduating seniors this year chose their major with a job in mind. In a 2019 survey of University of Georgia students, meanwhile, the career office found the most desirable trait in a future employer was the ability to offer secure employment...",
-            "translation": "埃森哲的一项调查发现，今年88%的应届大学毕业生在选择专业时都考虑了未来的工作。与此同时，在佐治亚大学学生2019年的一项调查中，职业办公室发现未来雇主最令人向往的特质是提供稳定就业的能力……",
+            "sentence": "…the career office found the most desirable trait in a future employer was the ability to offer secure employment...",
+            "translation": "……未来雇主最理想的特质是提供稳定就业的能力（其次是专业发展和培训，然后是鼓舞人心的目标）。",
             "provenance": "2020 · 阅读 Text 4 · 第39题 原文定位句"
           }
         ]
       }
     ],
-    "sentence": "Goodall added: \"While food production and biodiversity health are clearly of critical importance, we need our land to also provide secure supplies of wood for construction, manufacturing and contribute to net zero.\"",
-    "sentenceZh": "古道尔补充道：“尽管粮食生产与生物多样性健康显然至关重要，但我们也需要让土地为建筑和制造业提供可靠的木材供应，并为净零排放目标作出贡献。”",
+    "sentence": "…we need our land to also provide secure supplies of wood for construction, manufacturing and contribute to net zero.\"",
+    "sentenceZh": "……但我们也需要让土地为建筑和制造业提供可靠的木材供应，并为净零排放目标作出贡献。",
     "provenance": "2024 · 阅读 Text 2 · 第30题 原文定位句",
     "examples": [
       {
-        "en": "Goodall added: \"While food production and biodiversity health are clearly of critical importance, we need our land to also provide secure supplies of wood for construction, manufacturing and contribute to net zero.\"",
-        "zh": "古道尔补充道：“尽管粮食生产与生物多样性健康显然至关重要，但我们也需要让土地为建筑和制造业提供可靠的木材供应，并为净零排放目标作出贡献。”",
+        "en": "…we need our land to also provide secure supplies of wood for construction, manufacturing and contribute to net zero.\"",
+        "zh": "……但我们也需要让土地为建筑和制造业提供可靠的木材供应，并为净零排放目标作出贡献。",
         "provenance": "2024 · 阅读 Text 2 · 第30题 原文定位句"
       },
       {
-        "en": "One survey from Accenture found that 88 percent of graduating seniors this year chose their major with a job in mind. In a 2019 survey of University of Georgia students, meanwhile, the career office found the most desirable trait in a future employer was the ability to offer secure employment...",
-        "zh": "埃森哲的一项调查发现，今年88%的应届大学毕业生在选择专业时都考虑了未来的工作。与此同时，在佐治亚大学学生2019年的一项调查中，职业办公室发现未来雇主最令人向往的特质是提供稳定就业的能力……",
+        "en": "…the career office found the most desirable trait in a future employer was the ability to offer secure employment...",
+        "zh": "……未来雇主最理想的特质是提供稳定就业的能力（其次是专业发展和培训，然后是鼓舞人心的目标）。",
         "provenance": "2020 · 阅读 Text 4 · 第39题 原文定位句"
       }
     ]
   },
   {
-    "rank": 270,
+    "rank": 269,
     "word": "federal",
     "freq": 27,
     "examHits": 2,
@@ -14767,12 +14647,12 @@ window.EN2_2020_2026_KEY_VOCAB = [
     ]
   },
   {
-    "rank": 271,
+    "rank": 270,
     "word": "severe",
     "freq": 3,
     "examHits": 1,
     "category": "阅读题干选项高频词",
-    "subbook": "2026真题",
+    "subbook": "2022真题",
     "morphology": "",
     "meaning": "adj. 严重的；剧烈的",
     "examUses": [
@@ -14791,8 +14671,8 @@ window.EN2_2020_2026_KEY_VOCAB = [
             "provenance": "2022 · 阅读 Text 3 · 第32题 选项[C]"
           },
           {
-            "sentence": "This is why the recent severe delays caused by numerous maintenance works have thrown the rail industry into chaos at a time when most people head on holiday, which matters for business in a country where tourism accounts for 10 percent of GDP.",
-            "translation": "正因如此，在大多数人外出度假之际，众多维护施工引发的近期严重延误令铁路行业陷入混乱，而这在一个旅游业占国内生产总值10%的国家里对商业运作干系重大。",
+            "sentence": "This is why the recent severe delays caused by numerous maintenance works have thrown the rail industry into chaos at…",
+            "translation": "……众多维护施工引发的近期严重延误令铁路行业陷入混乱，而这在一个旅游业占国内生产总值10%的国家里对商业运作干系重大。",
             "provenance": "2026 · 阅读 Text 3 · 第2段原文"
           }
         ]
@@ -14808,14 +14688,14 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "provenance": "2022 · 阅读 Text 3 · 第32题 选项[C]"
       },
       {
-        "en": "This is why the recent severe delays caused by numerous maintenance works have thrown the rail industry into chaos at a time when most people head on holiday, which matters for business in a country where tourism accounts for 10 percent of GDP.",
-        "zh": "正因如此，在大多数人外出度假之际，众多维护施工引发的近期严重延误令铁路行业陷入混乱，而这在一个旅游业占国内生产总值10%的国家里对商业运作干系重大。",
+        "en": "This is why the recent severe delays caused by numerous maintenance works have thrown the rail industry into chaos at…",
+        "zh": "……众多维护施工引发的近期严重延误令铁路行业陷入混乱，而这在一个旅游业占国内生产总值10%的国家里对商业运作干系重大。",
         "provenance": "2026 · 阅读 Text 3 · 第2段原文"
       }
     ]
   },
   {
-    "rank": 272,
+    "rank": 271,
     "word": "transport",
     "freq": 3,
     "examHits": 1,
@@ -14829,12 +14709,12 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "pos": "n.",
         "posMeaning": "交通、运输",
         "freq": 2,
-        "sentence": "Transport economist Andrea Giuricin said the planned investments would bring improvements but disruptions in the meantime were inevitable.",
+        "sentence": "Transport economist Andrea Giuricin said the planned investments would bring improvements but disruptions in the…",
         "translation": "交通经济学家安德烈亚·朱里钦指出，拟议中的投资固然会带来改善，但在此期间运行中断在所难免。",
         "provenance": "2026 · 阅读 Text 3 · 第5段原文",
         "sentences": [
           {
-            "sentence": "Transport economist Andrea Giuricin said the planned investments would bring improvements but disruptions in the meantime were inevitable.",
+            "sentence": "Transport economist Andrea Giuricin said the planned investments would bring improvements but disruptions in the…",
             "translation": "交通经济学家安德烈亚·朱里钦指出，拟议中的投资固然会带来改善，但在此期间运行中断在所难免。",
             "provenance": "2026 · 阅读 Text 3 · 第5段原文"
           },
@@ -14846,12 +14726,12 @@ window.EN2_2020_2026_KEY_VOCAB = [
         ]
       }
     ],
-    "sentence": "Transport economist Andrea Giuricin said the planned investments would bring improvements but disruptions in the meantime were inevitable.",
+    "sentence": "Transport economist Andrea Giuricin said the planned investments would bring improvements but disruptions in the…",
     "sentenceZh": "交通经济学家安德烈亚·朱里钦指出，拟议中的投资固然会带来改善，但在此期间运行中断在所难免。",
     "provenance": "2026 · 阅读 Text 3 · 第5段原文",
     "examples": [
       {
-        "en": "Transport economist Andrea Giuricin said the planned investments would bring improvements but disruptions in the meantime were inevitable.",
+        "en": "Transport economist Andrea Giuricin said the planned investments would bring improvements but disruptions in the…",
         "zh": "交通经济学家安德烈亚·朱里钦指出，拟议中的投资固然会带来改善，但在此期间运行中断在所难免。",
         "provenance": "2026 · 阅读 Text 3 · 第5段原文"
       },
@@ -14863,7 +14743,7 @@ window.EN2_2020_2026_KEY_VOCAB = [
     ]
   },
   {
-    "rank": 273,
+    "rank": 272,
     "word": "prosperity",
     "freq": 4,
     "examHits": 1,
@@ -14887,7 +14767,7 @@ window.EN2_2020_2026_KEY_VOCAB = [
             "provenance": "2024 · 阅读 Text 1 · 第22题 选项[A]"
           },
           {
-            "sentence": "Improving living standards and increasing prosperity for more people will require greater use of digital technologies to boost productivity in various sectors, including health care and construction, says Coyle.",
+            "sentence": "Improving living standards and increasing prosperity for more people will require greater use of digital technologies…",
             "translation": "科伊尔表示，要改善民众生活水平、让更多人更加富裕，就需要在医疗和建筑等各行各业加大对数字技术的应用，以提高生产率。",
             "provenance": "2024 · 阅读 Text 1 · 第22题 原文定位句"
           }
@@ -14904,14 +14784,14 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "provenance": "2024 · 阅读 Text 1 · 第22题 选项[A]"
       },
       {
-        "en": "Improving living standards and increasing prosperity for more people will require greater use of digital technologies to boost productivity in various sectors, including health care and construction, says Coyle.",
+        "en": "Improving living standards and increasing prosperity for more people will require greater use of digital technologies…",
         "zh": "科伊尔表示，要改善民众生活水平、让更多人更加富裕，就需要在医疗和建筑等各行各业加大对数字技术的应用，以提高生产率。",
         "provenance": "2024 · 阅读 Text 1 · 第22题 原文定位句"
       }
     ]
   },
   {
-    "rank": 274,
+    "rank": 273,
     "word": "reputation",
     "freq": 4,
     "examHits": 1,
@@ -14935,8 +14815,8 @@ window.EN2_2020_2026_KEY_VOCAB = [
             "provenance": "2026 · 阅读 Text 4 · 第40题 选项[C]"
           },
           {
-            "sentence": "We are eliminating a stage, booking fewer performers and making additional cuts to reduce our costs, all while striving to keep the festival as vibrant as ever, as supportive of local artists and businesses, and as true to Wicker Park's unique spirit and reputation as festgoers have come to expect.",
-            "translation": "我们取消了一个舞台、减少了表演场次并进一步削减开支，同时竭力保持节日一如既往的活力、一如既往对本土艺术家和商户的支持，以及不负参与者长久期待的威克公园独特精神与口碑。",
+            "sentence": "…and as true to Wicker Park's unique spirit and reputation as festgoers have come to expect.",
+            "translation": "……同时竭力保持节日一如既往的活力、一如既往对本土艺术家和商户的支持，以及不负参与者长久期待的威克公园独特精神与口碑。",
             "provenance": "2026 · 阅读 Text 4 · 第39题 原文定位句"
           }
         ]
@@ -14952,14 +14832,14 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "provenance": "2026 · 阅读 Text 4 · 第40题 选项[C]"
       },
       {
-        "en": "We are eliminating a stage, booking fewer performers and making additional cuts to reduce our costs, all while striving to keep the festival as vibrant as ever, as supportive of local artists and businesses, and as true to Wicker Park's unique spirit and reputation as festgoers have come to expect.",
-        "zh": "我们取消了一个舞台、减少了表演场次并进一步削减开支，同时竭力保持节日一如既往的活力、一如既往对本土艺术家和商户的支持，以及不负参与者长久期待的威克公园独特精神与口碑。",
+        "en": "…and as true to Wicker Park's unique spirit and reputation as festgoers have come to expect.",
+        "zh": "……同时竭力保持节日一如既往的活力、一如既往对本土艺术家和商户的支持，以及不负参与者长久期待的威克公园独特精神与口碑。",
         "provenance": "2026 · 阅读 Text 4 · 第39题 原文定位句"
       }
     ]
   },
   {
-    "rank": 275,
+    "rank": 274,
     "word": "agency",
     "freq": 10,
     "examHits": 1,
@@ -14997,7 +14877,7 @@ window.EN2_2020_2026_KEY_VOCAB = [
     ]
   },
   {
-    "rank": 276,
+    "rank": 275,
     "word": "reality",
     "freq": 10,
     "examHits": 1,
@@ -15021,7 +14901,7 @@ window.EN2_2020_2026_KEY_VOCAB = [
             "provenance": "2026 · 阅读 Text 4 · 第37题 题干"
           },
           {
-            "sentence": "The reality is startlingly different, as I discovered when the culture department commissioned me to conduct an independent review of English public libraries, published yesterday.",
+            "sentence": "The reality is startlingly different…",
             "translation": "正如我在文化部委托我对英格兰公共图书馆进行独立调查（报告于昨日发布）时所发现的那样，现实情况却截然不同，令人大吃一惊。",
             "provenance": "2026 · 阅读 Text 1 · 第21题 原文定位句"
           }
@@ -15038,14 +14918,14 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "provenance": "2026 · 阅读 Text 4 · 第37题 题干"
       },
       {
-        "en": "The reality is startlingly different, as I discovered when the culture department commissioned me to conduct an independent review of English public libraries, published yesterday.",
+        "en": "The reality is startlingly different…",
         "zh": "正如我在文化部委托我对英格兰公共图书馆进行独立调查（报告于昨日发布）时所发现的那样，现实情况却截然不同，令人大吃一惊。",
         "provenance": "2026 · 阅读 Text 1 · 第21题 原文定位句"
       }
     ]
   },
   {
-    "rank": 277,
+    "rank": 276,
     "word": "express",
     "freq": 8,
     "examHits": 0,
@@ -15059,18 +14939,18 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "pos": "adj.",
         "posMeaning": "明确的",
         "freq": 2,
-        "sentence": "The FTC alleged in a complaint that \"despite express privacy claims, the company took control of users' sensitive fertility data and shared it with third parties.\"",
-        "translation": "联邦贸易委员会在一份起诉状中指控称：“尽管做出了明确的隐私承诺，该公司仍掌控了用户的敏感生育数据，并将其分享给了第三方。”",
+        "sentence": "The FTC alleged in a complaint that \"despite express privacy claims…",
+        "translation": "……“尽管做出了明确的隐私承诺，该公司仍掌控了用户的敏感生育数据……",
         "provenance": "2024 · 阅读 Text 4 · 第3段原文",
         "sentences": [
           {
-            "sentence": "The FTC alleged in a complaint that \"despite express privacy claims, the company took control of users' sensitive fertility data and shared it with third parties.\"",
-            "translation": "联邦贸易委员会在一份起诉状中指控称：“尽管做出了明确的隐私承诺，该公司仍掌控了用户的敏感生育数据，并将其分享给了第三方。”",
+            "sentence": "The FTC alleged in a complaint that \"despite express privacy claims…",
+            "translation": "……“尽管做出了明确的隐私承诺，该公司仍掌控了用户的敏感生育数据……",
             "provenance": "2024 · 阅读 Text 4 · 第3段原文"
           },
           {
-            "sentence": "Flo Health and the FTC settled the matter with a Consent Order requiring the company to get app users' express affirmative consent before sharing their health information as well as to instruct the third parties to delete the data they had obtained.",
-            "translation": "Flo Health 与联邦贸易委员会达成同意令解决此事，该命令要求该公司在分享健康信息前必须取得应用用户的明确肯定同意，并指示第三方删除已获取的数据。",
+            "sentence": "…Order requiring the company to get app users' express affirmative consent before sharing their health information…",
+            "translation": "……该命令要求该公司在分享健康信息前必须取得应用用户的明确肯定同意，并指示第三方删除已获取的数据。",
             "provenance": "2024 · 阅读 Text 4 · 第38题 原文定位句"
           }
         ]
@@ -15092,18 +14972,18 @@ window.EN2_2020_2026_KEY_VOCAB = [
         ]
       }
     ],
-    "sentence": "The FTC alleged in a complaint that \"despite express privacy claims, the company took control of users' sensitive fertility data and shared it with third parties.\"",
-    "sentenceZh": "联邦贸易委员会在一份起诉状中指控称：“尽管做出了明确的隐私承诺，该公司仍掌控了用户的敏感生育数据，并将其分享给了第三方。”",
+    "sentence": "The FTC alleged in a complaint that \"despite express privacy claims…",
+    "sentenceZh": "……“尽管做出了明确的隐私承诺，该公司仍掌控了用户的敏感生育数据……",
     "provenance": "2024 · 阅读 Text 4 · 第3段原文",
     "examples": [
       {
-        "en": "The FTC alleged in a complaint that \"despite express privacy claims, the company took control of users' sensitive fertility data and shared it with third parties.\"",
-        "zh": "联邦贸易委员会在一份起诉状中指控称：“尽管做出了明确的隐私承诺，该公司仍掌控了用户的敏感生育数据，并将其分享给了第三方。”",
+        "en": "The FTC alleged in a complaint that \"despite express privacy claims…",
+        "zh": "……“尽管做出了明确的隐私承诺，该公司仍掌控了用户的敏感生育数据……",
         "provenance": "2024 · 阅读 Text 4 · 第3段原文"
       },
       {
-        "en": "Flo Health and the FTC settled the matter with a Consent Order requiring the company to get app users' express affirmative consent before sharing their health information as well as to instruct the third parties to delete the data they had obtained.",
-        "zh": "Flo Health 与联邦贸易委员会达成同意令解决此事，该命令要求该公司在分享健康信息前必须取得应用用户的明确肯定同意，并指示第三方删除已获取的数据。",
+        "en": "…Order requiring the company to get app users' express affirmative consent before sharing their health information…",
+        "zh": "……该命令要求该公司在分享健康信息前必须取得应用用户的明确肯定同意，并指示第三方删除已获取的数据。",
         "provenance": "2024 · 阅读 Text 4 · 第38题 原文定位句"
       },
       {
@@ -15114,7 +14994,7 @@ window.EN2_2020_2026_KEY_VOCAB = [
     ]
   },
   {
-    "rank": 278,
+    "rank": 277,
     "word": "reserve",
     "freq": 3,
     "examHits": 0,
@@ -15127,20 +15007,15 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "itemNum": 1,
         "pos": "n.",
         "posMeaning": "储备；储备金",
-        "freq": 2,
-        "sentence": "Given their combined market value of more than $5.5 trillion, rifling through such small deals—many of them much less prominent than Wunderlist and Sunrise—might seem beside the point. Between them, the five biggest tech companies have spent an average of only $3.4 billion a year on sub-$1 billion acquisitions over the past five years—a drop in the ocean compared with their massive financial reserves...",
-        "translation": "鉴于它们超过5.5万亿美元的总市值，翻查这类小交易——其中许多远不如Wunderlist和Sunrise知名——可能显得有些无关紧要。在过去的五年里，这五大科技公司在低于10亿美元的收购上平均每年总共仅花费34亿美元——与其庞大的财务储备相比，简直是沧海一粟……",
+        "freq": 1,
+        "sentence": "…a drop in the ocean compared with their massive financial reserves...",
+        "translation": "……与它们庞大的财务储备以及去年在美国投资的超过 1300 亿美元的风险资本相比，简直是九牛一毛。",
         "provenance": "2021 · 阅读 Text 3 · 第35题 原文定位句",
         "sentences": [
           {
-            "sentence": "Given their combined market value of more than $5.5 trillion, rifling through such small deals—many of them much less prominent than Wunderlist and Sunrise—might seem beside the point. Between them, the five biggest tech companies have spent an average of only $3.4 billion a year on sub-$1 billion acquisitions over the past five years—a drop in the ocean compared with their massive financial reserves...",
-            "translation": "鉴于它们超过5.5万亿美元的总市值，翻查这类小交易——其中许多远不如Wunderlist和Sunrise知名——可能显得有些无关紧要。在过去的五年里，这五大科技公司在低于10亿美元的收购上平均每年总共仅花费34亿美元——与其庞大的财务储备相比，简直是沧海一粟……",
+            "sentence": "…a drop in the ocean compared with their massive financial reserves...",
+            "translation": "……与它们庞大的财务储备以及去年在美国投资的超过 1300 亿美元的风险资本相比，简直是九牛一毛。",
             "provenance": "2021 · 阅读 Text 3 · 第35题 原文定位句"
-          },
-          {
-            "sentence": "Between them, the five biggest tech companies have spent an average of only $3.4 billion a year on sub-$1 billion acquisitions over the past five years—a drop in the ocean compared with their massive financial reserves, and the more than $130 billion of venture capital that was invested in the US last year.",
-            "translation": "过去五年里，五家最大的科技公司平均每年仅花费 34 亿美元进行低于 10 亿美元的收购，与它们庞大的财务储备以及去年在美国投资的超过 1300 亿美元的风险资本相比，简直是九牛一毛。",
-            "provenance": "2021 · 阅读 Text 3 · 第6段原文"
           }
         ]
       },
@@ -15149,41 +15024,36 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "pos": "n.",
         "posMeaning": "保护区；自然保护区",
         "freq": 1,
-        "sentence": "Even if we converted all the suitable land to fields of fruit and veg—which would involve taking out all the nature reserves and removing thousands of people from their homes—we would achieve only a 30 per cent boost in crop production.",
-        "translation": "即使我们将所有合适的土地改造成果蔬田（这将涉及清除所有自然保护区并让数千人离开家园），我们也只能实现农作物产量提高 30%。",
+        "sentence": "…which would involve taking out all the nature reserves and removing thousands of people from their homes…",
+        "translation": "即使我们将所有合适的土地改造成果蔬田（这将涉及清除所有自然保护区并让数千人离开家园）……",
         "provenance": "2021 · 阅读 Text 2 · 第5段原文",
         "sentences": [
           {
-            "sentence": "Even if we converted all the suitable land to fields of fruit and veg—which would involve taking out all the nature reserves and removing thousands of people from their homes—we would achieve only a 30 per cent boost in crop production.",
-            "translation": "即使我们将所有合适的土地改造成果蔬田（这将涉及清除所有自然保护区并让数千人离开家园），我们也只能实现农作物产量提高 30%。",
+            "sentence": "…which would involve taking out all the nature reserves and removing thousands of people from their homes…",
+            "translation": "即使我们将所有合适的土地改造成果蔬田（这将涉及清除所有自然保护区并让数千人离开家园）……",
             "provenance": "2021 · 阅读 Text 2 · 第5段原文"
           }
         ]
       }
     ],
-    "sentence": "Given their combined market value of more than $5.5 trillion, rifling through such small deals—many of them much less prominent than Wunderlist and Sunrise—might seem beside the point. Between them, the five biggest tech companies have spent an average of only $3.4 billion a year on sub-$1 billion acquisitions over the past five years—a drop in the ocean compared with their massive financial reserves...",
-    "sentenceZh": "鉴于它们超过5.5万亿美元的总市值，翻查这类小交易——其中许多远不如Wunderlist和Sunrise知名——可能显得有些无关紧要。在过去的五年里，这五大科技公司在低于10亿美元的收购上平均每年总共仅花费34亿美元——与其庞大的财务储备相比，简直是沧海一粟……",
+    "sentence": "…a drop in the ocean compared with their massive financial reserves...",
+    "sentenceZh": "……与它们庞大的财务储备以及去年在美国投资的超过 1300 亿美元的风险资本相比，简直是九牛一毛。",
     "provenance": "2021 · 阅读 Text 3 · 第35题 原文定位句",
     "examples": [
       {
-        "en": "Given their combined market value of more than $5.5 trillion, rifling through such small deals—many of them much less prominent than Wunderlist and Sunrise—might seem beside the point. Between them, the five biggest tech companies have spent an average of only $3.4 billion a year on sub-$1 billion acquisitions over the past five years—a drop in the ocean compared with their massive financial reserves...",
-        "zh": "鉴于它们超过5.5万亿美元的总市值，翻查这类小交易——其中许多远不如Wunderlist和Sunrise知名——可能显得有些无关紧要。在过去的五年里，这五大科技公司在低于10亿美元的收购上平均每年总共仅花费34亿美元——与其庞大的财务储备相比，简直是沧海一粟……",
+        "en": "…a drop in the ocean compared with their massive financial reserves...",
+        "zh": "……与它们庞大的财务储备以及去年在美国投资的超过 1300 亿美元的风险资本相比，简直是九牛一毛。",
         "provenance": "2021 · 阅读 Text 3 · 第35题 原文定位句"
       },
       {
-        "en": "Between them, the five biggest tech companies have spent an average of only $3.4 billion a year on sub-$1 billion acquisitions over the past five years—a drop in the ocean compared with their massive financial reserves, and the more than $130 billion of venture capital that was invested in the US last year.",
-        "zh": "过去五年里，五家最大的科技公司平均每年仅花费 34 亿美元进行低于 10 亿美元的收购，与它们庞大的财务储备以及去年在美国投资的超过 1300 亿美元的风险资本相比，简直是九牛一毛。",
-        "provenance": "2021 · 阅读 Text 3 · 第6段原文"
-      },
-      {
-        "en": "Even if we converted all the suitable land to fields of fruit and veg—which would involve taking out all the nature reserves and removing thousands of people from their homes—we would achieve only a 30 per cent boost in crop production.",
-        "zh": "即使我们将所有合适的土地改造成果蔬田（这将涉及清除所有自然保护区并让数千人离开家园），我们也只能实现农作物产量提高 30%。",
+        "en": "…which would involve taking out all the nature reserves and removing thousands of people from their homes…",
+        "zh": "即使我们将所有合适的土地改造成果蔬田（这将涉及清除所有自然保护区并让数千人离开家园）……",
         "provenance": "2021 · 阅读 Text 2 · 第5段原文"
       }
     ]
   },
   {
-    "rank": 279,
+    "rank": 278,
     "word": "tolerant",
     "freq": 9,
     "examHits": 1,
@@ -15221,12 +15091,12 @@ window.EN2_2020_2026_KEY_VOCAB = [
     ]
   },
   {
-    "rank": 280,
+    "rank": 279,
     "word": "independent",
     "freq": 7,
     "examHits": 2,
     "category": "同义替换与解题词",
-    "subbook": "2026真题",
+    "subbook": "2024真题",
     "morphology": "in-（不）+depen dent（依靠的、 依赖的）",
     "meaning": "adj. 独立的；不依赖于……的",
     "examUses": [
@@ -15245,7 +15115,7 @@ window.EN2_2020_2026_KEY_VOCAB = [
             "provenance": "2024 · 阅读 Text 1 · 第7段原文"
           },
           {
-            "sentence": "The reality is startlingly different, as I discovered when the culture department commissioned me to conduct an independent review of English public libraries, published yesterday.",
+            "sentence": "…as I discovered when the culture department commissioned me to conduct an independent review of English public libraries…",
             "translation": "正如我在文化部委托我对英格兰公共图书馆进行独立调查（报告于昨日发布）时所发现的那样，现实情况却截然不同，令人大吃一惊。",
             "provenance": "2026 · 阅读 Text 1 · 第21题 原文定位句"
           }
@@ -15262,14 +15132,14 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "provenance": "2024 · 阅读 Text 1 · 第7段原文"
       },
       {
-        "en": "The reality is startlingly different, as I discovered when the culture department commissioned me to conduct an independent review of English public libraries, published yesterday.",
+        "en": "…as I discovered when the culture department commissioned me to conduct an independent review of English public libraries…",
         "zh": "正如我在文化部委托我对英格兰公共图书馆进行独立调查（报告于昨日发布）时所发现的那样，现实情况却截然不同，令人大吃一惊。",
         "provenance": "2026 · 阅读 Text 1 · 第21题 原文定位句"
       }
     ]
   },
   {
-    "rank": 281,
+    "rank": 280,
     "word": "victim",
     "freq": 2,
     "examHits": 1,
@@ -15283,12 +15153,12 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "pos": "n.",
         "posMeaning": "受害者、牺牲品",
         "freq": 2,
-        "sentence": "There are so many products out there, being promoted with huge advertising and marketing budgets, that it's easy to fall victim.",
+        "sentence": "…being promoted with huge advertising and marketing budgets, that it's easy to fall victim.",
         "translation": "市面上的此类产品层出不穷，它们背靠巨额广告和营销预算大肆推广，让人极易在不知不觉中沦为受害者。",
         "provenance": "2026 · 阅读 Text 2 · 第4段原文",
         "sentences": [
           {
-            "sentence": "There are so many products out there, being promoted with huge advertising and marketing budgets, that it's easy to fall victim.",
+            "sentence": "…being promoted with huge advertising and marketing budgets, that it's easy to fall victim.",
             "translation": "市面上的此类产品层出不穷，它们背靠巨额广告和营销预算大肆推广，让人极易在不知不觉中沦为受害者。",
             "provenance": "2026 · 阅读 Text 2 · 第4段原文"
           },
@@ -15300,12 +15170,12 @@ window.EN2_2020_2026_KEY_VOCAB = [
         ]
       }
     ],
-    "sentence": "There are so many products out there, being promoted with huge advertising and marketing budgets, that it's easy to fall victim.",
+    "sentence": "…being promoted with huge advertising and marketing budgets, that it's easy to fall victim.",
     "sentenceZh": "市面上的此类产品层出不穷，它们背靠巨额广告和营销预算大肆推广，让人极易在不知不觉中沦为受害者。",
     "provenance": "2026 · 阅读 Text 2 · 第4段原文",
     "examples": [
       {
-        "en": "There are so many products out there, being promoted with huge advertising and marketing budgets, that it's easy to fall victim.",
+        "en": "…being promoted with huge advertising and marketing budgets, that it's easy to fall victim.",
         "zh": "市面上的此类产品层出不穷，它们背靠巨额广告和营销预算大肆推广，让人极易在不知不觉中沦为受害者。",
         "provenance": "2026 · 阅读 Text 2 · 第4段原文"
       },
@@ -15317,7 +15187,7 @@ window.EN2_2020_2026_KEY_VOCAB = [
     ]
   },
   {
-    "rank": 282,
+    "rank": 281,
     "word": "prioritize",
     "freq": 8,
     "examHits": 1,
@@ -15355,7 +15225,7 @@ window.EN2_2020_2026_KEY_VOCAB = [
     ]
   },
   {
-    "rank": 283,
+    "rank": 282,
     "word": "trigger",
     "freq": 4,
     "examHits": 0,
@@ -15414,7 +15284,7 @@ window.EN2_2020_2026_KEY_VOCAB = [
     ]
   },
   {
-    "rank": 284,
+    "rank": 283,
     "word": "saving",
     "freq": 2,
     "examHits": 1,
@@ -15438,8 +15308,8 @@ window.EN2_2020_2026_KEY_VOCAB = [
             "provenance": "2022 · 阅读 Text 2 · 第29题 题干"
           },
           {
-            "sentence": "Despite graduating into the best economy in the past 50 years, Gen Zs know what an economic train wreck looks like. They were impressionable kids during the crash of 2008, when many of their parents lost their jobs or their life savings or both.",
-            "translation": "尽管赶上了过去50年来最好的经济时期毕业，但Z世代深知经济灾难是什么样子。2008年金融危机爆发时，他们还是处于易受影响时期的孩子，当时他们的许多父母失去了工作、失去了毕生积蓄，或者两者皆失。",
+            "sentence": "…when many of their parents lost their jobs or their life savings or both.",
+            "translation": "在 2008 年经济危机期间，他们是易受影响的孩子，当时他们的许多父母失去了工作或毕生积蓄，或两者兼而有之。",
             "provenance": "2020 · 阅读 Text 4 · 第37题 原文定位句"
           }
         ]
@@ -15455,14 +15325,14 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "provenance": "2022 · 阅读 Text 2 · 第29题 题干"
       },
       {
-        "en": "Despite graduating into the best economy in the past 50 years, Gen Zs know what an economic train wreck looks like. They were impressionable kids during the crash of 2008, when many of their parents lost their jobs or their life savings or both.",
-        "zh": "尽管赶上了过去50年来最好的经济时期毕业，但Z世代深知经济灾难是什么样子。2008年金融危机爆发时，他们还是处于易受影响时期的孩子，当时他们的许多父母失去了工作、失去了毕生积蓄，或者两者皆失。",
+        "en": "…when many of their parents lost their jobs or their life savings or both.",
+        "zh": "在 2008 年经济危机期间，他们是易受影响的孩子，当时他们的许多父母失去了工作或毕生积蓄，或两者兼而有之。",
         "provenance": "2020 · 阅读 Text 4 · 第37题 原文定位句"
       }
     ]
   },
   {
-    "rank": 285,
+    "rank": 284,
     "word": "outcome",
     "freq": 7,
     "examHits": 1,
@@ -15510,7 +15380,7 @@ window.EN2_2020_2026_KEY_VOCAB = [
     ]
   },
   {
-    "rank": 286,
+    "rank": 285,
     "word": "navigate",
     "freq": 5,
     "examHits": 0,
@@ -15524,18 +15394,18 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "pos": "v.",
         "posMeaning": "找到方向；行进；穿行",
         "freq": 2,
-        "sentence": "Ohio State University allowed its students to navigate the Oval, a lawn in the centre of campus, freely, then proceeded to pave the desire paths, creating a web of effective routes students had established.",
-        "translation": "俄亥俄州立大学曾允许学生自由穿行校园中心一片名为“椭圆广场”的草坪，随后将学生踩出的意愿路径铺设成正式步道，从而建成了一张由学生自行确立的高效路线网络。",
+        "sentence": "Ohio State University allowed its students to navigate the Oval, a lawn in the centre of campus…",
+        "translation": "俄亥俄州立大学曾允许学生自由穿行校园中心一片名为“椭圆广场”的草坪，随后将学生踩出的意愿路径铺设成正式步道……",
         "provenance": "2025 · 阅读 Text 4 · 第37题 原文定位句",
         "sentences": [
           {
-            "sentence": "Ohio State University allowed its students to navigate the Oval, a lawn in the centre of campus, freely, then proceeded to pave the desire paths, creating a web of effective routes students had established.",
-            "translation": "俄亥俄州立大学曾允许学生自由穿行校园中心一片名为“椭圆广场”的草坪，随后将学生踩出的意愿路径铺设成正式步道，从而建成了一张由学生自行确立的高效路线网络。",
+            "sentence": "Ohio State University allowed its students to navigate the Oval, a lawn in the centre of campus…",
+            "translation": "俄亥俄州立大学曾允许学生自由穿行校园中心一片名为“椭圆广场”的草坪，随后将学生踩出的意愿路径铺设成正式步道……",
             "provenance": "2025 · 阅读 Text 4 · 第37题 原文定位句"
           },
           {
-            "sentence": "Navigating beyond the organised pavements and parks of our urban spaces, desire paths are the unofficial footprints of a community, revealing the unspoken preferences, shared shortcuts and collective choices of humans.",
-            "translation": "蜿蜒穿行在城市空间整齐规划的人行道与公园之外，“意愿路径”（踩出来的小路）是一个社区留下的非官方足迹，揭示出人们未曾明言的偏好、共同的捷径以及集体选择。",
+            "sentence": "Navigating beyond the organised pavements and parks of our urban spaces…",
+            "translation": "蜿蜒穿行在城市空间整齐规划的人行道与公园之外，“意愿路径”（踩出来的小路）是一个社区留下的非官方足迹……",
             "provenance": "2025 · 阅读 Text 4 · 第1段原文"
           }
         ]
@@ -15545,41 +15415,41 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "pos": "v.",
         "posMeaning": "应对；设法处理",
         "freq": 2,
-        "sentence": "With AI's potential to simplify our professional lives, do the admin and enhance the work experience, it's up to us to navigate its usage cautiously so it supports us without compromising our privacy.",
-        "translation": "人工智能具备简化职场生活、处理日常行政事务和提升工作体验的巨大潜力，因此需要由我们自己审慎驾驭其用法，使其在不损害我们隐私的前提下为我们提供助力。",
+        "sentence": "…it's up to us to navigate its usage cautiously so it supports us without compromising our privacy.",
+        "translation": "……因此需要由我们自己审慎驾驭其用法，使其在不损害我们隐私的前提下为我们提供助力。",
         "provenance": "2026 · 阅读 Text 2 · 第4段原文",
         "sentences": [
           {
-            "sentence": "With AI's potential to simplify our professional lives, do the admin and enhance the work experience, it's up to us to navigate its usage cautiously so it supports us without compromising our privacy.",
-            "translation": "人工智能具备简化职场生活、处理日常行政事务和提升工作体验的巨大潜力，因此需要由我们自己审慎驾驭其用法，使其在不损害我们隐私的前提下为我们提供助力。",
+            "sentence": "…it's up to us to navigate its usage cautiously so it supports us without compromising our privacy.",
+            "translation": "……因此需要由我们自己审慎驾驭其用法，使其在不损害我们隐私的前提下为我们提供助力。",
             "provenance": "2026 · 阅读 Text 2 · 第4段原文"
           }
         ]
       }
     ],
-    "sentence": "Ohio State University allowed its students to navigate the Oval, a lawn in the centre of campus, freely, then proceeded to pave the desire paths, creating a web of effective routes students had established.",
-    "sentenceZh": "俄亥俄州立大学曾允许学生自由穿行校园中心一片名为“椭圆广场”的草坪，随后将学生踩出的意愿路径铺设成正式步道，从而建成了一张由学生自行确立的高效路线网络。",
+    "sentence": "Ohio State University allowed its students to navigate the Oval, a lawn in the centre of campus…",
+    "sentenceZh": "俄亥俄州立大学曾允许学生自由穿行校园中心一片名为“椭圆广场”的草坪，随后将学生踩出的意愿路径铺设成正式步道……",
     "provenance": "2025 · 阅读 Text 4 · 第37题 原文定位句",
     "examples": [
       {
-        "en": "Ohio State University allowed its students to navigate the Oval, a lawn in the centre of campus, freely, then proceeded to pave the desire paths, creating a web of effective routes students had established.",
-        "zh": "俄亥俄州立大学曾允许学生自由穿行校园中心一片名为“椭圆广场”的草坪，随后将学生踩出的意愿路径铺设成正式步道，从而建成了一张由学生自行确立的高效路线网络。",
+        "en": "Ohio State University allowed its students to navigate the Oval, a lawn in the centre of campus…",
+        "zh": "俄亥俄州立大学曾允许学生自由穿行校园中心一片名为“椭圆广场”的草坪，随后将学生踩出的意愿路径铺设成正式步道……",
         "provenance": "2025 · 阅读 Text 4 · 第37题 原文定位句"
       },
       {
-        "en": "Navigating beyond the organised pavements and parks of our urban spaces, desire paths are the unofficial footprints of a community, revealing the unspoken preferences, shared shortcuts and collective choices of humans.",
-        "zh": "蜿蜒穿行在城市空间整齐规划的人行道与公园之外，“意愿路径”（踩出来的小路）是一个社区留下的非官方足迹，揭示出人们未曾明言的偏好、共同的捷径以及集体选择。",
+        "en": "Navigating beyond the organised pavements and parks of our urban spaces…",
+        "zh": "蜿蜒穿行在城市空间整齐规划的人行道与公园之外，“意愿路径”（踩出来的小路）是一个社区留下的非官方足迹……",
         "provenance": "2025 · 阅读 Text 4 · 第1段原文"
       },
       {
-        "en": "With AI's potential to simplify our professional lives, do the admin and enhance the work experience, it's up to us to navigate its usage cautiously so it supports us without compromising our privacy.",
-        "zh": "人工智能具备简化职场生活、处理日常行政事务和提升工作体验的巨大潜力，因此需要由我们自己审慎驾驭其用法，使其在不损害我们隐私的前提下为我们提供助力。",
+        "en": "…it's up to us to navigate its usage cautiously so it supports us without compromising our privacy.",
+        "zh": "……因此需要由我们自己审慎驾驭其用法，使其在不损害我们隐私的前提下为我们提供助力。",
         "provenance": "2026 · 阅读 Text 2 · 第4段原文"
       }
     ]
   },
   {
-    "rank": 287,
+    "rank": 286,
     "word": "submit",
     "freq": 3,
     "examHits": 1,
@@ -15617,7 +15487,7 @@ window.EN2_2020_2026_KEY_VOCAB = [
     ]
   },
   {
-    "rank": 288,
+    "rank": 287,
     "word": "humble",
     "freq": 2,
     "examHits": 2,
@@ -15665,7 +15535,7 @@ window.EN2_2020_2026_KEY_VOCAB = [
     ]
   },
   {
-    "rank": 289,
+    "rank": 288,
     "word": "vulnerability",
     "freq": 2,
     "examHits": 1,
@@ -15679,12 +15549,12 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "pos": "n.",
         "posMeaning": "脆弱性；易受伤害性",
         "freq": 2,
-        "sentence": "Among other things, she says, all cities should create a vulnerability map to help focus responses on the populations most at risk.",
+        "sentence": "…all cities should create a vulnerability map to help focus responses on the populations most at risk.",
         "translation": "她表示，除此之外，所有城市都应当绘制一份脆弱性地图，以便将应对措施集中到风险最高的人群身上。",
         "provenance": "2025 · 阅读 Text 3 · 第4段原文",
         "sentences": [
           {
-            "sentence": "Among other things, she says, all cities should create a vulnerability map to help focus responses on the populations most at risk.",
+            "sentence": "…all cities should create a vulnerability map to help focus responses on the populations most at risk.",
             "translation": "她表示，除此之外，所有城市都应当绘制一份脆弱性地图，以便将应对措施集中到风险最高的人群身上。",
             "provenance": "2025 · 阅读 Text 3 · 第4段原文"
           },
@@ -15696,12 +15566,12 @@ window.EN2_2020_2026_KEY_VOCAB = [
         ]
       }
     ],
-    "sentence": "Among other things, she says, all cities should create a vulnerability map to help focus responses on the populations most at risk.",
+    "sentence": "…all cities should create a vulnerability map to help focus responses on the populations most at risk.",
     "sentenceZh": "她表示，除此之外，所有城市都应当绘制一份脆弱性地图，以便将应对措施集中到风险最高的人群身上。",
     "provenance": "2025 · 阅读 Text 3 · 第4段原文",
     "examples": [
       {
-        "en": "Among other things, she says, all cities should create a vulnerability map to help focus responses on the populations most at risk.",
+        "en": "…all cities should create a vulnerability map to help focus responses on the populations most at risk.",
         "zh": "她表示，除此之外，所有城市都应当绘制一份脆弱性地图，以便将应对措施集中到风险最高的人群身上。",
         "provenance": "2025 · 阅读 Text 3 · 第4段原文"
       },
@@ -15713,7 +15583,7 @@ window.EN2_2020_2026_KEY_VOCAB = [
     ]
   },
   {
-    "rank": 290,
+    "rank": 289,
     "word": "annual",
     "freq": 8,
     "examHits": 2,
@@ -15727,13 +15597,13 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "pos": "adj.",
         "posMeaning": "每年的；年度的",
         "freq": 8,
-        "sentence": "An annual survey by the Chartered Institute of Public Finance and Accountancy puts it at nearly 800 across the UK; official statistics held by the Arts Council record 230 in England.",
-        "translation": "英国特许公共财务与会计协会的一项年度调查估计，全英关闭的图书馆接近800家；而英国艺术委员会掌握的官方统计数据记录英格兰地区关闭了230家。",
+        "sentence": "An annual survey by the Chartered Institute of Public Finance and Accountancy puts it at nearly 800 across the UK…",
+        "translation": "英国特许公共财务与会计协会的一项年度调查估计，全英关闭的图书馆接近800家……",
         "provenance": "2026 · 阅读 Text 1 · 第24题 原文定位句",
         "sentences": [
           {
-            "sentence": "An annual survey by the Chartered Institute of Public Finance and Accountancy puts it at nearly 800 across the UK; official statistics held by the Arts Council record 230 in England.",
-            "translation": "英国特许公共财务与会计协会的一项年度调查估计，全英关闭的图书馆接近800家；而英国艺术委员会掌握的官方统计数据记录英格兰地区关闭了230家。",
+            "sentence": "An annual survey by the Chartered Institute of Public Finance and Accountancy puts it at nearly 800 across the UK…",
+            "translation": "英国特许公共财务与会计协会的一项年度调查估计，全英关闭的图书馆接近800家……",
             "provenance": "2026 · 阅读 Text 1 · 第24题 原文定位句"
           },
           {
@@ -15744,13 +15614,13 @@ window.EN2_2020_2026_KEY_VOCAB = [
         ]
       }
     ],
-    "sentence": "An annual survey by the Chartered Institute of Public Finance and Accountancy puts it at nearly 800 across the UK; official statistics held by the Arts Council record 230 in England.",
-    "sentenceZh": "英国特许公共财务与会计协会的一项年度调查估计，全英关闭的图书馆接近800家；而英国艺术委员会掌握的官方统计数据记录英格兰地区关闭了230家。",
+    "sentence": "An annual survey by the Chartered Institute of Public Finance and Accountancy puts it at nearly 800 across the UK…",
+    "sentenceZh": "英国特许公共财务与会计协会的一项年度调查估计，全英关闭的图书馆接近800家……",
     "provenance": "2026 · 阅读 Text 1 · 第24题 原文定位句",
     "examples": [
       {
-        "en": "An annual survey by the Chartered Institute of Public Finance and Accountancy puts it at nearly 800 across the UK; official statistics held by the Arts Council record 230 in England.",
-        "zh": "英国特许公共财务与会计协会的一项年度调查估计，全英关闭的图书馆接近800家；而英国艺术委员会掌握的官方统计数据记录英格兰地区关闭了230家。",
+        "en": "An annual survey by the Chartered Institute of Public Finance and Accountancy puts it at nearly 800 across the UK…",
+        "zh": "英国特许公共财务与会计协会的一项年度调查估计，全英关闭的图书馆接近800家……",
         "provenance": "2026 · 阅读 Text 1 · 第24题 原文定位句"
       },
       {
@@ -15761,7 +15631,7 @@ window.EN2_2020_2026_KEY_VOCAB = [
     ]
   },
   {
-    "rank": 291,
+    "rank": 290,
     "word": "accelerate",
     "freq": 6,
     "examHits": 1,
@@ -15799,7 +15669,7 @@ window.EN2_2020_2026_KEY_VOCAB = [
     ]
   },
   {
-    "rank": 292,
+    "rank": 291,
     "word": "perspective",
     "freq": 6,
     "examHits": 1,
@@ -15837,7 +15707,7 @@ window.EN2_2020_2026_KEY_VOCAB = [
     ]
   },
   {
-    "rank": 293,
+    "rank": 292,
     "word": "underestimate",
     "freq": 6,
     "examHits": 1,
@@ -15875,66 +15745,76 @@ window.EN2_2020_2026_KEY_VOCAB = [
     ]
   },
   {
-    "rank": 294,
+    "rank": 293,
     "word": "figure",
     "freq": 13,
     "examHits": 0,
     "category": "新题型与多义考点词",
     "subbook": "2021真题",
     "morphology": "",
-    "meaning": "n. 修辞格（figure of speech）；n. 数字；数值",
+    "meaning": "n. 数字；数值；n. 修辞格（figure of speech）",
     "examUses": [
       {
         "itemNum": 1,
         "pos": "n.",
-        "posMeaning": "修辞格（figure of speech）",
-        "freq": 1,
-        "sentence": "In one study, participants completed a battery of eight tasks, including four that tapped reflective thinking (discerning rules, comprehending vocabulary) and four that tapped intuition and creativity (generating new products or figures of speech).",
-        "translation": "在一项研究中，参与者完成了一系列八项任务，其中四项利用反思性思维（辨别规则、理解词汇），四项利用直觉和创造力（生成新产品或修辞手法）。",
-        "provenance": "2021 · 阅读 Text 4 · 第5段原文",
-        "sentences": [
-          {
-            "sentence": "In one study, participants completed a battery of eight tasks, including four that tapped reflective thinking (discerning rules, comprehending vocabulary) and four that tapped intuition and creativity (generating new products or figures of speech).",
-            "translation": "在一项研究中，参与者完成了一系列八项任务，其中四项利用反思性思维（辨别规则、理解词汇），四项利用直觉和创造力（生成新产品或修辞手法）。",
-            "provenance": "2021 · 阅读 Text 4 · 第5段原文"
-          }
-        ]
-      },
-      {
-        "itemNum": 2,
-        "pos": "n.",
         "posMeaning": "数字；数值",
         "freq": 3,
-        "sentence": "There are many caveats to those figures, but they are still grave.",
+        "sentence": "There are many caveats to those figures…",
         "translation": "这些数字有很多警告，但它们仍然很严重。",
-        "provenance": "2021 · 阅读 Text 2 · 第4段原文",
+        "provenance": "2021 · 阅读 Text 2 · 第30题 原文定位句",
         "sentences": [
+          {
+            "sentence": "There are many caveats to those figures…",
+            "translation": "这些数字有很多警告，但它们仍然很严重。",
+            "provenance": "2021 · 阅读 Text 2 · 第30题 原文定位句"
+          },
           {
             "sentence": "There are many caveats to those figures, but they are still grave.",
             "translation": "这些数字有很多警告，但它们仍然很严重。",
             "provenance": "2021 · 阅读 Text 2 · 第4段原文"
           }
         ]
+      },
+      {
+        "itemNum": 2,
+        "pos": "n.",
+        "posMeaning": "修辞格（figure of speech）",
+        "freq": 1,
+        "sentence": "…comprehending vocabulary) and four that tapped intuition and creativity (generating new products or figures of speech).",
+        "translation": "……其中四项利用反思性思维（辨别规则、理解词汇），四项利用直觉和创造力（生成新产品或修辞手法）。",
+        "provenance": "2021 · 阅读 Text 4 · 第5段原文",
+        "sentences": [
+          {
+            "sentence": "…comprehending vocabulary) and four that tapped intuition and creativity (generating new products or figures of speech).",
+            "translation": "……其中四项利用反思性思维（辨别规则、理解词汇），四项利用直觉和创造力（生成新产品或修辞手法）。",
+            "provenance": "2021 · 阅读 Text 4 · 第5段原文"
+          }
+        ]
       }
     ],
-    "sentence": "In one study, participants completed a battery of eight tasks, including four that tapped reflective thinking (discerning rules, comprehending vocabulary) and four that tapped intuition and creativity (generating new products or figures of speech).",
-    "sentenceZh": "在一项研究中，参与者完成了一系列八项任务，其中四项利用反思性思维（辨别规则、理解词汇），四项利用直觉和创造力（生成新产品或修辞手法）。",
-    "provenance": "2021 · 阅读 Text 4 · 第5段原文",
+    "sentence": "There are many caveats to those figures…",
+    "sentenceZh": "这些数字有很多警告，但它们仍然很严重。",
+    "provenance": "2021 · 阅读 Text 2 · 第30题 原文定位句",
     "examples": [
       {
-        "en": "In one study, participants completed a battery of eight tasks, including four that tapped reflective thinking (discerning rules, comprehending vocabulary) and four that tapped intuition and creativity (generating new products or figures of speech).",
-        "zh": "在一项研究中，参与者完成了一系列八项任务，其中四项利用反思性思维（辨别规则、理解词汇），四项利用直觉和创造力（生成新产品或修辞手法）。",
-        "provenance": "2021 · 阅读 Text 4 · 第5段原文"
+        "en": "There are many caveats to those figures…",
+        "zh": "这些数字有很多警告，但它们仍然很严重。",
+        "provenance": "2021 · 阅读 Text 2 · 第30题 原文定位句"
       },
       {
         "en": "There are many caveats to those figures, but they are still grave.",
         "zh": "这些数字有很多警告，但它们仍然很严重。",
         "provenance": "2021 · 阅读 Text 2 · 第4段原文"
+      },
+      {
+        "en": "…comprehending vocabulary) and four that tapped intuition and creativity (generating new products or figures of speech).",
+        "zh": "……其中四项利用反思性思维（辨别规则、理解词汇），四项利用直觉和创造力（生成新产品或修辞手法）。",
+        "provenance": "2021 · 阅读 Text 4 · 第5段原文"
       }
     ]
   },
   {
-    "rank": 295,
+    "rank": 294,
     "word": "assess",
     "freq": 5,
     "examHits": 1,
@@ -15972,7 +15852,7 @@ window.EN2_2020_2026_KEY_VOCAB = [
     ]
   },
   {
-    "rank": 296,
+    "rank": 295,
     "word": "motivate",
     "freq": 5,
     "examHits": 1,
@@ -16010,7 +15890,7 @@ window.EN2_2020_2026_KEY_VOCAB = [
     ]
   },
   {
-    "rank": 297,
+    "rank": 296,
     "word": "motivation",
     "freq": 5,
     "examHits": 1,
@@ -16048,7 +15928,7 @@ window.EN2_2020_2026_KEY_VOCAB = [
     ]
   },
   {
-    "rank": 298,
+    "rank": 297,
     "word": "undertake",
     "freq": 1,
     "examHits": 1,
@@ -16086,7 +15966,7 @@ window.EN2_2020_2026_KEY_VOCAB = [
     ]
   },
   {
-    "rank": 299,
+    "rank": 298,
     "word": "threshold",
     "freq": 2,
     "examHits": 0,
@@ -16110,7 +15990,7 @@ window.EN2_2020_2026_KEY_VOCAB = [
             "provenance": "2025 · 阅读 Text 3 · 第32题 原文定位句"
           },
           {
-            "sentence": "That day's high temperature of roughly 36°C was 1°C shy of the heat wave alert threshold for coastal cities set by national meteorological authorities.",
+            "sentence": "…roughly 36°C was 1°C shy of the heat wave alert threshold for coastal cities set by national meteorological…",
             "translation": "当天的最高气温约为36°C，距离国家气象部门为沿海城市设定的热浪警报阈值还差1°C。",
             "provenance": "2025 · 阅读 Text 3 · 第3段原文"
           }
@@ -16127,14 +16007,14 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "provenance": "2025 · 阅读 Text 3 · 第32题 原文定位句"
       },
       {
-        "en": "That day's high temperature of roughly 36°C was 1°C shy of the heat wave alert threshold for coastal cities set by national meteorological authorities.",
+        "en": "…roughly 36°C was 1°C shy of the heat wave alert threshold for coastal cities set by national meteorological…",
         "zh": "当天的最高气温约为36°C，距离国家气象部门为沿海城市设定的热浪警报阈值还差1°C。",
         "provenance": "2025 · 阅读 Text 3 · 第3段原文"
       }
     ]
   },
   {
-    "rank": 300,
+    "rank": 299,
     "word": "alert",
     "freq": 10,
     "examHits": 2,
@@ -16158,7 +16038,7 @@ window.EN2_2020_2026_KEY_VOCAB = [
             "provenance": "2025 · 阅读 Text 3 · 第2段原文"
           },
           {
-            "sentence": "That day's high temperature of roughly 36°C was 1°C shy of the heat wave alert threshold for coastal cities set by national meteorological authorities.",
+            "sentence": "…of roughly 36°C was 1°C shy of the heat wave alert threshold for coastal cities set by national meteorological…",
             "translation": "当天的最高气温约为36°C，距离国家气象部门为沿海城市设定的热浪警报阈值还差1°C。",
             "provenance": "2025 · 阅读 Text 3 · 第3段原文"
           }
@@ -16191,7 +16071,7 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "provenance": "2025 · 阅读 Text 3 · 第2段原文"
       },
       {
-        "en": "That day's high temperature of roughly 36°C was 1°C shy of the heat wave alert threshold for coastal cities set by national meteorological authorities.",
+        "en": "…of roughly 36°C was 1°C shy of the heat wave alert threshold for coastal cities set by national meteorological…",
         "zh": "当天的最高气温约为36°C，距离国家气象部门为沿海城市设定的热浪警报阈值还差1°C。",
         "provenance": "2025 · 阅读 Text 3 · 第3段原文"
       },
@@ -16203,7 +16083,7 @@ window.EN2_2020_2026_KEY_VOCAB = [
     ]
   },
   {
-    "rank": 301,
+    "rank": 300,
     "word": "crucial",
     "freq": 4,
     "examHits": 1,
@@ -16241,7 +16121,7 @@ window.EN2_2020_2026_KEY_VOCAB = [
     ]
   },
   {
-    "rank": 302,
+    "rank": 301,
     "word": "interfere",
     "freq": 4,
     "examHits": 1,
@@ -16255,41 +16135,41 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "pos": "v.",
         "posMeaning": "干扰；妨碍",
         "freq": 4,
-        "sentence": "Still other experts say it’s too soon to understand how the Internet affects our brains. There is no experimental evidence showing that it interferes with our ability to focus, for instance, wrote psychologists Christopher Chabris and Daniel J. Simons.",
-        "translation": "还有其他专家表示，现在去理解互联网如何影响我们的大脑还为时过早。例如，心理学家克里斯托弗·查布里斯和丹尼尔·西蒙斯写道，没有任何实验证据表明它干扰了我们的专注能力。",
+        "sentence": "There is no experimental evidence showing that it interferes with our ability to focus…",
+        "translation": "例如，心理学家克里斯托弗·查布里斯和丹尼尔·J·写道，目前尚无确凿的实验证据表明互联网干扰了我们的专注力。",
         "provenance": "2023 · 阅读 Text 3 · 第34题 原文定位句",
         "sentences": [
           {
-            "sentence": "Still other experts say it’s too soon to understand how the Internet affects our brains. There is no experimental evidence showing that it interferes with our ability to focus, for instance, wrote psychologists Christopher Chabris and Daniel J. Simons.",
-            "translation": "还有其他专家表示，现在去理解互联网如何影响我们的大脑还为时过早。例如，心理学家克里斯托弗·查布里斯和丹尼尔·西蒙斯写道，没有任何实验证据表明它干扰了我们的专注能力。",
+            "sentence": "There is no experimental evidence showing that it interferes with our ability to focus…",
+            "translation": "例如，心理学家克里斯托弗·查布里斯和丹尼尔·J·写道，目前尚无确凿的实验证据表明互联网干扰了我们的专注力。",
             "provenance": "2023 · 阅读 Text 3 · 第34题 原文定位句"
           },
           {
-            "sentence": "There is no experimental evidence showing that it interferes with our ability to focus, for instance, wrote psychologists Christopher Chabris and Daniel J.",
-            "translation": "例如，心理学家克里斯托弗·查布里斯和丹尼尔·J·写道，目前尚无确凿的实验证据表明互联网干扰了我们的专注力。",
-            "provenance": "2023 · 阅读 Text 3 · 第3段原文"
+            "sentence": "Which of the following would Sparrow support about the Internet? → [D] It may interfere with our conceptual thinking.",
+            "translation": "关于互联网，斯帕罗会支持下列哪项陈述？ → [D] 它可能会干扰我们的概念性思维",
+            "provenance": "2023 · 阅读 Text 3 · 第33题 选项[D]"
           }
         ]
       }
     ],
-    "sentence": "Still other experts say it’s too soon to understand how the Internet affects our brains. There is no experimental evidence showing that it interferes with our ability to focus, for instance, wrote psychologists Christopher Chabris and Daniel J. Simons.",
-    "sentenceZh": "还有其他专家表示，现在去理解互联网如何影响我们的大脑还为时过早。例如，心理学家克里斯托弗·查布里斯和丹尼尔·西蒙斯写道，没有任何实验证据表明它干扰了我们的专注能力。",
+    "sentence": "There is no experimental evidence showing that it interferes with our ability to focus…",
+    "sentenceZh": "例如，心理学家克里斯托弗·查布里斯和丹尼尔·J·写道，目前尚无确凿的实验证据表明互联网干扰了我们的专注力。",
     "provenance": "2023 · 阅读 Text 3 · 第34题 原文定位句",
     "examples": [
       {
-        "en": "Still other experts say it’s too soon to understand how the Internet affects our brains. There is no experimental evidence showing that it interferes with our ability to focus, for instance, wrote psychologists Christopher Chabris and Daniel J. Simons.",
-        "zh": "还有其他专家表示，现在去理解互联网如何影响我们的大脑还为时过早。例如，心理学家克里斯托弗·查布里斯和丹尼尔·西蒙斯写道，没有任何实验证据表明它干扰了我们的专注能力。",
+        "en": "There is no experimental evidence showing that it interferes with our ability to focus…",
+        "zh": "例如，心理学家克里斯托弗·查布里斯和丹尼尔·J·写道，目前尚无确凿的实验证据表明互联网干扰了我们的专注力。",
         "provenance": "2023 · 阅读 Text 3 · 第34题 原文定位句"
       },
       {
-        "en": "There is no experimental evidence showing that it interferes with our ability to focus, for instance, wrote psychologists Christopher Chabris and Daniel J.",
-        "zh": "例如，心理学家克里斯托弗·查布里斯和丹尼尔·J·写道，目前尚无确凿的实验证据表明互联网干扰了我们的专注力。",
-        "provenance": "2023 · 阅读 Text 3 · 第3段原文"
+        "en": "Which of the following would Sparrow support about the Internet? → [D] It may interfere with our conceptual thinking.",
+        "zh": "关于互联网，斯帕罗会支持下列哪项陈述？ → [D] 它可能会干扰我们的概念性思维",
+        "provenance": "2023 · 阅读 Text 3 · 第33题 选项[D]"
       }
     ]
   },
   {
-    "rank": 303,
+    "rank": 302,
     "word": "monitor",
     "freq": 4,
     "examHits": 1,
@@ -16327,7 +16207,7 @@ window.EN2_2020_2026_KEY_VOCAB = [
     ]
   },
   {
-    "rank": 304,
+    "rank": 303,
     "word": "thinking",
     "freq": 11,
     "examHits": 2,
@@ -16375,7 +16255,7 @@ window.EN2_2020_2026_KEY_VOCAB = [
     ]
   },
   {
-    "rank": 305,
+    "rank": 304,
     "word": "adjustment",
     "freq": 3,
     "examHits": 1,
@@ -16413,7 +16293,7 @@ window.EN2_2020_2026_KEY_VOCAB = [
     ]
   },
   {
-    "rank": 306,
+    "rank": 305,
     "word": "bias",
     "freq": 3,
     "examHits": 1,
@@ -16451,7 +16331,7 @@ window.EN2_2020_2026_KEY_VOCAB = [
     ]
   },
   {
-    "rank": 307,
+    "rank": 306,
     "word": "controversy",
     "freq": 3,
     "examHits": 1,
@@ -16489,7 +16369,7 @@ window.EN2_2020_2026_KEY_VOCAB = [
     ]
   },
   {
-    "rank": 308,
+    "rank": 307,
     "word": "distinguish",
     "freq": 3,
     "examHits": 1,
@@ -16527,7 +16407,7 @@ window.EN2_2020_2026_KEY_VOCAB = [
     ]
   },
   {
-    "rank": 309,
+    "rank": 308,
     "word": "illustrate",
     "freq": 3,
     "examHits": 1,
@@ -16565,7 +16445,7 @@ window.EN2_2020_2026_KEY_VOCAB = [
     ]
   },
   {
-    "rank": 310,
+    "rank": 309,
     "word": "permanent",
     "freq": 3,
     "examHits": 1,
@@ -16603,7 +16483,7 @@ window.EN2_2020_2026_KEY_VOCAB = [
     ]
   },
   {
-    "rank": 311,
+    "rank": 310,
     "word": "popularity",
     "freq": 3,
     "examHits": 1,
@@ -16641,7 +16521,7 @@ window.EN2_2020_2026_KEY_VOCAB = [
     ]
   },
   {
-    "rank": 312,
+    "rank": 311,
     "word": "reluctant",
     "freq": 3,
     "examHits": 1,
@@ -16679,7 +16559,7 @@ window.EN2_2020_2026_KEY_VOCAB = [
     ]
   },
   {
-    "rank": 313,
+    "rank": 312,
     "word": "ruin",
     "freq": 3,
     "examHits": 1,
@@ -16717,7 +16597,7 @@ window.EN2_2020_2026_KEY_VOCAB = [
     ]
   },
   {
-    "rank": 314,
+    "rank": 313,
     "word": "status",
     "freq": 3,
     "examHits": 1,
@@ -16755,12 +16635,12 @@ window.EN2_2020_2026_KEY_VOCAB = [
     ]
   },
   {
-    "rank": 315,
+    "rank": 314,
     "word": "demonstrate",
     "freq": 7,
     "examHits": 1,
     "category": "新题型与多义考点词",
-    "subbook": "2024真题",
+    "subbook": "2021真题",
     "morphology": "de-（完全） +monstr（指给别人看）+-ate（ 动词后缀）",
     "meaning": "v. 表明；证明；展示",
     "examUses": [
@@ -16779,8 +16659,8 @@ window.EN2_2020_2026_KEY_VOCAB = [
             "provenance": "2021 · 阅读 Text 4 · 第1段原文"
           },
           {
-            "sentence": "While the FTC is doing what it can to ensure apps are keeping their promises to consumers around the handling of their sensitive health information, the rate at which these health apps are hitting the market demonstrates just how immense of a challenge this is.",
-            "translation": "尽管联邦贸易委员会正竭尽所能确保应用程序履行其在处理敏感健康信息方面向消费者作出的承诺，但这些健康应用涌入市场的速度足以证明这是一项何等艰巨的挑战。",
+            "sentence": "…the rate at which these health apps are hitting the market demonstrates just how immense of a challenge this is.",
+            "translation": "……但这些健康应用涌入市场的速度足以证明这是一项何等艰巨的挑战。",
             "provenance": "2024 · 阅读 Text 4 · 第39题 原文定位句"
           }
         ]
@@ -16796,14 +16676,14 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "provenance": "2021 · 阅读 Text 4 · 第1段原文"
       },
       {
-        "en": "While the FTC is doing what it can to ensure apps are keeping their promises to consumers around the handling of their sensitive health information, the rate at which these health apps are hitting the market demonstrates just how immense of a challenge this is.",
-        "zh": "尽管联邦贸易委员会正竭尽所能确保应用程序履行其在处理敏感健康信息方面向消费者作出的承诺，但这些健康应用涌入市场的速度足以证明这是一项何等艰巨的挑战。",
+        "en": "…the rate at which these health apps are hitting the market demonstrates just how immense of a challenge this is.",
+        "zh": "……但这些健康应用涌入市场的速度足以证明这是一项何等艰巨的挑战。",
         "provenance": "2024 · 阅读 Text 4 · 第39题 原文定位句"
       }
     ]
   },
   {
-    "rank": 316,
+    "rank": 315,
     "word": "curious",
     "freq": 2,
     "examHits": 1,
@@ -16841,7 +16721,7 @@ window.EN2_2020_2026_KEY_VOCAB = [
     ]
   },
   {
-    "rank": 317,
+    "rank": 316,
     "word": "differentiate",
     "freq": 2,
     "examHits": 1,
@@ -16879,7 +16759,7 @@ window.EN2_2020_2026_KEY_VOCAB = [
     ]
   },
   {
-    "rank": 318,
+    "rank": 317,
     "word": "exaggerate",
     "freq": 2,
     "examHits": 1,
@@ -16917,7 +16797,7 @@ window.EN2_2020_2026_KEY_VOCAB = [
     ]
   },
   {
-    "rank": 319,
+    "rank": 318,
     "word": "hinder",
     "freq": 2,
     "examHits": 1,
@@ -16955,7 +16835,7 @@ window.EN2_2020_2026_KEY_VOCAB = [
     ]
   },
   {
-    "rank": 320,
+    "rank": 319,
     "word": "motive",
     "freq": 2,
     "examHits": 1,
@@ -16993,7 +16873,7 @@ window.EN2_2020_2026_KEY_VOCAB = [
     ]
   },
   {
-    "rank": 321,
+    "rank": 320,
     "word": "reinforce",
     "freq": 2,
     "examHits": 1,
@@ -17031,7 +16911,7 @@ window.EN2_2020_2026_KEY_VOCAB = [
     ]
   },
   {
-    "rank": 322,
+    "rank": 321,
     "word": "relief",
     "freq": 2,
     "examHits": 1,
@@ -17069,7 +16949,7 @@ window.EN2_2020_2026_KEY_VOCAB = [
     ]
   },
   {
-    "rank": 323,
+    "rank": 322,
     "word": "trivial",
     "freq": 2,
     "examHits": 1,
@@ -17107,7 +16987,7 @@ window.EN2_2020_2026_KEY_VOCAB = [
     ]
   },
   {
-    "rank": 324,
+    "rank": 323,
     "word": "utilize",
     "freq": 2,
     "examHits": 1,
@@ -17145,7 +17025,7 @@ window.EN2_2020_2026_KEY_VOCAB = [
     ]
   },
   {
-    "rank": 325,
+    "rank": 324,
     "word": "commission",
     "freq": 5,
     "examHits": 2,
@@ -17169,7 +17049,7 @@ window.EN2_2020_2026_KEY_VOCAB = [
             "provenance": "2026 · 阅读 Text 1 · 第21题 题干"
           },
           {
-            "sentence": "The reality is startlingly different, as I discovered when the culture department commissioned me to conduct an independent review of English public libraries, published yesterday.",
+            "sentence": "…as I discovered when the culture department commissioned me to conduct an independent review of English public libraries…",
             "translation": "正如我在文化部委托我对英格兰公共图书馆进行独立调查（报告于昨日发布）时所发现的那样，现实情况却截然不同，令人大吃一惊。",
             "provenance": "2026 · 阅读 Text 1 · 第21题 原文定位句"
           }
@@ -17207,7 +17087,7 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "provenance": "2026 · 阅读 Text 1 · 第21题 题干"
       },
       {
-        "en": "The reality is startlingly different, as I discovered when the culture department commissioned me to conduct an independent review of English public libraries, published yesterday.",
+        "en": "…as I discovered when the culture department commissioned me to conduct an independent review of English public libraries…",
         "zh": "正如我在文化部委托我对英格兰公共图书馆进行独立调查（报告于昨日发布）时所发现的那样，现实情况却截然不同，令人大吃一惊。",
         "provenance": "2026 · 阅读 Text 1 · 第21题 原文定位句"
       },
@@ -17224,7 +17104,7 @@ window.EN2_2020_2026_KEY_VOCAB = [
     ]
   },
   {
-    "rank": 326,
+    "rank": 325,
     "word": "routine",
     "freq": 6,
     "examHits": 1,
@@ -17262,7 +17142,7 @@ window.EN2_2020_2026_KEY_VOCAB = [
     ]
   },
   {
-    "rank": 327,
+    "rank": 326,
     "word": "invite",
     "freq": 13,
     "examHits": 3,
@@ -17310,12 +17190,12 @@ window.EN2_2020_2026_KEY_VOCAB = [
     ]
   },
   {
-    "rank": 328,
+    "rank": 327,
     "word": "advancement",
     "freq": 3,
     "examHits": 3,
     "category": "同义替换与解题词",
-    "subbook": "2025真题",
+    "subbook": "2024真题",
     "morphology": "advance（前进、 提高）+-ment（ 过程、结果）",
     "meaning": "n. 进步；发展",
     "examUses": [
@@ -17358,7 +17238,7 @@ window.EN2_2020_2026_KEY_VOCAB = [
     ]
   },
   {
-    "rank": 329,
+    "rank": 328,
     "word": "inadequate",
     "freq": 3,
     "examHits": 3,
@@ -17406,7 +17286,7 @@ window.EN2_2020_2026_KEY_VOCAB = [
     ]
   },
   {
-    "rank": 330,
+    "rank": 329,
     "word": "advocate",
     "freq": 1,
     "examHits": 1,
@@ -17444,7 +17324,7 @@ window.EN2_2020_2026_KEY_VOCAB = [
     ]
   },
   {
-    "rank": 331,
+    "rank": 330,
     "word": "attain",
     "freq": 1,
     "examHits": 1,
@@ -17482,7 +17362,7 @@ window.EN2_2020_2026_KEY_VOCAB = [
     ]
   },
   {
-    "rank": 332,
+    "rank": 331,
     "word": "enthusiastic",
     "freq": 1,
     "examHits": 1,
@@ -17520,7 +17400,7 @@ window.EN2_2020_2026_KEY_VOCAB = [
     ]
   },
   {
-    "rank": 333,
+    "rank": 332,
     "word": "facilitate",
     "freq": 1,
     "examHits": 1,
@@ -17558,7 +17438,7 @@ window.EN2_2020_2026_KEY_VOCAB = [
     ]
   },
   {
-    "rank": 334,
+    "rank": 333,
     "word": "hostile",
     "freq": 1,
     "examHits": 1,
@@ -17596,7 +17476,7 @@ window.EN2_2020_2026_KEY_VOCAB = [
     ]
   },
   {
-    "rank": 335,
+    "rank": 334,
     "word": "oppose",
     "freq": 1,
     "examHits": 1,
@@ -17634,7 +17514,7 @@ window.EN2_2020_2026_KEY_VOCAB = [
     ]
   },
   {
-    "rank": 336,
+    "rank": 335,
     "word": "repeat",
     "freq": 1,
     "examHits": 1,
@@ -17672,7 +17552,7 @@ window.EN2_2020_2026_KEY_VOCAB = [
     ]
   },
   {
-    "rank": 337,
+    "rank": 336,
     "word": "schedule",
     "freq": 1,
     "examHits": 1,
@@ -17710,7 +17590,7 @@ window.EN2_2020_2026_KEY_VOCAB = [
     ]
   },
   {
-    "rank": 338,
+    "rank": 337,
     "word": "supervision",
     "freq": 1,
     "examHits": 1,
@@ -17748,7 +17628,7 @@ window.EN2_2020_2026_KEY_VOCAB = [
     ]
   },
   {
-    "rank": 339,
+    "rank": 338,
     "word": "transparency",
     "freq": 1,
     "examHits": 1,
@@ -17786,7 +17666,7 @@ window.EN2_2020_2026_KEY_VOCAB = [
     ]
   },
   {
-    "rank": 340,
+    "rank": 339,
     "word": "ban",
     "freq": 4,
     "examHits": 0,
@@ -17800,18 +17680,18 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "pos": "v.",
         "posMeaning": "禁止；取缔；禁令",
         "freq": 2,
-        "sentence": "In response to another petition last year about banning fake lawns, which gathered 30,000 signatures, the government responded that it has “no plans to ban the use of artificial grass”. It added: “We prefer to help people and organisations make the right choice rather than legislating on such matters. However, the use of artificial grass must comply with the legal and policy safeguards in place to protect biodiversity and ensure sustainable drainage...”",
-        "translation": "针对去年另一份征集了3万个签名的关于禁止假草坪的请愿书，政府回应称其“没有禁止使用人造草坪的计划”。政府补充道：“我们倾向于帮助民众和组织做出正确的选择，而不是就此类问题进行立法。然而，使用人造草坪必须遵守现行保护生物多样性和确保可持续排水的法律与政策保障措施……”",
+        "sentence": "…the government responded that it has “no plans to ban the use of artificial grass”.",
+        "translation": "去年，另一份关于禁止假草坪的请愿书收集了 30,000 个签名，在回应时，政府回应称“没有计划禁止使用人造草坪”。",
         "provenance": "2023 · 阅读 Text 1 · 第24题 原文定位句",
         "sentences": [
           {
-            "sentence": "In response to another petition last year about banning fake lawns, which gathered 30,000 signatures, the government responded that it has “no plans to ban the use of artificial grass”. It added: “We prefer to help people and organisations make the right choice rather than legislating on such matters. However, the use of artificial grass must comply with the legal and policy safeguards in place to protect biodiversity and ensure sustainable drainage...”",
-            "translation": "针对去年另一份征集了3万个签名的关于禁止假草坪的请愿书，政府回应称其“没有禁止使用人造草坪的计划”。政府补充道：“我们倾向于帮助民众和组织做出正确的选择，而不是就此类问题进行立法。然而，使用人造草坪必须遵守现行保护生物多样性和确保可持续排水的法律与政策保障措施……”",
+            "sentence": "…the government responded that it has “no plans to ban the use of artificial grass”.",
+            "translation": "去年，另一份关于禁止假草坪的请愿书收集了 30,000 个签名，在回应时，政府回应称“没有计划禁止使用人造草坪”。",
             "provenance": "2023 · 阅读 Text 1 · 第24题 原文定位句"
           },
           {
-            "sentence": "In March, the California Attorney General announced the approval of additional regulations under the California Consumer Privacy Act (CCPA) that “ensure that consumers will not be confused or misled when seeking to exercise their data privacy rights. The regulations aim to ban dark patterns—this means prohibiting companies from using confusing language or unnecessary steps such as forcing them to click through multiple screens or listen to reasons why they shouldn’t opt out.”",
-            "translation": "今年3月，加州总检察长宣布批准《加州消费者隐私法》（CCPA）下的补充法规，以“确保消费者在寻求行使其数据隐私权时不会感到困惑或被误导”。这些法规旨在禁止暗黑模式——这意味着禁止公司使用“令人混淆的语言或不必要的步骤，例如强迫他们点击多个屏幕或听取他们不应选择退出的理由”。",
+            "sentence": "The regulations aim to ban dark patterns…",
+            "translation": "……”这些规章旨在禁止黑暗模式——这意味着禁止企业使用“混淆性语言或不必要的步骤……",
             "provenance": "2022 · 阅读 Text 3 · 第34题 原文定位句"
           }
         ]
@@ -17821,51 +17701,51 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "pos": "n.",
         "posMeaning": "禁止；取缔；禁令",
         "freq": 2,
-        "sentence": "The Royal Horticultural Society (RHS), which runs the annual show in west London, says it has introduced the ban because of the damage plastic grass does to the environment and biodiversity.",
+        "sentence": "…says it has introduced the ban because of the damage plastic grass does to the environment and biodiversity.",
         "translation": "在伦敦西部举办这一年度花展的英国皇家园艺学会（RHS）表示，之所以出台禁令，是因为塑料草坪对环境和生物多样性造成了破坏。",
         "provenance": "2023 · 阅读 Text 1 · 第21题 原文定位句",
         "sentences": [
           {
-            "sentence": "The Royal Horticultural Society (RHS), which runs the annual show in west London, says it has introduced the ban because of the damage plastic grass does to the environment and biodiversity.",
+            "sentence": "…says it has introduced the ban because of the damage plastic grass does to the environment and biodiversity.",
             "translation": "在伦敦西部举办这一年度花展的英国皇家园艺学会（RHS）表示，之所以出台禁令，是因为塑料草坪对环境和生物多样性造成了破坏。",
             "provenance": "2023 · 阅读 Text 1 · 第21题 原文定位句"
           },
           {
-            "sentence": "A Twitter account, which claims to “cut through the greenwash” of artificial grass, already has more than 20,000 followers. It is trying to encourage people to sign two petitions, one calling for a ban on the sale of plastic grass and another calling for an “ecological damage” tax on such lawns. They have gathered 7,276 and 11,282 signatures.",
-            "translation": "一个声称要“识破人造草坪的环保粉饰”的推特账号已经拥有超过2万名粉丝。它正试图鼓励人们签署两份请愿书，一份呼吁禁止销售塑料草坪，另一份则呼吁对这种草坪征收“生态破坏税”。它们已分别收集了7276和11282个签名。",
+            "sentence": "…one calling for a ban on the sale of plastic grass and another calling for an “ecological damage” tax on such lawns.",
+            "translation": "它试图鼓励人们签署两份请愿书，一份呼吁禁止销售塑料草，另一份呼吁对此类草坪征收“生态破坏”税。",
             "provenance": "2023 · 阅读 Text 1 · 第22题 原文定位句"
           }
         ]
       }
     ],
-    "sentence": "In response to another petition last year about banning fake lawns, which gathered 30,000 signatures, the government responded that it has “no plans to ban the use of artificial grass”. It added: “We prefer to help people and organisations make the right choice rather than legislating on such matters. However, the use of artificial grass must comply with the legal and policy safeguards in place to protect biodiversity and ensure sustainable drainage...”",
-    "sentenceZh": "针对去年另一份征集了3万个签名的关于禁止假草坪的请愿书，政府回应称其“没有禁止使用人造草坪的计划”。政府补充道：“我们倾向于帮助民众和组织做出正确的选择，而不是就此类问题进行立法。然而，使用人造草坪必须遵守现行保护生物多样性和确保可持续排水的法律与政策保障措施……”",
+    "sentence": "…the government responded that it has “no plans to ban the use of artificial grass”.",
+    "sentenceZh": "去年，另一份关于禁止假草坪的请愿书收集了 30,000 个签名，在回应时，政府回应称“没有计划禁止使用人造草坪”。",
     "provenance": "2023 · 阅读 Text 1 · 第24题 原文定位句",
     "examples": [
       {
-        "en": "In response to another petition last year about banning fake lawns, which gathered 30,000 signatures, the government responded that it has “no plans to ban the use of artificial grass”. It added: “We prefer to help people and organisations make the right choice rather than legislating on such matters. However, the use of artificial grass must comply with the legal and policy safeguards in place to protect biodiversity and ensure sustainable drainage...”",
-        "zh": "针对去年另一份征集了3万个签名的关于禁止假草坪的请愿书，政府回应称其“没有禁止使用人造草坪的计划”。政府补充道：“我们倾向于帮助民众和组织做出正确的选择，而不是就此类问题进行立法。然而，使用人造草坪必须遵守现行保护生物多样性和确保可持续排水的法律与政策保障措施……”",
+        "en": "…the government responded that it has “no plans to ban the use of artificial grass”.",
+        "zh": "去年，另一份关于禁止假草坪的请愿书收集了 30,000 个签名，在回应时，政府回应称“没有计划禁止使用人造草坪”。",
         "provenance": "2023 · 阅读 Text 1 · 第24题 原文定位句"
       },
       {
-        "en": "In March, the California Attorney General announced the approval of additional regulations under the California Consumer Privacy Act (CCPA) that “ensure that consumers will not be confused or misled when seeking to exercise their data privacy rights. The regulations aim to ban dark patterns—this means prohibiting companies from using confusing language or unnecessary steps such as forcing them to click through multiple screens or listen to reasons why they shouldn’t opt out.”",
-        "zh": "今年3月，加州总检察长宣布批准《加州消费者隐私法》（CCPA）下的补充法规，以“确保消费者在寻求行使其数据隐私权时不会感到困惑或被误导”。这些法规旨在禁止暗黑模式——这意味着禁止公司使用“令人混淆的语言或不必要的步骤，例如强迫他们点击多个屏幕或听取他们不应选择退出的理由”。",
+        "en": "The regulations aim to ban dark patterns…",
+        "zh": "……”这些规章旨在禁止黑暗模式——这意味着禁止企业使用“混淆性语言或不必要的步骤……",
         "provenance": "2022 · 阅读 Text 3 · 第34题 原文定位句"
       },
       {
-        "en": "The Royal Horticultural Society (RHS), which runs the annual show in west London, says it has introduced the ban because of the damage plastic grass does to the environment and biodiversity.",
+        "en": "…says it has introduced the ban because of the damage plastic grass does to the environment and biodiversity.",
         "zh": "在伦敦西部举办这一年度花展的英国皇家园艺学会（RHS）表示，之所以出台禁令，是因为塑料草坪对环境和生物多样性造成了破坏。",
         "provenance": "2023 · 阅读 Text 1 · 第21题 原文定位句"
       },
       {
-        "en": "A Twitter account, which claims to “cut through the greenwash” of artificial grass, already has more than 20,000 followers. It is trying to encourage people to sign two petitions, one calling for a ban on the sale of plastic grass and another calling for an “ecological damage” tax on such lawns. They have gathered 7,276 and 11,282 signatures.",
-        "zh": "一个声称要“识破人造草坪的环保粉饰”的推特账号已经拥有超过2万名粉丝。它正试图鼓励人们签署两份请愿书，一份呼吁禁止销售塑料草坪，另一份则呼吁对这种草坪征收“生态破坏税”。它们已分别收集了7276和11282个签名。",
+        "en": "…one calling for a ban on the sale of plastic grass and another calling for an “ecological damage” tax on such lawns.",
+        "zh": "它试图鼓励人们签署两份请愿书，一份呼吁禁止销售塑料草，另一份呼吁对此类草坪征收“生态破坏”税。",
         "provenance": "2023 · 阅读 Text 1 · 第22题 原文定位句"
       }
     ]
   },
   {
-    "rank": 341,
+    "rank": 340,
     "word": "finance",
     "freq": 6,
     "examHits": 2,
@@ -17900,13 +17780,13 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "pos": "n.",
         "posMeaning": "金融；财务；资金",
         "freq": 2,
-        "sentence": "An annual survey by the Chartered Institute of Public Finance and Accountancy puts it at nearly 800 across the UK; official statistics held by the Arts Council record 230 in England.",
-        "translation": "英国特许公共财务与会计协会的一项年度调查估计，全英关闭的图书馆接近800家；而英国艺术委员会掌握的官方统计数据记录英格兰地区关闭了230家。",
+        "sentence": "An annual survey by the Chartered Institute of Public Finance and Accountancy puts it at nearly 800 across the UK…",
+        "translation": "英国特许公共财务与会计协会的一项年度调查估计，全英关闭的图书馆接近800家……",
         "provenance": "2026 · 阅读 Text 1 · 第24题 原文定位句",
         "sentences": [
           {
-            "sentence": "An annual survey by the Chartered Institute of Public Finance and Accountancy puts it at nearly 800 across the UK; official statistics held by the Arts Council record 230 in England.",
-            "translation": "英国特许公共财务与会计协会的一项年度调查估计，全英关闭的图书馆接近800家；而英国艺术委员会掌握的官方统计数据记录英格兰地区关闭了230家。",
+            "sentence": "An annual survey by the Chartered Institute of Public Finance and Accountancy puts it at nearly 800 across the UK…",
+            "translation": "英国特许公共财务与会计协会的一项年度调查估计，全英关闭的图书馆接近800家……",
             "provenance": "2026 · 阅读 Text 1 · 第24题 原文定位句"
           },
           {
@@ -17932,14 +17812,52 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "provenance": "2020 · 阅读 Text 2 · 第27题 选项[B]"
       },
       {
-        "en": "An annual survey by the Chartered Institute of Public Finance and Accountancy puts it at nearly 800 across the UK; official statistics held by the Arts Council record 230 in England.",
-        "zh": "英国特许公共财务与会计协会的一项年度调查估计，全英关闭的图书馆接近800家；而英国艺术委员会掌握的官方统计数据记录英格兰地区关闭了230家。",
+        "en": "An annual survey by the Chartered Institute of Public Finance and Accountancy puts it at nearly 800 across the UK…",
+        "zh": "英国特许公共财务与会计协会的一项年度调查估计，全英关闭的图书馆接近800家……",
         "provenance": "2026 · 阅读 Text 1 · 第24题 原文定位句"
       },
       {
         "en": "“It’s not just about finances.",
         "zh": "“这不仅仅是财务问题。",
         "provenance": "2022 · 阅读 Text 2 · 第4段原文"
+      }
+    ]
+  },
+  {
+    "rank": 341,
+    "word": "spread",
+    "freq": 5,
+    "examHits": 0,
+    "category": "阅读文章核心考纲词",
+    "subbook": "2023真题",
+    "morphology": "",
+    "meaning": "v. 传播；扩散",
+    "examUses": [
+      {
+        "itemNum": 1,
+        "pos": "v.",
+        "posMeaning": "传播；扩散",
+        "freq": 2,
+        "sentence": "…square metres of plastic grass is sold each year but opposition has now spread to the highest gardening circles...",
+        "translation": "塑料草每年售出约 800 万平方米，但反对声音现已蔓延至最高园艺界。",
+        "provenance": "2023 · 阅读 Text 1 · 第25题 原文定位句",
+        "sentences": [
+          {
+            "sentence": "…square metres of plastic grass is sold each year but opposition has now spread to the highest gardening circles...",
+            "translation": "塑料草每年售出约 800 万平方米，但反对声音现已蔓延至最高园艺界。",
+            "provenance": "2023 · 阅读 Text 1 · 第25题 原文定位句"
+          }
+        ]
+      }
+    ],
+    "sentence": "…square metres of plastic grass is sold each year but opposition has now spread to the highest gardening circles...",
+    "sentenceZh": "塑料草每年售出约 800 万平方米，但反对声音现已蔓延至最高园艺界。",
+    "provenance": "2023 · 阅读 Text 1 · 第25题 原文定位句",
+    "examples": [
+      {
+        "en": "…square metres of plastic grass is sold each year but opposition has now spread to the highest gardening circles...",
+        "zh": "塑料草每年售出约 800 万平方米，但反对声音现已蔓延至最高园艺界。",
+        "provenance": "2023 · 阅读 Text 1 · 第25题 原文定位句"
       }
     ]
   },
@@ -17958,19 +17876,14 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "pos": "n.",
         "posMeaning": "愿景；想象中的景象",
         "freq": 5,
-        "sentence": "A move back to self-sufficiency, the argument goes, would boost the farming industry, political sovereignty and even the nation’s health. Sounds great—but how feasible is this vision?",
-        "translation": "有人主张，重返自给自足将促进农业发展、提升政治主权，甚至增进国民健康。听起来很棒——但这个愿景的可行性有多大呢？",
+        "sentence": "Sounds great—but how feasible is this vision?",
+        "translation": "听起来不错，但这个愿景的可行性如何？",
         "provenance": "2021 · 阅读 Text 2 · 第26题 原文定位句",
         "sentences": [
           {
-            "sentence": "A move back to self-sufficiency, the argument goes, would boost the farming industry, political sovereignty and even the nation’s health. Sounds great—but how feasible is this vision?",
-            "translation": "有人主张，重返自给自足将促进农业发展、提升政治主权，甚至增进国民健康。听起来很棒——但这个愿景的可行性有多大呢？",
+            "sentence": "Sounds great—but how feasible is this vision?",
+            "translation": "听起来不错，但这个愿景的可行性如何？",
             "provenance": "2021 · 阅读 Text 2 · 第26题 原文定位句"
-          },
-          {
-            "sentence": "Sounds great—but how feasible is this vision? ... There are many caveats to those figures, but they are still grave... even with the most extreme measures we could meet only 30 per cent of our fresh produce needs.",
-            "translation": "听起来很棒——但这个愿景的可行性有多大呢？……这些数据有许多警告说明，但它们仍然是严峻的……即使采取最极端的措施，我们也只能满足30%的新鲜农产品需求。",
-            "provenance": "2021 · 阅读 Text 2 · 第30题 原文定位句"
           }
         ]
       },
@@ -17979,34 +17892,29 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "pos": "n.",
         "posMeaning": "视觉；视力",
         "freq": 1,
-        "sentence": "Passing vision tests also produced a similar decline in fatal crashes for those drivers, although there appeared to be no benefit from combining the two.",
+        "sentence": "Passing vision tests also produced a similar decline in fatal crashes for those drivers…",
         "translation": "通过视力测试也能使这一群体的致命车祸出现类似幅度的下降，不过将两者结合起来似乎并没有产生叠加收益。",
         "provenance": "2024 · 阅读 Text 3 · 第4段原文",
         "sentences": [
           {
-            "sentence": "Passing vision tests also produced a similar decline in fatal crashes for those drivers, although there appeared to be no benefit from combining the two.",
+            "sentence": "Passing vision tests also produced a similar decline in fatal crashes for those drivers…",
             "translation": "通过视力测试也能使这一群体的致命车祸出现类似幅度的下降，不过将两者结合起来似乎并没有产生叠加收益。",
             "provenance": "2024 · 阅读 Text 3 · 第4段原文"
           }
         ]
       }
     ],
-    "sentence": "A move back to self-sufficiency, the argument goes, would boost the farming industry, political sovereignty and even the nation’s health. Sounds great—but how feasible is this vision?",
-    "sentenceZh": "有人主张，重返自给自足将促进农业发展、提升政治主权，甚至增进国民健康。听起来很棒——但这个愿景的可行性有多大呢？",
+    "sentence": "Sounds great—but how feasible is this vision?",
+    "sentenceZh": "听起来不错，但这个愿景的可行性如何？",
     "provenance": "2021 · 阅读 Text 2 · 第26题 原文定位句",
     "examples": [
       {
-        "en": "A move back to self-sufficiency, the argument goes, would boost the farming industry, political sovereignty and even the nation’s health. Sounds great—but how feasible is this vision?",
-        "zh": "有人主张，重返自给自足将促进农业发展、提升政治主权，甚至增进国民健康。听起来很棒——但这个愿景的可行性有多大呢？",
+        "en": "Sounds great—but how feasible is this vision?",
+        "zh": "听起来不错，但这个愿景的可行性如何？",
         "provenance": "2021 · 阅读 Text 2 · 第26题 原文定位句"
       },
       {
-        "en": "Sounds great—but how feasible is this vision? ... There are many caveats to those figures, but they are still grave... even with the most extreme measures we could meet only 30 per cent of our fresh produce needs.",
-        "zh": "听起来很棒——但这个愿景的可行性有多大呢？……这些数据有许多警告说明，但它们仍然是严峻的……即使采取最极端的措施，我们也只能满足30%的新鲜农产品需求。",
-        "provenance": "2021 · 阅读 Text 2 · 第30题 原文定位句"
-      },
-      {
-        "en": "Passing vision tests also produced a similar decline in fatal crashes for those drivers, although there appeared to be no benefit from combining the two.",
+        "en": "Passing vision tests also produced a similar decline in fatal crashes for those drivers…",
         "zh": "通过视力测试也能使这一群体的致命车祸出现类似幅度的下降，不过将两者结合起来似乎并没有产生叠加收益。",
         "provenance": "2024 · 阅读 Text 3 · 第4段原文"
       }
@@ -18182,7 +18090,7 @@ window.EN2_2020_2026_KEY_VOCAB = [
             "provenance": "2025 · 阅读 Text 4 · 第5段原文"
           },
           {
-            "sentence": "And if Sadiq Khan wins and extends it to the North and South Circular roads in 2021 as he intends, it is sure to spark intense opposition from the far larger number of motorists who will then be affected.",
+            "sentence": "…it is sure to spark intense opposition from the far larger number of motorists who will then be affected.",
             "translation": "如果萨迪克·汗获胜并按其设想在2021年将其扩大到南北环路，那肯定会引发届时将受到影响的更多司机的强烈反对。",
             "provenance": "2020 · 阅读 Text 3 · 第33题 原文定位句"
           }
@@ -18199,7 +18107,7 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "provenance": "2025 · 阅读 Text 4 · 第5段原文"
       },
       {
-        "en": "And if Sadiq Khan wins and extends it to the North and South Circular roads in 2021 as he intends, it is sure to spark intense opposition from the far larger number of motorists who will then be affected.",
+        "en": "…it is sure to spark intense opposition from the far larger number of motorists who will then be affected.",
         "zh": "如果萨迪克·汗获胜并按其设想在2021年将其扩大到南北环路，那肯定会引发届时将受到影响的更多司机的强烈反对。",
         "provenance": "2020 · 阅读 Text 3 · 第33题 原文定位句"
       }
@@ -18259,7 +18167,7 @@ window.EN2_2020_2026_KEY_VOCAB = [
     "freq": 2,
     "examHits": 1,
     "category": "同义替换与解题词",
-    "subbook": "2022真题",
+    "subbook": "2021真题",
     "morphology": "focus（集中；聚焦）+-ed（已形成的状态）",
     "meaning": "adj. 专注的；集中的",
     "examUses": [
@@ -18268,36 +18176,36 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "pos": "adj.",
         "posMeaning": "专注的；集中的",
         "freq": 2,
-        "sentence": "The other half focused on charitable giving instead.",
-        "translation": "另一半则专注于慈善捐赠。",
-        "provenance": "2022 · 阅读 Text 4 · 第2段原文",
+        "sentence": "Ambady suspected that deliberation focused them on vivid but misleading cues, such as certain gestures or utterances…",
+        "translation": "……深思熟虑将他们集中在生动但具有误导性的线索上，例如某些手势或话语……",
+        "provenance": "2021 · 阅读 Text 4 · 第37题 原文定位句",
         "sentences": [
+          {
+            "sentence": "Ambady suspected that deliberation focused them on vivid but misleading cues, such as certain gestures or utterances…",
+            "translation": "……深思熟虑将他们集中在生动但具有误导性的线索上，例如某些手势或话语……",
+            "provenance": "2021 · 阅读 Text 4 · 第37题 原文定位句"
+          },
           {
             "sentence": "The other half focused on charitable giving instead.",
             "translation": "另一半则专注于慈善捐赠。",
             "provenance": "2022 · 阅读 Text 4 · 第2段原文"
-          },
-          {
-            "sentence": "Ambady suspected that deliberation focused them on vivid but misleading cues, such as certain gestures or utterances, rather than letting the complex interplay of subtle signals form a holistic impression.",
-            "translation": "安巴迪怀疑，深思熟虑将他们集中在生动但具有误导性的线索上，例如某些手势或话语，而不是让微妙信号的复杂相互作用形成整体印象。",
-            "provenance": "2021 · 阅读 Text 4 · 第2段原文"
           }
         ]
       }
     ],
-    "sentence": "The other half focused on charitable giving instead.",
-    "sentenceZh": "另一半则专注于慈善捐赠。",
-    "provenance": "2022 · 阅读 Text 4 · 第2段原文",
+    "sentence": "Ambady suspected that deliberation focused them on vivid but misleading cues, such as certain gestures or utterances…",
+    "sentenceZh": "……深思熟虑将他们集中在生动但具有误导性的线索上，例如某些手势或话语……",
+    "provenance": "2021 · 阅读 Text 4 · 第37题 原文定位句",
     "examples": [
+      {
+        "en": "Ambady suspected that deliberation focused them on vivid but misleading cues, such as certain gestures or utterances…",
+        "zh": "……深思熟虑将他们集中在生动但具有误导性的线索上，例如某些手势或话语……",
+        "provenance": "2021 · 阅读 Text 4 · 第37题 原文定位句"
+      },
       {
         "en": "The other half focused on charitable giving instead.",
         "zh": "另一半则专注于慈善捐赠。",
         "provenance": "2022 · 阅读 Text 4 · 第2段原文"
-      },
-      {
-        "en": "Ambady suspected that deliberation focused them on vivid but misleading cues, such as certain gestures or utterances, rather than letting the complex interplay of subtle signals form a holistic impression.",
-        "zh": "安巴迪怀疑，深思熟虑将他们集中在生动但具有误导性的线索上，例如某些手势或话语，而不是让微妙信号的复杂相互作用形成整体印象。",
-        "provenance": "2021 · 阅读 Text 4 · 第2段原文"
       }
     ]
   },
@@ -18316,19 +18224,19 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "pos": "adj.",
         "posMeaning": "有机的（不使用化学物质的）",
         "freq": 4,
-        "sentence": "The egg industry’s push is the first major test of whether animal products from regenerative farms can become the next premium offering. In barely more than a decade, organic eggs went from being dismissed as a niche product in natural foods stores to being sold at Walmart. More recently there were similar doubts about probiotics and plant-based meats, but both have exploded into major supermarket categories. If the sustainable-egg rollout is successful, it could open the floodgates for regenerative beef, broccoli, and beyond.",
-        "translation": "鸡蛋产业的推进是一次重大考验，旨在检验来自再生农场的动物产品能否成为下一个溢价产品。在短短十多年的时间里，有机鸡蛋从在天然食品店中被斥为小众边缘产品，演变为在沃尔玛随处可见的热销品。最近，人们对益生菌和人造肉也有过类似的怀疑，但两者都已爆发式增长为超市的主要品类。如果可持续鸡蛋的推广获得成功，它将为再生牛肉、西蓝花等更多产品打开闸门。",
+        "sentence": "…organic eggs went from being dismissed as a niche product in natural foods stores to being sold at Walmart.",
+        "translation": "在不到十年的时间里，有机鸡蛋从被视为天然食品商店的小众产品而被忽视，变成了在沃尔玛出售。",
         "provenance": "2022 · 阅读 Text 1 · 第23题 原文定位句",
         "sentences": [
           {
-            "sentence": "The egg industry’s push is the first major test of whether animal products from regenerative farms can become the next premium offering. In barely more than a decade, organic eggs went from being dismissed as a niche product in natural foods stores to being sold at Walmart. More recently there were similar doubts about probiotics and plant-based meats, but both have exploded into major supermarket categories. If the sustainable-egg rollout is successful, it could open the floodgates for regenerative beef, broccoli, and beyond.",
-            "translation": "鸡蛋产业的推进是一次重大考验，旨在检验来自再生农场的动物产品能否成为下一个溢价产品。在短短十多年的时间里，有机鸡蛋从在天然食品店中被斥为小众边缘产品，演变为在沃尔玛随处可见的热销品。最近，人们对益生菌和人造肉也有过类似的怀疑，但两者都已爆发式增长为超市的主要品类。如果可持续鸡蛋的推广获得成功，它将为再生牛肉、西蓝花等更多产品打开闸门。",
+            "sentence": "…organic eggs went from being dismissed as a niche product in natural foods stores to being sold at Walmart.",
+            "translation": "在不到十年的时间里，有机鸡蛋从被视为天然食品商店的小众产品而被忽视，变成了在沃尔玛出售。",
             "provenance": "2022 · 阅读 Text 1 · 第23题 原文定位句"
           },
           {
-            "sentence": "In barely more than a decade, organic eggs went from being dismissed as a niche product in natural foods stores to being sold at Walmart.",
-            "translation": "在不到十年的时间里，有机鸡蛋从被视为天然食品商店的小众产品而被忽视，变成了在沃尔玛出售。",
-            "provenance": "2022 · 阅读 Text 1 · 第4段原文"
+            "sentence": "…which are making their debut now on shelves for as much as $8 a dozen, are still labeled organic and animal-friendly…",
+            "translation": "……仍然贴有有机和动物友好型标签，但它们也来自生活在采用再生农业农场的鸟类……",
+            "provenance": "2022 · 阅读 Text 1 · 第2段原文"
           }
         ]
       },
@@ -18337,34 +18245,34 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "pos": "adj.",
         "posMeaning": "自然发展形成的；自发的",
         "freq": 1,
-        "sentence": "This clash highlights an ongoing struggle between the organic, user-driven evolution of public spaces and the desire for a visually curated and controlled urban environment.",
+        "sentence": "This clash highlights an ongoing struggle between the organic…",
         "translation": "这种冲突凸显了公共空间自发、用户主导的演变与人们打造视觉精心修饰、受控城市环境的渴望之间持续不断的博弈。",
         "provenance": "2025 · 阅读 Text 4 · 第38题 原文定位句",
         "sentences": [
           {
-            "sentence": "This clash highlights an ongoing struggle between the organic, user-driven evolution of public spaces and the desire for a visually curated and controlled urban environment.",
+            "sentence": "This clash highlights an ongoing struggle between the organic…",
             "translation": "这种冲突凸显了公共空间自发、用户主导的演变与人们打造视觉精心修饰、受控城市环境的渴望之间持续不断的博弈。",
             "provenance": "2025 · 阅读 Text 4 · 第38题 原文定位句"
           }
         ]
       }
     ],
-    "sentence": "The egg industry’s push is the first major test of whether animal products from regenerative farms can become the next premium offering. In barely more than a decade, organic eggs went from being dismissed as a niche product in natural foods stores to being sold at Walmart. More recently there were similar doubts about probiotics and plant-based meats, but both have exploded into major supermarket categories. If the sustainable-egg rollout is successful, it could open the floodgates for regenerative beef, broccoli, and beyond.",
-    "sentenceZh": "鸡蛋产业的推进是一次重大考验，旨在检验来自再生农场的动物产品能否成为下一个溢价产品。在短短十多年的时间里，有机鸡蛋从在天然食品店中被斥为小众边缘产品，演变为在沃尔玛随处可见的热销品。最近，人们对益生菌和人造肉也有过类似的怀疑，但两者都已爆发式增长为超市的主要品类。如果可持续鸡蛋的推广获得成功，它将为再生牛肉、西蓝花等更多产品打开闸门。",
+    "sentence": "…organic eggs went from being dismissed as a niche product in natural foods stores to being sold at Walmart.",
+    "sentenceZh": "在不到十年的时间里，有机鸡蛋从被视为天然食品商店的小众产品而被忽视，变成了在沃尔玛出售。",
     "provenance": "2022 · 阅读 Text 1 · 第23题 原文定位句",
     "examples": [
       {
-        "en": "The egg industry’s push is the first major test of whether animal products from regenerative farms can become the next premium offering. In barely more than a decade, organic eggs went from being dismissed as a niche product in natural foods stores to being sold at Walmart. More recently there were similar doubts about probiotics and plant-based meats, but both have exploded into major supermarket categories. If the sustainable-egg rollout is successful, it could open the floodgates for regenerative beef, broccoli, and beyond.",
-        "zh": "鸡蛋产业的推进是一次重大考验，旨在检验来自再生农场的动物产品能否成为下一个溢价产品。在短短十多年的时间里，有机鸡蛋从在天然食品店中被斥为小众边缘产品，演变为在沃尔玛随处可见的热销品。最近，人们对益生菌和人造肉也有过类似的怀疑，但两者都已爆发式增长为超市的主要品类。如果可持续鸡蛋的推广获得成功，它将为再生牛肉、西蓝花等更多产品打开闸门。",
+        "en": "…organic eggs went from being dismissed as a niche product in natural foods stores to being sold at Walmart.",
+        "zh": "在不到十年的时间里，有机鸡蛋从被视为天然食品商店的小众产品而被忽视，变成了在沃尔玛出售。",
         "provenance": "2022 · 阅读 Text 1 · 第23题 原文定位句"
       },
       {
-        "en": "In barely more than a decade, organic eggs went from being dismissed as a niche product in natural foods stores to being sold at Walmart.",
-        "zh": "在不到十年的时间里，有机鸡蛋从被视为天然食品商店的小众产品而被忽视，变成了在沃尔玛出售。",
-        "provenance": "2022 · 阅读 Text 1 · 第4段原文"
+        "en": "…which are making their debut now on shelves for as much as $8 a dozen, are still labeled organic and animal-friendly…",
+        "zh": "……仍然贴有有机和动物友好型标签，但它们也来自生活在采用再生农业农场的鸟类……",
+        "provenance": "2022 · 阅读 Text 1 · 第2段原文"
       },
       {
-        "en": "This clash highlights an ongoing struggle between the organic, user-driven evolution of public spaces and the desire for a visually curated and controlled urban environment.",
+        "en": "This clash highlights an ongoing struggle between the organic…",
         "zh": "这种冲突凸显了公共空间自发、用户主导的演变与人们打造视觉精心修饰、受控城市环境的渴望之间持续不断的博弈。",
         "provenance": "2025 · 阅读 Text 4 · 第38题 原文定位句"
       }
@@ -18385,34 +18293,34 @@ window.EN2_2020_2026_KEY_VOCAB = [
         "pos": "n.",
         "posMeaning": "工资",
         "freq": 9,
-        "sentence": "U.S. customers historically tipped people they assumed were earning most of their income via tips, such as restaurant servers earning less than the minimum wage.",
+        "sentence": "…such as restaurant servers earning less than the minimum wage.",
         "translation": "从历史上看，美国消费者会向那些他们认为大部分收入依赖小费的人支付小费，比如收入低于最低工资标准的餐厅服务员。",
         "provenance": "2025 · 阅读 Text 1 · 第21题 原文定位句",
         "sentences": [
           {
-            "sentence": "U.S. customers historically tipped people they assumed were earning most of their income via tips, such as restaurant servers earning less than the minimum wage.",
+            "sentence": "…such as restaurant servers earning less than the minimum wage.",
             "translation": "从历史上看，美国消费者会向那些他们认为大部分收入依赖小费的人支付小费，比如收入低于最低工资标准的餐厅服务员。",
             "provenance": "2025 · 阅读 Text 1 · 第21题 原文定位句"
           },
           {
-            "sentence": "So, to increase employee wages without raising prices, more employers are succumbing to the temptations of tip creep and tipflation.",
+            "sentence": "So, to increase employee wages without raising prices…",
             "translation": "因此，为了在不提高标价的情况下增加员工工资，越来越多的雇主屈服于“小费蔓延”和“小费通胀”的诱惑。",
             "provenance": "2025 · 阅读 Text 1 · 第7段原文"
           }
         ]
       }
     ],
-    "sentence": "U.S. customers historically tipped people they assumed were earning most of their income via tips, such as restaurant servers earning less than the minimum wage.",
+    "sentence": "…such as restaurant servers earning less than the minimum wage.",
     "sentenceZh": "从历史上看，美国消费者会向那些他们认为大部分收入依赖小费的人支付小费，比如收入低于最低工资标准的餐厅服务员。",
     "provenance": "2025 · 阅读 Text 1 · 第21题 原文定位句",
     "examples": [
       {
-        "en": "U.S. customers historically tipped people they assumed were earning most of their income via tips, such as restaurant servers earning less than the minimum wage.",
+        "en": "…such as restaurant servers earning less than the minimum wage.",
         "zh": "从历史上看，美国消费者会向那些他们认为大部分收入依赖小费的人支付小费，比如收入低于最低工资标准的餐厅服务员。",
         "provenance": "2025 · 阅读 Text 1 · 第21题 原文定位句"
       },
       {
-        "en": "So, to increase employee wages without raising prices, more employers are succumbing to the temptations of tip creep and tipflation.",
+        "en": "So, to increase employee wages without raising prices…",
         "zh": "因此，为了在不提高标价的情况下增加员工工资，越来越多的雇主屈服于“小费蔓延”和“小费通胀”的诱惑。",
         "provenance": "2025 · 阅读 Text 1 · 第7段原文"
       }

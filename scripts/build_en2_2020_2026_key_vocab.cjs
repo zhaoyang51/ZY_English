@@ -712,11 +712,284 @@ function scanTextForCandidates(text, callback) {
   }
 }
 
+function normSnippetKey(str) {
+  return String(str || '').toLowerCase().replace(/[^a-z0-9]+/g, '');
+}
+
+function splitEnSentences(text) {
+  const clean = cleanEn(text);
+  if (!clean) return [];
+  return clean
+    .split(/(?<=[.!?]["”’']?)\s+(?=[A-Z"“‘'\[])/)
+    .map(s => s.trim())
+    .filter(Boolean);
+}
+
+function splitCnSentences(text) {
+  const clean = cleanCn(text);
+  if (!clean) return [];
+  return clean
+    .split(/(?<=[。！？]["”’']?)/)
+    .map(s => s.trim())
+    .filter(Boolean);
+}
+
+// Stage 1: Pick the single English sentence containing the word and its aligned Chinese translation
+function extractSingleSentenceForWord(enText, cnText, wordRegex, passageSentences = []) {
+  const enClean = cleanEn(enText);
+  const cnClean = cleanCn(cnText);
+  if (!enClean) return { en: '', cn: '' };
+
+  const enParts = splitEnSentences(enClean);
+  if (enParts.length <= 1) return { en: enClean, cn: cnClean };
+
+  let matchIdx = enParts.findIndex(p => wordRegex.test(p));
+  if (matchIdx === -1) matchIdx = 0;
+  const chosenEn = enParts[matchIdx];
+  const chosenKey = normSnippetKey(chosenEn);
+  const probe = chosenKey.slice(0, 32);
+
+  // Prefer exact 1-to-1 passage sentence translation when available
+  if (probe.length >= 16 && Array.isArray(passageSentences)) {
+    for (const ps of passageSentences) {
+      const pk = normSnippetKey(ps.text);
+      if (pk && (pk.includes(probe) || (chosenKey.length >= 20 && probe.length >= 16 && chosenKey.includes(pk.slice(0, 32))))) {
+        if (ps.translation) return { en: chosenEn, cn: ps.translation };
+      }
+    }
+  }
+
+  // Fallback: split Chinese by sentence terminators and pick proportional index
+  const cnParts = splitCnSentences(cnClean);
+  if (cnParts.length === enParts.length && cnParts[matchIdx]) {
+    return { en: chosenEn, cn: cnParts[matchIdx] };
+  }
+  if (cnParts.length > 1) {
+    const ratio = matchIdx / Math.max(1, enParts.length - 1);
+    const cnIdx = Math.min(cnParts.length - 1, Math.round(ratio * (cnParts.length - 1)));
+    return { en: chosenEn, cn: cnParts[cnIdx] };
+  }
+  return { en: chosenEn, cn: cnClean };
+}
+
+function trimEdgePunctEn(s) {
+  return String(s || '')
+    .replace(/^[\s,;:—–\-]+/, '')
+    .replace(/[\s,;—–\-]+$/, '')
+    .trim();
+}
+
+function trimEdgePunctCn(s) {
+  return String(s || '')
+    .replace(/^[\s，；：。、—–\-……]+/, '')
+    .replace(/[\s，；：、—–\-……]+$/, '')
+    .trim();
+}
+
+function wordCenteredSliceEn(text, wordRegex, maxLen = 115) {
+  const m = text.match(wordRegex);
+  if (!m) {
+    return text.slice(0, maxLen).replace(/\s+\S*$/, '').trim() + '…';
+  }
+  const idx = m.index || 0;
+  const matchEnd = idx + m[0].length;
+  const padLeft = Math.floor((maxLen - m[0].length) * 0.45);
+  let start = Math.max(0, idx - padLeft);
+  let end = Math.min(text.length, start + maxLen);
+  if (end - start < maxLen) start = Math.max(0, end - maxLen);
+
+  // Snap to word boundaries
+  if (start > 0) {
+    const nextSpace = text.indexOf(' ', start);
+    if (nextSpace !== -1 && nextSpace < idx) start = nextSpace + 1;
+  }
+  if (end < text.length) {
+    const prevSpace = text.lastIndexOf(' ', end);
+    if (prevSpace > matchEnd) end = prevSpace;
+  }
+  const core = trimEdgePunctEn(text.slice(start, end));
+  const prefix = start > 0 ? '…' : '';
+  const suffix = end < text.length && !/[.!?]["”’']?$/.test(core) ? '…' : '';
+  return `${prefix}${core}${suffix}`;
+}
+
+function shortenCnExcerpt(cnText, senseDef, startRatio, endRatio, maxLen = 58) {
+  const cn = cleanCn(cnText);
+  if (!cn || cn.length <= 60) return cn;
+
+  // Split Chinese into clauses while keeping punctuation
+  const rawClauses = cn.split(/(?<=[。！？；：，]|——)/).map(c => c.trim()).filter(Boolean);
+  if (rawClauses.length <= 1) {
+    if (cn.length <= maxLen + 8) return cn;
+    const mid = Math.floor(((startRatio + endRatio) / 2) * cn.length);
+    let s = Math.max(0, mid - Math.floor(maxLen / 2));
+    let e = Math.min(cn.length, s + maxLen);
+    if (e - s < maxLen) s = Math.max(0, e - maxLen);
+    return `${s > 0 ? '……' : ''}${trimEdgePunctCn(cn.slice(s, e))}${e < cn.length ? '……' : ''}`;
+  }
+
+  // Score each clause by semantic overlap with senseDef and proportional position match
+  const { chunks, bigrams } = extractCnMatchTokens(senseDef);
+  const targetMid = (startRatio + endRatio) / 2;
+  let offset = 0;
+  const meta = rawClauses.map((text, idx) => {
+    const cStart = offset / cn.length;
+    offset += text.length;
+    const cEnd = offset / cn.length;
+    const cMid = (cStart + cEnd) / 2;
+    let sem = 0;
+    for (const ch of chunks) if (text.includes(ch)) sem += 12 + ch.length;
+    if (sem === 0) {
+      for (const bg of bigrams) if (text.includes(bg)) sem += 5;
+    }
+    const posPenalty = Math.abs(cMid - targetMid) * 16;
+    return { idx, text, sem, score: sem - posPenalty };
+  });
+
+  meta.sort((a, b) => b.score - a.score);
+  const anchor = meta[0].idx;
+  let lo = anchor;
+  let hi = anchor;
+
+  // Expand to 1 neighbor clause if short
+  while (rawClauses.slice(lo, hi + 1).join('').length < 24) {
+    const canLeft = lo > 0;
+    const canRight = hi < rawClauses.length - 1;
+    if (!canLeft && !canRight) break;
+    const nextLen = (i) => rawClauses.slice(Math.min(lo, i), Math.max(hi, i) + 1).join('').length;
+    if (canRight && nextLen(hi + 1) <= maxLen + 8) {
+      hi++;
+    } else if (canLeft && nextLen(lo - 1) <= maxLen + 8) {
+      lo--;
+    } else {
+      break;
+    }
+  }
+
+  // Include a second clause if still well within maxLen and fits English span
+  if (hi - lo === 0 && hi + 1 < rawClauses.length) {
+    const cand = rawClauses.slice(lo, hi + 2).join('');
+    if (cand.length <= maxLen) hi++;
+  } else if (hi - lo === 0 && lo - 1 >= 0) {
+    const cand = rawClauses.slice(lo - 1, hi + 1).join('');
+    if (cand.length <= maxLen) lo--;
+  }
+
+  const joined = trimEdgePunctCn(rawClauses.slice(lo, hi + 1).join(''));
+  const prefix = lo > 0 ? '……' : '';
+  const suffix = hi < rawClauses.length - 1 && !/[。！？]["”’']?$/.test(joined) ? '……' : '';
+  if (joined.length > maxLen + 14) {
+    return `${prefix}${trimEdgePunctCn(joined.slice(0, maxLen))}……`;
+  }
+  return `${prefix}${joined}${suffix}`;
+}
+
+// Stage 2: Trim long single sentences into concise clause-level excerpts (~55-130 chars EN, ~18-60 chars CN)
+function shortenSentencePair(enText, cnText, word, senseDef, channel) {
+  const re = wordRegexFor(word);
+  let en = cleanEn(enText);
+  let cn = cleanCn(cnText);
+
+  if (channel === 'reading_option') {
+    if (en.length <= 135 && cn.length <= 72) return { sentence: en, translation: cn };
+    // Try keeping only the option clause after "→ [X] " if it contains the word
+    const arrowIdx = en.indexOf('→ [');
+    if (arrowIdx !== -1) {
+      const optPart = en.slice(arrowIdx + 2).trim();
+      if (re.test(optPart)) {
+        const cnArrow = cn.indexOf('→ [');
+        const cnOpt = cnArrow !== -1 ? cn.slice(cnArrow + 2).trim() : cn;
+        return { sentence: optPart, translation: cnOpt };
+      }
+    }
+    // Trim common reading stem boilerplate prefix
+    const trimmedEn = en.replace(/^(?:According to [^,]+,\s*|It can be (?:learned|inferred|concluded) from [^ ]+ [^ ]+ that\s*)/i, '');
+    const trimmedCn = cn.replace(/^(?:根据[^，]+，|从[^，]+可以(?:得知|推断|看出)，?)/, '');
+    if (trimmedEn.length <= 135 && re.test(trimmedEn)) {
+      en = trimmedEn;
+      cn = trimmedCn.length > 0 ? trimmedCn : cn;
+      if (cn.length <= 72) return { sentence: en, translation: cn };
+    }
+  }
+
+  // Ensure single sentence for non-option channels (or still-long strings)
+  const single = extractSingleSentenceForWord(en, cn, re, []);
+  en = single.en;
+  cn = single.cn;
+
+  if (en.length <= 125) {
+    if (cn.length <= 65) return { sentence: en, translation: cn };
+    return { sentence: en, translation: shortenCnExcerpt(cn, senseDef, 0, 1, 60) };
+  }
+
+  // Clause-level window around the target word
+  const m = en.match(re);
+  const fullLen = en.length;
+  const clauses = en.split(/(?<=[—–;:])\s*|(?<=,)\s+/).map(c => c.trim()).filter(Boolean);
+
+  let chosenEn = '';
+  let startRatio = 0;
+  let endRatio = 1;
+
+  if (clauses.length > 1) {
+    const targetIdx = clauses.findIndex(c => re.test(c));
+    if (targetIdx !== -1) {
+      let lo = targetIdx;
+      let hi = targetIdx;
+      while (clauses.slice(lo, hi + 1).join(' ').length < 52) {
+        const canRight = hi + 1 < clauses.length;
+        const canLeft = lo - 1 >= 0;
+        if (!canRight && !canLeft) break;
+        const rightLen = canRight ? clauses.slice(lo, hi + 2).join(' ').length : 999;
+        const leftLen = canLeft ? clauses.slice(lo - 1, hi + 1).join(' ').length : 999;
+        if (rightLen <= 125 && rightLen <= leftLen) hi++;
+        else if (leftLen <= 125) lo--;
+        else break;
+      }
+      // Optionally add one more short adjacent clause up to 125 chars
+      if (clauses.slice(lo, hi + 1).join(' ').length < 80) {
+        if (hi + 1 < clauses.length && clauses.slice(lo, hi + 2).join(' ').length <= 125) hi++;
+        else if (lo - 1 >= 0 && clauses.slice(lo - 1, hi + 1).join(' ').length <= 125) lo--;
+      }
+
+      const rawCore = clauses.slice(lo, hi + 1).join(' ');
+      if (rawCore.length <= 145) {
+        const firstIdx = en.indexOf(clauses[lo]);
+        startRatio = Math.max(0, firstIdx / fullLen);
+        endRatio = Math.min(1, (firstIdx + rawCore.length) / fullLen);
+        const core = trimEdgePunctEn(rawCore);
+        const prefix = lo > 0 ? '…' : '';
+        const suffix = hi < clauses.length - 1 && !/[.!?]["”’']?$/.test(core) ? '…' : '';
+        chosenEn = `${prefix}${core}${suffix}`;
+      }
+    }
+  }
+
+  if (!chosenEn || !re.test(chosenEn) || chosenEn.length > 152) {
+    if (m) {
+      const idx = m.index || 0;
+      startRatio = Math.max(0, (idx - 50) / fullLen);
+      endRatio = Math.min(1, (idx + m[0].length + 60) / fullLen);
+    }
+    chosenEn = wordCenteredSliceEn(en, re, 118);
+  }
+
+  const chosenCn = shortenCnExcerpt(cn, senseDef, startRatio, endRatio, 58);
+  return {
+    sentence: chosenEn,
+    translation: chosenCn || cn
+  };
+}
+
 for (let year = 2020; year <= 2026; year++) {
   const data = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', `${year}.json`), 'utf8'));
 
   for (const t of (data.texts || [])) {
     const tid = t.text_id || 1;
+    const passageSentences = (t.sentences || []).map(s => ({
+      text: cleanEn(s.text),
+      translation: cleanCn(s.translation)
+    })).filter(s => s.text && s.translation);
 
     // Index paragraphs[].vocabulary for clean paragraph-level human annotations
     const paraWordAnnots = new Map(); // `${pid}:${w}` -> { pos, def }
@@ -810,6 +1083,7 @@ for (let year = 2020; year <= 2026; year++) {
       if (locEn && locCn) {
         scanTextForCandidates(locEn, (w, matchedForm, idx, textFull) => {
           const lp = Number(q.locate_pid) || 0;
+          const single = extractSingleSentenceForWord(locEn, locCn, wordRegexFor(w), passageSentences);
           recordOcc(w, {
             year,
             tid,
@@ -817,8 +1091,8 @@ for (let year = 2020; year <= 2026; year++) {
             channel: 'locate_sentence',
             priority: 76,
             isQuestionOrOption: false,
-            sentence: locEn,
-            translation: locCn,
+            sentence: single.en || locEn,
+            translation: single.cn || locCn,
             provenance: `${year} · 阅读 Text ${tid} · 第${qid}题 原文定位句`,
             matchedForm,
             localCtx: textFull.slice(Math.max(0, idx - 24), idx + matchedForm.length + 24),
@@ -1337,29 +1611,47 @@ const dataset = selected.map((cand, index) => {
   const nx = nanxiaoMap.get(w);
   const buckets = cand.senseBuckets;
 
+  const seenFinalNorms = new Set();
   const examUses = buckets.map((b, idx) => {
-    const primarySent = b.sentences[0];
+    const trimmedSents = [];
+    for (const s of b.sentences) {
+      const pair = shortenSentencePair(s.sentence, s.translation, w, b.sense.def, s.channel);
+      const fk = normSentKey(pair.sentence);
+      if (seenFinalNorms.has(fk)) continue;
+      seenFinalNorms.add(fk);
+      trimmedSents.push({
+        sentence: pair.sentence,
+        translation: pair.translation,
+        provenance: s.provenance,
+        year: s.year
+      });
+    }
+    if (trimmedSents.length === 0) return null;
+    const primarySent = trimmedSents[0];
     return {
       itemNum: idx + 1,
       pos: b.sense.pos || '',
       posMeaning: b.sense.def,
-      freq: Math.max(b.sense.freq || 0, b.sentences.length),
+      freq: Math.max(b.sense.freq || 0, trimmedSents.length),
       sentence: primarySent.sentence,
       translation: primarySent.translation,
       provenance: primarySent.provenance,
-      sentences: b.sentences.map(s => ({
+      sentences: trimmedSents.map(s => ({
         sentence: s.sentence,
         translation: s.translation,
         provenance: s.provenance
       }))
     };
-  });
+  }).filter(Boolean).map((u, idx) => ({ ...u, itemNum: idx + 1 }));
 
-  const meaning = buckets
-    .map(b => (b.sense.pos ? `${b.sense.pos} ${b.sense.def}` : b.sense.def))
+  const meaning = examUses
+    .map(u => (u.pos ? `${u.pos} ${u.posMeaning}` : u.posMeaning))
     .join('；');
 
-  const allChosenSents = buckets.flatMap(b => b.sentences);
+  const allChosenSents = examUses.flatMap((u, i) => u.sentences.map(s => ({
+    ...s,
+    year: (buckets[i] && buckets[i].sentences[0] ? buckets[i].sentences[0].year : 2020)
+  })));
   const primary = allChosenSents[0];
   const latestYear = Math.max(...allChosenSents.map(s => s.year));
   const freqNum = Math.max(cand.nanxiaoFreq || 0, cand.qCount || 0, allChosenSents.length);

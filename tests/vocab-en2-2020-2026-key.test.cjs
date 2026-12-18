@@ -143,6 +143,7 @@ test('2020-2026 En2 Key Dataset: exactly 350 curated words with per-sense Readin
       assert.ok(Array.isArray(u.sentences) && u.sentences.length >= 1, `${item.word} examUse must include sentences[]`);
       for (const s of u.sentences) {
         assert.ok(s.sentence && s.translation && /202[0-6]/.test(s.provenance), `${item.word} all sub-sentences must carry 2020-2026 sentence + translation`);
+        assert.ok(s.sentence.length <= 165, `${item.word} example sentence too long (${s.sentence.length}): ${s.sentence}`);
         const norm = s.sentence.toLowerCase().replace(/[^a-z0-9]+/g, '').slice(0, 60);
         assert.strictEqual(seenNormSents.has(norm), false, `${item.word} has duplicate identical sentence: ${s.provenance}`);
         seenNormSents.add(norm);
