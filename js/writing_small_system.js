@@ -285,14 +285,14 @@
                   const cleanNote = o.note ? o.note.replace(/[（）]/g, '') : '';
                   const extraNote = (o.note && cleanNote && !zh.includes(cleanNote)) ? ` ${o.note}` : '';
                   return `
-                    <div class="sm-dictation-item" title="点击核对／收起英文">
-                      <div class="sm-dictation-zh-line">
+                    <div class="sm-dictation-item">
+                      <div class="sm-dictation-zh-line" title="点击中文核对／收起英文">
                         ${o.step ? `<span class="sm-picked-step">${this.escapeHtml(o.step)}</span>` : ''}
                         <span class="sm-dictation-zh">${this.escapeHtml(zh)}</span>
                         ${extraNote ? `<span class="sm-picked-note">${this.escapeHtml(extraNote)}</span>` : ''}
                       </div>
                       <div class="sm-dictation-en-line">
-                        <span class="sm-dictation-peek">点击核对英文</span>
+                        <span class="sm-dictation-peek">点击中文核对英文</span>
                         <strong class="sm-r sm-copy-chip sm-dictation-en" data-copy="${this.escapeHtml(o.en)}" title="点击复制该英文词块">${this.escapeHtml(o.en)}</strong>
                       </div>
                     </div>
@@ -1038,11 +1038,13 @@
 
       host.querySelectorAll('.sm-dictation-item').forEach(item => {
         item.addEventListener('click', e => {
-          if (e.target && e.target.closest && e.target.closest('.sm-dictation-en') && item.classList.contains('is-revealed')) {
+          if (e.target && e.target.closest && e.target.closest('.sm-dictation-en-line')) {
             return;
           }
-          e.stopPropagation();
-          item.classList.toggle('is-revealed');
+          if (e.target && e.target.closest && e.target.closest('.sm-dictation-zh-line')) {
+            e.stopPropagation();
+            item.classList.toggle('is-revealed');
+          }
         });
       });
 

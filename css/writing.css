@@ -1816,11 +1816,16 @@ body.theme-dark .sm-translatable-cell.is-cn-open {
 
 
 /* Dictation / Hide-English Practice Mode for Big & Small Essay Corpus */
+.clean-phrase-list.is-dictation-mode .clean-phrase-row {
+  cursor: default;
+}
+
 .clean-phrase-list.is-dictation-mode .clean-phrase-zh {
   color: var(--w-ink);
   font-size: 0.96em;
   font-weight: 600;
   margin-top: 0;
+  cursor: pointer;
 }
 
 .clean-phrase-list.is-dictation-mode .clean-phrase-row:not(.is-revealed) .clean-phrase-en {
@@ -1835,7 +1840,7 @@ body.theme-dark .sm-translatable-cell.is-cn-open {
 }
 
 .clean-phrase-list.is-dictation-mode .clean-phrase-row:not(.is-revealed) .clean-phrase-en::after {
-  content: "点击卡片核对英文";
+  content: "点击中文核对英文";
   position: absolute;
   left: 8px;
   top: 50%;
@@ -1849,6 +1854,8 @@ body.theme-dark .sm-translatable-cell.is-cn-open {
 .clean-phrase-list.is-dictation-mode .clean-phrase-row.is-revealed .clean-phrase-en {
   color: var(--w-accent);
   margin-bottom: 4px;
+  cursor: text;
+  user-select: text;
 }
 
 .sm-dictation-list {
@@ -1862,7 +1869,7 @@ body.theme-dark .sm-translatable-cell.is-cn-open {
   border-radius: 6px;
   border: 1px dashed var(--w-border);
   background: var(--w-bg);
-  cursor: pointer;
+  cursor: default;
   transition: border-color 0.14s ease, background 0.14s ease;
 }
 
@@ -1876,11 +1883,14 @@ body.theme-dark .sm-translatable-cell.is-cn-open {
   font-weight: 600;
   line-height: 1.55;
   color: var(--w-ink);
+  cursor: pointer;
 }
 
 .sm-dictation-en-line {
   margin-top: 4px;
   min-height: 20px;
+  cursor: text;
+  user-select: text;
 }
 
 .sm-dictation-peek {
@@ -2373,7 +2383,7 @@ body.theme-dark .sp-slot {
 
 /* Dictation mode inside 英二带背 */
 .sp-hide-en .sp-item-body {
-  cursor: pointer;
+  cursor: default;
   padding: 6px 8px;
   border-radius: 6px;
   border: 1px dashed var(--w-border);
@@ -2388,6 +2398,7 @@ body.theme-dark .sp-slot {
   color: var(--w-ink);
   font-weight: 600;
   font-size: 0.95em;
+  cursor: pointer;
 }
 
 .sp-hide-en .sp-en-block {
@@ -2395,6 +2406,8 @@ body.theme-dark .sp-slot {
   margin-top: 6px;
   padding-top: 6px;
   border-top: 1px dashed var(--w-line);
+  cursor: text;
+  user-select: text;
 }
 
 .sp-peek-hint {

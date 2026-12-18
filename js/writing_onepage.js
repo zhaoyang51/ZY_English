@@ -837,7 +837,7 @@
                 <div style="font-size:0.9em;font-weight:700;color:var(--w-muted);margin-bottom:8px">${sm.label}</div>
                 <div class="clean-phrase-list ${this.hideCorpusEn ? 'is-dictation-mode' : ''}">
                   ${matched.map(it => `
-                    <div class="clean-phrase-row op-copy-phrase" data-raw="${encodeURIComponent(it.en || it.zh)}" title="${this.hideCorpusEn ? '点击核对／收起英文' : '点击复制'}">
+                    <div class="clean-phrase-row op-copy-phrase" data-raw="${encodeURIComponent(it.en || it.zh)}" title="${this.hideCorpusEn ? '点击中文核对／收起英文' : '点击复制'}">
                       <div class="clean-phrase-main">
                         ${it.en ? `<div class="clean-phrase-en">${it.en}</div>` : ''}
                         ${it.zh ? `<div class="clean-phrase-zh">${it.zh}</div>` : ''}
@@ -936,9 +936,11 @@
       });
 
       panel.querySelectorAll('.op-copy-phrase').forEach(row => {
-        row.addEventListener('click', () => {
+        row.addEventListener('click', (e) => {
           if (this.hideCorpusEn) {
-            row.classList.toggle('is-revealed');
+            if (e.target && e.target.closest && e.target.closest('.clean-phrase-zh')) {
+              row.classList.toggle('is-revealed');
+            }
             return;
           }
           this.copyText(decodeURIComponent(row.dataset.raw || ''), null);

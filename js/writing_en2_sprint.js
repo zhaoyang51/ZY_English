@@ -492,10 +492,10 @@
                         ${this.renderCheckBtn(it.id)}
                       </div>
                     </div>
-                    <div class="sp-item-body" title="${this.hideEn ? '点击核对／收起英文' : ''}">
-                      <div class="sp-cn-block">${this.escapeHtml(it.cnText)}</div>
+                    <div class="sp-item-body">
+                      <div class="sp-cn-block" title="${this.hideEn ? '点击中文核对／收起英文' : ''}">${this.escapeHtml(it.cnText)}</div>
                       <div class="sp-en-block sm-en-cell">${it.enHtml}</div>
-                      ${this.hideEn ? '<div class="sp-peek-hint">点击此处核对英文</div>' : ''}
+                      ${this.hideEn ? '<div class="sp-peek-hint">点击中文核对英文</div>' : ''}
                     </div>
                     ${it.note ? `<div class="sp-item-note">${this.formatMarkup(it.note)}</div>` : ''}
                   </div>
@@ -520,18 +520,18 @@
                       </div>
                     </div>
                     <div class="sp-why-tip">${this.escapeHtml(card.reason)}</div>
-                    <div class="sp-item-body" title="${this.hideEn ? '点击核对／收起英文' : ''}">
-                      ${card.example.cn ? `<div class="sp-cn-block">${this.escapeHtml(card.example.cn)}</div>` : ''}
+                    <div class="sp-item-body">
+                      ${card.example.cn ? `<div class="sp-cn-block" title="${this.hideEn ? '点击中文核对／收起英文' : ''}">${this.escapeHtml(card.example.cn)}</div>` : ''}
                       <div class="sp-en-block sm-en-cell">${this.formatMarkup(card.example.text || '')}</div>
-                      ${this.hideEn ? '<div class="sp-peek-hint">点击此处核对完整拼接示例</div>' : ''}
+                      ${this.hideEn ? '<div class="sp-peek-hint">点击中文核对英文</div>' : ''}
                     </div>
                     <div class="sp-subrows">
                       ${card.rows.map(r => `
-                        <div class="sp-subrow sp-item-body" title="${this.hideEn ? '点击核对／收起英文' : ''}">
+                        <div class="sp-subrow sp-item-body">
                           <div class="sp-subrow-label"><strong>${this.escapeHtml(r.seq)}</strong> ${r.seqSub ? `<span>${this.escapeHtml(r.seqSub)}</span>` : ''}</div>
-                          ${r.fastCn ? `<div class="sp-cn-block">${this.escapeHtml(r.fastCn)}</div>` : ''}
+                          ${r.fastCn ? `<div class="sp-cn-block" title="${this.hideEn ? '点击中文核对／收起英文' : ''}">${this.escapeHtml(r.fastCn)}</div>` : ''}
                           <div class="sp-en-block sm-en-cell">${this.formatMarkup(r.fast)}</div>
-                          ${this.hideEn ? '<div class="sp-peek-hint">点击核对本句</div>' : ''}
+                          ${this.hideEn ? '<div class="sp-peek-hint">点击中文核对英文</div>' : ''}
                           ${r.notes ? `<div class="sp-item-note">${this.formatMarkup(r.notes)}</div>` : ''}
                         </div>
                       `).join('')}
@@ -569,10 +569,10 @@
                               ${this.renderCheckBtn(it.id)}
                             </div>
                           </div>
-                          <div class="sp-item-body" title="${this.hideEn ? '点击核对／收起英文' : ''}">
-                            <div class="sp-cn-block">${this.escapeHtml(it.cn || it.en)}</div>
+                          <div class="sp-item-body">
+                            <div class="sp-cn-block" title="${this.hideEn ? '点击中文核对／收起英文' : ''}">${this.escapeHtml(it.cn || it.en)}</div>
                             <div class="sp-en-block sm-en-cell"><strong class="sm-r">${this.escapeHtml(it.en)}</strong></div>
-                            ${this.hideEn ? '<div class="sp-peek-hint">点击核对英文</div>' : ''}
+                            ${this.hideEn ? '<div class="sp-peek-hint">点击中文核对英文</div>' : ''}
                           </div>
                         </div>
                       `).join('')}
@@ -608,10 +608,10 @@
                         ${this.renderCheckBtn(c.id)}
                       </div>
                     </div>
-                    <div class="sp-item-body" title="${this.hideEn ? '点击核对／收起英文' : ''}">
-                      <div class="sp-cn-block">${this.formatBigSlots(c.cnText)}</div>
+                    <div class="sp-item-body">
+                      <div class="sp-cn-block" title="${this.hideEn ? '点击中文核对／收起英文' : ''}">${this.formatBigSlots(c.cnText)}</div>
                       <div class="sp-en-block sp-big-en">${this.formatBigSlots(c.enText)}</div>
-                      ${this.hideEn ? '<div class="sp-peek-hint">点击核对英文段落</div>' : ''}
+                      ${this.hideEn ? '<div class="sp-peek-hint">点击中文核对英文</div>' : ''}
                     </div>
                     ${c.note ? `<div class="sp-item-note">${this.escapeHtml(c.note)}</div>` : ''}
                   </div>
@@ -714,10 +714,10 @@
                     ${this.renderCheckBtn(it.id)}
                   </div>
                 </div>
-                <div class="sp-item-body" title="${this.hideEn ? '点击核对／收起英文' : ''}">
-                  <div class="sp-cn-block">${this.escapeHtml(it.zh)}</div>
+                <div class="sp-item-body">
+                  <div class="sp-cn-block" title="${this.hideEn ? '点击中文核对／收起英文' : ''}">${this.escapeHtml(it.zh)}</div>
                   <div class="sp-en-block">${this.escapeHtml(it.en)}</div>
-                  ${this.hideEn ? '<div class="sp-peek-hint">点击核对英文</div>' : ''}
+                  ${this.hideEn ? '<div class="sp-peek-hint">点击中文核对英文</div>' : ''}
                 </div>
               </div>
             `).join('')}
@@ -801,10 +801,10 @@
 
       panel.querySelectorAll('.sp-item-body').forEach(body => {
         body.addEventListener('click', (e) => {
-          if (e.target && e.target.closest && e.target.closest('button, a')) return;
-          if (this.hideEn) {
-            body.classList.toggle('is-revealed');
-          }
+          if (!this.hideEn) return;
+          if (e.target && e.target.closest && e.target.closest('button, a, .sp-en-block')) return;
+          if (!e.target || !e.target.closest || !e.target.closest('.sp-cn-block')) return;
+          body.classList.toggle('is-revealed');
         });
       });
 
