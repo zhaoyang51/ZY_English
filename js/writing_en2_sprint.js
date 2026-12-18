@@ -116,6 +116,7 @@
         return new Set(Array.isArray(arr) ? arr : []);
       } catch (e) { return new Set(); }
     })(),
+    revealedKeys: new Set(),
 
     getSmallData() { return window.WRITING_SMALL_SYSTEM_DATA || {}; },
     getOnePageData() { return window.WRITING_ONEPAGE_DATA || {}; },
@@ -492,7 +493,7 @@
                         ${this.renderCheckBtn(it.id)}
                       </div>
                     </div>
-                    <div class="sp-item-body">
+                    <div class="sp-item-body ${this.revealedKeys.has(it.id) ? 'is-revealed' : ''}" data-reveal-key="${this.escapeHtml(it.id)}">
                       <div class="sp-cn-block" title="${this.hideEn ? '点击中文核对／收起英文' : ''}">${this.escapeHtml(it.cnText)}</div>
                       <div class="sp-en-block sm-en-cell">${it.enHtml}</div>
                       ${this.hideEn ? '<div class="sp-peek-hint">点击中文核对英文</div>' : ''}
@@ -520,21 +521,23 @@
                       </div>
                     </div>
                     <div class="sp-why-tip">${this.escapeHtml(card.reason)}</div>
-                    <div class="sp-item-body">
+                    <div class="sp-item-body ${this.revealedKeys.has(card.id) ? 'is-revealed' : ''}" data-reveal-key="${this.escapeHtml(card.id)}">
                       ${card.example.cn ? `<div class="sp-cn-block" title="${this.hideEn ? '点击中文核对／收起英文' : ''}">${this.escapeHtml(card.example.cn)}</div>` : ''}
                       <div class="sp-en-block sm-en-cell">${this.formatMarkup(card.example.text || '')}</div>
                       ${this.hideEn ? '<div class="sp-peek-hint">点击中文核对英文</div>' : ''}
                     </div>
                     <div class="sp-subrows">
-                      ${card.rows.map(r => `
-                        <div class="sp-subrow sp-item-body">
+                      ${card.rows.map((r, rIdx) => {
+                        const rowRevKey = `${card.id}_r${rIdx}`;
+                        return `
+                        <div class="sp-subrow sp-item-body ${this.revealedKeys.has(rowRevKey) ? 'is-revealed' : ''}" data-reveal-key="${this.escapeHtml(rowRevKey)}">
                           <div class="sp-subrow-label"><strong>${this.escapeHtml(r.seq)}</strong> ${r.seqSub ? `<span>${this.escapeHtml(r.seqSub)}</span>` : ''}</div>
                           ${r.fastCn ? `<div class="sp-cn-block" title="${this.hideEn ? '点击中文核对／收起英文' : ''}">${this.escapeHtml(r.fastCn)}</div>` : ''}
                           <div class="sp-en-block sm-en-cell">${this.formatMarkup(r.fast)}</div>
                           ${this.hideEn ? '<div class="sp-peek-hint">点击中文核对英文</div>' : ''}
                           ${r.notes ? `<div class="sp-item-note">${this.formatMarkup(r.notes)}</div>` : ''}
                         </div>
-                      `).join('')}
+                      `; }).join('')}
                     </div>
                   </div>
                 `).join('')}
@@ -569,7 +572,7 @@
                               ${this.renderCheckBtn(it.id)}
                             </div>
                           </div>
-                          <div class="sp-item-body">
+                          <div class="sp-item-body ${this.revealedKeys.has(it.id) ? 'is-revealed' : ''}" data-reveal-key="${this.escapeHtml(it.id)}">
                             <div class="sp-cn-block" title="${this.hideEn ? '点击中文核对／收起英文' : ''}">${this.escapeHtml(it.cn || it.en)}</div>
                             <div class="sp-en-block sm-en-cell"><strong class="sm-r">${this.escapeHtml(it.en)}</strong></div>
                             ${this.hideEn ? '<div class="sp-peek-hint">点击中文核对英文</div>' : ''}
@@ -608,7 +611,7 @@
                         ${this.renderCheckBtn(c.id)}
                       </div>
                     </div>
-                    <div class="sp-item-body">
+                    <div class="sp-item-body ${this.revealedKeys.has(c.id) ? 'is-revealed' : ''}" data-reveal-key="${this.escapeHtml(c.id)}">
                       <div class="sp-cn-block" title="${this.hideEn ? '点击中文核对／收起英文' : ''}">${this.formatBigSlots(c.cnText)}</div>
                       <div class="sp-en-block sp-big-en">${this.formatBigSlots(c.enText)}</div>
                       ${this.hideEn ? '<div class="sp-peek-hint">点击中文核对英文</div>' : ''}
@@ -714,7 +717,7 @@
                     ${this.renderCheckBtn(it.id)}
                   </div>
                 </div>
-                <div class="sp-item-body">
+                <div class="sp-item-body ${this.revealedKeys.has(it.id) ? 'is-revealed' : ''}" data-reveal-key="${this.escapeHtml(it.id)}">
                   <div class="sp-cn-block" title="${this.hideEn ? '点击中文核对／收起英文' : ''}">${this.escapeHtml(it.zh)}</div>
                   <div class="sp-en-block">${this.escapeHtml(it.en)}</div>
                   ${this.hideEn ? '<div class="sp-peek-hint">点击中文核对英文</div>' : ''}
@@ -741,6 +744,7 @@
       if (hideEl) {
         hideEl.addEventListener('change', (e) => {
           this.hideEn = !!e.target.checked;
+          if (!this.hideEn) this.revealedKeys.clear();
           try { localStorage.setItem(HIDE_EN_KEY, this.hideEn ? '1' : '0'); } catch (_) {}
           preserveRender(false);
         });
@@ -804,7 +808,14 @@
           if (!this.hideEn) return;
           if (e.target && e.target.closest && e.target.closest('button, a, .sp-en-block')) return;
           if (!e.target || !e.target.closest || !e.target.closest('.sp-cn-block')) return;
-          body.classList.toggle('is-revealed');
+          const key = body.dataset.revealKey;
+          if (key) {
+            if (this.revealedKeys.has(key)) this.revealedKeys.delete(key);
+            else this.revealedKeys.add(key);
+            body.classList.toggle('is-revealed', this.revealedKeys.has(key));
+          } else {
+            body.classList.toggle('is-revealed');
+          }
         });
       });
 
@@ -822,6 +833,7 @@
       if (blindBtn) {
         blindBtn.addEventListener('click', () => {
           this.hideEn = true;
+          this.revealedKeys.clear();
           this.activeStage = 'all';
           try { localStorage.setItem(HIDE_EN_KEY, '1'); } catch (_) {}
           preserveRender(true);
